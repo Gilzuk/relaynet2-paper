@@ -14,10 +14,10 @@ Inputs (SHA-256 prefix):
   caa4eeacc582d41c  paper/ieee/figures/stream_snr.pdf
   c84e0db0fb6998ec  paper/ieee/figures/stream_table.tex
   980c87ebfa148a9c  paper/ieee/figures/stream_values.tex
-  ff513791c4099c11  paper/ieee/main.pdf
-  7f47aea451f81c5c  paper/ieee/main.tex
+  30c7762e00f9d292  paper/ieee/main.pdf
+  02a5938f89bd5487  paper/ieee/main.tex
   54cd70382dad44b9  paper/ieee/site/template.html
-  3dd4b4ad3bf00760  paper/ieee/supplementary.pdf
+  1d60ba35ab054713  paper/ieee/supplementary.pdf
   c5ef2c3fc7f42d06  supplementary/dfe_study/transfer200/BER_bounds.pdf
   4e929cbf97dfec5f  supplementary/dfe_study/transfer200/coded.pdf
   9f7b044fc791d506  supplementary/dfe_study/transfer200/robot_route.pdf
@@ -152,7 +152,7 @@ footer p{max-width:52rem}
    <p class="affil">Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University</p>
    <p class="status">Author manuscript R3, IEEE TMLCN format &middot; December 2026</p>
    <ul class="actions">
-    <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 15 pages</small></a></li>
+    <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 16 pages</small></a></li>
     <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 31 pages</small></a></li>
     <li><a href="https://github.com/Gilzuk/relaynet2-paper">Code and data <small>GitHub</small></a></li>
     <li><a href="#cite">Cite</a></li>
@@ -204,7 +204,7 @@ footer p{max-width:52rem}
 <section id="abstract">
  <div class="wrap prose">
   <h2>Abstract</h2>
-  <p class="abstract">We study when a compact neural receiver can replace classical equalization or decoding in nonlinear two-hop links. On a saturated three-tap channel at 10&nbsp;dB per hop, learned decision feedback reduces relay bit error rate (BER) from 0.01400 to 0.01079 relative to least squares. A four-state detector with nominal taps and the amplifier law reaches 0.00685. On a simulated 64-path channel at 70&nbsp;Hz, a two-unit neural equalizer and a linear decision-feedback equalizer with soft Viterbi decoding first meet a mean destination BER of 10<sup>&minus;3</sup> at 12&nbsp;dB per hop. Only 89% of neural blocks meet the target versus 93.5% of classical blocks. Replacing the decoder with a learned parity readout raises the mean crossing to 14&nbsp;dB. In a replay of one factory robot route, one fade accounts for over 97% of errors for each short receiver at 14&nbsp;dB. We then test whether learning can reduce the arithmetic cost of selective adaptation. In 19 of 35 scenario&ndash;target pairs both controller families meet the mean and block requirements on fresh trials. In all 19, the selected classical controller uses fewer modeled relay operations per correct destination bit, with a median neural premium of 4.31%. The benefit of skipping updates therefore requires a separate comparison with classical skipping.</p>
+  <p class="abstract">Neural receivers are usually evaluated on a single link by average bit error rate (BER). We ask whether a compact network should replace the equalizer, decoder or adaptation control of a two-hop decode-and-forward link with saturating amplifiers and multipath, judging receivers at the destination by a mean BER target, the fraction of blocks meeting it and operation count. On a saturated three-tap channel at 10&nbsp;dB per hop, learned decision feedback reduces relay BER from 0.01400 to 0.01079 relative to least squares, but a four-state detector with nominal taps and the amplifier law reaches 0.00685. On a simulated 64-path channel at 70&nbsp;Hz, a two-unit neural equalizer and a linear decision-feedback equalizer (DFE) with soft Viterbi decoding first meet a mean destination BER of 10<sup>&minus;3</sup> at 12&nbsp;dB per hop, but only 89% of neural blocks meet it versus 93.5% of classical blocks. Replacing the decoder with a learned parity readout raises the mean crossing to 14&nbsp;dB. On a replayed factory robot route, one fade accounts for over 97% of errors for each short receiver at 14&nbsp;dB. For selective adaptation, neural and classical controllers both meet the mean and block requirements in 19 of 35 scenario&ndash;target pairs on fresh trials; in all 19 the classical one uses fewer modeled relay operations per correct destination bit (median neural premium 4.31%). Of the receivers tested, a linear DFE with soft Viterbi decoding is preferred for periodic telemetry; learned update control should be tested against classical skipping.</p>
   <p class="keywords"><b>Index terms:</b> Adaptive equalization, convolutional decoding, decision feedback, neural receivers, nonlinear relaying, quality of service.</p>
  </div>
 </section>

@@ -1,6 +1,6 @@
 # Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
-**Current IEEE manuscript** · [R3, IEEE TMLCN format](main.pdf) · 15 pages · 19 December 2026
+**Current IEEE manuscript** · [R3, IEEE TMLCN format](main.pdf) · 16 pages · 19 December 2026
 
 [Supplement R3](supplementary.pdf) · 31 pages. Run `bash build.sh` in this directory with the supplied bibliographies.
 
@@ -258,7 +258,7 @@ Four changes, made in relaynet2-paper:
   IEEEtran ends run-in headings with a colon, so the six question headings end in `\qheadend`,
   defined in each preamble, which keeps only the question mark. `IEEEoj.cls` and the named R1/R2
   PDFs are removed here; they stay in relaynet2. `build_R2.sh` is now `build.sh` (same steps).
-  15 + 31 pages (R2: 17 + 34), no undefined references, no overfull boxes.
+  15 + 31 pages before the scope paragraph (R2: 17 + 34), no undefined references, no overfull boxes.
 - **IIoT test dropped.** The static replay of six measured industrial CIRs used public measurement
   data that the paper linked but never cited, and whose licence was never checked. It is removed
   rather than cited: the main-text sentence on the six recordings and the "earlier industrial
@@ -275,7 +275,14 @@ Four changes, made in relaynet2-paper:
   history, the thesis sources and the protocol commits of the streaming trials. The supplement's
   repository paragraph adds one sentence citing it. BibTeX was rerun and both `.bbl` files are now
   tracked (a nested `.gitignore` had kept them out of the first commit).
+- **Problem, scope and contributions** (after the author read the opening: "I am missing the scope of
+  the paper, what problem it tries to solve and what are the solutions"). The abstract now opens with
+  the problem and the three criteria and closes with the conclusion's own recommendation, in place of
+  the sentence on skipping; the results and numbers are unchanged (246 words, counting `~` as a
+  space). The introduction gains a "Problem and scope" paragraph and a numbered contributions list
+  with one answer each, built from numbers already in the text. The closing line avoids "classical
+  always wins": the equal-cost NN2-22 beats the tuned DFE at 5 Hz by 0.08 points. 16 + 31 pages.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
-  build command is `build.sh`, and the page counts are 15 and 31. The number guard now accepts the
+  build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).
 
