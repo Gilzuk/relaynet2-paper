@@ -282,6 +282,14 @@ Four changes, made in relaynet2-paper:
   space). The introduction gains a "Problem and scope" paragraph and a numbered contributions list
   with one answer each, built from numbers already in the text. The closing line avoids "classical
   always wins": the equal-cost NN2-22 beats the tuned DFE at 5 Hz by 0.08 points. 16 + 31 pages.
+- **Abstract in the author's voice, and acronyms.** The author found the abstract machine-like and
+  compared it with highly cited abstracts (O'Shea and Hoydis; Ye, Li and Juang; ViterbiNet; Farsad and
+  Goldsmith; DeepRx), which carry 0 to 3 numerals against 18 here. The abstract is rewritten as a
+  motivated argument with one numeral (2 dB) and no mathematical symbol, 249 words; every claim is
+  in the body. At the author's request, acronyms are spelled out once and then used throughout: BER,
+  DFE, LS and SNR in the abstract; in the body ISI, CPU, MLP, LMS, MAP, OFDM, MIMO, LMMSE, BPSK, ML,
+  EPA, EVA, ETU, TDL, FER, NR, FR1/FR2 and LSTM gain a definition at first use, and the later full
+  forms of ISI, MLSE, MAP, ETU and NR become the acronym. DBPSK, used once, is now BPSK.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).
