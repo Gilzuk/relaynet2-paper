@@ -140,7 +140,7 @@ footer p{max-width:52rem}
    <p class="lede">When can a compact neural receiver replace classical equalization or decoding in a nonlinear two-hop link? Only if the link still meets its service requirement &mdash; and for a receiver that adapts online, a low average bit error rate may conceal blocks in which adaptation fails.</p>
    <p class="byline">Gil Zukerman</p>
    <p class="affil">Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University</p>
-   <p class="status">Author manuscript, revision 2 with the streaming trials &middot; December 2026</p>
+   <p class="status">Author manuscript R3, IEEE TMLCN format &middot; December 2026</p>
    <ul class="actions">
     <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, {{pages_main}} pages</small></a></li>
     <li><a href="paper/supplementary.pdf">Supplement <small>PDF, {{pages_supp}} pages</small></a></li>
@@ -354,7 +354,7 @@ footer p{max-width:52rem}
   <p>The repository holds the simulation code, the committed results and count archives, and the LaTeX sources; the original CA02 recording remains with DaRUS. The two PDFs build without Python from the committed figures and bibliographies:</p>
 <pre><code>git clone{{clone_branch}} {{repo}}.git
 cd relaynet2-paper
-bash paper/ieee/build_R2.sh</code></pre>
+bash paper/ieee/build.sh</code></pre>
   <p>Regenerate the streaming tables, macros and SNR figure from the committed results, check that each experiment's data is committed and newer than its script, and rebuild this page:</p>
 <pre><code>python supplementary/dfe_study/streaming/paper_assets.py
 python provenance_audit.py
@@ -379,7 +379,7 @@ python paper/ieee/site/build_site.py</code></pre>
 <pre id="bibtex"><code>@unpublished{Zukerman2026Compact,
   author = {Gil Zukerman},
   title  = {{{title}}},
-  note   = {Author manuscript, revision 2},
+  note   = {Author manuscript, revision 3},
   year   = {2026},
   url    = {{{repo}}}
 }</code></pre></div>

@@ -132,9 +132,10 @@ def number_tokens(s):
     return set(re.findall(r"\d+(?:\.\d+)?", s.replace(",", "")))
 
 
-def check_numbers(page):
+def check_numbers(page, measured=()):
+    """measured: numbers read from the built files themselves (the PDF page counts)."""
     corpus = "".join((ROOT / p).read_text() for p in NUMBER_SOURCES).replace("{,}", ",")
-    known = number_tokens(corpus)
+    known = number_tokens(corpus) | set(measured)
     body = re.sub(r"<!--.*?-->", "", page, flags=re.S)
     alts = " ".join(re.findall(r'\balt="([^"]*)"', body))
     body = re.sub(r"<(script|style|pre|code|table|svg)\b.*?</\1>", "", body, flags=re.S)
@@ -188,7 +189,7 @@ def build(check):
         return subs[key]
 
     page = re.sub(r"\{\{([\w:]+)\}\}", fill, page)
-    check_numbers(page)
+    check_numbers(page, measured=(subs["pages_main"], subs["pages_supp"]))
 
     if check:
         stale = []

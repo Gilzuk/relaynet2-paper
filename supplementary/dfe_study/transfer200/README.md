@@ -139,16 +139,7 @@ TR 38.901 V16.1.0 Tables 7.7.2-1 through 5 scaled to 300 ns.
 https://www.etsi.org/deliver/etsi_tr/138900_138999/138901/16.01.00_60/tr_138901v160100p.pdf
 https://www.etsi.org/deliver/etsi_ts/136100_136199/136101/10.02.01_60/ts_136101v100201p.pdf
 
-For replay only, download the original 开源数据集.zip from
-https://github.com/371502200001236834/IIOT-channel-measurement-data
-and pass its path to python replay.py. The script verifies SHA-256 before
-reading the six CIR matrices. The source ZIP remains with its publisher.
-The included replay.npz suffices for the report. Columns j and j+50 are
-paired for j=0,...,49. Four payload/noise/fit trials use each pair.
-No independent-field-trial inference is intended.
-
-Per-profile counts axes are block, SNR, receiver, metric. Replay adds a
-leading file axis. Metrics are hop1, hop2, joint, destination error counts
+Per-profile counts axes are block, SNR, receiver, metric. Metrics are hop1, hop2, joint, destination error counts
 on 19790 bits. SNR axis is [10,0,5,15,20]. Paired contrasts are first
 minus second with pointwise 95% bootstrap intervals over the 200 pairs.
 Comparisons are exploratory and differences in minima can be unresolved.

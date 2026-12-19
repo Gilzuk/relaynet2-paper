@@ -31,7 +31,7 @@ Paths below are relative to supplementary/dfe_study/transfer200. Follow each nam
 | 200 paired training runs, shifts and SNR bounds | README.md sections Frozen transfer and Reference-channel bounds. Use verify.py and analyze.py on archived counts, then theory.py and compare_bounds.py. |
 | Sensitivity, held-out profiles and gain | README.md section Sensitivity checks. Use sensitivity.py, ../transfer/heldout.py and gain.py. |
 | Two nonlinear hops, MLSE and CSI mismatch | README.md sections Same DFE and Nonlinear MLSE. Run cascade.py before nonlinear_viterbi.py and partial_csi.py. |
-| Drift, online adaptation, LTE/NR and six measured static CIRs | README.md sections Amplifier mismatch through Two-hop LTE. Start with stress.py, adapt.py and mobile.py. External CIR integration is in FIELD.md. |
+| Drift, online adaptation and LTE/NR profiles on both hops | README.md sections Amplifier mismatch through Two-hop LTE. Start with stress.py, adapt.py and mobile.py. |
 | Width, urban channels, acquisition, teaching, QoS, coding | FOCUSED.md, sections Recover and Check or rerun. Restore experiments_pack.py archives before report generation. Follow the training order there for new simulations. |
 | Fixed gateway, quantization, pilot recovery, CPU | FOCUSED.md section Deployment experiments. Use service.py, wider.py, asymmetric.py, recovery.py, timing.py and svc_report.py. |
 
@@ -43,4 +43,4 @@ Under supplementary/dfe_study/transfer200 follow the local README in matched_rel
 
 ## Rebuild both papers
 
-From paper/ieee run bash build_R2.sh with pdfLaTeX and the supplied .bbl files. Check both logs for undefined references. The plot is included. To regenerate it from the same positions and power values before compiling, run python robot_route.py in transfer200.
+From paper/ieee run bash build.sh with pdfLaTeX and the supplied .bbl files. Check both logs for undefined references. The plot is included. To regenerate it from the same positions and power values before compiling, run python robot_route.py in transfer200.

@@ -10,7 +10,7 @@ Links" and the study behind it. See README.md for the layout.
   never to `/tmp`.
 - **The PDFs never lag their sources.** A commit that changes what the paper renders (`*.tex`,
   `refs.bib`, a figure or generated table it includes) rebuilds both documents with
-  `bash paper/ieee/build_R2.sh` and commits `main.pdf` and `supplementary.pdf` in the same commit.
+  `bash paper/ieee/build.sh` and commits `main.pdf` and `supplementary.pdf` in the same commit.
   It also reruns `python paper/ieee/site/build_site.py`, so `docs/` matches; `--check` must pass.
   Report the page counts when they move.
 - **Generated files are not edited by hand**: `paper/ieee/figures/stream_*` (from

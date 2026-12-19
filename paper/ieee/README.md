@@ -1,12 +1,12 @@
 # Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
-**Current IEEE manuscript** · [CA02, FR1/FR2, adaptive NLMS and QoS, R2](RelayNet_IEEE_R2_CA02_FR1_FR2_NLMS_QoS.pdf) · 16 pages · 18 December 2026
+**Current IEEE manuscript** · [R3, IEEE TMLCN format](main.pdf) · 15 pages · 19 December 2026
 
-[Supplement R2](RelayNet_IEEE_R2_Supplement.pdf) · 32 pages. Run `bash build_R2.sh` in this directory with the supplied bibliographies.
+[Supplement R3](supplementary.pdf) · 31 pages. Run `bash build.sh` in this directory with the supplied bibliographies.
 
-[Latest PDF](main.pdf) and the named snapshot above are identical at release. See the [experiment history](EXPERIMENTS.md) and [replication guide](REPRODUCE.md). This article is maintained separately from the thesis.
+The R1 and R2 snapshots (IEEE Open Journals format) are in relaynet2 at `6986d1b2`, under `paper/ieee/`. See the [experiment history](EXPERIMENTS.md) and [replication guide](REPRODUCE.md). This article is maintained separately from the thesis.
 
-`main.tex` is an IEEE Open Journals manuscript (two columns) built from
+`main.tex` is an IEEE Transactions manuscript (IEEEtran, journal option, two columns) for TMLCN, built from
 the M.Sc. thesis *Deep Learning Architectures for Two-Hop Relay Communication* and the later
 decision-feedback study (`supplementary/dfe_study/`). `supplementary.tex` is its Supplementary
 Material: the thesis-level detail the paper summarizes. `main.pdf` and
@@ -109,7 +109,7 @@ pdflatex supplementary && pdflatex main && bibtex main && bibtex supplementary
 pdflatex main && pdflatex supplementary && pdflatex main && pdflatex supplementary
 ```
 
-Use IEEEoj.cls (2020-06-19 v1.0) from the IEEE Open Journals template for the main article. R2 uses IEEEoj for both documents. `refs.bib` is main's
+R1 and R2 used IEEEoj.cls (2020-06-19 v1.0) from the IEEE Open Journals template for both documents. R3 uses IEEEtran.cls from TeX Live (journal option) for both. `refs.bib` is main's
 `thesis/chapters/references.bib`, unchanged, followed by the entries added for this version
 (the thesis itself, the repository, the DFE manuscript, Belfiore-Park, Qureshi, Rapp, Adam,
 Widrow-Hoff), and for the review revision Meta-ViterbiNet, the Bayesian DFE (Chen, Mulgrew and
@@ -246,3 +246,36 @@ streaming numbers from `figures/stream_values.tex` and the rows of Table 14 from
 paper, rebuild the page in the same commit; `python paper/ieee/site/build_site.py --check` exits 1
 when `docs/` lags the paper, its figures or the template. Links to repository files and the clone
 command point at `REPO` and `REF` in `build_site.py` (relaynet2-paper, `main`).
+
+## R3 for IEEE TMLCN (2026-12-19)
+
+Four changes, made in relaynet2-paper:
+
+- **Format.** Both documents move from IEEEoj.cls to IEEEtran.cls (journal option), the IEEE
+  Transactions article template that the TMLCN author guidelines point to through the IEEE Template
+  Selector. The guidelines state no page limit. The title block uses `\thanks` for the affiliation;
+  the custom R2 footer is replaced by the running header (`\markboth`), which names this edition.
+  IEEEtran ends run-in headings with a colon, so the six question headings end in `\qheadend`,
+  defined in each preamble, which keeps only the question mark. `IEEEoj.cls` and the named R1/R2
+  PDFs are removed here; they stay in relaynet2. `build_R2.sh` is now `build.sh` (same steps).
+  15 + 31 pages (R2: 17 + 34), no undefined references, no overfull boxes.
+- **IIoT test dropped.** The static replay of six measured industrial CIRs used public measurement
+  data that the paper linked but never cited, and whose licence was never checked. It is removed
+  rather than cited: the main-text sentence on the six recordings and the "earlier industrial
+  snapshots" sentence; in the supplement the "measured-channel replay" part of the section title,
+  the lower panel of Table S18 (six rows), the "Measurement-based check" paragraph and the paragraph
+  on the six measured responses. The CPU sentence of that paragraph, which does not depend on the
+  measured data, moves to "Checks and processing time". `transfer200/replay.py`, `replay.npz`,
+  `replay_summary.csv`, the replay block of `mobile_report.py` and the instructions in `FIELD.md`,
+  `transfer200/README.md` and `REPRODUCE.md` go with it. No other number changes.
+- **AI disclosure.** One sentence added: the author reviewed, edited and verified all AI-generated
+  text and code and takes full responsibility for the article and its supplement.
+- **Code and data.** Data and Code Availability now cites this repository (`relaynet2paperrepo`)
+  for the code, archived counts and sources; relaynet2 (`relaynet2repo`) stays cited for the full
+  history, the thesis sources and the protocol commits of the streaming trials. The supplement's
+  repository paragraph adds one sentence citing it. BibTeX was rerun and both `.bbl` files are now
+  tracked (a nested `.gitignore` had kept them out of the first commit).
+- **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
+  build command is `build.sh`, and the page counts are 15 and 31. The number guard now accepts the
+  two page counts, which the generator reads from the PDFs themselves (31 is in no source file).
+

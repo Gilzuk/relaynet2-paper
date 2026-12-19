@@ -40,13 +40,6 @@ To reconstruct the supplied derivatives from DaRUS file 95539, use an existing l
 
 Run without Python optimization for the MD5 and format assertions. Import reads the original in place and replaces only the two derived NPZ files. Figure 7 uses time-ordered local metre coordinates. Index 32 is the 33rd selected record. The original is unnecessary for replay.
 
-For the separate static experiment with six CIR matrices, use the original ZIP from https://github.com/371502200001236834/IIOT-channel-measurement-data . The expected SHA-256 is 4002eb697d4e9f381cd75c03f6005e5d5f9e686c229d663e80bc5655fbea0de1. Archived replay.npz suffices for analysis. To repeat the simulation with local data, run
-
-    bash reproduce.sh build
-    python mobile_pack.py --restore
-    python replay.py /path/to/开源数据集.zip
-    python mobile_report.py
-
 ## Processing cost and uncertainty
 
 Run field_timing.py separately to refresh the host-specific processor benchmark. The stored measurement uses one pinned core of an AMD EPYC 9V74, process CPU time, five warm-up trials and 200 timed trials, with a seeded order per trial, GCC 14.2 at -O3 -march=native -ffast-math, and Python 3.12. Timed calls include receiver input construction, pilot and decision updates, deinterleaving and decoding of the first slot. They exclude propagation, scheduling, frame construction and forwarding. This differs from the previous manuscript timing of two receiver calls. A processing time below one symbol interval does not establish real-time implementation. The fitted parity path still needs 15 coefficients in addition to the equalizer.

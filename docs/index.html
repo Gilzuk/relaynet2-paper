@@ -14,10 +14,10 @@ Inputs (SHA-256 prefix):
   caa4eeacc582d41c  paper/ieee/figures/stream_snr.pdf
   c84e0db0fb6998ec  paper/ieee/figures/stream_table.tex
   980c87ebfa148a9c  paper/ieee/figures/stream_values.tex
-  8d14106e4d92840d  paper/ieee/main.pdf
-  81ae0b18c6fe5c6e  paper/ieee/main.tex
-  c160c538758c817c  paper/ieee/site/template.html
-  088d386796889c18  paper/ieee/supplementary.pdf
+  ff513791c4099c11  paper/ieee/main.pdf
+  7f47aea451f81c5c  paper/ieee/main.tex
+  54cd70382dad44b9  paper/ieee/site/template.html
+  3dd4b4ad3bf00760  paper/ieee/supplementary.pdf
   c5ef2c3fc7f42d06  supplementary/dfe_study/transfer200/BER_bounds.pdf
   4e929cbf97dfec5f  supplementary/dfe_study/transfer200/coded.pdf
   9f7b044fc791d506  supplementary/dfe_study/transfer200/robot_route.pdf
@@ -150,10 +150,10 @@ footer p{max-width:52rem}
    <p class="lede">When can a compact neural receiver replace classical equalization or decoding in a nonlinear two-hop link? Only if the link still meets its service requirement &mdash; and for a receiver that adapts online, a low average bit error rate may conceal blocks in which adaptation fails.</p>
    <p class="byline">Gil Zukerman</p>
    <p class="affil">Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University</p>
-   <p class="status">Author manuscript, revision 2 with the streaming trials &middot; December 2026</p>
+   <p class="status">Author manuscript R3, IEEE TMLCN format &middot; December 2026</p>
    <ul class="actions">
-    <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 17 pages</small></a></li>
-    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 34 pages</small></a></li>
+    <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 15 pages</small></a></li>
+    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 31 pages</small></a></li>
     <li><a href="https://github.com/Gilzuk/relaynet2-paper">Code and data <small>GitHub</small></a></li>
     <li><a href="#cite">Cite</a></li>
    </ul>
@@ -371,7 +371,7 @@ footer p{max-width:52rem}
   <p>The repository holds the simulation code, the committed results and count archives, and the LaTeX sources; the original CA02 recording remains with DaRUS. The two PDFs build without Python from the committed figures and bibliographies:</p>
 <pre><code>git clone https://github.com/Gilzuk/relaynet2-paper.git
 cd relaynet2-paper
-bash paper/ieee/build_R2.sh</code></pre>
+bash paper/ieee/build.sh</code></pre>
   <p>Regenerate the streaming tables, macros and SNR figure from the committed results, check that each experiment's data is committed and newer than its script, and rebuild this page:</p>
 <pre><code>python supplementary/dfe_study/streaming/paper_assets.py
 python provenance_audit.py
@@ -396,7 +396,7 @@ python paper/ieee/site/build_site.py</code></pre>
 <pre id="bibtex"><code>@unpublished{Zukerman2026Compact,
   author = {Gil Zukerman},
   title  = {Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links},
-  note   = {Author manuscript, revision 2},
+  note   = {Author manuscript, revision 3},
   year   = {2026},
   url    = {https://github.com/Gilzuk/relaynet2-paper}
 }</code></pre></div>

@@ -1,10 +1,11 @@
 # Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
 Gil Zukerman, Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University.
-Author manuscript in IEEE Open Journals format, revision 2 with the streaming trials (December 2026).
+Author manuscript R3 (December 2026), formatted for IEEE Transactions on Machine Learning in
+Communications and Networking (TMLCN) with the IEEEtran journal class.
 
-- **Paper:** [`paper/ieee/main.pdf`](paper/ieee/main.pdf), 17 pages
-- **Supplement:** [`paper/ieee/supplementary.pdf`](paper/ieee/supplementary.pdf), 34 pages
+- **Paper:** [`paper/ieee/main.pdf`](paper/ieee/main.pdf), 15 pages
+- **Supplement:** [`paper/ieee/supplementary.pdf`](paper/ieee/supplementary.pdf), 31 pages
 - **Web page:** [`docs/index.html`](docs/index.html), for GitHub Pages (Settings → Pages → Deploy from a
   branch → `main`, folder `/docs`)
 
@@ -16,7 +17,7 @@ repository holds only the paper and the study behind it.
 
 | Path | What it is |
 |---|---|
-| `paper/ieee/` | LaTeX sources (`main.tex`, `supplementary.tex`, `refs.bib`, `IEEEoj.cls`), the committed bibliographies (`.bbl`), `figures/`, `build_R2.sh`, the compiled PDFs and the named R1/R2 snapshots. `README.md` there is the paper's revision history; `REPRODUCE.md` and `EXPERIMENTS.md` the replication guide and experiment history. |
+| `paper/ieee/` | LaTeX sources (`main.tex`, `supplementary.tex`, `refs.bib`; IEEEtran from TeX Live), the committed bibliographies (`.bbl`), `figures/`, `build.sh` and the compiled PDFs. The R1 and R2 snapshots (IEEE Open Journals format) stay in relaynet2. `README.md` there is the paper's revision history; `REPRODUCE.md` and `EXPERIMENTS.md` the replication guide and experiment history. |
 | `paper/ieee/site/` | Generator and template of the web page. |
 | `supplementary/dfe_study/` | Code, committed results and count archives of every experiment in the paper. `transfer200/` (with `FOCUSED.md`, `FIELD.md` and the R2 archives `matched_relay`, `streaming_nr`, `nr_side`, `residual_pilot`, `step_control`) and `streaming/` (record: `VERIFY.md`). |
 | `docs/` | The generated web page, its figures and copies of the two PDFs. |
@@ -25,11 +26,13 @@ repository holds only the paper and the study behind it.
 ## Build and check
 
 ```bash
-bash paper/ieee/build_R2.sh
+bash paper/ieee/build.sh
 ```
 
 pdflatex only, three rounds of both documents (the main paper cross-references the supplement).
 No Python or BibTeX is needed: the figures, generated tables and bibliographies are committed.
+After a change to `refs.bib` or to the citations, run `bibtex main` and `bibtex supplementary` once
+after a first pdflatex round and commit the two `.bbl` files.
 
 ```bash
 python supplementary/dfe_study/streaming/paper_assets.py

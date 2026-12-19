@@ -23,12 +23,6 @@ def write(rows,contrasts,key):
  df.to_csv(key+'.csv',index=False)
  if contrasts:pd.DataFrame(contrasts,columns='profile fd snr first second delta lower upper'.split()).to_csv(key+'_paired.csv',index=False)
  return df
-if Path('replay.npz').exists():
- z=np.load('replay.npz')
- rows=[]
- for name,u in zip(z['files'],z['counts']):analyze(rows,[],name,0,u,list(z['methods']),False)
- df=write(rows,[],'replay_summary')
- print(df[df.snr==10].pivot(index='profile',columns='receiver',values='ber').round(5))
 rows=[];contrasts=[]
 usephase=all(Path(f'phase_{name}_{f}.npz').exists() for name in profiles for f in freq)
 labels=methods+phase_names if usephase else methods

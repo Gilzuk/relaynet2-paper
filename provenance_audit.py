@@ -311,13 +311,9 @@ REGISTRY = {
         "supplementary/dfe_study/transfer200/mobile_pack.py",
         ["supplementary/dfe_study/transfer200/mob_counts.npz", "supplementary/dfe_study/transfer200/phase_counts.npz"],
         ["exploratory; IEEE paper Section VII-G"]),
-    "Study D2: measured industrial CIR replay": (
-        "supplementary/dfe_study/transfer200/replay.py",
-        ["supplementary/dfe_study/transfer200/replay.npz"],
-        ["exploratory; IEEE paper Section VII-G"]),
-    "Study D2: mobility and replay summary": (
+    "Study D2: mobility summary": (
         "supplementary/dfe_study/transfer200/mobile_report.py",
-        ["supplementary/dfe_study/transfer200/mobile_summary.csv", "supplementary/dfe_study/transfer200/mobile_summary_paired.csv", "supplementary/dfe_study/transfer200/replay_summary.csv", "supplementary/dfe_study/transfer200/mobile.pdf", "supplementary/dfe_study/transfer200/mobile.png"],
+        ["supplementary/dfe_study/transfer200/mobile_summary.csv", "supplementary/dfe_study/transfer200/mobile_summary_paired.csv", "supplementary/dfe_study/transfer200/mobile.pdf", "supplementary/dfe_study/transfer200/mobile.png"],
         ["IEEE paper Fig. 11", "Supplementary Section S18"]),
     "Study D2: CPU timing, mobility receivers": (
         "supplementary/dfe_study/transfer200/mobile_check.py",
@@ -608,11 +604,22 @@ REVIEWED_STALE.update({
         "colour-only change (RS2 amber) and the figure font pinned to DejaVu Sans (2026-12-18), "
         "rerun in a scratch copy after mobile_pack.py "
         "--restore. " + _BYTE_SAME
-    for f in ("mobile_summary.csv", "mobile_summary_paired.csv", "replay_summary.csv")})
+    for f in ("mobile_summary.csv", "mobile_summary_paired.csv")})
+REVIEWED_STALE.update({
+    ("supplementary/dfe_study/" + "transfer200/mobile_report.py", "supplementary/dfe_study/" + "transfer200/" + f):
+        "removal of the IIoT replay block (2026-12-19), which read replay.npz and wrote "
+        "replay_summary.csv only; the IIoT test was dropped from the paper because the measurement "
+        "data was never cited or licence-checked. Rerun in a scratch copy after mobile_pack.py "
+        "--restore with the libraries rebuilt: the two CSVs and mobile.png are byte-identical; "
+        "mobile.pdf differs only in its CreationDate, with identical pdftotext and 150 dpi raster, "
+        "so the committed figure is kept."
+    for f in ("mobile_summary.csv", "mobile_summary_paired.csv", "mobile.pdf", "mobile.png")})
 REVIEWED_STALE.update({
     ("paper/ieee/site/build_site.py", "docs/" + f):
         "link-only change (2026-12-19): the REF constant sets the branch of the page's repository "
-        "links and clone command; it does not touch the figures or the copied PDFs. " + _BYTE_SAME
+        "links and clone command; it does not touch the figures or the copied PDFs. Later the same "
+        "day the number guard was made to accept the page counts it reads from the PDFs (R3, 31 "
+        "supplement pages); that change touches neither the figures nor the copies. " + _BYTE_SAME
     for f in ("figures/ber_bounds.png", "figures/coded.png", "figures/robot_route.png",
               "figures/qos_front.png", "figures/stream_snr.png", "paper/main.pdf",
               "paper/supplementary.pdf")})

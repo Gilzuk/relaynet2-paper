@@ -1,8 +1,14 @@
 # IEEE article revision history
 
+## 2026-12-19 · R3 · IEEE TMLCN format
+
+[Article](main.pdf) · [Supplement](supplementary.pdf) · [Replication](REPRODUCE.md)
+
+IEEEtran journal class for IEEE Transactions on Machine Learning in Communications and Networking. The static replay of six measured industrial CIRs is removed (uncited data), the AI disclosure gains a responsibility sentence, and Data and Code Availability cites relaynet2-paper. No other result changes. See README.md, section R3. The R1 and R2 PDFs below are in relaynet2 at `6986d1b2`.
+
 ## 2026-12-18 · R2 · Fixed destination, FR1/FR2, LDPC and selective NLMS
 
-[Article](RelayNet_IEEE_R2_CA02_FR1_FR2_NLMS_QoS.pdf) · [Supplement](RelayNet_IEEE_R2_Supplement.pdf) · [Replication](REPRODUCE.md)
+[Article](https://github.com/Gilzuk/relaynet2/blob/6986d1b2/paper/ieee/RelayNet_IEEE_R2_CA02_FR1_FR2_NLMS_QoS.pdf) · [Supplement](https://github.com/Gilzuk/relaynet2/blob/6986d1b2/paper/ieee/RelayNet_IEEE_R2_Supplement.pdf) · [Replication](REPRODUCE.md)
 
 Section X compares the receivers at fixed destination, examines waveform and decoder controls, and evaluates the cost of adaptation. Figure 9 on page 14 shows the observed cost and BER. The selected classical policy costs less in all 19 joint service successes. Supplement S24 documents the separate timing and arithmetic models.
 
@@ -12,7 +18,7 @@ Supplement SHA-256 `aae074437011fbdebac8531d4b366b759ce33ee1ba141f9df843516719f6
 
 ## 2026-12-18 · R1 · CA02 Robot Route + 3GPP Indoor Factory
 
-[Full article](RelayNet_IEEE_2026-12-18_CA02_Robot_Route_3GPP_Indoor_Factory_R1.pdf) · [Current article](main.pdf) · [Replication](REPRODUCE.md)
+[Full article](https://github.com/Gilzuk/relaynet2/blob/6986d1b2/paper/ieee/RelayNet_IEEE_2026-12-18_CA02_Robot_Route_3GPP_Indoor_Factory_R1.pdf) · [Current article](main.pdf) · [Replication](REPRODUCE.md)
 
 The footer identifies this edition on every page. Section VIII-F starts on page 11. Table 9 gives the reduced factory simulation with fresh paired trials. Table 10 gives the CA02 snapshot replay. Figure 7 on page 12 maps the robot route and relative channel power. The first hop uses measurements at 200 points on a single trip. The second hop is simulated.
 
