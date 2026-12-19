@@ -293,19 +293,23 @@ Four changes, made in relaynet2-paper:
 - **Order of the impairments** (after the author asked whether classical nonlinear equalizers can
   learn, and noted that a transmitter's amplifier comes before the channel). The abstract's first
   sentence no longer says that classical designs ignore the nonlinearity: it now says the networks
-  "learn a nonlinearity from data without modeling it". The composite model is stated as a stylized
-  benchmark: the amplifier follows the multipath and precedes the noise, as in a nonregenerative
-  satellite transponder with small uplink noise. New paragraphs say that an amplifier ahead of the
-  channel would only scale binary symbols (gain 0.768), that the saturation depends on the symbol
-  pattern (61% of the amplitude kept when the paths add, 99% when they cancel), and that inverting
-  the amplifier before a conventional DFE gives the coefficients (0.374, 0.247), 0.88 and 0.83 of the
-  linear ones, against 0.57 and 0.58 for Proposition 1. That proposition holds when the noise follows
-  the amplifier; with the noise before it, inversion is ML. The discussion states both limits: the
-  transmitter order is not studied, and no Volterra or Bayesian DFE fitted to the same data is
-  compared. One reference added (Saleh and Salz 1983, amplifier linearization), "compression"
-  becomes "saturation" in three places, and the new values are closed-form macros written by
-  `make_review_assets.py`, which asserts that its Proposition 1 reproduces the coefficients of
-  `review_checks.py`. No simulated number changes. Abstract 249 words; 16 + 31 pages.
+  "learn a nonlinearity from data without modeling it". The composite model (filter, amplifier,
+  phase, noise) is now read, at the author's suggestion, as a transmitter whose band-limiting filter
+  causes the ISI before its amplifier saturates, followed by a flat channel and receiver noise. A
+  first version (38516fe) had called it a stylized benchmark with "multipath followed by amplifier
+  saturation"; that wording implied the less physical order and is reverted. The paragraph states
+  the order's effect (61% of the amplitude kept when the contributions of the three taps add, 99%
+  when they cancel; ISI only in propagation would leave binary symbols merely scaled, gain 0.768) and
+  the stylized parts: a symbol-rate filter as strong as a first-order low-pass with a 3-dB bandwidth
+  of 0.11 times the symbol rate, with taps redrawn every block, and a low-cost source without
+  predistortion. Inverting the amplifier before a conventional DFE gives the coefficients
+  (0.374, 0.247), 0.88 and 0.83 of the linear ones, against 0.57 and 0.58 for Proposition 1, which
+  holds because the receiver noise follows the amplifier. The discussion states that predistortion
+  and a fitted Volterra or Bayesian DFE are not compared. One reference added (Saleh and Salz 1983,
+  amplifier linearization), "compression" becomes "saturation" in three places, and the new values
+  are closed-form macros written by `make_review_assets.py`, which asserts that its Proposition 1
+  reproduces the coefficients of `review_checks.py`. No simulated number changes. Abstract 248
+  words; 16 + 31 pages.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).

@@ -119,6 +119,9 @@ def main():
     assert abs(.5 * (tau(plus) - tau(minus)) - c['analytic'][1]) < 5e-4
     # Amplifier before the channel: binary symbols only see the gain g_A(1).
     v['rvGainBPSK'] = f'{gA(1.0):.3f}'
+    # A first-order low-pass filter sampled at the symbol rate T has taps (1, a, a^2), a = exp(-T/tau);
+    # a = 0.5 gives tau = T/ln 2 and a 3-dB bandwidth 1/(2 pi tau) = ln 2/(2 pi) times the symbol rate.
+    v['rvRcBand'] = f'{math.log(2) / (2 * math.pi):.2f}'
     # Amplifier after the channel: share of the amplitude kept when all paths add or all cancel.
     v['rvKeepAdd'] = f'{100 * gA(h.sum()) / h.sum():.0f}'
     v['rvKeepCancel'] = f'{100 * gA(h[0] - plus) / (h[0] - plus):.0f}'

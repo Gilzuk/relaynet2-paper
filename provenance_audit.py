@@ -628,7 +628,7 @@ for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_r
     _key = ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f)
     REVIEWED_STALE[_key] = (REVIEWED_STALE.get(_key, "") + " Then an additive change (2026-12-19): "
         "closed-form macros for the order of the impairments (\\rvGainBPSK, \\rvKeepAdd, \\rvKeepCancel, "
-        "\\rvCInv..., \\rvRatioInv...) and an assertion that Proposition 1 in closed form reproduces the "
+        "\\rvRcBand, \\rvCInv..., \\rvRatioInv...) and an assertion that Proposition 1 in closed form reproduces the "
         "coefficients of review_checks.py; review_values.tex was regenerated in the same commit. Rerun "
         "2026-12-19: this output reproduced byte-identically, so git recorded no change to it.").strip()
 
