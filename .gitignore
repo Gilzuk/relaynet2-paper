@@ -1,0 +1,12 @@
+# LaTeX by-products (the .bbl files are committed: the build runs no BibTeX)
+*.aux
+*.log
+*.out
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+paper/ieee/*.build
+# Python
+__pycache__/
+*.pyc
