@@ -14,10 +14,10 @@ Inputs (SHA-256 prefix):
   caa4eeacc582d41c  paper/ieee/figures/stream_snr.pdf
   c84e0db0fb6998ec  paper/ieee/figures/stream_table.tex
   980c87ebfa148a9c  paper/ieee/figures/stream_values.tex
-  0c0c19a7e8726a84  paper/ieee/main.pdf
-  259651f8b89578e3  paper/ieee/main.tex
+  5090e80a632437bc  paper/ieee/main.pdf
+  abcffbb48b3d9d4d  paper/ieee/main.tex
   679f93b973eca97a  paper/ieee/site/template.html
-  4372639fccc953b9  paper/ieee/supplementary.pdf
+  c3711a0716822fc0  paper/ieee/supplementary.pdf
   c5ef2c3fc7f42d06  supplementary/dfe_study/transfer200/BER_bounds.pdf
   4e929cbf97dfec5f  supplementary/dfe_study/transfer200/coded.pdf
   9f7b044fc791d506  supplementary/dfe_study/transfer200/robot_route.pdf
@@ -204,7 +204,7 @@ footer p{max-width:52rem}
 <section id="abstract">
  <div class="wrap prose">
   <h2>Abstract</h2>
-  <p class="abstract">Small neural networks are an attractive replacement for a relay's equalizer and decoder: they can learn a nonlinearity that the classical design ignores. Most evidence for them comes from single links and the average bit error rate (BER). A relay link is less forgiving. Whatever the relay gets wrong reaches the destination, and a good average BER can hide blocks in which adaptation broke down. We put compact networks to this test on a two-hop decode-and-forward link with saturating amplifiers and multipath, and judge every receiver where it matters: at the destination, by its mean BER, by how many blocks meet the target, and by the arithmetic it spends. In the main comparisons, classical receivers get the same training data, inputs and decision delay. Learning does help where the linear model is wrong: on a saturated channel, for which we derive the maximum-likelihood threshold given past decisions, a learned decision-feedback equalizer (DFE) beats the least-squares (LS) DFE, although a short trellis that knows the amplifier does better still. On a time-varying channel, a two-unit network meets the mean BER target at the same signal-to-noise ratio (SNR) as a linear DFE but fails more blocks; letting it replace the decoder too costs 2&nbsp;dB. On a measured factory route, one deep fade causes almost all errors of every short receiver. Wherever learned and classical adaptation control both meet the service targets, the classical one is cheaper. For now, the linear DFE with soft Viterbi decoding remains the receiver to beat.</p>
+  <p class="abstract">Small neural networks are an attractive replacement for a relay's equalizer and decoder: they learn a nonlinearity from data without modeling it. Most evidence for them comes from single links and the average bit error rate (BER). A relay link is less forgiving. Whatever the relay gets wrong reaches the destination, and a good average BER can hide blocks in which adaptation broke down. We put compact networks to this test on a two-hop decode-and-forward link with multipath followed by amplifier saturation, and judge every receiver where it matters: at the destination, by its mean BER, by how many blocks meet the target, and by the arithmetic it spends. In the main comparisons, classical receivers get the same training data, inputs and decision delay. Learning does help where the linear model is wrong: on a saturated channel, for which we derive the maximum-likelihood threshold given past decisions, a learned decision-feedback equalizer (DFE) beats the least-squares (LS) DFE, although a short trellis that knows the amplifier does better still. On a time-varying channel, a two-unit network meets the mean BER target at the same signal-to-noise ratio (SNR) as a linear DFE but fails more blocks; letting it replace the decoder too costs 2&nbsp;dB. On a measured factory route, one deep fade causes almost all errors of every short receiver. Wherever learned and classical adaptation control both meet the service targets, the classical one is cheaper. For now, the linear DFE with soft Viterbi decoding remains the receiver to beat.</p>
   <p class="keywords"><b>Index terms:</b> Adaptive equalization, convolutional decoding, decision feedback, neural receivers, nonlinear relaying, quality of service.</p>
  </div>
 </section>

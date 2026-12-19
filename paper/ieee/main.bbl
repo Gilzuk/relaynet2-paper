@@ -59,6 +59,11 @@ S.~Benedetto and E.~Biglieri, ``Nonlinear equalization of digital satellite
   channels,'' \emph{IEEE Journal on Selected Areas in Communications}, vol.~1,
   no.~1, pp. 57--62, 1983.
 
+\bibitem{SalehSalz1983Linearization}
+A.~A.~M. Saleh and J.~Salz, ``Adaptive linearization of power amplifiers in
+  digital radio systems,'' \emph{Bell System Technical Journal}, vol.~62,
+  no.~4, pp. 1019--1033, 1983.
+
 \bibitem{Rapp1991}
 C.~Rapp, ``Effects of {HPA}-nonlinearity on a 4-{DPSK}/{OFDM}-signal for a
   digital sound broadcasting system,'' in \emph{Proc. 2nd European Conf.

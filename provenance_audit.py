@@ -623,6 +623,14 @@ REVIEWED_STALE.update({
     for f in ("figures/ber_bounds.png", "figures/coded.png", "figures/robot_route.png",
               "figures/qos_front.png", "figures/stream_snr.png", "paper/main.pdf",
               "paper/supplementary.pdf")})
+# Additive change on 2026-12-19, appended to each output's earlier explanation so that none is lost.
+for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_relay.pdf"):
+    _key = ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f)
+    REVIEWED_STALE[_key] = (REVIEWED_STALE.get(_key, "") + " Then an additive change (2026-12-19): "
+        "closed-form macros for the order of the impairments (\\rvGainBPSK, \\rvKeepAdd, \\rvKeepCancel, "
+        "\\rvCInv..., \\rvRatioInv...) and an assertion that Proposition 1 in closed form reproduces the "
+        "coefficients of review_checks.py; review_values.tex was regenerated in the same commit. Rerun "
+        "2026-12-19: this output reproduced byte-identically, so git recorded no change to it.").strip()
 
 
 # relaynet2-paper holds only the IEEE paper and the study behind it. REGISTRY is

@@ -108,6 +108,25 @@ def main():
     v['rvHZero'] = f'{h0:.3f}'; v['rvSlope'] = f'{(1 + (h0 / 1.2) ** 2) ** -1.5:.3f}'
     v['rvRatioAnalyticOne'] = f"{c['analytic'][0] / c['linear_midpoint'][0]:.2f}"
     v['rvRatioAnalyticTwo'] = f"{c['analytic'][1] / c['linear_midpoint'][1]:.2f}"
+    # Closed-form values for the order of the impairments (no simulation). Rapp law, A = 1.2, midpoint taps.
+    A = 1.2
+    gA = lambda u: u / math.sqrt(1 + (u / A) ** 2)
+    h = np.array([1, .5, .35]) / math.sqrt(1 + .5 ** 2 + .35 ** 2)
+    tau = lambda u: .5 * (gA(u + h[0]) + gA(u - h[0]))
+    plus, minus = h[1] + h[2], h[1] - h[2]
+    # Proposition 1 from the closed form must reproduce the coefficients review_checks.py reports.
+    assert abs(.5 * (tau(plus) + tau(minus)) - c['analytic'][0]) < 5e-4
+    assert abs(.5 * (tau(plus) - tau(minus)) - c['analytic'][1]) < 5e-4
+    # Amplifier before the channel: binary symbols only see the gain g_A(1).
+    v['rvGainBPSK'] = f'{gA(1.0):.3f}'
+    # Amplifier after the channel: share of the amplitude kept when all paths add or all cancel.
+    v['rvKeepAdd'] = f'{100 * gA(h.sum()) / h.sum():.0f}'
+    v['rvKeepCancel'] = f'{100 * gA(h[0] - plus) / (h[0] - plus):.0f}'
+    # Invert g_A, then the conventional DFE: threshold g_A(v), linear in the past decisions for three taps.
+    inv = (.5 * (gA(plus) + gA(minus)), .5 * (gA(plus) - gA(minus)))
+    v['rvCInvOne'], v['rvCInvTwo'] = f'{inv[0]:.3f}', f'{inv[1]:.3f}'
+    v['rvRatioInvOne'] = f"{inv[0] / c['linear_midpoint'][0]:.2f}"
+    v['rvRatioInvTwo'] = f"{inv[1] / c['linear_midpoint'][1]:.2f}"
     v['rvRatioDampedOne'] = f"{c['damped_on_z'][0] / c['linear_midpoint'][0]:.2f}"
     v['rvRatioDampedTwo'] = f"{c['damped_on_z'][1] / c['linear_midpoint'][1]:.2f}"
     relay_ratio = res['part_r']['MLP-IQ hard']['relay']['mean'] / res['part_r']['Damped DFE (0.3, 0.2)']['relay']['mean']
