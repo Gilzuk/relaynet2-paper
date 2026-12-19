@@ -14,10 +14,10 @@ Inputs (SHA-256 prefix):
   caa4eeacc582d41c  paper/ieee/figures/stream_snr.pdf
   c84e0db0fb6998ec  paper/ieee/figures/stream_table.tex
   980c87ebfa148a9c  paper/ieee/figures/stream_values.tex
-  30c7762e00f9d292  paper/ieee/main.pdf
-  02a5938f89bd5487  paper/ieee/main.tex
-  54cd70382dad44b9  paper/ieee/site/template.html
-  1d60ba35ab054713  paper/ieee/supplementary.pdf
+  0c0c19a7e8726a84  paper/ieee/main.pdf
+  259651f8b89578e3  paper/ieee/main.tex
+  679f93b973eca97a  paper/ieee/site/template.html
+  4372639fccc953b9  paper/ieee/supplementary.pdf
   c5ef2c3fc7f42d06  supplementary/dfe_study/transfer200/BER_bounds.pdf
   4e929cbf97dfec5f  supplementary/dfe_study/transfer200/coded.pdf
   9f7b044fc791d506  supplementary/dfe_study/transfer200/robot_route.pdf
@@ -204,7 +204,7 @@ footer p{max-width:52rem}
 <section id="abstract">
  <div class="wrap prose">
   <h2>Abstract</h2>
-  <p class="abstract">Neural receivers are usually evaluated on a single link by average bit error rate (BER). We ask whether a compact network should replace the equalizer, decoder or adaptation control of a two-hop decode-and-forward link with saturating amplifiers and multipath, judging receivers at the destination by a mean BER target, the fraction of blocks meeting it and operation count. On a saturated three-tap channel at 10&nbsp;dB per hop, learned decision feedback reduces relay BER from 0.01400 to 0.01079 relative to least squares, but a four-state detector with nominal taps and the amplifier law reaches 0.00685. On a simulated 64-path channel at 70&nbsp;Hz, a two-unit neural equalizer and a linear decision-feedback equalizer (DFE) with soft Viterbi decoding first meet a mean destination BER of 10<sup>&minus;3</sup> at 12&nbsp;dB per hop, but only 89% of neural blocks meet it versus 93.5% of classical blocks. Replacing the decoder with a learned parity readout raises the mean crossing to 14&nbsp;dB. On a replayed factory robot route, one fade accounts for over 97% of errors for each short receiver at 14&nbsp;dB. For selective adaptation, neural and classical controllers both meet the mean and block requirements in 19 of 35 scenario&ndash;target pairs on fresh trials; in all 19 the classical one uses fewer modeled relay operations per correct destination bit (median neural premium 4.31%). Of the receivers tested, a linear DFE with soft Viterbi decoding is preferred for periodic telemetry; learned update control should be tested against classical skipping.</p>
+  <p class="abstract">Small neural networks are an attractive replacement for a relay's equalizer and decoder: they can learn a nonlinearity that the classical design ignores. Most evidence for them comes from single links and the average bit error rate (BER). A relay link is less forgiving. Whatever the relay gets wrong reaches the destination, and a good average BER can hide blocks in which adaptation broke down. We put compact networks to this test on a two-hop decode-and-forward link with saturating amplifiers and multipath, and judge every receiver where it matters: at the destination, by its mean BER, by how many blocks meet the target, and by the arithmetic it spends. In the main comparisons, classical receivers get the same training data, inputs and decision delay. Learning does help where the linear model is wrong: on a saturated channel, for which we derive the maximum-likelihood threshold given past decisions, a learned decision-feedback equalizer (DFE) beats the least-squares (LS) DFE, although a short trellis that knows the amplifier does better still. On a time-varying channel, a two-unit network meets the mean BER target at the same signal-to-noise ratio (SNR) as a linear DFE but fails more blocks; letting it replace the decoder too costs 2&nbsp;dB. On a measured factory route, one deep fade causes almost all errors of every short receiver. Wherever learned and classical adaptation control both meet the service targets, the classical one is cheaper. For now, the linear DFE with soft Viterbi decoding remains the receiver to beat.</p>
   <p class="keywords"><b>Index terms:</b> Adaptive equalization, convolutional decoding, decision feedback, neural receivers, nonlinear relaying, quality of service.</p>
  </div>
 </section>
@@ -226,7 +226,7 @@ footer p{max-width:52rem}
    <li>
     <span class="qnum">2</span>
     <h3>What does replacement cost?</h3>
-    <p>On a simulated 64-path channel at 70&nbsp;Hz, a two-unit neural equalizer and a linear DFE, both with soft Viterbi decoding, first meet a mean destination BER of 10<sup>&minus;3</sup> at 12&nbsp;dB per hop. Only 89% of neural blocks meet the target, against 93.5% of classical blocks. A learned parity readout in place of the decoder moves the crossing to 14&nbsp;dB.</p>
+    <p>On a simulated 64-path channel at 70&nbsp;Hz, a two-unit neural equalizer and a linear DFE, both with soft Viterbi decoding, first meet a mean destination BER of 10<sup>&minus;3</sup> at 12&nbsp;dB per hop. Only 178 of 200 neural blocks meet the target, against 187 of 200 classical blocks. A learned parity readout in place of the decoder moves the crossing to 14&nbsp;dB.</p>
     <a href="#replacement">Replacing the decoder &rarr;</a>
    </li>
    <li>
