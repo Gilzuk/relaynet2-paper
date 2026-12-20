@@ -631,6 +631,15 @@ for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_r
         "\\rvRcBand, \\rvCInv..., \\rvRatioInv...) and an assertion that Proposition 1 in closed form reproduces the "
         "coefficients of review_checks.py; review_values.tex was regenerated in the same commit. Rerun "
         "2026-12-19: this output reproduced byte-identically, so git recorded no change to it.").strip()
+# Change on 2026-12-20: exact family effective SNR, appended in the same way.
+for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_relay.pdf"):
+    _key = ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f)
+    REVIEWED_STALE[_key] = (REVIEWED_STALE.get(_key, "") + " Then (2026-12-20): the effective hop-1 SNR "
+        "at nominal 10 dB is computed exactly as a family average (Gauss-Legendre over the tap ranges, all 8 "
+        "symbol patterns; asserted within 1% of the P_A that review_checks.py sampled) instead of copying the "
+        "50-block sweep values 1.09/3.96/6.71/8.83; macros \\rvIbo, \\rvEffSnrA..D added. Rerun 2026-12-20: "
+        "tab_review_saturation.tex changed only in its 'Eff.' column (now 1.15/4.01/6.75/8.85); "
+        "tab_review_composite.tex and fig_review_relay.pdf reproduced byte-identically.").strip()
 
 
 # relaynet2-paper holds only the IEEE paper and the study behind it. REGISTRY is

@@ -338,6 +338,23 @@ Four changes, made in relaynet2-paper:
   (classical skipping cheaper wherever both meet the targets; linear DFE leads streaming at the highest
   Doppler; the network's best role is step control under strong saturation, about 6% more arithmetic:
   213.7 vs 201.4 units). Main text 17 pages (three references spill onto the last page).
+- **Section III (System Model) checked against the code and rewritten.** The model matched the code
+  (noise variance, tap ranges, 20,000-bit blocks, per-symbol Rayleigh hop 2, hard forwarding). Fixed:
+  Fig. 1 labelled the hops $h_1,h_2$, which are also the postcursor taps; hop 2 now has its own
+  coefficient $c_k$ and equation (2), and the figure shows $\mathbf h, g_A, \phi$ and $c_k$. III-A is now
+  the whole link (bits $b_k$, symbols $s_k$, relay decisions $\hat b_k$, SNR, linear relay transmitter,
+  scored bits: 19,790 per block, skipping the first 205 and the last 5), III-B the first hop only;
+  the duplicated second-hop and cascade sentences are gone. Added: Rapp smoothness $p=1$, input
+  backoff 1.6 dB, the constant block phase as a third stylized element. Removed: 'the relay has no
+  access to the second-hop noise'. $\sigma^2$ is now the real-projection variance $1/(2\gamma)$, as
+  Section IV already used it.
+- **Effective SNR is now the exact family average.** The paper defined $P_A$ as a family average but
+  quoted the 50-block sweep's measured values (1.09, 3.96, 6.71, 8.83 dB). The exact values,
+  computed in `make_review_assets.py` and asserted within 1% of the $P_A$ sampled by
+  `review_checks.py`, are 1.15, 4.01, 6.75 and 8.85 dB (macros `\rvEffSnrA`..`D`). They replace the
+  sweep values in Section VII-A, the supplement's power-loss section and the 'Eff.' column of its
+  saturation table. The sweep table keeps its measured values, now labelled as measured on its 50
+  blocks. No simulation was rerun and no BER changed. 17 + 31 pages.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).

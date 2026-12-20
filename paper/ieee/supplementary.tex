@@ -281,7 +281,7 @@ $L$ & MLSE MACs, factorized (joint) & Relay MACs & MLSE BER ($\times10^{-5}$) & 
 \resizebox{0.85\columnwidth}{!}{\input{\dfedir/tab_composite_pilots.tex}}
 \end{table}
 \begin{table}[!t]\centering\footnotesize
-\caption{Saturation sweep at nominal 10~dB per hop\dfemark, 50 blocks per row; lowest BER in bold. The nonlinear DFE is told $A$. The effective SNR includes the power lost to amplifier saturation.}\label{tab:dfe-sat}
+\caption{Saturation sweep at nominal 10~dB per hop\dfemark, 50 blocks per row; lowest BER in bold. The nonlinear DFE is told $A$. The effective SNR includes the power lost to amplifier saturation and is measured on the 50 blocks of each row; Table~\ref{tab:sat} gives the family averages.}\label{tab:dfe-sat}
 \setlength{\tabcolsep}{2.5pt}
 \resizebox{\columnwidth}{!}{\input{\dfedir/tab_saturation.tex}}
 \end{table}
@@ -847,11 +847,11 @@ Viterbi, 200-pilot LS & 0.001460 & $<$3.0e$-$6$^b$ & $<$3.0e$-$8$^b$ & $<$3.0e$-
 
 
 \section{Distortion and power loss}
-The amplifier also removes power. With $r_k=h_0s_k+v_k$ and $P_A=\mathbb E[g_A(r_k)^2]$ over the family, the effective hop-1 SNR is $\gamma P_A$; at a nominal 10~dB it is 1.09, 3.96, 6.71, 8.83 and 10.00~dB for $A=0.45$, 0.7, 1.2, 2.4 and $\infty$ (Table~\ref{tab:sat}). A sweep of $A$ at fixed nominal SNR therefore changes distortion and SNR together, and an advantage that grows with saturation may be an advantage at low SNR. Section~\ref{sec:res-sat} also fixes the effective SNR, by setting the noise variance to $P_A/\gamma_{\mathrm{eff}}$; this leaves the signal geometry, and so every fixed threshold, unchanged.
+The amplifier also removes power. With $P_A=\mathbb E\big[g_A\big(\sum_\ell h_\ell s_{k-\ell}\big)^2\big]$ over the family, the effective hop-1 SNR is $\gamma P_A$; at a nominal 10~dB it is \rvEffSnrA, \rvEffSnrB, \rvEffSnrC, \rvEffSnrD{} and 10.00~dB for $A=0.45$, 0.7, 1.2, 2.4 and $\infty$ (Table~\ref{tab:sat}). A sweep of $A$ at fixed nominal SNR therefore changes distortion and SNR together, and an advantage that grows with saturation may be an advantage at low SNR. Section~\ref{sec:res-sat} also fixes the effective SNR, by setting the noise variance to $P_A/\gamma_{\mathrm{eff}}$; this leaves the signal geometry, and so every fixed threshold, unchanged.
 
 \subsection{Saturation and low SNR}\label{sec:res-sat}
 \begin{table}[!t]\centering\footnotesize
-\caption{Saturation, Study~D: retrained MLP (hard) against the fixed and the nonlinear DFE, paired differences in destination BER. Left: nominal 10~dB per hop, with the effective hop-1 SNR in dB (200 new blocks, one trained network). Right: effective hop-1 SNR fixed at 10~dB, with the nominal SNR in dB (200 new blocks, three trained networks per $A$, interval on the last column); hop~2 at 10~dB throughout. Negative differences favor the first-named detector.}\label{tab:sat}
+\caption{Saturation, Study~D: retrained MLP (hard) against the fixed and the nonlinear DFE, paired differences in destination BER. Left: nominal 10~dB per hop, with the family-average effective hop-1 SNR in dB (200 new blocks, one trained network). Right: effective hop-1 SNR fixed at 10~dB, with the nominal SNR used, set from a sampled estimate of $P_A$ (200 new blocks, three trained networks per $A$, interval on the last column); hop~2 at 10~dB throughout. Negative differences favor the first-named detector.}\label{tab:sat}
 \setlength{\tabcolsep}{2.4pt}
 \resizebox{\columnwidth}{!}{\input{\dfedir/tab_review_saturation.tex}}
 \end{table}

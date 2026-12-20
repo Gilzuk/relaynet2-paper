@@ -103,35 +103,39 @@ The present study evaluates a receiver choice across two hops. In particular, it
 \begin{figure}[!t]\centering
 \begin{tikzpicture}[>=Latex, node distance=6mm, every node/.style={font=\footnotesize},
   box/.style={draw, rounded corners=2pt, minimum height=8mm, minimum width=12mm, align=center}]
-\node[box] (s) {Source\\$x[i]$};
-\node[box, right=13mm of s, fill=black!6, dashed, thick] (r) {Relay\\$f(\cdot)$};
-\node[box, right=13mm of r] (d) {Dest.\\detector};
-\draw[->] (s) -- node[above]{hop 1} node[below]{$h_1, n_1$} (r);
-\draw[->] (r) -- node[above]{hop 2} node[below]{$h_2, n_2$} (d);
+\node[box] (s) {Source\\$b_k$};
+\node[box, right=15mm of s, fill=black!6, dashed, thick] (r) {Relay\\$\hat b_k$};
+\node[box, right=15mm of r] (d) {Dest.\\detector};
+\draw[->] (s) -- node[above]{hop 1} node[below]{$\mathbf h, g_A, \phi$} (r);
+\draw[->] (r) -- node[above]{hop 2} node[below]{$c_k$} (d);
 \end{tikzpicture}
-\caption{The two-hop link. The reference link holds the destination slicer fixed. In the cascade experiment both nodes use the same detector with independent local state.}\label{fig:link}
+\caption{The two-hop link. Hop 1 is the composite channel \eqref{eq:composite} and, in the reference link, hop 2 is the Rayleigh channel \eqref{eq:hop2} with a fixed destination slicer. In the cascade experiment both hops are composite and both nodes use the same detector with independent local state.}\label{fig:link}
 \end{figure}
 
 \subsection{Two-hop link}
-A source sends symbols $x[i]$ with $\mathbb{E}|x[i]|^2=P_s$ to a destination through a half-duplex relay, with no direct path (Fig.~\ref{fig:link}). The SNR convention is
+A source sends independent, equiprobable information bits $b_k\in\{\pm1\}$ to a destination through a half-duplex relay, with no direct path (Fig.~\ref{fig:link}). It transmits the differentially encoded binary phase-shift keying (BPSK) symbols $s_k=b_ks_{k-1}$, which have unit energy; the reference $s_{-1}=1$ is not transmitted. The SNR of each hop is
 \begin{equation}
-\gamma=10^{\mathrm{SNR_{dB}}/10},\qquad \sigma^2=P_s/\gamma,\label{eq:snr}
+\gamma=10^{\mathrm{SNR_{dB}}/10},\label{eq:snr}
 \end{equation}
-per hop. Symbols have unit energy and the nominal SNR precedes amplifier saturation. Complex circular Gaussian noise has variance $1/\gamma$, hence each real projection has variance $1/(2\gamma)$. Except for the effective-SNR controls, both hops have equal nominal SNR. The reference experiments compare uncoded bits with source bits at each node. The coded experiment in Section~\ref{sec:standalone} scores decoded information bits and frames relative to the source.
+set relative to this unit power: the noise is complex circular Gaussian with variance $1/\gamma$, so each real projection has variance $\sigma^2=1/(2\gamma)$. On the first hop this is the power entering the amplifier, which removes some of it (Section~\ref{sec:hop1}). Except for the effective-SNR controls, both hops have equal nominal SNR.
 
-\subsection{Reference first-hop model and forwarding}
+The relay decides the information bits and forwards its decisions $\hat b_k$ as BPSK through a linear amplifier. In the reference link the second hop is
+\begin{equation}
+r_k=c_k\hat b_k+n_{2,k},\qquad c_k\sim\mathcal{CN}(0,1),\label{eq:hop2}
+\end{equation}
+where $c_k$ is drawn independently for every symbol and known at the destination, which decides $\operatorname{sign}\Re\{c_k^*r_k\}$. Section~\ref{sec:cascade} instead uses independent composite channels \eqref{eq:composite} on both hops. The reference experiments score uncoded bits against the source bits at each node, 19,790 bits of each 20,000-bit block: the first 205 bits, which cover the longest pilot sequence, and the last five are not counted. The coded experiment in Section~\ref{sec:standalone} scores decoded information bits and frames.
+
+\subsection{First hop}\label{sec:hop1}
 The first hop combines ISI, a Rapp amplifier \cite{Rapp1991} and a constant unknown phase. Its received sample is
 \begin{equation}
 y_k=e^{j\phi}\,g_A\Big(\sum_{\ell=0}^{2}h_\ell s_{k-\ell}\Big)+n_{1,k},\quad g_A(v)=\frac{v}{\sqrt{1+v^2/A^2}},\label{eq:composite}
 \end{equation}
-where $s_k=b_ks_{k-1}$ is the differentially encoded binary phase-shift keying (BPSK) stream of information bits $b_k$, $\mathbf h$ is the normalized version of $(1,u_1,u_2)$ with $u_1\sim\mathcal U[0.3,0.7]$ and $u_2\sim\mathcal U[0.2,0.5]$, $\phi\sim\mathcal U[0,2\pi)$, and $A=1.2$ unless stated. Taps and phase are redrawn for every block of 20,000 bits, so every test block is an unseen realization; the amplifier is a fixed property of the family. In the reference experiment, the second hop is Rayleigh with coherent compensation and the relay forwards information bits as BPSK. Section~\ref{sec:cascade} instead uses independent composite channels on both hops. The study also varies $A$, the number of taps, the tap range and the SNR.
+where the channel memory starts at zero, $\mathbf h$ is the normalized version of $(1,u_1,u_2)$ with $u_1\sim\mathcal U[0.3,0.7]$ and $u_2\sim\mathcal U[0.2,0.5]$, so the filtered signal keeps unit power, $\phi\sim\mathcal U[0,2\pi)$, and $A=1.2$ unless stated. The amplifier is the Rapp law with smoothness factor $p=1$, a soft knee; $A=1.2$ is an input backoff of \rvIbo~dB, so the amplifier is driven close to saturation. Averaged over the family it lowers the effective SNR at a nominal 10~dB to \rvEffSnrC~dB (Section~\ref{sec:effsnr}). Taps and phase are redrawn for every block of 20,000 bits, so every test block is an unseen realization; the amplifier is a fixed property of the family. Taps, phase and noise are independent of the bits. The study also varies $A$, the number of taps, the tap range and the SNR.
 
-\paragraph*{Order of the impairments} Model \eqref{eq:composite} reads as a transmitter whose band-limiting filter introduces the ISI and whose amplifier then saturates, followed by a flat channel that rotates the phase and by receiver noise. Filtering before the amplifier gives the binary signal a varying envelope, so the saturation depends on the symbol pattern: with the midpoint taps of Section~\ref{sec:threshold}, the amplifier keeps \rvKeepAdd\% of the amplitude when the contributions of the three taps add and \rvKeepCancel\% when they cancel. The order matters. If the ISI arose only in propagation, after the amplifier, the amplifier would see only the binary symbols and act as the gain $g_A(1)=\rvGainBPSK$, and the channel would stay linear. Two elements are stylized. The filter acts at the symbol rate and is strong: a first-order low-pass filter with a 3-dB bandwidth of \rvRcBand{} times the symbol rate has the first three samples $(1,0.5,0.25)$, close to the midpoint taps. Its taps are redrawn for every block, as for transmitters whose filters the receiver does not know. A transmitter that knows its filter could predistort its signal; we assume a low-cost source that does not. Filtering before a saturating amplifier, with the noise after it, is also the structure of the classical nonlinear satellite channel.
-
-The source bits are independent equiprobable signs. We set $s_{-1}=1$ for differential encoding and initialize channel memory to zero. Taps, phase and noise are independent of them. In the reference link the second-hop coefficient is independently drawn from $\mathcal{CN}(0,1)$ per symbol. The destination compensates this known coefficient and takes the sign of the real projection. The relay has no access to the second-hop noise. Section~\ref{sec:cascade} changes both the second-hop channel and its receiver.
+\paragraph*{Order of the impairments} Model \eqref{eq:composite} reads as a transmitter whose band-limiting filter introduces the ISI and whose amplifier then saturates, followed by a flat channel that rotates the phase and by receiver noise. Filtering before the amplifier gives the binary signal a varying envelope, so the saturation depends on the symbol pattern: with the midpoint taps of Section~\ref{sec:threshold}, the amplifier keeps \rvKeepAdd\% of the amplitude when the contributions of the three taps add and \rvKeepCancel\% when they cancel. The order matters. If the ISI arose only in propagation, after the amplifier, the amplifier would see only the binary symbols and act as the gain $g_A(1)=\rvGainBPSK$, and the channel would stay linear. Three elements are stylized. The filter acts at the symbol rate and is strong: a first-order low-pass filter with a 3-dB bandwidth of \rvRcBand{} times the symbol rate has the first three samples $(1,0.5,0.25)$, close to the midpoint taps. Its taps are redrawn for every block, as for transmitters whose filters the receiver does not know. The phase stays constant over a block; Section~\ref{sec:dynamics} lets the channel vary in time. A transmitter that knows its filter could predistort its signal; we assume a low-cost source that does not. Filtering before a saturating amplifier, with the noise after it, is also the structure of the classical nonlinear satellite channel.
 \section{Analytical Insights}\label{sec:analysis}
 \subsection{Relay and second-hop errors}\label{sec:decomp}
-Let the relay forward a hard decision $\hat x\in\{\pm1\}$ that is wrong with probability $P_R$, and let the second hop flip a forwarded bit independently with probability $P_2$, whatever its sign. The destination errs when exactly one hop errs:
+Let the relay forward a hard decision $\hat b_k\in\{\pm1\}$ that is wrong with probability $P_R$, and let the second hop flip a forwarded bit independently with probability $P_2$, whatever its sign. The destination errs when exactly one hop errs:
 \begin{equation}
 P_{\mathrm{E2E}}=P_R(1-P_2)+(1-P_R)P_2=P_2+(1-2P_2)\,P_R.\label{eq:decomp}
 \end{equation}
@@ -338,7 +342,7 @@ At 20~dB the four original trellis variants recorded zero destination errors on 
 
 \section{Limits of the comparison}
 \subsection{Saturation and model mismatch}\label{sec:effsnr}
-At nominal 10~dB the amplifier reduces effective first-hop SNR to 6.71~dB at $A=1.2$ and 1.09~dB at $A=0.45$. Holding effective SNR fixed isolates distortion. In the strong-saturation test, a retrained raw-input network reduces mean destination BER by 0.00083 relative to the nominal nonlinear DFE, yet loses on 843 of 1,000 blocks. A small subset of high-error channels drives this advantage. This comparison concerns a different network and training budget from the matched LS experiment (Supplementary Section~\ref{S-sec:res-sat}).
+At nominal 10~dB the amplifier reduces effective first-hop SNR to \rvEffSnrC~dB at $A=1.2$ and \rvEffSnrA~dB at $A=0.45$, averaged over the family. Holding effective SNR fixed isolates distortion. In the strong-saturation test, a retrained raw-input network reduces mean destination BER by 0.00083 relative to the nominal nonlinear DFE, yet loses on 843 of 1,000 blocks. A small subset of high-error channels drives this advantage. This comparison concerns a different network and training budget from the matched LS experiment (Supplementary Section~\ref{S-sec:res-sat}).
 
 \paragraph*{Imperfect channel estimates}
 With five-symbol lookahead at both nodes, the effect of tap uncertainty depends on how the receiver uses its channel prior (Supplementary Fig.~\ref{S-fig:partial}). At 10~dB per hop, adding independent Gaussian tap errors with $-20$~dB normalized mean square error (NMSE) gives a destination BER of 0.01214 with blind phase estimation, below the learned DFE's 0.02185. At $-15$~dB the paired difference is unresolved, and at $-10$~dB Viterbi BER rises to 0.08299. These perturbations can produce taps outside the simulated family. Constraining the estimate to that family and using ten pilots per hop gives 0.01434, close to the pilot-free nominal trellis (0.01404). Supplementary Section~\ref{S-sec:partial} gives paired intervals and overhead.

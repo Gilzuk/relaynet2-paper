@@ -130,6 +130,24 @@ def main():
     v['rvCInvOne'], v['rvCInvTwo'] = f'{inv[0]:.3f}', f'{inv[1]:.3f}'
     v['rvRatioInvOne'] = f"{inv[0] / c['linear_midpoint'][0]:.2f}"
     v['rvRatioInvTwo'] = f"{inv[1] / c['linear_midpoint'][1]:.2f}"
+    # Input backoff: unit input power against the Rapp saturation amplitude A (smoothness p = 1).
+    v['rvIbo'] = f'{20 * math.log10(A):.1f}'
+    # Exact family output power P_A = E[g_A(v)^2]: taps (1, u1, u2)/norm, u1 ~ U[0.3, 0.7], u2 ~ U[0.2, 0.5],
+    # equiprobable symbol patterns. Gauss-Legendre in (u1, u2), exact average over the 8 patterns.
+    xg, wg = np.polynomial.legendre.leggauss(200)
+    U1, U2 = np.meshgrid(.5 + .2 * xg, .35 + .15 * xg, indexing='ij'); Wg = np.outer(wg, wg) / 4
+    Nrm = np.sqrt(1 + U1 ** 2 + U2 ** 2)
+    eff_family = {}
+    for Akey, Aval in [('0.45', .45), ('0.7', .7), ('1.2', 1.2), ('2.4', 2.4)]:
+        PA = sum(((s0 + U1 * s1 + U2 * s2) / Nrm) ** 2 / (1 + ((s0 + U1 * s1 + U2 * s2) / Nrm / Aval) ** 2) / 8
+                 for s0 in (-1, 1) for s1 in (-1, 1) for s2 in (-1, 1))
+        PA = float((PA * Wg).sum())
+        # Part S estimated P_A from 400 x 5000 samples; the exact value must agree within 1%.
+        assert abs(PA / res['part_s'][Akey]['family_power'] - 1) < .01, (Akey, PA)
+        eff_family[Akey] = 10 + 10 * math.log10(PA)
+    eff_family['inf'] = 10.0
+    for Akey, mk in [('0.45', 'A'), ('0.7', 'B'), ('1.2', 'C'), ('2.4', 'D')]:
+        v[f'rvEffSnr{mk}'] = f'{eff_family[Akey]:.2f}'
     v['rvRatioDampedOne'] = f"{c['damped_on_z'][0] / c['linear_midpoint'][0]:.2f}"
     v['rvRatioDampedTwo'] = f"{c['damped_on_z'][1] / c['linear_midpoint'][1]:.2f}"
     relay_ratio = res['part_r']['MLP-IQ hard']['relay']['mean'] / res['part_r']['Damped DFE (0.3, 0.2)']['relay']['mean']
@@ -178,7 +196,7 @@ def main():
         if row['axis'] == 'Saturation':
             key = 'inf' if (isinstance(row['value'], str) or math.isinf(float(row['value']))) else f"{float(row['value']):g}"
             nominal[key] = row
-    eff_nominal = {'0.45': 1.09, '0.7': 3.96, '1.2': 6.71, '2.4': 8.83, 'inf': 10.0}  # reported by the sweep (tab_saturation.tex)
+    eff_nominal = eff_family  # exact family values at nominal 10 dB (the 50-block sweep measured 1.09, 3.96, 6.71, 8.83)
 
     # ---------------------------------------------------------------- table: composite, 1000 blocks
     L = [r'\begin{tabular}{@{}lccrr@{}}\toprule',
