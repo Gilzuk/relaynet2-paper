@@ -43,6 +43,17 @@ B.~Rankov and A.~Wittneben, ``Spectral efficient protocols for half-duplex
   fading relay channels,'' \emph{IEEE Journal on Selected Areas in
   Communications}, vol.~25, no.~2, pp. 379--389, 2007.
 
+\bibitem{Falconer1978NonlinearQAM}
+D.~D. Falconer, ``Adaptive equalization of channel nonlinearities in {QAM} data
+  transmission systems,'' \emph{Bell System Technical Journal}, vol.~57, no.~7,
+  pp. 2589--2611, 1978.
+
+\bibitem{Biglieri1984NonlinearISI}
+E.~Biglieri, A.~Gersho, R.~D. Gitlin, and T.~L. Lim, ``Adaptive cancellation of
+  nonlinear intersymbol interference for voiceband data transmission,''
+  \emph{IEEE Journal on Selected Areas in Communications}, vol.~2, no.~5, pp.
+  765--777, 1984.
+
 \bibitem{SiuGibsonCowan1990NeuralDFE}
 S.~Siu, G.~J. Gibson, and C.~F.~N. Cowan, ``Decision feedback equalisation
   using neural network structures and performance comparison with standard
@@ -177,9 +188,52 @@ N.~Shlezinger, J.~Whang, Y.~C. Eldar, and A.~G. Dimakis, ``Model-based deep
   learning,'' \emph{Proceedings of the IEEE}, vol. 111, no.~5, pp. 465--499,
   2023.
 
+\bibitem{Bergel2023RelaysAsNeurons}
+I.~Bergel, ``Network optimization using relays as neurons,'' \emph{arXiv
+  preprint arXiv:2306.14253}, 2023.
+
+\bibitem{BergelICASSP2024}
+------, ``Deep optimization of relay networks using relays as neurons,'' in
+  \emph{Proc. IEEE ICASSP}, 2024, pp. 9056--9060.
+
+\bibitem{Akdemir2024DLRelaySelection}
+B.~Akdemir, M.~A. Karabulut, and H.~Ilhan, ``A comparative study of deep
+  leaning-aided {[sic]} relay selection protocols in cooperative
+  communication,'' \emph{Wireless Personal Communications}, vol. 136, pp.
+  365--384, 2024.
+
+\bibitem{JinKim2019DLRelayDetection}
+X.~Jin and H.-N. Kim, ``Deep learning detection in {MIMO} decode-forward relay
+  channels,'' \emph{IEEE Access}, vol.~7, pp. 99\,481--99\,495, 2019.
+
 \bibitem{masseythreshold}
 J.~L. Massey, \emph{Threshold Decoding}.\hskip 1em plus 0.5em minus 0.4em\relax
   Cambridge, MA, USA: MIT Press, 1963.
+
+\bibitem{Nachmani2016LearnDecode}
+E.~Nachmani, Y.~Be'ery, and D.~Burshtein, ``Learning to decode linear codes
+  using deep learning,'' in \emph{Proc. 54th Annual Allerton Conference on
+  Communication, Control, and Computing}, 2016, pp. 341--346.
+
+\bibitem{Gruber2017DLDecoding}
+T.~Gruber, S.~Cammerer, J.~Hoydis, and S.~ten Brink, ``On deep learning-based
+  channel decoding,'' in \emph{Proc. Conference on Information Sciences and
+  Systems (CISS)}, 2017.
+
+\bibitem{Kim2018CommAlgDL}
+H.~Kim, Y.~Jiang, R.~Rana, S.~Kannan, S.~Oh, and P.~Viswanath, ``Communication
+  algorithms via deep learning,'' in \emph{Proc. International Conference on
+  Learning Representations (ICLR)}, 2018.
+
+\bibitem{Gollamudi1998SMNLMS}
+S.~Gollamudi, S.~Nagaraj, S.~Kapoor, and Y.-F. Huang, ``Set-membership
+  filtering and a set-membership normalized {LMS} algorithm with an adaptive
+  step size,'' \emph{IEEE Signal Processing Letters}, vol.~5, no.~5, pp.
+  111--114, 1998.
+
+\bibitem{Diniz2018DataSelective}
+P.~S.~R. Diniz, ``On data-selective adaptive filtering,'' \emph{IEEE
+  Transactions on Signal Processing}, vol.~66, no.~16, pp. 4239--4252, 2018.
 
 \bibitem{FactoryTR}
 {3GPP}, ``Study on channel model for frequencies from 0.5 to 100 {GHz},'' 3rd

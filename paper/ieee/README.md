@@ -310,6 +310,23 @@ Four changes, made in relaynet2-paper:
   are closed-form macros written by `make_review_assets.py`, which asserts that its Proposition 1
   reproduces the coefficients of `review_checks.py`. No simulated number changes. Abstract 248
   words; 16 + 31 pages.
+- **Related work (Section II), read with the author.** The introduction said the reviewed learned
+  detectors are evaluated on a single link, which held only because no learned-relay work was cited.
+  New paragraph "Learning in relay links": Bergel's relays-as-neurons papers (nonlinear AF relays tuned
+  with deep-learning tools; analog gains, not symbol decisions) and Akdemir et al. (learned relay
+  selection), both already in refs.bib and in the thesis's literature review, plus Jin and Kim 2019
+  (learned near-ML detectors at the destination of MIMO DF relay channels). The introduction now says
+  "most" learned detectors and names what relay work has done. Channel decoding adds neural decoders
+  (Nachmani et al. 2016, Gruber et al. 2017, Kim et al. 2018); a new "Selective adaptation" paragraph
+  cites set-membership NLMS (Gollamudi et al. 1998) and data-selective filtering (Diniz 2018) and says
+  that our classical skipping rule belongs to that family; the nonlinear-equalization paragraph adds
+  classical equalizers fitted to data (Falconer 1978, Volterra model; Biglieri et al. 1984,
+  decision-aided cancellation). The learned DFE is described as keeping the DFE structure and learning
+  only the decision function (it was said to "belong to" the model-based family and to be
+  "conventional" in the same section). Learned branch metrics (ViterbiNet) get a reason as the next
+  comparison. Contribution 1 now claims the closed form of the Bayesian DFE decision rather than "a
+  threshold". Every new reference was checked against bibliographic records before adding. ML is
+  defined at its new first use and RLS is spelled out. No number changes; 16 + 31 pages.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).
