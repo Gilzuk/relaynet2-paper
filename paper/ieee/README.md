@@ -369,6 +369,15 @@ Four changes, made in relaynet2-paper:
   $v=h_1+h_2$. Contribution 2 is now 'Why fitting the receiver to data helps on a saturated channel';
   the intro question no longer promises the bound. 17 + 31 pages; references [41]-[51] now spill onto
   page 17 (was [47]-[49]).
+- **Section V (Receivers and experimental design) checked against the code.** Matched: blind phase
+  from Q = 20 samples, 13 LS coefficients, NLMS cold/warm starts, network sizes and parameter counts
+  (169, 168, 168), 160,000 training examples from 12 blocks at 5/10/15 dB, Adam 0.003, 30 epochs,
+  batch 1,024, true phases and past symbols in training, four-state Viterbi with traceback at k+5.
+  Fixed: Table I gains an 'Ahead' column (future samples per decision: 5 for both networks and both
+  trained DFEs, 0 for the fixed, analytic and exact-tap DFEs, a delay of 5 for the nominal Viterbi,
+  the whole block for MLSE/BCJR); $\bar h_0=1/\|(1,0.3,0.2)\|$ (0.941, not the family's mean cursor
+  0.85) is now defined; the never-reported 'first-order DFE' is no longer defined; 'runs' -> 'run';
+  heading 'Phase estimate and classical DFEs'. 17 + 31 pages.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).

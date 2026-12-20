@@ -196,24 +196,24 @@ When $s\le r$ and $r/p\to0$, the destination gain vanishes even if the relative 
 \subsection{Access to channel information}
 Training on the channel family gives a detector prior information even when it receives no pilots. Table~\ref{tab:info} distinguishes this source of information from knowledge of the physical law and from exact instantaneous channel state information (CSI). All primary receivers operate without test pilots.
 \begin{table}[!t]\centering\footnotesize
-\caption{Information used by each detector on the composite channel. Train: labelled family data; Phase: true phase of training blocks; Past: true past symbols in training; Blind $\hat\phi$: phase estimated at test from $Q=20$ unlabelled samples; FB: own past decisions at test; $g_A$: amplifier law; CSI: each test block's taps (and phase). The nominal trellis uses the same phase acquisition as the trained DFEs. Pilot variants appear in Supplementary Section~\ref{S-sec:partial}.}\label{tab:info}
+\caption{Information used by each detector on the composite channel. Train: labelled family data; Phase: true phase of training blocks; Past: true past symbols in training; Blind $\hat\phi$: phase estimated at test from $Q=20$ unlabelled samples; FB: own past decisions at test; Ahead: future samples used for each decision (for the Viterbi detector, its decision delay); $g_A$: amplifier law; CSI: each test block's taps (and phase). The nominal trellis uses the same phase acquisition as the trained DFEs. Pilot variants appear in Supplementary Section~\ref{S-sec:partial}.}\label{tab:info}
 \setlength{\tabcolsep}{2.4pt}
-\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lccccccc@{}}\toprule
-Detector & Train & Phase & Past & Blind $\hat\phi$ & FB & $g_A$ & CSI\\\midrule
-MLP-IQ (raw I/Q) & \yes & \no & \no & \no & \no & data & \no\\
-PC-MLP & \yes & \yes & \no & \yes & \no & data & \no\\
-PC-MLP + feedback & \yes & \yes & \yes & \yes & \yes & data & \no\\
-LS-trained DFE & \yes & \yes & \yes & \yes & \yes & data & \no\\
-Fixed DFE $(0.3,0.2)$ & 2 ratios & \no & \no & \yes & \yes & ratios & \no\\
-Analytic DFE (Prop.~\ref{prop:threshold}) & \no & \no & \no & \yes & \yes & \yes & midpoint\\
-Nominal Viterbi & \no & \no & \no & \yes & paths & \yes & midpoint\\
-Linear DFE, exact taps & \no & \no & \no & \no & \yes & \no & taps, $\phi$\\
-Nonlinear DFE, exact taps & \no & \no & \no & \yes/\no & \yes & \yes & taps ($\phi$)\\
-MLSE, bit-MAP BCJR & \no & \no & \no & \no & sequence & \yes & taps, $\phi$, $\sigma^2$\\\bottomrule
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lcccccccc@{}}\toprule
+Detector & Train & Phase & Past & Blind $\hat\phi$ & FB & Ahead & $g_A$ & CSI\\\midrule
+MLP-IQ (raw I/Q) & \yes & \no & \no & \no & \no & 5 & data & \no\\
+PC-MLP & \yes & \yes & \no & \yes & \no & 5 & data & \no\\
+PC-MLP + feedback & \yes & \yes & \yes & \yes & \yes & 5 & data & \no\\
+LS-trained DFE & \yes & \yes & \yes & \yes & \yes & 5 & data & \no\\
+Fixed DFE $(0.3,0.2)$ & 2 ratios & \no & \no & \yes & \yes & 0 & ratios & \no\\
+Analytic DFE (Prop.~\ref{prop:threshold}) & \no & \no & \no & \yes & \yes & 0 & \yes & midpoint\\
+Nominal Viterbi & \no & \no & \no & \yes & paths & 5 & \yes & midpoint\\
+Linear DFE, exact taps & \no & \no & \no & \no & \yes & 0 & \no & taps, $\phi$\\
+Nonlinear DFE, exact taps & \no & \no & \no & \yes/\no & \yes & 0 & \yes & taps ($\phi$)\\
+MLSE, bit-MAP BCJR & \no & \no & \no & \no & sequence & block & \yes & taps, $\phi$, $\sigma^2$\\\bottomrule
 \end{tabular}}
 \end{table}
 
-\paragraph*{Phase and feedback} In the pilot-free reference test both trained DFEs first estimate the phase blindly, $\hat\phi=\tfrac12\arg\sum_{k<Q}y_k^2$ with $Q=20$ (squaring removes the binary modulation; differential decoding absorbs the remaining $\pi$ ambiguity), and runs on $z_k=\Re\{y_ke^{-j\hat\phi}\}$. The \emph{LS-trained DFE} fits its 13 coefficients to family data; pilot variants adapt by normalized LMS over $P$ pilots from zero (cold start) or from the LS coefficients (warm start). The \emph{fixed DFE} slices $z_k/\bar h_0-0.3\hat s_{k-1}-0.2\hat s_{k-2}$; its ratios were frozen before a committed validation on new blocks. The \emph{analytic DFE} uses the thresholds of Proposition~\ref{prop:threshold} for the midpoint taps and the known $A$, with no data, and the \emph{first-order DFE} uses $g_A'(h_0)h_\ell$. The \emph{nonlinear DFE} of the saturation study applies \eqref{eq:tau} with the midpoint taps and the true $A$; for three taps it coincides with the analytic DFE.
+\paragraph*{Phase estimate and classical DFEs} In the pilot-free reference test both trained DFEs first estimate the phase blindly, $\hat\phi=\tfrac12\arg\sum_{k<Q}y_k^2$ with $Q=20$ (squaring removes the binary modulation; differential decoding absorbs the remaining $\pi$ ambiguity), and run on $z_k=\Re\{y_ke^{-j\hat\phi}\}$. The \emph{LS-trained DFE} fits its 13 coefficients to family data; pilot variants adapt by normalized LMS over $P$ pilots from zero (cold start) or from the LS coefficients (warm start). The \emph{fixed DFE} slices $z_k/\bar h_0-0.3\hat s_{k-1}-0.2\hat s_{k-2}$ with $\bar h_0=1/\|(1,0.3,0.2)\|$; its ratios were frozen before a committed validation on new blocks. The \emph{analytic DFE} uses the thresholds of Proposition~\ref{prop:threshold} for the midpoint taps and the known $A$, with no data. The \emph{nonlinear DFE} of the saturation study applies \eqref{eq:tau} with the midpoint taps and the true $A$; for three taps it coincides with the analytic DFE.
 
 \paragraph*{Learned decisions} \emph{MLP-IQ} ($22\to7\to1$, 169 parameters) maps a raw in-phase and quadrature (I/Q) window of 11 samples to the information bit, with no phase estimate and no feedback. Two variants separate preprocessing and feedback. \emph{Phase-compensated multilayer perceptron (PC-MLP)} denotes a bias-free $11\to14\to1$ tanh network with \rvPcParams{} parameters. Its only inputs are the real phase-corrected samples $z_{k-5},\ldots,z_{k+5}$. The \emph{learned DFE} (PC-MLP + feedback) uses 12 hidden units and adds two past encoded-symbol decisions. With $\mathbf u_k=(z_{k-5},\ldots,z_{k+5},\hat s_{k-1},\hat s_{k-2})^{\mathsf T}$, the matched rules are
 \begin{align*}
