@@ -396,6 +396,19 @@ Four changes, made in relaynet2-paper:
   the thesis chapters from the relaynet2 clone named by `THESIS_REPO` (default `../relaynet2`);
   against `c0294832` the counts are unchanged (main.tex: 340 numbers, 108 not verbatim). 17 + 31
   pages; references [35]-[51] now spill onto page 17 (was [41]-[51]).
+- **Section VII (Limits of the comparison) checked against the data.** Matched: Part T of
+  `review_checks_2` (raw-input network retrained at A = 0.45, -0.00083, 843 of 1,000 blocks),
+  `partial_csi.csv` (tap NMSE and pilot estimates; the pilot estimate is a grid search over the
+  family), `stress_summary.csv` (prior weights, blind tracking trellis), `mobile_summary.csv` (profile
+  averages; 4 of 120 cells, 2 with intervals including zero), `small_summary.csv` (widths) and the
+  adaptive network's initialization in `adapt.cpp`. Fixed: 'The six industrial recordings...' was left
+  over from the removed IIoT test and now describes the CA02 replay (200 snapshots of one robot trip,
+  static responses, simulated data and noise); the 300 Hz ranking names differential detection
+  (0.16620) between the slicer and the adaptive network; the 0 dB reversal says which value is which;
+  the strong-saturation sentence states its conditions (fixed 10 dB effective SNR, A = 0.45, 1,000
+  fresh blocks, true A and midpoint taps) and that the nonlinear DFE has the lower mean at A = 1.2, 2.4
+  and without saturation; the 1/8 prior weight is the best of four tried and gives about the nominal
+  taps' 0.01404. 17 + 31 pages; references [30]-[51] now spill onto page 17.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).
