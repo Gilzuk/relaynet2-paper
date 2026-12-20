@@ -1,6 +1,6 @@
 # Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
-**Current IEEE manuscript** · [R3, IEEE TMLCN format](main.pdf) · 16 pages · 19 December 2026
+**Current IEEE manuscript** · [R3, IEEE TMLCN format](main.pdf) · 17 pages · 20 December 2026
 
 [Supplement R3](supplementary.pdf) · 31 pages. Run `bash build.sh` in this directory with the supplied bibliographies.
 
@@ -327,6 +327,17 @@ Four changes, made in relaynet2-paper:
   comparison. Contribution 1 now claims the closed form of the Bayesian DFE decision rather than "a
   threshold". Every new reference was checked against bibliographic records before adding. ML is
   defined at its new first use and RLS is spelled out. No number changes; 16 + 31 pages.
+- **Contributions rewritten** (author: clarify the contribution first; keep numbers out of the list
+  and refer to the sections, "in more general terms, about 6%"). The list now opens by saying the paper
+  proposes no new receiver architecture: its contribution is a matched assessment, made at the
+  destination, of where a compact network pays off, with an analysis of the one place where it helps.
+  Four claims, without the earlier numbers: evaluation at the destination with matched baselines;
+  why learning helps on a saturated channel (Bayesian DFE closed form, damped feedback, inversion does
+  not provide it); how much it helps and what helps more (learned DFE beats LS, the trellis that knows
+  the amplifier beats both; a learned decoder readout costs SNR); where the network is worth its cost
+  (classical skipping cheaper wherever both meet the targets; linear DFE leads streaming at the highest
+  Doppler; the network's best role is step control under strong saturation, about 6% more arithmetic:
+  213.7 vs 201.4 units). Main text 17 pages (three references spill onto the last page).
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).
