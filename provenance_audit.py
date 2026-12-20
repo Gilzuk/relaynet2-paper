@@ -471,6 +471,14 @@ REGISTRY = {
         "supplementary/dfe_study/transfer200/factory_stats.py",
         ["supplementary/dfe_study/transfer200/factory_summary.csv", "supplementary/dfe_study/transfer200/ca02_summary.csv", "supplementary/dfe_study/transfer200/ca02_short_summary.csv", "supplementary/dfe_study/transfer200/width_factory_summary.csv", "supplementary/dfe_study/transfer200/short_comparison.csv"],
         ["IEEE paper Section VIII-F, Tables IX and X"]),
+    "Section IX: coded-chain CPU timing": (
+        "supplementary/dfe_study/transfer200/timing.py",
+        ["supplementary/dfe_study/transfer200/timing.csv"],
+        ["read by svc_report.py for timing_medians.csv (IEEE paper Table XII)"]),
+    "Section IX: wider quantization range": (
+        "supplementary/dfe_study/transfer200/wider.py",
+        ["supplementary/dfe_study/transfer200/wide_TDL-C.npz", "supplementary/dfe_study/transfer200/wide_Echo64.npz"],
+        ["IEEE paper Section IX-A (0.01677 on TDL-C, 0.000722 on Echo64)"]),
     "Section VIII: robot route figure": (
         "supplementary/dfe_study/transfer200/robot_route.py",
         ["supplementary/dfe_study/transfer200/robot_route.pdf", "supplementary/dfe_study/transfer200/robot_route.png"],

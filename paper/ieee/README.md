@@ -423,6 +423,16 @@ Four changes, made in relaynet2-paper:
   shape of Section V. `provenance_audit.py` gains 15 Section VIII rows (47 outputs, all ok; they
   had been committed with their scripts but never registered). 17 + 31 pages; references [29]-[51]
   now spill onto page 17.
+- **Section IX (Processing cost and receiver choice) checked against the data.** Matched: 16 and 171
+  multiplications (`small_summary.csv`), the 0.24 dB saving at BER 0.05 (`snr_savings.csv`), Table XI
+  (`adapt_summary.csv`, median timings of `adapt_time.csv`; 2.2x and 2.46x), Table XII
+  (`timing_medians.csv`; 1.57x) and the quantized BERs (`svc_summary.csv`; 0.01677 from
+  `wide_TDL-C.npz`, written by `wider.py`). Fixed: the 8-bit Echo64 BER is now given against its
+  floating-point baseline (0.000579 -> 0.000689); the wider range that rescues TDL-C (0.01677) is now
+  also reported to raise Echo64's BER to 0.000722, which is what makes range selection material;
+  Table XI's caption says its timings are medians over 50 blocks and its BERs cover 200.
+  `provenance_audit.py` gains rows for `timing.py` and `wider.py`. 17 + 31 pages; references
+  [27]-[51] now spill onto page 17.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).

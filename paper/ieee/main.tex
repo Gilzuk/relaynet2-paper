@@ -488,7 +488,7 @@ The reference LS and learned DFEs both wait for five future samples. Including t
 A binary $L$-tap trellis evaluates $2^L$ branches per symbol. Its cost depends on the memory the receiver chooses to model. On the reference three-tap channel the nominal trellis needs eight real squared residuals and four survivor comparisons per symbol after template initialization. This count excludes traceback, so multiplications alone cannot determine processing time.
 
 \begin{table}[!t]\centering\footnotesize
-\caption{Pilot-free adaptation on both hops at 10~dB. Median CPU time in ns per symbol and destination BER. The trellis tracks all states of its assumed channel.}\label{tab:cost}
+\caption{Pilot-free adaptation on both hops at 10~dB. Median CPU time in ns per symbol over 50 blocks and destination BER over 200. The trellis tracks all states of its assumed channel.}\label{tab:cost}
 \begin{tabular}{rrr rr}\toprule
 &\multicolumn{2}{c}{Adaptive I/Q DFE}&\multicolumn{2}{c}{Tracking Viterbi}\\
 Taps & BER & ns & BER & ns\\\midrule
@@ -513,7 +513,7 @@ NN2 + parity, 8-bit projections & 4.02 & 660\\
 NN2 + parity, 16-bit projections & 4.40 & 741\\\bottomrule
 \end{tabular}
 \end{table}
-In Table~\ref{tab:impl} the faster parity decoder offsets only a small part of the cost of the neural equalizer. The latter doubles the number of input projections and their weight updates. The complete neural receiver takes 1.57 times as long as the classical chain. Even the fastest serial implementation exceeds the 100~ns symbol interval. Quantizing the hidden projections while maintaining floating-point updates adds conversion cost on this CPU. On Echo64, 8-bit projections give BER 0.000689 at 14~dB. On TDL-C the same ranges raise BER from 0.01595 to 0.04323. Increasing the weight range reduces it to 0.01677. Range selection is therefore material to this comparison.
+In Table~\ref{tab:impl} the faster parity decoder offsets only a small part of the cost of the neural equalizer. The latter doubles the number of input projections and their weight updates. The complete neural receiver takes 1.57 times as long as the classical chain. Even the fastest serial implementation exceeds the 100~ns symbol interval. Quantizing the hidden projections while maintaining floating-point updates adds conversion cost on this CPU. On Echo64 at 14~dB, 8-bit projections raise BER from 0.000579 in floating point to 0.000689. On TDL-C the same ranges raise BER from 0.01595 to 0.04323. Increasing the weight range reduces it to 0.01677 but raises Echo64's to 0.000722. Range selection is therefore material to this comparison.
 
 \section{What does learning add under a common budget?}\label{sec:budget}
 \subsection{Holding the destination fixed}
