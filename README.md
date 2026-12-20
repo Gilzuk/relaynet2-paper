@@ -56,5 +56,6 @@ still cites relaynet2. `provenance_audit.py` is relaynet2's, limited to the expe
 here.
 
 Not included: the thesis and its experiments, the `relaynet` simulation package, and the defense
-and seminar material. `paper/ieee/check_numbers.py` and `paper/ieee/make_figures.py` read the
-thesis sources and thesis results of relaynet2 and run only in a relaynet2 checkout.
+and seminar material. `paper/ieee/make_figures.py` reads the thesis results of relaynet2 and runs only in a
+relaynet2 checkout. `paper/ieee/check_numbers.py` runs here and reads the thesis chapters from a
+relaynet2 clone named by `THESIS_REPO` (default `../relaynet2`).

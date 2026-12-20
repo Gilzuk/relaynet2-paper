@@ -41,6 +41,7 @@ the committed CSVs and figures, so `git diff` shows what moved.
 | 13 | `python dfe_low_snr.py` | `dfe_low_snr_{composite,isi}.csv`, `dfe_low_snr_summary.{json,md}` | 0 dB and 5 dB check on new seeds (protocol committed in `4309725` before the run); self-check first; about 10 minutes |
 | 14 | `python make_paper_assets.py` | `paper/` (5 figures, 9 tables, `values.tex`, `paper_values.tex`) | the standalone paper; reads the committed outputs of steps 1–6, 10 and 13 only, and imports step 11's module |
 | 15 | `python plot_deck_backup_low_snr.py` | `deck_backup_low_snr.png` | deck v27 hidden backup 64 (low-SNR check); reads step 13's committed summary JSON only |
+| 16 | `python ls_feedback.py` | `ls_feedback.csv` | the 13 LS DFE coefficients of step 2's training for seeds 11/22/33 and its feedback as thresholds on $z_k$; uses no test data; read by `make_review_assets.py` for the `\rvLsFb` macros (IEEE paper Section VI) |
 
 Requirements: Python 3 with NumPy, SciPy, Numba, pandas, Matplotlib and PyTorch
 (CPU). On 4 CPU cores each step took under a minute in the rerun. `_robust_model_*.pt` and

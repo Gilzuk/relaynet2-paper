@@ -409,6 +409,10 @@ REGISTRY = {
          "supplementary/dfe_study/paper/tab_review_saturation.tex",
          "supplementary/dfe_study/paper/fig_review_relay.pdf"],
         ["IEEE paper Fig. relay BER, Tables composite and saturation, \\rv macros"]),
+    "DFE study: LS DFE fitted feedback (Section VI)": (
+        "supplementary/dfe_study/ls_feedback.py",
+        ["supplementary/dfe_study/ls_feedback.csv"],
+        ["\\rvLsFb macros via make_review_assets.py (IEEE paper Section VI-B, Study D)"]),
     "DFE study: deck backup figure (low SNR)": (
         "supplementary/dfe_study/plot_deck_backup_low_snr.py",
         ["supplementary/dfe_study/deck_backup_low_snr.png"],
@@ -647,6 +651,14 @@ for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_r
         "Section IV): an exact check that Proposition 1's coefficients equal the correlations E[z_k s_{k-l}] "
         "(Bussgang gains) and macros \\rvCursorGain, \\rvRatioNorm..., \\rvRatioNormInv..., \\rvBoundRef. Rerun "
         "2026-12-20: this output reproduced byte-identically, so git recorded no change to it.").strip()
+# Additive change later on 2026-12-20 (Section VI), appended in the same way.
+for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_relay.pdf"):
+    _key = ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f)
+    REVIEWED_STALE[_key] = (REVIEWED_STALE.get(_key, "") + " Then an additive change (2026-12-20, "
+        "Section VI): the script also reads ls_feedback.csv (written by ls_feedback.py) and adds the macros "
+        "\\rvLsFbOneLo/Hi and \\rvLsFbTwoLo/Hi, the range over the three Study D fits of the LS DFE's "
+        "feedback as thresholds on z_k. Rerun 2026-12-20: this output reproduced byte-identically, so git "
+        "recorded no change to it.").strip()
 
 
 # relaynet2-paper holds only the IEEE paper and the study behind it. REGISTRY is

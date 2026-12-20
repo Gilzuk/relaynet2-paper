@@ -140,6 +140,11 @@ def main():
     v['rvRatioNormTwo'] = f'{(bus[2] / bus[0]) / (h[2] / h[0]):.2f}'
     v['rvRatioNormInvOne'] = f'{(inv[0] / bus[0]) / (h[1] / h[0]):.2f}'
     v['rvRatioNormInvTwo'] = f'{(inv[1] / bus[0]) / (h[2] / h[0]):.2f}'
+    # Fitted feedback of the Study D LS DFE (ls_feedback.py), as thresholds on z_k: range over the 3 seeds.
+    lsf = pd.read_csv(O / 'ls_feedback.csv')
+    assert sorted(lsf.seed) == [11, 22, 33]
+    for col, nm in [('threshold_1', 'One'), ('threshold_2', 'Two')]:
+        v[f'rvLsFb{nm}Lo'], v[f'rvLsFb{nm}Hi'] = f'{lsf[col].min():.2f}', f'{lsf[col].max():.2f}'
     # Taylor bound on the penalty of the conventional threshold at the reference point (10 dB, v = h1 + h2).
     s2 = .5 * 10 ** (-10 / 10)
     v['rvBoundRef'] = f'{plus ** 2 * (plus ** 2 + 3 * h[0] ** 2) ** 2 / (8 * s2 * A ** 4 * math.sqrt(2 * math.pi * math.e)):.2f}'

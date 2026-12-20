@@ -78,9 +78,10 @@ All three runs agree within the thesis's descriptive across-checkpoint interval
 
 ## Checking
 
-`python paper/ieee/check_numbers.py [ref [file ...]]` (run from the repository root; `ref` defaults
+`THESIS_REPO=../relaynet2 python paper/ieee/check_numbers.py [ref [file ...]]` (run from the
+repository root; `THESIS_REPO` is a relaynet2 clone, default `../relaynet2`; `ref` defaults
 to `origin/main`, the files to `main.tex` and `supplementary.tex`) reads the thesis chapters with
-`git show <ref>:thesis/chapters/*.tex` and the DFE values from the working tree, then lists every
+`git -C $THESIS_REPO show <ref>:thesis/chapters/*.tex` and the DFE values from the working tree, then lists every
 number that does not appear verbatim in those sources. Against `d30bd82c` it reports, for
 `main.tex`: `3.5` (`\tabcolsep`), `0.95` (table-footnote width), `0.325` (minipage width),
 `1,0.5` (the midpoint taps $(1,0.5,0.35)$ of the ranges $\mathcal U[0.3,0.7]$ and
@@ -378,6 +379,23 @@ Four changes, made in relaynet2-paper:
   the whole block for MLSE/BCJR); $\bar h_0=1/\|(1,0.3,0.2)\|$ (0.941, not the family's mean cursor
   0.85) is now defined; the never-reported 'first-order DFE' is no longer defined; 'runs' -> 'run';
   heading 'Phase estimate and classical DFEs'. 17 + 31 pages.
+- **Section VI (What changes when the decision rule changes?) checked against the data.** Every
+  number matched the Study D, transfer200, gain-decomposition, SNR-savings, bounds and cascade CSVs.
+  Fixed: 'learned feedback'/'LS feedback' -> 'the learned DFE'/'the LS DFE' (both have the same
+  inputs, so 'feedback' named the wrong difference); the negative-postcursor row now says which value
+  is which (learned 0.14647, LS 0.12838). New: `supplementary/dfe_study/ls_feedback.py` retrains the
+  LS DFE of the three Study D seeds (no test data) and writes its 13 coefficients to `ls_feedback.csv`.
+  Its feedback, as thresholds on $z_k$, is 0.24-0.28 and 0.14-0.16 (`\rvLsFb` macros): damped like
+  Proposition 1 (0.242, 0.172), far from the physical taps (0.427, 0.299). The text now says the
+  learned DFE's further gain is not damping but its nonlinear decision function, and that which part
+  of the window it uses was not isolated. Section VI-A now says the analytic DFE (0.03817) trails the
+  LS DFE (0.03738), which sees five future samples; the exact-tap nonlinear DFE (0.03445) decides from
+  the current sample alone and lands close to the learned DFE (0.03474); the 0.10193 of the
+  linear-channel rule with exact taps is over-cancellation. Study D2 no longer repeats the phase,
+  feedback and scoring details of Section V. `check_numbers.py` now runs in this repository: it reads
+  the thesis chapters from the relaynet2 clone named by `THESIS_REPO` (default `../relaynet2`);
+  against `c0294832` the counts are unchanged (main.tex: 340 numbers, 108 not verbatim). 17 + 31
+  pages; references [35]-[51] now spill onto page 17 (was [41]-[51]).
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).
