@@ -409,6 +409,20 @@ Four changes, made in relaynet2-paper:
   fresh blocks, true A and midpoint taps) and that the nonlinear DFE has the lower mean at A = 1.2, 2.4
   and without saturation; the 1/8 prior weight is the best of four tried and gives about the nominal
   taps' 0.01404. 17 + 31 pages; references [30]-[51] now spill onto page 17.
+- **Section VIII (Service targets for adaptive equalization and decoding) checked against the data.**
+  Matched: acquisition, teacher, coded, service, fixed-hop, factory, CA02, reset and goodput numbers
+  against their summary CSVs, and all 24 entries of Table VII recomputed from the block counts in
+  `experiments_teaching.zip` (`codedgrid_slow.npz`, `codedgrid_ETU.npz`). Fixed: the factory window test
+  now states its answer from `width_factory_summary.csv` (same 200 fresh trials, paired): at 14 dB the
+  shorter window lowers mean BER in both halls at every Doppler, NN2 + soft Viterbi from 18-33 to
+  0.12-13.6 and the DFE from 0.71-18.9 to 0.24-8.6 (x 10^-3), all paired intervals below zero
+  (`check_numbers.py` lists 13.6, 18.9 and 8.6: one-decimal values of that CSV x 10^3); both receivers
+  of the coded chain see the same 129 samples, 112 ahead, and 100 decisions (the text had credited
+  the look-ahead to NN2 alone); 'gradual Echo64' is defined (70 Hz maximum Doppler on both hops);
+  sensor and gateway links are hop 1 and hop 2; the short adaptive DFE is the 11-sample, two-decision
+  shape of Section V. `provenance_audit.py` gains 15 Section VIII rows (47 outputs, all ok; they
+  had been committed with their scripts but never registered). 17 + 31 pages; references [29]-[51]
+  now spill onto page 17.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).

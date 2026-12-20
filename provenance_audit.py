@@ -413,6 +413,68 @@ REGISTRY = {
         "supplementary/dfe_study/ls_feedback.py",
         ["supplementary/dfe_study/ls_feedback.csv"],
         ["\\rvLsFb macros via make_review_assets.py (IEEE paper Section VI-B, Study D)"]),
+    # Section VIII of the IEEE paper (long multipath, coded service, factories, CA02). These were
+    # committed with their scripts in relaynet2-paper's first commit (9f578d8) but had no rows.
+    "Section VIII: count archives of the long-multipath runs": (
+        "supplementary/dfe_study/transfer200/experiments_pack.py",
+        ["supplementary/dfe_study/transfer200/experiments_training.zip", "supplementary/dfe_study/transfer200/experiments_urban.zip", "supplementary/dfe_study/transfer200/experiments_teaching.zip"],
+        ["count archives read by operating.py, coded_margin.py, svc_report.py and small_report.py"]),
+    "Section VIII: acquisition, teacher, coded BER and service targets": (
+        "supplementary/dfe_study/transfer200/operating.py",
+        ["supplementary/dfe_study/transfer200/acquisition_summary.csv", "supplementary/dfe_study/transfer200/acquisition_trace.csv", "supplementary/dfe_study/transfer200/teacher_summary.csv", "supplementary/dfe_study/transfer200/teacher_trace.csv", "supplementary/dfe_study/transfer200/coded_summary.csv", "supplementary/dfe_study/transfer200/qos_curve.csv", "supplementary/dfe_study/transfer200/qos_targets.csv", "supplementary/dfe_study/transfer200/acquisition.pdf", "supplementary/dfe_study/transfer200/acquisition.png"],
+        ["IEEE paper Sections VIII-A to VIII-D, Table VII"]),
+    "Section VIII: coded crossing shifts": (
+        "supplementary/dfe_study/transfer200/coded_margin.py",
+        ["supplementary/dfe_study/transfer200/coded_margin.csv"],
+        ["IEEE paper Section VIII-D (replacing the equalizer, replacing both stages)"]),
+    "Section VIII: coded BER figure": (
+        "supplementary/dfe_study/transfer200/coded_plot.py",
+        ["supplementary/dfe_study/transfer200/coded.pdf", "supplementary/dfe_study/transfer200/coded.png"],
+        ["IEEE paper Fig. 6 (fig:newcoded)"]),
+    "Section VIII: coded service runs": (
+        "supplementary/dfe_study/transfer200/service.py",
+        ["supplementary/dfe_study/transfer200/svc_Echo64_12_4096.npz", "supplementary/dfe_study/transfer200/svc_Echo64_14_2048.npz", "supplementary/dfe_study/transfer200/svc_Echo64_14_4096.npz", "supplementary/dfe_study/transfer200/svc_Echo64_14_6144.npz", "supplementary/dfe_study/transfer200/svc_Echo64_16_4096.npz", "supplementary/dfe_study/transfer200/svc_TDL-C_14_4096.npz", "supplementary/dfe_study/transfer200/svc_TDL-C_16_4096.npz"],
+        ["read by svc_report.py"]),
+    "Section VIII: one frozen hop": (
+        "supplementary/dfe_study/transfer200/asymmetric.py",
+        ["supplementary/dfe_study/transfer200/asymmetric.npz"],
+        ["read by svc_report.py"]),
+    "Section VIII: pilot-burst reacquisition": (
+        "supplementary/dfe_study/transfer200/recovery.py",
+        ["supplementary/dfe_study/transfer200/replay_fast.npz", "supplementary/dfe_study/transfer200/replay_fixed.npz", "supplementary/dfe_study/transfer200/replay_jump.npz", "supplementary/dfe_study/transfer200/replay_slow.npz"],
+        ["read by svc_report.py"]),
+    "Section VIII: service, fixed-hop and reset summaries": (
+        "supplementary/dfe_study/transfer200/svc_report.py",
+        ["supplementary/dfe_study/transfer200/svc_summary.csv", "supplementary/dfe_study/transfer200/asym_summary.csv", "supplementary/dfe_study/transfer200/reset_summary.csv", "supplementary/dfe_study/transfer200/timing_medians.csv", "supplementary/dfe_study/transfer200/service_tradeoff.pdf", "supplementary/dfe_study/transfer200/service_tradeoff.png"],
+        ["IEEE paper Sections VIII-E, VIII-G, Table VIII, Fig. 8 (fig:reacq)"]),
+    "Section VIII: simulated factories, long window": (
+        "supplementary/dfe_study/transfer200/factory_link.py",
+        ["supplementary/dfe_study/transfer200/factory_trials.csv"],
+        ["read by factory_stats.py"]),
+    "Section VIII: window ablation in simulated factories": (
+        "supplementary/dfe_study/transfer200/compact_factory.py",
+        ["supplementary/dfe_study/transfer200/factory_358.csv", "supplementary/dfe_study/transfer200/factory_46.csv"],
+        ["read by factory_stats.py"]),
+    "Section VIII: CA02 subset and track": (
+        "supplementary/dfe_study/transfer200/ca02_read.py",
+        ["supplementary/dfe_study/transfer200/ca02_subset.npz", "supplementary/dfe_study/transfer200/ca02_track.npz"],
+        ["DICHASUS CA02 derivative (FIELD.md)"]),
+    "Section VIII: CA02 replay, long window": (
+        "supplementary/dfe_study/transfer200/ca02_replay.py",
+        ["supplementary/dfe_study/transfer200/ca02_trials.csv"],
+        ["read by factory_stats.py"]),
+    "Section VIII: CA02 replay, short window": (
+        "supplementary/dfe_study/transfer200/ca02_short.py",
+        ["supplementary/dfe_study/transfer200/ca02_short_trials.csv"],
+        ["read by factory_stats.py and robot_route.py"]),
+    "Section VIII: factory and CA02 summaries": (
+        "supplementary/dfe_study/transfer200/factory_stats.py",
+        ["supplementary/dfe_study/transfer200/factory_summary.csv", "supplementary/dfe_study/transfer200/ca02_summary.csv", "supplementary/dfe_study/transfer200/ca02_short_summary.csv", "supplementary/dfe_study/transfer200/width_factory_summary.csv", "supplementary/dfe_study/transfer200/short_comparison.csv"],
+        ["IEEE paper Section VIII-F, Tables IX and X"]),
+    "Section VIII: robot route figure": (
+        "supplementary/dfe_study/transfer200/robot_route.py",
+        ["supplementary/dfe_study/transfer200/robot_route.pdf", "supplementary/dfe_study/transfer200/robot_route.png"],
+        ["IEEE paper Fig. 7 (fig:robot)"]),
     "DFE study: deck backup figure (low SNR)": (
         "supplementary/dfe_study/plot_deck_backup_low_snr.py",
         ["supplementary/dfe_study/deck_backup_low_snr.png"],
