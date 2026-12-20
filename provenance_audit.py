@@ -640,6 +640,13 @@ for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_r
         "50-block sweep values 1.09/3.96/6.71/8.83; macros \\rvIbo, \\rvEffSnrA..D added. Rerun 2026-12-20: "
         "tab_review_saturation.tex changed only in its 'Eff.' column (now 1.15/4.01/6.75/8.85); "
         "tab_review_composite.tex and fig_review_relay.pdf reproduced byte-identically.").strip()
+# Additive change later on 2026-12-20 (Section IV), appended in the same way.
+for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_relay.pdf"):
+    _key = ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f)
+    REVIEWED_STALE[_key] = (REVIEWED_STALE.get(_key, "") + " Then an additive change (2026-12-20, "
+        "Section IV): an exact check that Proposition 1's coefficients equal the correlations E[z_k s_{k-l}] "
+        "(Bussgang gains) and macros \\rvCursorGain, \\rvRatioNorm..., \\rvRatioNormInv..., \\rvBoundRef. Rerun "
+        "2026-12-20: this output reproduced byte-identically, so git recorded no change to it.").strip()
 
 
 # relaynet2-paper holds only the IEEE paper and the study behind it. REGISTRY is

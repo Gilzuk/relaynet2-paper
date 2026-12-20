@@ -846,6 +846,14 @@ Viterbi, 200-pilot LS & 0.001460 & $<$3.0e$-$6$^b$ & $<$3.0e$-$8$^b$ & $<$3.0e$-
 \end{figure}
 
 
+\section{Penalty for ignoring saturation}\label{sec:penalty}
+With true feedback and exact phase, let $R(t)$ be the conditional symbol error of the threshold $t$ in main Section~\ref{M-sec:threshold}, and $\sigma^2=1/(2\gamma)$ the noise variance of the real projection. For the reference Rapp law the conventional threshold $v$ satisfies
+\begin{equation}
+0\le R(v)-R(\tau_A)\le
+\frac{v^2(v^2+3h_0^2)^2}{8\sigma^2 A^4\sqrt{2\pi e}} .
+\end{equation}
+Indeed $0\le1-g'_A(u)\le 3u^2/(2A^2)$. Integrating the resulting bound on $1-\tau_A'(u)$ from zero to $|v|$ gives $|v-\tau_A(v)|\le |v|(v^2+3h_0^2)/(2A^2)$. The two equiprobable Gaussian tails give $R'(\tau_A)=0$ and $|R''(t)|\le1/(\sigma^2\sqrt{2\pi e})$ by maximizing the absolute derivative of the standard normal density. Taylor's theorem gives the result. The bound concerns a single decision with correct history and is informative only under weak saturation: at $A=1.2$ and 10~dB, with the midpoint taps and $v=h_1+h_2$, it equals \rvBoundRef, more than any probability. Main Section~\ref{M-sec:res-composite} measures the penalty at that point directly.
+
 \section{Distortion and power loss}
 The amplifier also removes power. With $P_A=\mathbb E\big[g_A\big(\sum_\ell h_\ell s_{k-\ell}\big)^2\big]$ over the family, the effective hop-1 SNR is $\gamma P_A$; at a nominal 10~dB it is \rvEffSnrA, \rvEffSnrB, \rvEffSnrC, \rvEffSnrD{} and 10.00~dB for $A=0.45$, 0.7, 1.2, 2.4 and $\infty$ (Table~\ref{tab:sat}). A sweep of $A$ at fixed nominal SNR therefore changes distortion and SNR together, and an advantage that grows with saturation may be an advantage at low SNR. Section~\ref{sec:res-sat} also fixes the effective SNR, by setting the noise variance to $P_A/\gamma_{\mathrm{eff}}$; this leaves the signal geometry, and so every fixed threshold, unchanged.
 

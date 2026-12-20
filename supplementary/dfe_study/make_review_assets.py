@@ -130,6 +130,19 @@ def main():
     v['rvCInvOne'], v['rvCInvTwo'] = f'{inv[0]:.3f}', f'{inv[1]:.3f}'
     v['rvRatioInvOne'] = f"{inv[0] / c['linear_midpoint'][0]:.2f}"
     v['rvRatioInvTwo'] = f"{inv[1] / c['linear_midpoint'][1]:.2f}"
+    # Proposition 1's coefficients are the correlations E[z_k s_{k-l}], the Bussgang gains: check exactly.
+    pats = [(a, b, d) for a in (-1, 1) for b in (-1, 1) for d in (-1, 1)]
+    bus = [float(np.mean([gA(h @ np.array(p)) * p[l] for p in pats])) for l in (0, 1, 2)]
+    assert abs(bus[1] - .5 * (tau(plus) + tau(minus))) < 1e-12 and abs(bus[2] - .5 * (tau(plus) - tau(minus))) < 1e-12
+    v['rvCursorGain'] = f'{bus[0]:.3f}'
+    # Damping relative to the cursor gain c_0, against the physical ratios h_l / h_0.
+    v['rvRatioNormOne'] = f'{(bus[1] / bus[0]) / (h[1] / h[0]):.2f}'
+    v['rvRatioNormTwo'] = f'{(bus[2] / bus[0]) / (h[2] / h[0]):.2f}'
+    v['rvRatioNormInvOne'] = f'{(inv[0] / bus[0]) / (h[1] / h[0]):.2f}'
+    v['rvRatioNormInvTwo'] = f'{(inv[1] / bus[0]) / (h[2] / h[0]):.2f}'
+    # Taylor bound on the penalty of the conventional threshold at the reference point (10 dB, v = h1 + h2).
+    s2 = .5 * 10 ** (-10 / 10)
+    v['rvBoundRef'] = f'{plus ** 2 * (plus ** 2 + 3 * h[0] ** 2) ** 2 / (8 * s2 * A ** 4 * math.sqrt(2 * math.pi * math.e)):.2f}'
     # Input backoff: unit input power against the Rapp saturation amplitude A (smoothness p = 1).
     v['rvIbo'] = f'{20 * math.log10(A):.1f}'
     # Exact family output power P_A = E[g_A(v)^2]: taps (1, u1, u2)/norm, u1 ~ U[0.3, 0.7], u2 ~ U[0.2, 0.5],

@@ -235,6 +235,16 @@ S.~Gollamudi, S.~Nagaraj, S.~Kapoor, and Y.-F. Huang, ``Set-membership
 P.~S.~R. Diniz, ``On data-selective adaptive filtering,'' \emph{IEEE
   Transactions on Signal Processing}, vol.~66, no.~16, pp. 4239--4252, 2018.
 
+\bibitem{Bussgang1952}
+J.~J. Bussgang, ``Crosscorrelation functions of amplitude-distorted {G}aussian
+  signals,'' Research Laboratory of Electronics, Massachusetts Institute of
+  Technology, Cambridge, MA, Tech. Rep. 216, Mar. 1952.
+
+\bibitem{DemirBjornson2021Bussgang}
+{\"O}.~T. Demir and E.~Bj{\"o}rnson, ``The {B}ussgang decomposition of
+  nonlinear systems: Basic theory and {MIMO} extensions,'' \emph{IEEE Signal
+  Processing Magazine}, vol.~38, no.~1, pp. 131--136, 2021.
+
 \bibitem{FactoryTR}
 {3GPP}, ``Study on channel model for frequencies from 0.5 to 100 {GHz},'' 3rd
   Generation Partnership Project, TR 38.901, V17.0.0, 2022.

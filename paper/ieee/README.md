@@ -355,6 +355,20 @@ Four changes, made in relaynet2-paper:
   sweep values in Section VII-A, the supplement's power-loss section and the 'Eff.' column of its
   saturation table. The sweep table keeps its measured values, now labelled as measured on its 50
   blocks. No simulation was rerun and no BER changed. 17 + 31 pages.
+- **Section IV (Analytical Insights) checked and revised.** Re-derived: Propositions 1 and 2, the
+  longer-channel expansion (cubic coefficients 0.0040, 4.1%, 0.0151) and the penalty bound. Added:
+  Proposition 1's coefficients are the correlations $c_\ell=\mathbb E[z_ks_{k-\ell}]$, the gains of the
+  channel's Bussgang decomposition (Bussgang 1952; Demir & Björnson 2021, both checked): the ML decision
+  is the conventional DFE run with the effective taps, and a one-sample LS DFE with correct past symbols
+  converges to it. `make_review_assets.py` asserts the identity exactly. Relative to the cursor gain
+  $c_0=0.616$ the ML postcursors are 0.79/0.80 of the physical ratios and inversion's 1.21/1.14
+  (inversion cancels more than ML). The ML decision is now said to use the current sample only, with no
+  decision delay (also in Section II). 'Accounts for most of the empirical damping' corrected: the
+  proposition damps more than the fitted (0.3, 0.2) rule. The penalty bound moved to the supplement
+  (new section 'Penalty for ignoring saturation'): at A = 1.2 and 10 dB it equals 1.13 for
+  $v=h_1+h_2$. Contribution 2 is now 'Why fitting the receiver to data helps on a saturated channel';
+  the intro question no longer promises the bound. 17 + 31 pages; references [41]-[51] now spill onto
+  page 17 (was [47]-[49]).
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).
