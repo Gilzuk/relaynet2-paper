@@ -298,7 +298,7 @@ footer p{max-width:52rem}
 <section id="streaming">
  <div class="wrap">
   <div class="prose">
-   <p class="eyebrow">Revision 2 addition &middot; exploratory</p>
+   <p class="eyebrow">Streaming benchmark &middot; exploratory</p>
    <h2>Streaming trials with counted operations</h2>
    <p>The streaming benchmark runs a simulated 120&nbsp;&times;&nbsp;60&nbsp;m factory hall at 14&nbsp;dB per hop with maximum Doppler 5, 20 or 70&nbsp;Hz, and sends 4096 pilots and 38 coded frames per block. Every receiver adapts online by the same normalized update, on pilots first and then on its own hard decisions.</p>
    <p>Ten runs on a second host with the same trials left every decision unchanged. Across runs and Doppler values, NN2 met the FR2 one-slot budget in {{st:RepNNlo}}&ndash;{{st:RepNNhi}}% of blocks and the DFE in {{st:RepDFElo}}&ndash;{{st:RepDFEhi}}%. The deadline counts therefore describe the host as much as the receiver, and the trials set the clock aside. Counted from the two kernels, NN2 needs 264 operations per symbol and the DFE 147, plus 16 per symbol for decoding in both. Every deadline then requires a processor {{st:Ratio}} times faster for NN2, or {{st:RatioLo}}&ndash;{{st:RatioHi}} times for other costs of tanh and division.</p>
@@ -377,7 +377,7 @@ python paper/ieee/site/build_site.py</code></pre>
 <pre id="bibtex"><code>@unpublished{Zukerman2026Compact,
   author = {Gil Zukerman},
   title  = {{{title}}},
-  note   = {Author manuscript, revision 3},
+  note   = {Author manuscript},
   year   = {2026},
   url    = {{{repo}}}
 }</code></pre></div>
