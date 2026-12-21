@@ -451,6 +451,14 @@ Four changes, made in relaynet2-paper:
   says that skipping alone raised BER above updating every symbol and that the neural policy's
   difference from updating every symbol is unresolved. `provenance_audit.py` gains 17 Section X rows.
   17 + 31 pages; references [22]-[51] now spill onto page 17.
+- **Section XI (Discussion and conclusion), Acknowledgment and Data and Code Availability checked.**
+  Matched: the Echo64 service-target statements (Table VII: 12/12, 12/13, 14/14), the fixed-destination
+  and streaming summaries, and the seven protocol commits cited (all exist in relaynet2, dated
+  2026-12-18). Fixed: the untested classical alternative is now 'a Volterra DFE or the Bayesian DFE
+  of Proposition 1 with estimated taps', since Section VI does evaluate that decision at fixed midpoint
+  taps; the closing paragraph adds that the step controller's gain over a classical variable-step rule
+  is not resolved; 'the accompanying R2 archive' (an internal name) now reads 'the same directory ...
+  of Section X'. 17 + 31 pages; references [20]-[51] now spill onto page 17.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).
