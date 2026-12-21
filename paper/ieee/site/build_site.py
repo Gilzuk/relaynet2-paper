@@ -34,6 +34,8 @@ T200 = "supplementary/dfe_study/transfer200"
 
 FIGURES = {  # served name -> source PDF (repository-relative)
     "ber_bounds": f"{T200}/BER_bounds.pdf",
+    "gain": f"{T200}/gain_decomposition.pdf",
+    "mobile": f"{T200}/mobile.pdf",
     "coded": f"{T200}/coded.pdf",
     "robot_route": f"{T200}/robot_route.pdf",
     "qos_front": "paper/ieee/figures/qos_front.pdf",
