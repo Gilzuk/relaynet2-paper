@@ -459,6 +459,15 @@ Four changes, made in relaynet2-paper:
   taps; the closing paragraph adds that the step controller's gain over a classical variable-step rule
   is not resolved; 'the accompanying R2 archive' (an internal name) now reads 'the same directory ...
   of Section X'. 17 + 31 pages; references [20]-[51] now spill onto page 17.
+- **Submission pass.** Abstract (247 words), index terms and introduction re-read against the corrected
+  sections; the bibliography has no warnings. Contribution 4 now says the step controller recovers
+  the errors that classical skipping adds, for about 6% more arithmetic, and that its gain over a
+  classical variable-step rule is not resolved. Study D and Study D2 (archive labels) are defined at
+  their first use in Section VI. Running headers and PDF metadata no longer carry the internal 'R3'
+  label: 'Manuscript submitted to IEEE Transactions on Machine Learning in Communications and
+  Networking' (the supplement's PDF title now matches the paper's). The web page says 'prepared for
+  submission'. Page length kept at 17 + 31: IEEE's 2026 APC list gives TMLCN (fully open access,
+  $2,160) no page allowance or overlength charge.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).

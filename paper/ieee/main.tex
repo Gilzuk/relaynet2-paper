@@ -37,7 +37,7 @@
 \setlength{\emergencystretch}{1.5em}
 
 \hypersetup{pdftitle={Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links},
-  pdfsubject={2026-12-19 / Author manuscript R3 / IEEE TMLCN format}, pdfauthor={Gil Zukerman}}
+  pdfsubject={Manuscript submitted to IEEE Transactions on Machine Learning in Communications and Networking}, pdfauthor={Gil Zukerman}}
 
 \hyphenation{Mam-ba Trans-for-mer equal-izer equal-izers}
 % IEEEtran ends a run-in heading with a colon. \qheadend, placed last in a heading that
@@ -49,7 +49,7 @@
 \title{Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links}
 \author{Gil~Zukerman%
 \thanks{G. Zukerman is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University, Tel Aviv, Israel (Corresponding author: Gil Zukerman).}}
-\markboth{Author manuscript R3 for IEEE Transactions on Machine Learning in Communications and Networking, December 2026}{Zukerman: Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links}
+\markboth{Manuscript submitted to IEEE Transactions on Machine Learning in Communications and Networking}{Zukerman: Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links}
 \maketitle
 
 \begin{abstract}
@@ -86,7 +86,7 @@ We propose no new receiver architecture. The contribution is a matched assessmen
 \item \emph{Evaluation at the destination with matched baselines.} Learned and classical receivers get the same training data, inputs and decision delay, and each is judged by its mean BER, by the fraction of blocks that meet the target and by its arithmetic. The block criterion separates receivers that reach the mean target at the same SNR (Section~\ref{sec:standalone}).
 \item \emph{Why fitting the receiver to data helps on a saturated channel.} A closed form of the Bayesian DFE decision shows that saturation calls for damped decision feedback: the feedback must use the effective taps of the channel's linear model, which a least-squares fit returns, not the physical taps, which inverting the amplifier restores (Section~\ref{sec:analysis}).
 \item \emph{How much learning helps, and what helps more.} With matched inputs, a learned DFE makes fewer relay errors than an LS DFE, but a short trellis that knows the amplifier law makes fewer still (Section~\ref{sec:results}). Replacing the channel decoder with a learned readout costs SNR (Section~\ref{sec:standalone}).
-\item \emph{Where the network is worth its cost.} Classical update skipping is the cheaper policy wherever both families meet the service targets, and a linear DFE leads the streaming receivers at the highest Doppler tested. The network's most useful role is controlling the adaptation step under strong saturation, where it reduces errors slightly for about 6\% more arithmetic (Sections~\ref{sec:cost} and~\ref{sec:budget}).
+\item \emph{Where the network is worth its cost.} Classical update skipping is the cheaper policy wherever both families meet the service targets, and a linear DFE leads the streaming receivers at the highest Doppler tested. The network's most useful role is controlling the adaptation step under strong saturation. There it recovers the errors that classical skipping adds, for about 6\% more arithmetic, but its gain over a classical variable-step rule is not resolved (Sections~\ref{sec:cost} and~\ref{sec:budget}).
 \end{enumerate}
 
 \section{Related Work}\label{sec:related}
@@ -231,7 +231,7 @@ Study~D uses PyTorch to separate receiver components. Study~D2 independently imp
 We distinguish the number of training runs from the number of independent test channels. Study~D first compares three training runs on \rvBlocks{} validation blocks and then repeats the matched comparison with 20 pairs on fresh blocks. The original blocks had already been used to evaluate the fixed DFE. Study~D2 crosses 200 pairs with 200 shared blocks at 10~dB. We use paired differences throughout and specify the resampling unit below. Supplementary Table~\ref{S-tab:claims} distinguishes the recorded directional tests from exploratory extensions. The repository history documents their order without independent time registration.
 
 \section{What changes when the decision rule changes?}\label{sec:results}
-We first identify which receiver changes account for the apparent gain over a raw-input network. We then compare the two DFEs under matched inputs and finally introduce a sequence detector with explicit knowledge of the amplifier. The first two comparisons use a common Rayleigh second hop.
+We first identify which receiver changes account for the apparent gain over a raw-input network. We then compare the two DFEs under matched inputs and finally introduce a sequence detector with explicit knowledge of the amplifier. The first two comparisons use a common Rayleigh second hop. Study~D denotes the PyTorch experiment and Study~D2 its NumPy extension to 200 training pairs (Section~\ref{sec:transfer}); the labels follow the archived study.
 \subsection{Separating phase correction from feedback}\label{sec:res-composite}
 \begin{table}[!t]\centering\footnotesize
 \caption{Composite channel at 10~dB per hop, Study~D, on the \rvBlocks{} validation blocks: relay BER, destination BER with 95\% block-level interval, real multiplications per symbol (including phase processing), and number of blocks in which the detector's destination BER is below that of MLP-IQ (hard). Learned detectors: mean of three trained networks.}\label{tab:composite}
