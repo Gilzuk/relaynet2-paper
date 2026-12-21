@@ -433,6 +433,24 @@ Four changes, made in relaynet2-paper:
   Table XI's caption says its timings are medians over 50 blocks and its BERs cover 200.
   `provenance_audit.py` gains rows for `timing.py` and `wider.py`. 17 + 31 pages; references
   [27]-[51] now spill onto page 17.
+- **Section X (What does learning add under a common budget?) checked against the data.** Matched:
+  Table XIII and its intervals (`matched_relay/factory_46.csv`, `analyze_matched.py`), the robot-route
+  relay errors 3690/3155, the 1.51 ms readiness counts 25.095/19.560 (`streaming_nr/stream_results.csv`,
+  120 x 60 m hall), every streaming macro and table (`streaming/paper_assets.py` reproduces them
+  byte-identically), 147/264 operations plus 16 for decoding and the 1.72-1.73x ratios
+  (`sim_timing.py`), 12 of 14 residual settings (`residual_pilot/summary.csv`), step control
+  (`step_control/confirmation_stats.csv`), skip gating (`adaptive_qos/repeat_summary.csv`,
+  `repeat_paired.csv`), policy selection (`pareto/validation.csv`, `matched_roll.csv`,
+  `matched_work.csv`, `test_front.csv`) and the LDPC side studies (`nr_side/summary.csv`,
+  `nr_side/early_stop/results.csv`). Fixed: the static gateway link added no errors in Table XIII, so
+  destination BER equals the relay's (now said); the 70 Hz readiness counts name their hall; the
+  per-symbol times are measured to the last ready frame (100 ns is the floor); 'only the two-unit
+  networks exceed DFE-22' now says 'with paired intervals above zero' (the 46-input DFE also leads
+  on point estimates at 5 Hz) and 'leads all eight' became 'the other seven'; the step-control result
+  now also gives the classical variable-step baseline (-134, [-373, 0.4]); the skip comparison now
+  says that skipping alone raised BER above updating every symbol and that the neural policy's
+  difference from updating every symbol is unresolved. `provenance_audit.py` gains 17 Section X rows.
+  17 + 31 pages; references [22]-[51] now spill onto page 17.
 - **Web page.** `docs/` rebuilt with `site/build_site.py`: status line and BibTeX note name R3, the
   build command is `build.sh`, and the page counts are 16 and 31. The number guard now accepts the
   two page counts, which the generator reads from the PDFs themselves (31 is in no source file).

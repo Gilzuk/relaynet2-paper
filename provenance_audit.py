@@ -479,6 +479,74 @@ REGISTRY = {
         "supplementary/dfe_study/transfer200/wider.py",
         ["supplementary/dfe_study/transfer200/wide_TDL-C.npz", "supplementary/dfe_study/transfer200/wide_Echo64.npz"],
         ["IEEE paper Section IX-A (0.01677 on TDL-C, 0.000722 on Echo64)"]),
+    "Section X: fixed classical destination": (
+        "supplementary/dfe_study/transfer200/matched_relay/compact_factory.py",
+        ["supplementary/dfe_study/transfer200/matched_relay/factory_46.csv"],
+        ["IEEE paper Table XIII (tab:fixednew); intervals printed by matched_relay/analyze_matched.py"]),
+    "Section X: streaming readiness, 70 Hz quarter-coherence limit": (
+        "supplementary/dfe_study/transfer200/streaming_nr/run_stream.py",
+        ["supplementary/dfe_study/transfer200/streaming_nr/stream_results.csv", "supplementary/dfe_study/transfer200/streaming_nr/stream_frames.csv"],
+        ["IEEE paper Section X-A (25.095 vs 19.560 correct frames of 38, 120 x 60 m hall)"]),
+    "Section X: streaming NR slot budgets": (
+        "supplementary/dfe_study/transfer200/streaming_nr/nr_budget.py",
+        ["supplementary/dfe_study/transfer200/streaming_nr/nr_summary.csv", "supplementary/dfe_study/transfer200/streaming_nr/pipeline_30.csv", "supplementary/dfe_study/transfer200/streaming_nr/pipeline_120.csv"],
+        ["IEEE supplement, NR FR1/FR2 slot budgets"]),
+    "Section X: pilot-trained neural residual (trials)": (
+        "supplementary/dfe_study/transfer200/residual_pilot/run.py",
+        ["supplementary/dfe_study/transfer200/residual_pilot/trials.csv"],
+        ["IEEE paper Section X-C"]),
+    "Section X: pilot-trained neural residual (summary)": (
+        "supplementary/dfe_study/transfer200/residual_pilot/analyze.py",
+        ["supplementary/dfe_study/transfer200/residual_pilot/summary.csv", "supplementary/dfe_study/transfer200/residual_pilot/contrasts.csv"],
+        ["IEEE paper Section X-C (relay BER higher in 12 of 14 settings)"]),
+    "Section X: neural NLMS step control (confirmation trials)": (
+        "supplementary/dfe_study/transfer200/step_control/confirm.py",
+        ["supplementary/dfe_study/transfer200/step_control/confirmation.csv"],
+        ["IEEE paper Section X-C"]),
+    "Section X: neural NLMS step control (paired statistics)": (
+        "supplementary/dfe_study/transfer200/step_control/confirm_stats.py",
+        ["supplementary/dfe_study/transfer200/step_control/confirmation_stats.csv"],
+        ["IEEE paper Section X-C (0.005904 vs 0.006044; -140 [-376, -7]; VSS -134 [-373, 0.4])"]),
+    "Section X: neural NLMS step control (cost)": (
+        "supplementary/dfe_study/transfer200/step_control/report.py",
+        ["supplementary/dfe_study/transfer200/step_control/confirmation_cost.csv"],
+        ["IEEE supplement, step-control cost"]),
+    "Section X: selective updates, strong saturation (trials)": (
+        "supplementary/dfe_study/transfer200/step_control/adaptive_qos/repeat.py",
+        ["supplementary/dfe_study/transfer200/step_control/adaptive_qos/repeat.csv"],
+        ["IEEE paper Section X-C"]),
+    "Section X: selective updates, strong saturation (summary)": (
+        "supplementary/dfe_study/transfer200/step_control/adaptive_qos/analyze.py",
+        ["supplementary/dfe_study/transfer200/step_control/adaptive_qos/repeat_summary.csv", "supplementary/dfe_study/transfer200/step_control/adaptive_qos/repeat_paired.csv", "supplementary/dfe_study/transfer200/step_control/adaptive_qos/summary.csv", "supplementary/dfe_study/transfer200/step_control/adaptive_qos/paired.csv"],
+        ["IEEE paper Section X-C (0.005773 -> 0.005710; 201.4 -> 213.7 vs 242.8 units)"]),
+    "Section X: policy selection (test trials)": (
+        "supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto/run.py",
+        ["supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto/test.csv"],
+        ["IEEE paper Section X-D"]),
+    "Section X: policy selection (fronts and picks)": (
+        "supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto/pareto.py",
+        ["supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto/test_front.csv", "supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto/calibration_front.csv", "supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto/picks.csv", "supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto/validation.csv", "supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto/matched_roll.csv", "supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto/matched_work.csv"],
+        ["IEEE paper Section X-D (4 of 7 fronts; 19/1/15 of 35; premium 3.52-5.59%, median 4.31%)"]),
+    "Section X: policy figure": (
+        "paper/ieee/qos_fig.py",
+        ["paper/ieee/figures/qos_front.pdf"],
+        ["IEEE paper Fig. fig:policy"]),
+    "Section X: OFDM/NR LDPC side study (trials)": (
+        "supplementary/dfe_study/transfer200/nr_side/side.py",
+        ["supplementary/dfe_study/transfer200/nr_side/nr_trials.csv"],
+        ["IEEE paper Section X-E"]),
+    "Section X: OFDM/NR LDPC side study (summary)": (
+        "supplementary/dfe_study/transfer200/nr_side/summarize.py",
+        ["supplementary/dfe_study/transfer200/nr_side/summary.csv"],
+        ["IEEE paper Section X-E (end failures differ by at most 1 of 200)"]),
+    "Section X: LDPC early stopping (replay)": (
+        "supplementary/dfe_study/transfer200/nr_side/early_stop/generate.py",
+        ["supplementary/dfe_study/transfer200/nr_side/early_stop/part0.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part200.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part400.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part600.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part800.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1000.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1200.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1400.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1600.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1800.npz"],
+        ["IEEE paper Section X-E"]),
+    "Section X: LDPC early stopping (evaluation)": (
+        "supplementary/dfe_study/transfer200/nr_side/early_stop/evaluate.py",
+        ["supplementary/dfe_study/transfer200/nr_side/early_stop/results.csv", "supplementary/dfe_study/transfer200/nr_side/early_stop/weights.json"],
+        ["IEEE paper Section X-E (threshold = neural in failures, fewer units)"]),
     "Section VIII: robot route figure": (
         "supplementary/dfe_study/transfer200/robot_route.py",
         ["supplementary/dfe_study/transfer200/robot_route.pdf", "supplementary/dfe_study/transfer200/robot_route.png"],
