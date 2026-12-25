@@ -14,10 +14,10 @@ Inputs (SHA-256 prefix):
   caa4eeacc582d41c  paper/ieee/figures/stream_snr.pdf
   c84e0db0fb6998ec  paper/ieee/figures/stream_table.tex
   980c87ebfa148a9c  paper/ieee/figures/stream_values.tex
-  fa639ce843fa96b4  paper/ieee/main.pdf
-  b644a916c2f094da  paper/ieee/main.tex
-  f678d601f8ea3a95  paper/ieee/site/template.html
-  e54751d1fa396a26  paper/ieee/supplementary.pdf
+  4a72444cabad2f49  paper/ieee/main.pdf
+  00ab27973cad7163  paper/ieee/main.tex
+  0feeba9eecfdea31  paper/ieee/site/template.html
+  c750e3095006dc5a  paper/ieee/supplementary.pdf
   c5ef2c3fc7f42d06  supplementary/dfe_study/transfer200/BER_bounds.pdf
   4e929cbf97dfec5f  supplementary/dfe_study/transfer200/coded.pdf
   7feb43d107ac42f6  supplementary/dfe_study/transfer200/gain_decomposition.pdf
@@ -161,7 +161,7 @@ footer p{margin:0}
    <p class="status">Manuscript prepared for submission to IEEE TMLCN &middot; December 2026</p>
    <ul class="actions">
     <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 18 pages</small></a></li>
-    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 33 pages</small></a></li>
+    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 34 pages</small></a></li>
     <li><a href="https://github.com/Gilzuk/relaynet2-paper">Code and data <small>GitHub</small></a></li>
     <li><a href="#cite">Cite</a></li>
    </ul>
@@ -362,6 +362,7 @@ footer p{margin:0}
    <h3>Comparison with stronger relays</h3>
    <p>The comparison with stronger relays uses the saturated channel with three, five and seven taps. Without a code, the learned DFE beats a linear and a Volterra DFE fitted to the same data; at 10&nbsp;dB the Volterra DFE makes 11.7% more errors. ViterbiNet makes 29.4% fewer errors than the learned DFE, and a plain trellis that averages its branch values from the training data does best, at no more cost than the learned DFE.</p>
    <p>With a rate-1/2 code at 5&nbsp;dB, a relay with the learned DFE that forwards symbol decisions fails 99.8% of blocks. When it decodes and re-encodes, 21.4% fail. With the averaged trellis this falls to 7.7%, and with iteration between equalizer and decoder to 0.2%. A relay that decodes must wait for a whole frame.</p>
+   <p>A further test uses channels the receivers were not fitted to and only 10 or 25 pilots. Receivers with stored knowledge fall far behind a trellis that estimates its branch values from the pilots. At 10&nbsp;dB that trellis still makes 33.1% more errors than one that knows the channel, but a neural channel estimate does not use this room: it makes 1.7% more errors than the classical one. The stop rule fixed before the test therefore ended this direction.</p>
   </div>
  </div>
 </section>
@@ -504,7 +505,7 @@ footer p{margin:0}
    <ul>
     <li>The simulations do not model a particular factory or its traffic.</li>
     <li>The coded experiment and the streaming trials are exploratory.</li>
-    <li>The stronger relays were each tested on the channel family they were fitted to. Unfamiliar channels and very short pilots remain open.</li>
+    <li>On unfamiliar channels with few pilots, a neural channel estimate gave no consistent gain over classical ones. Whether another estimator can use the room that remains when the amplifier law is unknown is open.</li>
     <li>The robot snapshots describe one route and cannot establish continuous tracking or independent field reliability.</li>
     <li>The service-target counts share blocks and are descriptive; they cannot establish a service guarantee.</li>
     <li>The results do not establish suitability for closed-loop control.</li>
@@ -524,6 +525,7 @@ bash paper/ieee/build.sh</code></pre>
   <p>Regenerate the tables, macros and figures of the streaming trials and the stronger relays from the committed results, and rebuild this page:</p>
 <pre><code>python supplementary/dfe_study/streaming/paper_assets.py
 python supplementary/dfe_study/strong_relays/paper_assets.py
+python supplementary/dfe_study/strong_relays/unfamiliar_assets.py
 python paper/ieee/site/build_site.py</code></pre>
   <ul class="files">
    <li><a href="https://github.com/Gilzuk/relaynet2-paper/blob/publication/README.md">README.md</a> &mdash; contents, and the script behind each figure and table</li>
