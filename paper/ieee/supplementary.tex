@@ -595,6 +595,12 @@ The 20~dB follow-up pairs each deterministic trellis with the DFE on all 40,000 
 
 
 \section{Sensitivity to partial CSI on both hops}\label{sec:partial}
+\paragraph*{Imperfect channel estimates}
+With five-symbol lookahead at both nodes, the effect of tap uncertainty depends on how the receiver uses its channel prior (Fig.~\ref{fig:partial}). At 10~dB per hop, adding independent Gaussian tap errors with $-20$~dB normalized mean square error (NMSE) gives a destination BER of 0.01214 with blind phase estimation, below the learned DFE's 0.02185. At $-15$~dB the paired difference is unresolved, and at $-10$~dB Viterbi BER rises to 0.08299. These perturbations can produce taps outside the simulated family. Constraining the estimate to that family and using ten pilots per hop gives 0.01434, close to the pilot-free nominal trellis (0.01404).
+
+\paragraph*{Can a receiver avoid the mismatch penalty?\qheadend}
+At $-10$~dB tap NMSE, placing weight $1/8$ on the noisy estimate and $7/8$ on the nominal taps, the best of four weights tried, reduces Viterbi BER from 0.08299 to 0.01324. The nominal taps alone give 0.01404, so at this error level the estimate adds little. In a separate exploratory test with one block per training run, pilot-free Viterbi updates its complex branch means from delayed decisions. It beats the frozen learned DFE in all eight tested conditions at 10~dB, including unknown saturation and rotating taps. At 0~dB on the reference channel the ordering reverses (tracking trellis 0.44908, learned DFE 0.43629).
+
 This exploratory test fixes Viterbi lookahead at five symbols, the channel length at three taps and the known Rapp parameter at $A=1.2$. The two nodes estimate their local channels independently. Each uses its estimate for the entire block. We reuse the payloads, per-hop noise and channels of Section~\ref{sec:seq}, with common estimation noise draws across settings and SNRs. The second hop carries the actual decisions of the first receiver.
 
 \paragraph*{Controlled errors}
@@ -729,6 +735,17 @@ On the same CPU we timed 50 blocks after ten warm-ups with three calls per block
 
 
 \section{Standardized propagation on both hops}\label{sec:mobile2}
+\paragraph*{Mobility on both hops}
+We also tested eight standardized propagation profiles, Extended Pedestrian A (EPA), Extended Vehicular A (EVA), Extended Typical Urban (ETU) and the tapped delay line (TDL) profiles TDL-A through TDL-E, on both hops with 200 paired trials per condition (Fig.~\ref{fig:mobile2}). At 10~dB per hop, four-state tracking Viterbi has the lowest mean BER across profiles at 5 and 70~Hz (0.07879 and 0.12421). At 300~Hz a phase-tracked slicer leads with 0.15792, ahead of differential detection (0.16620) and phase-tracked adaptive neural feedback (0.17976).
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=\textwidth]{../../supplementary/dfe_study/transfer200/mobile.pdf}
+\caption{Destination BER averaged with equal weight across eight propagation profiles on both hops. Each profile contributes 200 paired trials. V4 and RS2 are four- and two-state tracking trellises. IQ adapts both neural layers. The suffix +P indicates sliding phase correction and Slice denotes a sign decision. The three panels use the same vertical scale.}\label{fig:mobile2}
+\end{figure*}
+
+
+Across the 120 profile, Doppler and SNR combinations, the phase-tracked adaptive network has the lowest sample mean in four. In two of those four comparisons, the pointwise paired interval against the next lowest mean includes zero. The grid was inspected before selecting these cases. We draw no general conclusion of neural superiority from them. The CA02 replay in Section~\ref{M-sec:factory} uses 200 snapshots of one robot trip as static impulse responses, with simulated data and noise. It does not test online tracking in the field.
+
 \paragraph*{Design}
 This exploratory extension replaces both links of Section~\ref{sec:online} with independent channels from the same profile. We retain the two nonlinear amplifiers ($A=1.2$), uncoded differential BPSK, 1~Msymbol/s, five-symbol alignment and 19,790 scored bits per trial. For each profile and maximum Doppler we draw 200 independent pairs of hop realizations, payloads and noise sequences, one per pretrained fit. We reuse each draw at nominal per-hop SNRs 0, 5, 10, 15 and 20~dB by scaling the noise. Receivers share the same hop realizations. Each forwards its own estimated encoded sequence. This gives 120 conditions and 3,958,000 scored bits per receiver in each. The 120 conditions are dependent through reuse of fits and draws. The archive includes 10,000-resample pointwise paired intervals within each condition. Rankings by mean are descriptive.
 
@@ -1000,6 +1017,30 @@ For each service target we report the first sampled SNR satisfying the mean or e
 \paragraph*{Uncertainty in the sampled crossing}
 For gradual Echo64 at a mean BER target of $10^{-3}$, we draw 10,000 bootstrap samples of 200 block indices with replacement. Each sample uses the same indices at every SNR and for every chain. We recompute each first crossing on the original grid, then subtract the first crossing of the linear DFE with soft Viterbi in the same resample. All resampled curves reach the target. NN2 with soft Viterbi needs a higher grid point in 57.9\% of resamples. The corresponding fraction with the parity readout is 100\%. These descriptive frequencies assess the sensitivity of a discrete threshold to block sampling. They do not estimate a continuous SNR gap or the probability of superiority on another channel. The readout weights and profile remain fixed. The archived script \texttt{coded\_margin.py} reproduces the quantiles.
 
+The same resamples applied to the 90\% block criterion (\texttt{coded\_pass.py}) give a shift of 0--1~dB for NN2 with soft Viterbi, which needs a higher grid point in 59.7\% of them. At 12~dB, 177 blocks pass with both chains, ten with the DFE only and one with NN2 only.
+
+\paragraph*{How nonlinear is NN2?}
+NN2 decides by the sign of $v_1\tanh r_1+v_2\tanh r_2$, where $r_1$ and $r_2$ are linear in the inputs. If $v_1=v_2$ this is the sign of $r_1+r_2$, up to the sign of $v_1$. Both output weights start at 0.5. We reran the archived trials and recorded, without affecting the run, how often the decision differs from the sign of $v_1r_1+v_2r_2$. We also ran a twin of NN2 without the tanh, with the same start, normalization and steps. The rerun reproduces the archived error count of NN2 in every block. Table~\ref{tab:nn2linear} shows that the decisions almost never differ. The soft scores do differ, because the tanh limits them. On Echo64 most of the gap between NN2 and the DFE disappears with the tanh from 10 to 14~dB; at 15~dB the difference between NN2 and its twin is unresolved. In the halls at 5~Hz the tanh helps, and at 70~Hz it hurts. This analysis is exploratory and was added after the other results were known. The steps were not tuned again for the twin here; Section~\ref{sec:width} repeats the analysis for tuned receivers and wider networks. The script is \texttt{nn2\_linearity.py}.
+
+\begin{table}[!t]\centering
+\caption{NN2 against a linear rule, with soft Viterbi at both nodes. Differ: relay payload symbols, of 3,070,400, on which the decisions of NN2 and of the linear rule with the same weights differ (none differ at the destination). Errors: destination information-bit errors in 1.52 million. Interval: twin minus NN2 in BER, $\times10^{-4}$, paired 95\% block bootstrap.}\label{tab:nn2linear}
+\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrrrc@{}}\toprule
+&&&\multicolumn{3}{c}{Errors}&\\\cmidrule(lr){4-6}
+Channel & dB & Differ & DFE & NN2 & Twin & Interval\\\midrule
+Echo64, 70~Hz & 10 & 3 & 5,546 & 10,402 & 5,834 & [$-37.39$, $-23.40$]\\
+Echo64, 70~Hz & 11 & 2 & 1,704 & 3,476 & 1,757 & [$-15.90$, $-7.61$]\\
+Echo64, 70~Hz & 12 & 3 & 610 & 1,186 & 682 & [$-5.79$, $-1.41$]\\
+Echo64, 70~Hz & 13 & 8 & 203 & 451 & 267 & [$-2.19$, $-0.44$]\\
+Echo64, 70~Hz & 14 & 3 & 82 & 235 & 109 & [$-2.07$, $-0.01$]\\
+Echo64, 70~Hz & 15 & 3 & 39 & 78 & 69 & [$-0.21$, $0.05$]\\
+120$\times$60, 5~Hz & 14 & 23 & 368 & 184 & 315 & [$0.04$, $2.12$]\\
+120$\times$60, 20~Hz & 14 & 24 & 854 & 922 & 889 & [$-3.84$, $4.45$]\\
+120$\times$60, 70~Hz & 14 & 133 & 13,022 & 20,667 & 14,584 & [$-72.70$, $-12.88$]\\
+300$\times$150, 5~Hz & 14 & 24 & 500 & 303 & 468 & [$0.06$, $2.74$]\\
+300$\times$150, 20~Hz & 14 & 17 & 1,050 & 1,107 & 1,063 & [$-1.37$, $0.88$]\\
+300$\times$150, 70~Hz & 14 & 161 & 10,118 & 19,918 & 12,732 & [$-84.80$, $-16.44$]\\
+\bottomrule\end{tabular}\end{table}
+
 
 \section{Deployment tests and implementation}\label{sec:deployment}
 These follow-up tests use 200 paired trials per condition. The fitted readout is unchanged. We retain the original Echo64 data and noise seeds, including the two independent hop realizations. For the common operating points at 12, 14 and 16~dB the new compiled implementation reproduces all archived destination bit and frame counts for the linear DFE with soft Viterbi, NN2 with soft Viterbi and NN2 with fitted parity. Bootstrap intervals for mean differences use 10,000 paired block resamples. Comparisons were selected during development.
@@ -1019,8 +1060,50 @@ In the uncoded recovery test we use a 4096-symbol prefix followed by 512 known s
 
 We score 11,584 payload positions before index 19,776. From each change to the next change or the end of scoring, we partition each contiguous payload run into nonoverlapping 256-symbol windows, discarding partial windows. We measure elapsed transmitted symbols to the end of the first adjacent pair with each BER at most 0.05. This diagnostic uses truth only for evaluation. Medians condition on success and include waiting for pilots, excluding computation. For the first change, 193 reset trials recover with median 3664 symbols and 198 DFE replay trials with median 2384. For the second, the respective totals are 152 and 171, each with median 3708. Missing recoveries are censored. The fixed schedule places the first post-change pilots 592 and 636 symbols after the changes. These delays cannot be generalized to arbitrary event times.
 
+\subsection{Channel length, coded receiver cost and reacquisition}\label{sec:moved}
+\paragraph*{Pilot-free adaptation and channel length}
+\begin{table}[!t]\centering\footnotesize
+\caption{Pilot-free adaptation on both hops at 10~dB. Median CPU time in ns per symbol over 50 blocks and destination BER over 200. The trellis tracks all states of its assumed channel.}\label{tab:cost}
+\begin{tabular}{rrr rr}\toprule
+&\multicolumn{2}{c}{Adaptive I/Q DFE}&\multicolumn{2}{c}{Tracking Viterbi}\\
+Taps & BER & ns & BER & ns\\\midrule
+3 & .01998 & 321.8 & .00971 & 53.3\\
+5 & .04849 & 320.4 & .01775 & 78.1\\
+7 & .05717 & 321.0 & .02172 & 186.2\\
+9 & .05774 & 318.6 & .02345 & 701.1\\\bottomrule
+\end{tabular}
+\end{table}
+Table~\ref{tab:cost} uses a separate paired sample with one block per training run. At nine taps the adaptive network processes symbols 2.2 times as fast but incurs 2.46 times the BER. We added that length after examining seven-tap timings. The receiver dimensions stayed fixed as we appended decaying positive taps. These measurements describe single-stream CPU implementations and exclude radio airtime. A shorter trellis may change the tradeoff. We did not measure a reduced-state nine-tap crossover.
+
+\paragraph*{Cost of the coded receiver}
+\begin{table}[!t]\centering
+\caption{Single-core median CPU time over 200 blocks. Decoder time is per coded bit. Receiver time is per received symbol across the two nodes, including online updates and decoding.}\label{tab:impl}
+\small\begin{tabular}{@{}lrr@{}}\toprule
+Chain & Decoder (ns) & Receiver (ns)\\\midrule
+DFE + soft Viterbi & 10.16 & 305\\
+NN2 + soft Viterbi & 10.24 & 492\\
+NN2 + learned parity & 4.08 & 479\\
+NN2 + parity, 8-bit projections & 4.02 & 660\\
+NN2 + parity, 16-bit projections & 4.40 & 741\\\bottomrule
+\end{tabular}
+\end{table}
+In Table~\ref{tab:impl} the faster parity decoder offsets only a small part of the cost of the neural equalizer. The latter doubles the number of input projections and their weight updates. The complete neural receiver takes 1.57 times as long as the classical chain. Even the fastest serial implementation exceeds the 100~ns symbol interval. Quantizing the hidden projections while maintaining floating-point updates adds conversion cost on this CPU. On Echo64 at 14~dB, 8-bit projections raise BER from 0.000579 in floating point to 0.000689. On TDL-C the same ranges raise BER from 0.01595 to 0.04323. Increasing the weight range reduces it to 0.01677 but raises Echo64's to 0.000722. Range selection is therefore material to this comparison.
+
+\paragraph*{Pilot cost and reacquisition}
+\begin{figure*}[!t]\centering
+\includegraphics[width=.94\textwidth]{../../supplementary/dfe_study/transfer200/service_tradeoff.pdf}
+\caption{Separate tests at 14~dB on Echo64. (a) Uncoded destination BER in intervals of up to 128 symbols. Gray bands mark pilots and dotted lines mark first-hop changes. (b) Coded error-free frame payload per symbol across both slots. The payload length varies with the pilot budget.}\label{fig:reacq}
+\end{figure*}
+In a separate uncoded test, each receiver monitors the first 128 signs in every 512-symbol pilot burst. At 24 or more errors the neural receiver resets its weights and trains for three additional passes over the same burst. The linear DFE keeps its state, increases its step and also reuses the burst. All controls use the same 8192 pilots per 20,000 symbols. The repeated passes add computation without transmitting new pilots.
+
+After two abrupt changes, reset reduces mean NN2 destination BER from 0.276 to 0.0986 (Fig.~\ref{fig:reacq}a). The DFE with pilot reuse reaches 0.0839. After the second change, 152 of 200 reset trials and 171 DFE trials recover before the observation ends, using two consecutive payload windows with BER at most 0.05. This local criterion is less demanding than the coded service target.
+
+In the gradual coded test, we count only correct frames and divide the delivered information bits by the 40,000 transmitted symbols across both slots. Reducing initial pilots from 4096 to 2048 raises this goodput from 0.1842 to 0.2086 for NN2 with learned parity. At 2048 pilots the classical chain delivers 0.2146 (Fig.~\ref{fig:reacq}b). The comparison includes padding and excludes retransmissions and protocol headers.
+
 \section{Industrial relay controls and coded waveform tests}\label{sec:extended}
 These exploratory tests separate the effect of changing the relay from the effects of scheduling, decision feedback and decoder termination. Trial indices are paired within a condition and may recur across conditions. The coded single-carrier, uncoded single-carrier and coded multicarrier tests have distinct payloads and denominators.
+
+\paragraph*{Summary of the waveform check} With a custom OFDM pilot grid and NR low-density parity-check (LDPC) coding, fitting a nonlinear pilot correction changed end-to-end failures by at most one block in 200 per condition. In a separate decoder replay, a simple count of weak bit metrics after two iterations matched the neural stopping rule in total failures at all four operating points and required slightly fewer modeled operations. This comparison concerns early termination of an existing decoder. It provides no evidence that a neural network can replace LDPC decoding.
 
 \subsection{Relay readiness and scheduling}
 The six fixed-destination comparisons use trials 400--599 per cell and 7600 information bits per block. We resample the 200 paired blocks 20,000 times and report percentile limits. The CA02 contrast uses the recorded relay counts alone. Temporal dependence along the route precludes interpreting those snapshots as independent trips.
@@ -1226,6 +1309,61 @@ Receivers that rely on stored knowledge fall far behind (Fig.~\ref{fig:unfamilia
 
 \section{Experiment history}
 The repository \cite{relaynet2repo} contains the Study~T thesis sources at commit \texttt{d30bd82c} and the Study~D inputs at \texttt{ee3b7554} under \texttt{supplementary/dfe\_study}. The T1--T9 protocol and results are recorded at \texttt{446435a2} and \texttt{d7027cbf}, respectively. The accompanying \texttt{paper/ieee/secondary.py} generates the paired seed contrasts, absolute saturation results and distribution plots from the two committed block-level CSV files. The \texttt{transfer200} directory archives the SNR sweep, bounds, cascade and nonlinear Viterbi tests. See also \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}. The original \texttt{transfer} subdirectory contains the protocol (commit \texttt{b7631e1d}), fitted weights, error counts and analysis scripts for Sections~\ref{M-sec:transfer} and~\ref{sec:dynamics}. The memory and mobility protocols are recorded at \texttt{36209465} and \texttt{a22f01a2}. Tracking and refitting protocols appear at \texttt{f54cd38c} and \texttt{5a51ba7c}. Follow-up protocols, results and plots are archived at \texttt{58f57a51}, \texttt{856bcc5a} and \texttt{529f4a20}, respectively. The streaming trials of Section~\ref{sec:streaming} are in \path{supplementary/dfe_study/streaming}. The protocol of the stronger relays (Section~\ref{sec:strong}) is recorded at \texttt{68256490} and the results at \texttt{7b533a61}; for the unfamiliar channels (Section~\ref{sec:unfamiliar}) these are \texttt{75c36831} and \texttt{1fc3268b}. The paper repository \cite{relaynet2paperrepo} holds a copy of \path{supplementary/dfe_study} and the sources of the article and this supplement.
+\section{Hidden width, step size and training diversity}\label{sec:width}
+These checks were made during revision, after all other results were known, and are exploratory. Their protocol and two amendments were committed before the runs they describe, and every configuration run is reported (\path{supplementary/dfe_study/width_check}). Intervals are pointwise paired 95\% bootstraps.
+
+\paragraph*{Receivers of the common-budget section}
+We repeated the fixed-destination test (trials 400--599) and the tuned streaming test (trials 4600--6599) with the diagnostic of Section~\ref{sec:longonline}. NN2 with 46 inputs differs from the linear rule with the same weights on at most 95 of 3.07 million relay symbols in the first test and 996 of 30.7 million in the second, and NN2-22 on at most 906. Against a twin without the tanh, whose step was tuned in the same way, NN2 has 0.08 points more correct frames at 5~Hz ($[0.03,0.13]$), an unresolved difference at 20~Hz and 1.61 fewer at 70~Hz ($[1.26,1.97]$). For NN2-22 the values are 0.08 more ($[0.02,0.14]$), unresolved and 1.84 fewer ($[1.47,2.24]$). At 70~Hz both networks chose the largest step of that grid, and we did not repeat the twin with the wider grid used below. The fixed-destination rerun equals the archive in every trial. The streaming rerun, compiled from new code, differs from it in at most 3 of 2000 trials per condition; the original kernel reproduces all of the 46-input trials on the same machine.
+
+\paragraph*{Wider online networks}
+The two units of NN2 start with equal output weights and near-zero input weights, so they receive nearly the same updates. To see whether this start or the small width keeps the network linear, we trained 2, 4, 8 and 12 units from this start and from random weights, uniform within $\pm1/\sqrt{D}$ at the input and $\pm1/\sqrt{H}$ at the output, for $D$ inputs and $H$ units. Every receiver had its step tuned on separate trials. Table~\ref{tab:widthonline} gives the results. All networks stay close to a linear rule: the largest fraction of relay symbols that differ is $1.9\times10^{-4}$, for twelve units with a random start on Echo64. The start is therefore not the only reason. Width gives no resolved gain on Echo64. In the hall every network gains about 0.1 points at 5~Hz whatever its width, and loses at least 1.6 points at 70~Hz. On Echo64 every receiver chose the largest step of this first grid, 0.2, which led to the first amendment.
+
+\begin{table*}[!t]\centering
+\caption{Online networks minus the tuned linear DFE with the same inputs. Echo64: destination BER at 12~dB, $\times10^{-4}$, 358 inputs, 400 blocks (lower is better; the DFE has 0.61). Hall: correct relay frames in percentage points, $120\times60$~m, 14~dB, 22 inputs, 2000 trials (higher is better).}\label{tab:widthonline}
+\footnotesize\begin{tabular}{@{}rlcccc@{}}\toprule
+Units & Start & Echo64 & Hall, 5~Hz & Hall, 20~Hz & Hall, 70~Hz\\\midrule
+2 & archive & $0.28$ $[-0.01,0.63]$ & $0.09$ $[0.03,0.15]$ & $-0.05$ $[-0.14,0.03]$ & $-2.23$ $[-2.66,-1.83]$\\
+2 & random & $19.13$ $[4.31,46.27]$ & $0.10$ $[0.04,0.17]$ & $-0.08$ $[-0.17,-0.00]$ & $-2.09$ $[-2.51,-1.69]$\\
+4 & archive & $0.61$ $[0.13,1.21]$ & $0.14$ $[0.08,0.22]$ & $-0.03$ $[-0.11,0.04]$ & $-1.89$ $[-2.31,-1.50]$\\
+4 & random & $4.30$ $[2.69,6.30]$ & $0.12$ $[0.06,0.19]$ & $-0.06$ $[-0.15,0.02]$ & $-1.93$ $[-2.34,-1.53]$\\
+8 & archive & $-0.10$ $[-0.43,0.14]$ & $0.12$ $[0.05,0.19]$ & $-0.04$ $[-0.13,0.04]$ & $-1.64$ $[-2.02,-1.28]$\\
+8 & random & $0.28$ $[0.03,0.59]$ & $0.12$ $[0.05,0.20]$ & $-0.06$ $[-0.15,0.02]$ & $-1.78$ $[-2.19,-1.40]$\\
+12 & archive & $1.05$ $[0.10,2.54]$ & $0.09$ $[0.03,0.16]$ & $-0.06$ $[-0.18,0.03]$ & $-1.61$ $[-2.01,-1.25]$\\
+12 & random & $0.60$ $[-0.03,1.70]$ & $0.12$ $[0.05,0.20]$ & $-0.06$ $[-0.15,0.02]$ & $-1.68$ $[-2.07,-1.30]$\\
+\bottomrule\end{tabular}\end{table*}
+
+\paragraph*{Tuned steps on Echo64}
+We tuned one step per receiver at 12~dB on blocks 200--399, over 0.05, 0.1, 0.2, 0.3, 0.4, 0.6 and 0.8, and tested blocks 800--1199 at 8 to 15~dB. The chosen steps lie inside the grid. Table~\ref{tab:tunedecho} compares them with the step of 0.05 used in the main text. Every chain meets both criteria 1--2~dB earlier with tuned steps, and the DFE still has the lowest BER at 8 to 13~dB. With tuned steps the paired bootstrap shift against the DFE is 0--1~dB for NN2 with soft Viterbi under both criteria, 1--2~dB for the parity readout under the mean criterion and 2~dB under the 90\% criterion. The steps were chosen at 12~dB. They raise the BER of every chain at 8~dB and that of NN2 with soft Viterbi at 9~dB as well.
+
+\begin{table}[!t]\centering
+\caption{Echo64 with the untuned step (top) and tuned steps (bottom), 400 fresh blocks. BER $\times10^{-4}$, percentage of blocks with BER at most $10^{-3}$, and first SNR in dB meeting the mean and the 90\% criterion.}\label{tab:tunedecho}
+\footnotesize\setlength{\tabcolsep}{3.5pt}\begin{tabular}{@{}lrrrrrc@{}}\toprule
+&&\multicolumn{2}{c}{BER}&\multicolumn{2}{c}{Pass (\%)}&First\\\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Chain & Step & 11~dB & 12~dB & 11~dB & 12~dB & SNR\\\midrule
+DFE + soft & 0.05 & 12.48 & 4.20 & 80.75 & 92.50 & 12/12\\
+NN2 + soft & 0.05 & 24.48 & 10.39 & 66.75 & 87.25 & 13/13\\
+NN2 + parity & 0.05 & 101.36 & 40.68 & 7.00 & 43.25 & 14/15\\
+\midrule
+DFE + soft & 0.2 & 2.70 & 0.49 & 94.50 & 99.50 & 11/11\\
+NN2 + soft & 0.4 & 6.52 & 1.65 & 89.25 & 98.25 & 11/12\\
+NN2 + parity & 0.3 & 44.56 & 12.00 & 24.75 & 80.50 & 13/13\\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph*{Wider step grid at 70~Hz}
+In the tuned streaming test NN2, NN2-22 and the 46-input DFE chose the largest step, 0.2, at 70~Hz. With the wider grid, steps tuned on trials 10000--10999 and 2000 fresh trials, NN2 and NN2-22 choose 0.3 and trail the 22-input DFE by 1.51 $[1.18,1.87]$ and 1.49 $[1.15,1.86]$ points. The 46-input DFE trails it by 0.28 $[0.20,0.38]$, and a network with twelve units and 22 inputs by 1.00 $[0.72,1.32]$.
+
+\paragraph*{Training diversity in Study D2}
+Each run of Study~D2 trains on twelve blocks. We drew the same 160,000 examples from 48 and 192 blocks instead, for the first 40 training runs, and tested on the same 200 blocks at 10~dB. Table~\ref{tab:diversity} shows that both receivers improve slightly and that the gain of the learned DFE does not shrink.
+
+\begin{table}[!t]\centering
+\caption{Destination BER at 10~dB against the number of training blocks, 40 training runs. Difference: learned minus LS, $\times10^{-3}$. Wins: runs that favor the learned DFE.}\label{tab:diversity}
+\footnotesize\begin{tabular}{@{}rcccr@{}}\toprule
+Blocks & LS-DFE & Learned & Difference & Wins\\\midrule
+12 & 0.03642 & 0.03314 & $-3.28$ $[-3.87,-2.69]$ & 38\\
+48 & 0.03627 & 0.03271 & $-3.55$ $[-4.13,-3.00]$ & 40\\
+192 & 0.03624 & 0.03272 & $-3.52$ $[-4.11,-2.94]$ & 39\\
+\bottomrule\end{tabular}\end{table}
+
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

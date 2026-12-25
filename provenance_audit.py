@@ -388,7 +388,7 @@ REGISTRY = {
     "Streaming relay: IEEE paper tables, macros and figure": (
         "supplementary/dfe_study/streaming/paper_assets.py",
         ["paper/ieee/figures/stream_values.tex", "paper/ieee/figures/stream_table.tex", "paper/ieee/figures/stream_tests.tex", "paper/ieee/figures/stream_timing.tex", "paper/ieee/figures/stream_snr.pdf"],
-        ["IEEE paper R2: Section X-B, Table XVI; Supplementary Section S26, Tables S40-S41, Fig. S22"]),
+        ["IEEE paper R2: Section X-B, Table XIV; Supplementary Section S26, Tables S43-S44, Fig. S24"]),
     "Stronger relays on the saturated channel: uncoded and coded tests (protocol 68256490 in relaynet2)": (
         "supplementary/dfe_study/strong_relays/m2_strong_relays/scripts/evaluate.py",
         [*("supplementary/dfe_study/strong_relays/m2_strong_relays/counts/uncoded_test_snr%d.npz" % s for s in (5, 10, 15)),
@@ -397,14 +397,14 @@ REGISTRY = {
     "Stronger relays: pooled results and paired intervals": (
         "supplementary/dfe_study/strong_relays/m2_strong_relays/scripts/analyse.py",
         ["supplementary/dfe_study/strong_relays/m2_strong_relays/results/" + f for f in ("summary.csv", "contrasts.csv", "per_family.csv")],
-        ["IEEE paper Tables VII-VIII, Supplementary Tables S42-S43"]),
+        ["IEEE paper Tables VII-VIII, Supplementary Tables S45-S46"]),
     "Stronger relays: stored numbers and time": (
         "supplementary/dfe_study/strong_relays/m2_strong_relays/scripts/cost.py", ["supplementary/dfe_study/strong_relays/m2_strong_relays/results/cost.csv"],
-        ["IEEE paper Table VII, Supplementary Table S44"]),
+        ["IEEE paper Table VII, Supplementary Table S47"]),
     "Stronger relays: IEEE paper tables, macros and figure": (
         "supplementary/dfe_study/strong_relays/paper_assets.py",
         ["paper/ieee/figures/strong_" + f for f in ("values.tex", "uncoded.tex", "coded.tex", "families.tex", "contrasts.tex", "cost.tex", "relays.pdf")],
-        ["IEEE paper Section VI-E, Tables VII-VIII; Supplementary Section S27, Tables S42-S44, Fig. S23"]),
+        ["IEEE paper Section VI-E, Tables VII-VIII; Supplementary Section S27, Tables S45-S47, Fig. S25"]),
     "Unfamiliar channels: receiver settings": (
         "supplementary/dfe_study/strong_relays/m3_unfamiliar/scripts/prepare.py", ["supplementary/dfe_study/strong_relays/m3_unfamiliar/results/preparation_snr%d.json" % s for s in (10, 15)],
         ["IEEE paper Supplementary Section S28"]),
@@ -413,11 +413,11 @@ REGISTRY = {
         ["IEEE paper Section VI-E, Supplementary Section S28"]),
     "Unfamiliar channels: pooled results and paired intervals": (
         "supplementary/dfe_study/strong_relays/m3_unfamiliar/scripts/analyse.py", ["supplementary/dfe_study/strong_relays/m3_unfamiliar/results/" + f for f in ("summary.csv", "contrasts.csv", "verdict.json")],
-        ["IEEE paper Section VI-E, Supplementary Tables S45-S46"]),
+        ["IEEE paper Section VI-E, Supplementary Tables S48-S49"]),
     "Unfamiliar channels: IEEE paper tables, macros and figure": (
         "supplementary/dfe_study/strong_relays/unfamiliar_assets.py",
         ["paper/ieee/figures/unfamiliar" + f for f in ("_values.tex", "_contrasts.tex", "_ber.tex", ".pdf")],
-        ["IEEE paper Section VI-E; Supplementary Section S28, Tables S45-S46, Fig. S24"]),
+        ["IEEE paper Section VI-E; Supplementary Section S28, Tables S48-S49, Fig. S26"]),
     "IEEE paper: research web page": (
         "paper/ieee/site/build_site.py",
         ["docs/index.html", "docs/figures/ber_bounds.png", "docs/figures/coded.png",
@@ -448,6 +448,24 @@ REGISTRY = {
         "supplementary/dfe_study/transfer200/experiments_pack.py",
         ["supplementary/dfe_study/transfer200/experiments_training.zip", "supplementary/dfe_study/transfer200/experiments_urban.zip", "supplementary/dfe_study/transfer200/experiments_teaching.zip"],
         ["count archives read by operating.py, coded_margin.py, svc_report.py and small_report.py"]),
+    "Width check: Section X receivers against a linear rule": (
+        "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
+    "Width check: wider online networks": (
+        "supplementary/dfe_study/width_check/width_online.py", ["supplementary/dfe_study/width_check/width_online_echo.csv", "supplementary/dfe_study/width_check/width_online_5.csv", "supplementary/dfe_study/width_check/width_online_20.csv", "supplementary/dfe_study/width_check/width_online_70.csv"], ["Supplementary Section S30"]),
+    "Width check: tuned steps on Echo64": (
+        "supplementary/dfe_study/width_check/tuned_echo.py", ["supplementary/dfe_study/width_check/tuned_echo.csv", "supplementary/dfe_study/width_check/tuned_echo_shift.csv"], ["Supplementary Section S30"]),
+    "Width check: wider step grid at 70 Hz": (
+        "supplementary/dfe_study/width_check/tuned_hall.py", ["supplementary/dfe_study/width_check/tuned_hall.csv"], ["Supplementary Section S30"]),
+    "Width check: training diversity in Study D2": (
+        "supplementary/dfe_study/width_check/diversity.py", ["supplementary/dfe_study/width_check/diversity.csv"], ["Supplementary Section S30"]),
+    "Section VIII: NN2 against a linear rule and a tanh-free twin (exploratory, added in review)": (
+        "supplementary/dfe_study/transfer200/nn2_linearity.py",
+        ["supplementary/dfe_study/transfer200/nn2_linearity.csv"],
+        ["tab:nn2linear", "prose: What the hidden layer does"]),
+    "Section VIII: paired resampling of the 90% block criterion": (
+        "supplementary/dfe_study/transfer200/coded_pass.py",
+        ["supplementary/dfe_study/transfer200/coded_pass.csv"],
+        ["prose: Replacing the equalizer"]),
     "Section VIII: acquisition, teacher, coded BER and service targets": (
         "supplementary/dfe_study/transfer200/operating.py",
         ["supplementary/dfe_study/transfer200/acquisition_summary.csv", "supplementary/dfe_study/transfer200/acquisition_trace.csv", "supplementary/dfe_study/transfer200/teacher_summary.csv", "supplementary/dfe_study/transfer200/teacher_trace.csv", "supplementary/dfe_study/transfer200/coded_summary.csv", "supplementary/dfe_study/transfer200/qos_curve.csv", "supplementary/dfe_study/transfer200/qos_targets.csv", "supplementary/dfe_study/transfer200/acquisition.pdf", "supplementary/dfe_study/transfer200/acquisition.png"],
@@ -459,7 +477,7 @@ REGISTRY = {
     "Section VIII: coded BER figure": (
         "supplementary/dfe_study/transfer200/coded_plot.py",
         ["supplementary/dfe_study/transfer200/coded.pdf", "supplementary/dfe_study/transfer200/coded.png"],
-        ["IEEE paper Fig. 6 (fig:newcoded)"]),
+        ["IEEE paper Fig. 5 (fig:newcoded)"]),
     "Section VIII: coded service runs": (
         "supplementary/dfe_study/transfer200/service.py",
         ["supplementary/dfe_study/transfer200/svc_Echo64_12_4096.npz", "supplementary/dfe_study/transfer200/svc_Echo64_14_2048.npz", "supplementary/dfe_study/transfer200/svc_Echo64_14_4096.npz", "supplementary/dfe_study/transfer200/svc_Echo64_14_6144.npz", "supplementary/dfe_study/transfer200/svc_Echo64_16_4096.npz", "supplementary/dfe_study/transfer200/svc_TDL-C_14_4096.npz", "supplementary/dfe_study/transfer200/svc_TDL-C_16_4096.npz"],
@@ -475,7 +493,7 @@ REGISTRY = {
     "Section VIII: service, fixed-hop and reset summaries": (
         "supplementary/dfe_study/transfer200/svc_report.py",
         ["supplementary/dfe_study/transfer200/svc_summary.csv", "supplementary/dfe_study/transfer200/asym_summary.csv", "supplementary/dfe_study/transfer200/reset_summary.csv", "supplementary/dfe_study/transfer200/timing_medians.csv", "supplementary/dfe_study/transfer200/service_tradeoff.pdf", "supplementary/dfe_study/transfer200/service_tradeoff.png"],
-        ["IEEE paper Sections VIII-E, VIII-G, Table VIII, Fig. 8 (fig:reacq)"]),
+        ["IEEE paper Sections VIII-E, VIII-G, Table X; Supplementary Section S24, Fig. S23 (fig:reacq)"]),
     "Section VIII: simulated factories, long window": (
         "supplementary/dfe_study/transfer200/factory_link.py",
         ["supplementary/dfe_study/transfer200/factory_trials.csv"],
@@ -499,15 +517,15 @@ REGISTRY = {
     "Section VIII: factory and CA02 summaries": (
         "supplementary/dfe_study/transfer200/factory_stats.py",
         ["supplementary/dfe_study/transfer200/factory_summary.csv", "supplementary/dfe_study/transfer200/ca02_summary.csv", "supplementary/dfe_study/transfer200/ca02_short_summary.csv", "supplementary/dfe_study/transfer200/width_factory_summary.csv", "supplementary/dfe_study/transfer200/short_comparison.csv"],
-        ["IEEE paper Section VIII-F, Tables IX and X"]),
+        ["IEEE paper Section VIII-F, Tables XI and XII"]),
     "Section IX: coded-chain CPU timing": (
         "supplementary/dfe_study/transfer200/timing.py",
         ["supplementary/dfe_study/transfer200/timing.csv"],
-        ["read by svc_report.py for timing_medians.csv (IEEE paper Table XII)"]),
+        ["read by svc_report.py for timing_medians.csv (Supplementary Table S39)"]),
     "Section IX: wider quantization range": (
         "supplementary/dfe_study/transfer200/wider.py",
         ["supplementary/dfe_study/transfer200/wide_TDL-C.npz", "supplementary/dfe_study/transfer200/wide_Echo64.npz"],
-        ["IEEE paper Section IX-A (0.01677 on TDL-C, 0.000722 on Echo64)"]),
+        ["Supplementary Section S24 (0.01677 on TDL-C, 0.000722 on Echo64)"]),
     "Section X: fixed classical destination": (
         "supplementary/dfe_study/transfer200/matched_relay/compact_factory.py",
         ["supplementary/dfe_study/transfer200/matched_relay/factory_46.csv"],
@@ -563,23 +581,23 @@ REGISTRY = {
     "Section X: OFDM/NR LDPC side study (trials)": (
         "supplementary/dfe_study/transfer200/nr_side/side.py",
         ["supplementary/dfe_study/transfer200/nr_side/nr_trials.csv"],
-        ["IEEE paper Section X-E"]),
+        ["Supplementary Section S25"]),
     "Section X: OFDM/NR LDPC side study (summary)": (
         "supplementary/dfe_study/transfer200/nr_side/summarize.py",
         ["supplementary/dfe_study/transfer200/nr_side/summary.csv"],
-        ["IEEE paper Section X-E (end failures differ by at most 1 of 200)"]),
+        ["Supplementary Section S25 (end failures differ by at most 1 of 200)"]),
     "Section X: LDPC early stopping (replay)": (
         "supplementary/dfe_study/transfer200/nr_side/early_stop/generate.py",
         ["supplementary/dfe_study/transfer200/nr_side/early_stop/part0.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part200.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part400.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part600.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part800.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1000.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1200.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1400.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1600.npz", "supplementary/dfe_study/transfer200/nr_side/early_stop/part1800.npz"],
-        ["IEEE paper Section X-E"]),
+        ["Supplementary Section S25"]),
     "Section X: LDPC early stopping (evaluation)": (
         "supplementary/dfe_study/transfer200/nr_side/early_stop/evaluate.py",
         ["supplementary/dfe_study/transfer200/nr_side/early_stop/results.csv", "supplementary/dfe_study/transfer200/nr_side/early_stop/weights.json"],
-        ["IEEE paper Section X-E (threshold = neural in failures, fewer units)"]),
+        ["Supplementary Section S25 (threshold = neural in failures, fewer units)"]),
     "Section VIII: robot route figure": (
         "supplementary/dfe_study/transfer200/robot_route.py",
         ["supplementary/dfe_study/transfer200/robot_route.pdf", "supplementary/dfe_study/transfer200/robot_route.png"],
-        ["IEEE paper Fig. 7 (fig:robot)"]),
+        ["IEEE paper Fig. 6 (fig:robot)"]),
     "DFE study: deck backup figure (low SNR)": (
         "supplementary/dfe_study/plot_deck_backup_low_snr.py",
         ["supplementary/dfe_study/deck_backup_low_snr.png"],

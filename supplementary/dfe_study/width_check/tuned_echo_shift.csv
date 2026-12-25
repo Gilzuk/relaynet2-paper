@@ -1,0 +1,13 @@
+step,receiver,criterion,first_dB,shift,lo,hi
+tuned,DFE+soft,mean,11.0,0.0,0.0,0.0
+tuned,DFE+soft,90% blocks,11.0,0.0,0.0,0.0
+tuned,NN2+soft,mean,11.0,0.0,0.0,1.0
+tuned,NN2+soft,90% blocks,12.0,1.0,0.0,1.0
+tuned,NN2+parity,mean,13.0,2.0,1.0,2.0
+tuned,NN2+parity,90% blocks,13.0,2.0,2.0,2.0
+0.05,DFE+soft,mean,12.0,0.0,0.0,0.0
+0.05,DFE+soft,90% blocks,12.0,0.0,0.0,0.0
+0.05,NN2+soft,mean,13.0,1.0,0.0,1.0
+0.05,NN2+soft,90% blocks,13.0,1.0,0.0,1.0
+0.05,NN2+parity,mean,14.0,2.0,2.0,3.0
+0.05,NN2+parity,90% blocks,15.0,3.0,2.0,3.0

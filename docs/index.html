@@ -14,10 +14,10 @@ Inputs (SHA-256 prefix):
   caa4eeacc582d41c  paper/ieee/figures/stream_snr.pdf
   c84e0db0fb6998ec  paper/ieee/figures/stream_table.tex
   980c87ebfa148a9c  paper/ieee/figures/stream_values.tex
-  c8434326a1d3346d  paper/ieee/main.pdf
-  329fafc8306c214c  paper/ieee/main.tex
-  26b807d6491917fc  paper/ieee/site/template.html
-  ee638e7cdc389851  paper/ieee/supplementary.pdf
+  110cf67f37862409  paper/ieee/main.pdf
+  742001f3b7fd23f2  paper/ieee/main.tex
+  ed6bae78bb56fd10  paper/ieee/site/template.html
+  70154e358d2fb6e7  paper/ieee/supplementary.pdf
   c5ef2c3fc7f42d06  supplementary/dfe_study/transfer200/BER_bounds.pdf
   4e929cbf97dfec5f  supplementary/dfe_study/transfer200/coded.pdf
   9f7b044fc791d506  supplementary/dfe_study/transfer200/robot_route.pdf
@@ -153,7 +153,7 @@ footer p{max-width:52rem}
    <p class="status">Manuscript prepared for submission to IEEE TMLCN &middot; December 2026</p>
    <ul class="actions">
     <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 18 pages</small></a></li>
-    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 34 pages</small></a></li>
+    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 38 pages</small></a></li>
     <li><a href="https://github.com/Gilzuk/relaynet2-paper">Code and data <small>GitHub</small></a></li>
     <li><a href="#cite">Cite</a></li>
    </ul>
@@ -204,7 +204,7 @@ footer p{max-width:52rem}
 <section id="abstract">
  <div class="wrap prose">
   <h2>Abstract</h2>
-  <p class="abstract">Small neural networks are often proposed to replace a relay's equalizer or decoder, because they learn a nonlinearity from data without modeling it. Most evidence for them comes from single links and the average bit error rate (BER). On a relay link, the relay's mistakes reach the destination, and a good average BER can hide blocks in which adaptation broke down. We ask when a compact network earns its place in a two-hop decode-and-forward link with saturating amplifiers and multipath. Every receiver is judged at the destination by its mean BER, by how many blocks meet the target, and by its arithmetic. Learning helps on a saturated channel, for which we derive the maximum-likelihood threshold given past decisions: a learned decision-feedback equalizer (DFE) beats linear and Volterra DFEs fitted to the same data. This advantage depends on training for one channel family, and a plain trellis that averages its branch values from those data does better at no more cost. On unfamiliar channels with few pilots, a neural channel estimate gives no consistent gain over classical ones. In a coded link, letting the relay decode matters more than which equalizer it uses. On a time-varying channel, a two-unit network meets the mean BER target at the same signal-to-noise ratio as a linear DFE but fails more blocks; letting it replace the decoder too costs 2&nbsp;dB. The receivers to start from are classical: the averaged trellis on short saturated channels, and the linear DFE with soft Viterbi decoding on long ones.</p>
+  <p class="abstract">Small neural networks are often proposed to replace a relay's equalizer or decoder, because they learn a nonlinearity from data without modeling it. Most evidence for them comes from single links and the average bit error rate (BER). We ask when a compact network earns its place in a two-hop decode-and-forward link with saturating amplifiers and multipath. Every receiver is judged at the destination by its mean BER, by how many blocks meet the target, and by its arithmetic. Learning helps on a saturated channel, for which we derive the maximum-likelihood threshold given past decisions: a learned decision-feedback equalizer (DFE) beats linear and Volterra DFEs fitted to the same data. This advantage depends on training for one channel family, and a plain trellis that averages its branch values from those data makes fewer errors with fewer multiplications for up to seven taps. On unfamiliar channels with few pilots, a neural channel estimate gives no consistent gain. In a coded link, a relay that decodes fails far fewer blocks than one that forwards hard symbol decisions. On a time-varying channel, an online two-unit network meets the mean BER target at the same tested signal-to-noise ratio as a linear DFE, but with about twice the errors and more failed blocks. Its symbol decisions are almost always those of a linear rule, so the difference arises in online training. Replacing the decoder too costs 2&nbsp;dB. The receivers to start from are classical: the averaged trellis on short saturated channels, and the linear DFE with soft Viterbi decoding on long ones.</p>
   <p class="keywords"><b>Index terms:</b> Adaptive equalization, convolutional decoding, decision feedback, neural receivers, nonlinear relaying, quality of service.</p>
  </div>
 </section>
@@ -252,7 +252,7 @@ footer p{max-width:52rem}
    <h2>Learned decision feedback under saturation</h2>
    <p>The paper derives a conditional decision threshold for a saturating three-tap channel and bounds the loss from using a linear-channel threshold. It then compares least-squares (LS) and neural decision-feedback equalizers with identical training examples, input windows and decision delays.</p>
    <p>A learned score improves on LS when both have the same observations and feedback. A sequence detector with the amplifier law and nominal taps performs better at the same lookahead. On the longer channels, observation span and pilot acquisition limit performance even with online adaptation.</p>
-   <p>The comparison with stronger relays uses the saturated channel with three, five and seven taps. Without a code, the learned DFE beats a linear and a Volterra DFE fitted to the same data; at 10&nbsp;dB the Volterra DFE makes 11.7% more errors. ViterbiNet makes 29.4% fewer errors than the learned DFE, and a plain trellis that averages its branch values from the training data does best, at no more cost than the learned DFE.</p>
+   <p>The comparison with stronger relays uses the saturated channel with three, five and seven taps. Without a code, the learned DFE beats a linear and a Volterra DFE fitted to the same data; at 10&nbsp;dB the Volterra DFE makes 11.7% more errors. ViterbiNet makes 29.4% fewer errors than the learned DFE, and a plain trellis that averages its branch values from the training data does best, with fewer multiplications for up to seven taps.</p>
    <p>With a rate-1/2 code at 5&nbsp;dB, a relay with the learned DFE that forwards symbol decisions fails 99.8% of blocks. When it decodes and re-encodes, 21.4% fail. With the averaged trellis this falls to 7.7%, and with iteration between equalizer and decoder to 0.2%. A relay that decodes must wait for a whole frame.</p>
    <p>A further test uses channels the receivers were not fitted to and only 10 or 25 pilots. Receivers with stored knowledge fall far behind a trellis that estimates its branch values from the pilots. At 10&nbsp;dB that trellis still makes 33.1% more errors than one that knows the channel, but a neural channel estimate does not use this room: it makes 1.7% more errors than the classical one. The stop rule fixed before the test therefore ended this direction.</p>
   </div>
@@ -269,7 +269,7 @@ footer p{max-width:52rem}
    <p class="eyebrow">Longer channels, coded links</p>
    <h2>Replacing the equalizer, then the decoder</h2>
    <p>Both nodes decode a rate-1/2 convolutional code, and the relay re-encodes its decisions. The linear DFE and the two-unit network (NN2) adapt on pilots and then on their own hard decisions. A separate logistic readout learns 15 weights on code-specific parity products and runs without a parallel equalizer or trellis; it still uses decision feedback, explicit code structure and frame buffering.</p>
-   <p>On the 64-path channel, retaining soft Viterbi decoding with a two-unit equalizer meets the mean 10<sup>&minus;3</sup> target at the same sampled SNR as a linear DFE. Requiring 90% of blocks to pass costs one additional decibel. Eliminating the decoding trellis with a code-specific parity readout costs two decibels relative to the linear DFE and soft decoder under either criterion.</p>
+   <p>On the 64-path channel, retaining soft Viterbi decoding with a two-unit equalizer meets the mean 10<sup>&minus;3</sup> target at the same sampled SNR as a linear DFE, but with about twice the errors, and 178 blocks pass against 187. Its symbol decisions are almost always those of a linear rule, so the difference arises in online training. Tuning the adaptation steps lowers the required SNR of every chain by 1&ndash;2&nbsp;dB, and the network still trails. Eliminating the decoding trellis with a code-specific parity readout costs two decibels relative to the linear DFE and soft decoder under either criterion.</p>
   </div>
   <figure>
    <div class="frame"><img src="figures/coded.png" width="781" height="324" loading="lazy" alt="Two panels of destination information BER against nominal SNR per hop from 8 to 20 dB at 70 Hz, for a 64-path channel and for ETU. Four chains: DFE with soft Viterbi has the lowest BER, NN2 with soft Viterbi is next, and NN2 with hard Viterbi and NN2 with a parity readout are highest and nearly overlap."></div>
@@ -352,7 +352,7 @@ footer p{max-width:52rem}
   <p class="eyebrow">Conclusion</p>
   <h2>What to build first</h2>
   <div class="callout">
-   <p>For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. On short saturated channels, the paper would start from the averaged trellis and a relay that decodes, if one frame of delay is acceptable. The most useful role for the small network in these tests is selective adjustment of the adaptation step under strong saturation, and even there the observed reduction in errors over skipping alone costs extra arithmetic. For the service targets studied, the paper would first implement classical update skipping and test any learned correction against that baseline.</p>
+   <p>For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. On short saturated channels, the paper would start from the averaged trellis and a relay that decodes, if one frame of delay is acceptable. The clearest gain from learning is the twelve-unit DFE on the short saturated channel, where a trellis does better still. Adjusting the adaptation step under strong saturation is a possible further role, but the observed reduction in errors over skipping alone costs extra arithmetic. For the service targets studied, the paper would first implement classical update skipping and test any learned correction against that baseline.</p>
   </div>
   <div class="limits">
    <h3>Scope</h3>
