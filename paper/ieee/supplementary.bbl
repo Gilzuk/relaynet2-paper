@@ -95,6 +95,18 @@ C.~Rapp, ``Effects of {HPA}-nonlinearity on a 4-{DPSK}/{OFDM}-signal for a
   digital sound broadcasting system,'' in \emph{Proc. 2nd European Conf.
   Satellite Communications}, Li\`ege, Belgium, 1991, pp. 179--184.
 
+\bibitem{Shlezinger2020ViterbiNet}
+N.~Shlezinger, N.~Farsad, Y.~C. Eldar, and A.~J. Goldsmith, ``{ViterbiNet}: A
+  deep learning based {Viterbi} algorithm for symbol detection,'' \emph{IEEE
+  Transactions on Wireless Communications}, vol.~19, no.~5, pp. 3319--3331,
+  2020.
+
+\bibitem{Raviv2021MetaViterbiNet}
+T.~Raviv, S.~Park, N.~Shlezinger, O.~Simeone, Y.~C. Eldar, and J.~Kang,
+  ``{Meta-ViterbiNet}: Online meta-learned {Viterbi} equalization for
+  non-stationary channels,'' in \emph{Proc. IEEE Int. Conf. Commun. Workshops
+  (ICC Workshops)}, 2021.
+
 \bibitem{relaynet2paperrepo}
 G.~Zukerman, ``{relaynet2-paper}: Code, data and sources of the article,''
   \url{https://github.com/Gilzuk/relaynet2-paper}, 2026.

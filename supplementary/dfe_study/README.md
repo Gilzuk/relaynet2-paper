@@ -4,7 +4,7 @@ These experiments compare decision-feedback equalizers (DFE-LMS, DFE-LS, warm-st
 and a fixed model-based nonlinear DFE) with the learned relay of the thesis on the thesis channel
 models. They are independent implementations: no thesis code or checkpoint is imported. They back
 Sections IV, VI and VII of the article and the matching supplementary sections. The folders
-`transfer/`, `transfer200/` and `streaming/` hold the later experiments and have their own READMEs.
+`transfer/`, `transfer200/`, `streaming/` and `strong_relays/` hold the later experiments and have their own READMEs.
 
 All scripts write beside themselves. Running them overwrites the archived CSVs and figures, so work
 in a copy and compare with `git diff`.
