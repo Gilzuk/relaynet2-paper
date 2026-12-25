@@ -58,3 +58,31 @@ A fitted linear classifier of an exactly linear network differs by about 0.03% (
 Limits: the online rule was not tested with a tanh output; many-channel and single-channel training also differ in the
 number of steps, so the value of channel diversity is not isolated; several online settings chose the smallest step of
 the grid (0.003).
+
+## Part D: a tanh output in the online rule
+Protocol committed in 4774ef0. Same random start, true symbols as targets, 10 dB, fresh blocks. Differences are BER of
+the network minus BER of the closest linear rule.
+
+| Family data (160,000 examples) | 1 pass | 30 passes | 300 passes |
+|---|---|---|---|
+| linear output | 0.01428, linear | 0.01395, linear | 0.01312, below threshold (0.073%, -0.00068) |
+| tanh output, squared error | 0.01429, linear | 0.00960, nonlinear (0.42%, -0.00424) | 0.00887, nonlinear |
+| tanh output, logistic loss | 0.01428, linear | 0.00966, nonlinear (0.39%, -0.00401) | 0.00890, nonlinear |
+| Adam per sample, tanh output | 0.01474, linear | 0.00936, nonlinear (0.41%, -0.00436) | 0.00874, nonlinear |
+
+| Own channel, one pass | 4096 pilots | 65,536 pilots | 1,048,576 pilots |
+|---|---|---|---|
+| linear output | 0.01107 | 0.00966 | 0.00944, linear |
+| tanh output, squared error | 0.01097 | 0.00974 | 0.00862, below threshold (0.144%, -0.00131) |
+| tanh output, logistic loss | 0.01108 | 0.00981 | 0.00761, nonlinear (0.22%, -0.00230) |
+| Adam per sample, tanh output | 0.01188 | 0.00993 | 0.00693, nonlinear (0.34%, -0.00318) |
+| least squares | 0.00961 | | 0.00946 |
+| offline network adapted on 4096 pilots | 0.00819, nonlinear (0.21%, -0.00197) | | |
+
+- Reading "partial fix" holds: a tanh output makes the online rule nonlinear, but on its own channel only with
+  1,048,576 pilots.
+- The output layer is a cause of the linearity of the online rule: with the same data, start and gradient step,
+  30 passes suffice behind a tanh output and 300 do not behind a linear one. Adam is not needed.
+- The amount of training is a second cause: after one pass, or up to 65,536 pilots, no rule is nonlinear.
+- On its own channel the best step at 1,048,576 pilots is the largest of the grid (.3) for `tanh` and `logistic`.
+- The offline network adapted on 4096 pilots beats least squares on 1,048,576 pilots by 0.00127 [0.00104, 0.00150].
