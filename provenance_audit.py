@@ -452,6 +452,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_control/offline.py", ["supplementary/dfe_study/letter_control/offline.csv"], ["not in the article; supplementary/dfe_study/letter_control/README.md"]),
     "Letter: linearity test, online training on the reference channel": (
         "supplementary/dfe_study/letter_control/online.py", ["supplementary/dfe_study/letter_control/online.csv", "supplementary/dfe_study/letter_control/online_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_control/README.md"]),
+    "Letter: update rule or amount of training": (
+        "supplementary/dfe_study/letter_control/amount.py", ["supplementary/dfe_study/letter_control/amount_family.csv", "supplementary/dfe_study/letter_control/amount_family_tuning.csv", "supplementary/dfe_study/letter_control/amount_own.csv", "supplementary/dfe_study/letter_control/amount_own_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_control/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
