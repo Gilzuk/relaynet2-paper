@@ -86,3 +86,36 @@ the network minus BER of the closest linear rule.
 - The amount of training is a second cause: after one pass, or up to 65,536 pilots, no rule is nonlinear.
 - On its own channel the best step at 1,048,576 pilots is the largest of the grid (.3) for `tanh` and `logistic`.
 - The offline network adapted on 4096 pilots beats least squares on 1,048,576 pilots by 0.00127 [0.00104, 0.00150].
+
+## Part E: a second channel type
+Protocol committed in df1f656. Linear three-tap channel with its strongest tap in the middle, no amplifier, 10 dB.
+
+| Prediction | Outcome |
+|---|---|
+| P1 control: the frozen offline network is nonlinear on family data | **Not confirmed**: 0.116% [0.105, 0.129] of decisions differ, below the 0.2% threshold |
+| P2 the linear-output rule is never nonlinear | Confirmed |
+| P3 a tanh output is nonlinear with 30 passes and with 1,048,576 pilots | **Not confirmed**: 0.154% and 0.165% on family data; 0.025% and 0.026% on the own channel |
+| P4 nothing from scratch is nonlinear up to 65,536 pilots | Confirmed |
+| P5 offline network adapted on 4096 pilots beats least squares on the same pilots | **Not confirmed, reversed**: 0.00241 against 0.00221, +0.00020 [0.00008, 0.00032] |
+
+By the protocol, failure of P1 means that this channel neither supports nor refutes the other predictions about linearity.
+P5 compares error rates directly and does not depend on the threshold: the advice "train offline, then adapt" does
+not carry over to this channel with the settings used.
+
+Exploratory, not fixed in advance: the threshold is an absolute share of decisions, and the error rate here is about a
+third to a quarter of that on the first channel, so it is harder to reach. The gain over the closest linear rule is resolved in the
+same cases on family data as on the first channel:
+
+| Family data | BER | Network minus closest linear rule | Minus least squares (0.00313) |
+|---|---|---|---|
+| linear output, 30 passes | 0.00355 | +0.00007 [0.00004, 0.00010] | +0.00042 [0.00025, 0.00060] |
+| tanh output, squared error, 30 passes | 0.00277 | -0.00069 [-0.00082, -0.00056] | -0.00036 [-0.00054, -0.00017] |
+| tanh output, logistic loss, 30 passes | 0.00260 | -0.00084 [-0.00098, -0.00070] | -0.00053 [-0.00073, -0.00031] |
+| Adam per sample, tanh output, 30 passes | 0.00239 | -0.00090 [-0.00101, -0.00079] | -0.00073 [-0.00089, -0.00058] |
+| offline network, frozen | 0.00289 | -0.00048 [-0.00061, -0.00035] | -0.00024 [-0.00043, -0.00004] |
+
+On the own channel no rule is more than 0.0001 better than least squares with 1,048,576 pilots.
+
+Limits: the offline step (.003) and the adaptation step (.01) were carried over from the first channel and not tuned here,
+while the online rules were tuned; Adam per sample reaches a lower BER than the offline network, so that network can
+probably be improved. The best step of `tanh` and `logistic` at 30 passes is the largest of the grid (.3).

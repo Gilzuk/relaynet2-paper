@@ -456,6 +456,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_control/amount.py", ["supplementary/dfe_study/letter_control/amount_family.csv", "supplementary/dfe_study/letter_control/amount_family_tuning.csv", "supplementary/dfe_study/letter_control/amount_own.csv", "supplementary/dfe_study/letter_control/amount_own_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_control/README.md"]),
     "Letter: tanh output in the online rule": (
         "supplementary/dfe_study/letter_control/output.py", ["supplementary/dfe_study/letter_control/output_family.csv", "supplementary/dfe_study/letter_control/output_family_tuning.csv", "supplementary/dfe_study/letter_control/output_own.csv", "supplementary/dfe_study/letter_control/output_own_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_control/README.md"]),
+    "Letter: second channel type": (
+        "supplementary/dfe_study/letter_control/second.py", ["supplementary/dfe_study/letter_control/second_family.csv", "supplementary/dfe_study/letter_control/second_family_tuning.csv", "supplementary/dfe_study/letter_control/second_own.csv", "supplementary/dfe_study/letter_control/second_own_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_control/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
