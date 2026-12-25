@@ -46,3 +46,37 @@ Reading fixed in advance:
 
 Intervals are 95% bootstraps with 10,000 replicates: training runs and blocks resampled independently in part A,
 blocks in part B. Every configuration run is reported.
+
+# Part C: update rule or amount of training (`amount.py`)
+
+Written after parts A and B were known, committed before any run of part C.
+
+Twelve tanh units, 10 dB, weights frozen after training, channel and test as in part A. "Online rule" is the per-sample
+normalized gradient step with a linear output used in part B, here always with the true symbols as targets. "Adam" is the
+training of the offline network (mean squared error, tanh output). Starts of the online rule: archive and random, as in
+part B. Adam uses its own random start.
+
+**C1, family data.** The 160,000 examples of a training run (4101-4140), shuffled in every pass, tested on 200 blocks
+(31500000+b), closest linear rule fitted on 20 blocks (31400000+b).
+- online rule, 1, 30 and 300 passes; step from {.003, .01, .03, .1, .3}, tuned per start and number of passes on runs
+  4141-4150 and 40 blocks (31800000+b);
+- Adam, 30 passes (archived weights), 1 pass, and 30 passes with a linear output.
+
+**C2, own channel.** The network is trained on the pilots of the channel on which it is tested: 200 channels
+(31700000+b), 50,000 test symbols each, closest linear rule fitted on 20,000 other symbols of the same channel.
+- online rule: 4096 pilots with 1, 30 and 300 passes, 65,536 and 1,048,576 pilots with 1 pass; same step grid, tuned on
+  40 channels (31600000+b);
+- Adam: 4096 pilots, batch 256, epochs from {30, 300, 1000}, rate from {.001, .003, .01}, tuned on the same 40 channels;
+  65,536 pilots, 30 epochs, batch 1024, rate .003;
+- least squares on the same pilots, for reference.
+
+A trained network counts as **nonlinear** if it differs from the closest linear rule on more than 0.2% of symbols and its
+BER is below that of the rule with a 95% interval below zero.
+
+Reading fixed in advance:
+- *the rule*: with the same data and 30 passes, Adam is nonlinear and the online rule is not from either start, also not
+  with 300 passes;
+- *the amount*: the online rule becomes nonlinear with more passes or more pilots;
+- *the pilots*: Adam on 4096 pilots is not nonlinear, so 4096 symbols of one channel do not suffice for either method.
+The last can hold together with one of the first two. If the two starts disagree, or C1 and C2 disagree, that is reported
+as such. The tuning tables, with the disagreement at every step size, are published.
