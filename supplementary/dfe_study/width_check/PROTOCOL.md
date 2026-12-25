@@ -44,3 +44,9 @@ needs a comparison with tuned steps. `tuned_echo.py`:
 - test: fresh blocks 800-1199, 8 to 15 dB in 1 dB steps, at the tuned step and at 0.05.
 Reported: mean BER, blocks passing 1e-3, first SNR meeting each criterion with its bootstrap shift against
 the DFE, and paired differences at every SNR.
+
+## Amendment 2 (written after part B was complete, before `tuned_hall.py` was run)
+At 70 Hz in the hall every network chose the edge of the grid (0.2), as NN94, NN22 and DFE46 did in
+`tuned_steps_choice.csv`. `tuned_hall.py` repeats that comparison with the grid {0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8}
+for DFE22, DFE46, NN22, NN94 and a 12-unit network with 22 inputs (archive start). Tuning: trials 10000-10999.
+Test: fresh trials 13000-14999, 120 x 60 m, 14 dB, 70 Hz. Primary: correct frames minus DFE22.
