@@ -448,6 +448,14 @@ REGISTRY = {
         "supplementary/dfe_study/transfer200/experiments_pack.py",
         ["supplementary/dfe_study/transfer200/experiments_training.zip", "supplementary/dfe_study/transfer200/experiments_urban.zip", "supplementary/dfe_study/transfer200/experiments_teaching.zip"],
         ["count archives read by operating.py, coded_margin.py, svc_report.py and small_report.py"]),
+    "Section VIII: NN2 against a linear rule and a tanh-free twin (exploratory, added in review)": (
+        "supplementary/dfe_study/transfer200/nn2_linearity.py",
+        ["supplementary/dfe_study/transfer200/nn2_linearity.csv"],
+        ["tab:nn2linear", "prose: What the hidden layer does"]),
+    "Section VIII: paired resampling of the 90% block criterion": (
+        "supplementary/dfe_study/transfer200/coded_pass.py",
+        ["supplementary/dfe_study/transfer200/coded_pass.csv"],
+        ["prose: Replacing the equalizer"]),
     "Section VIII: acquisition, teacher, coded BER and service targets": (
         "supplementary/dfe_study/transfer200/operating.py",
         ["supplementary/dfe_study/transfer200/acquisition_summary.csv", "supplementary/dfe_study/transfer200/acquisition_trace.csv", "supplementary/dfe_study/transfer200/teacher_summary.csv", "supplementary/dfe_study/transfer200/teacher_trace.csv", "supplementary/dfe_study/transfer200/coded_summary.csv", "supplementary/dfe_study/transfer200/qos_curve.csv", "supplementary/dfe_study/transfer200/qos_targets.csv", "supplementary/dfe_study/transfer200/acquisition.pdf", "supplementary/dfe_study/transfer200/acquisition.png"],

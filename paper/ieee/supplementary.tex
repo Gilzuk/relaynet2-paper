@@ -1000,6 +1000,30 @@ For each service target we report the first sampled SNR satisfying the mean or e
 \paragraph*{Uncertainty in the sampled crossing}
 For gradual Echo64 at a mean BER target of $10^{-3}$, we draw 10,000 bootstrap samples of 200 block indices with replacement. Each sample uses the same indices at every SNR and for every chain. We recompute each first crossing on the original grid, then subtract the first crossing of the linear DFE with soft Viterbi in the same resample. All resampled curves reach the target. NN2 with soft Viterbi needs a higher grid point in 57.9\% of resamples. The corresponding fraction with the parity readout is 100\%. These descriptive frequencies assess the sensitivity of a discrete threshold to block sampling. They do not estimate a continuous SNR gap or the probability of superiority on another channel. The readout weights and profile remain fixed. The archived script \texttt{coded\_margin.py} reproduces the quantiles.
 
+The same resamples applied to the 90\% block criterion (\texttt{coded\_pass.py}) give a shift of 0--1~dB for NN2 with soft Viterbi, which needs a higher grid point in 59.7\% of them. At 12~dB, 177 blocks pass with both chains, ten with the DFE only and one with NN2 only.
+
+\paragraph*{How nonlinear is NN2?}
+NN2 decides by the sign of $v_1\tanh r_1+v_2\tanh r_2$, where $r_1$ and $r_2$ are linear in the inputs. If $v_1=v_2$ this is the sign of $r_1+r_2$, up to the sign of $v_1$. Both output weights start at 0.5. We reran the archived trials and recorded, without affecting the run, how often the decision differs from the sign of $v_1r_1+v_2r_2$. We also ran a twin of NN2 without the tanh, with the same start, normalization and steps. The rerun reproduces the archived error count of NN2 in every block. Table~\ref{tab:nn2linear} shows that the decisions almost never differ. The soft scores do differ, because the tanh limits them. On Echo64 most of the gap between NN2 and the DFE disappears with the tanh from 10 to 14~dB; at 15~dB the difference between NN2 and its twin is unresolved. In the halls at 5~Hz the tanh helps, and at 70~Hz it hurts. This analysis is exploratory and was added after the other results were known. The steps were not tuned again for the twin, and we did not repeat the analysis for the tuned receivers of Section~\ref{sec:streaming}. The script is \texttt{nn2\_linearity.py}.
+
+\begin{table}[!t]\centering
+\caption{NN2 against a linear rule, with soft Viterbi at both nodes. Differ: relay payload symbols, of 3,070,400, on which the decisions of NN2 and of the linear rule with the same weights differ (none differ at the destination). Errors: destination information-bit errors in 1.52 million. Interval: twin minus NN2 in BER, $\times10^{-4}$, paired 95\% block bootstrap.}\label{tab:nn2linear}
+\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}lrrrrrc@{}}\toprule
+&&&\multicolumn{3}{c}{Errors}&\\\cmidrule(lr){4-6}
+Channel & dB & Differ & DFE & NN2 & Twin & Interval\\\midrule
+Echo64, 70~Hz & 10 & 3 & 5,546 & 10,402 & 5,834 & [$-37.39$, $-23.40$]\\
+Echo64, 70~Hz & 11 & 2 & 1,704 & 3,476 & 1,757 & [$-15.90$, $-7.61$]\\
+Echo64, 70~Hz & 12 & 3 & 610 & 1,186 & 682 & [$-5.79$, $-1.41$]\\
+Echo64, 70~Hz & 13 & 8 & 203 & 451 & 267 & [$-2.19$, $-0.44$]\\
+Echo64, 70~Hz & 14 & 3 & 82 & 235 & 109 & [$-2.07$, $-0.01$]\\
+Echo64, 70~Hz & 15 & 3 & 39 & 78 & 69 & [$-0.21$, $0.05$]\\
+120$\times$60, 5~Hz & 14 & 23 & 368 & 184 & 315 & [$0.04$, $2.12$]\\
+120$\times$60, 20~Hz & 14 & 24 & 854 & 922 & 889 & [$-3.84$, $4.45$]\\
+120$\times$60, 70~Hz & 14 & 133 & 13,022 & 20,667 & 14,584 & [$-72.70$, $-12.88$]\\
+300$\times$150, 5~Hz & 14 & 24 & 500 & 303 & 468 & [$0.06$, $2.74$]\\
+300$\times$150, 20~Hz & 14 & 17 & 1,050 & 1,107 & 1,063 & [$-1.37$, $0.88$]\\
+300$\times$150, 70~Hz & 14 & 161 & 10,118 & 19,918 & 12,732 & [$-84.80$, $-16.44$]\\
+\bottomrule\end{tabular}\end{table}
+
 
 \section{Deployment tests and implementation}\label{sec:deployment}
 These follow-up tests use 200 paired trials per condition. The fitted readout is unchanged. We retain the original Echo64 data and noise seeds, including the two independent hop realizations. For the common operating points at 12, 14 and 16~dB the new compiled implementation reproduces all archived destination bit and frame counts for the linear DFE with soft Viterbi, NN2 with soft Viterbi and NN2 with fitted parity. Bootstrap intervals for mean differences use 10,000 paired block resamples. Comparisons were selected during development.
