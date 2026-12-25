@@ -33,3 +33,14 @@ Same 160,000 examples and training as `transfer200/study.py`, but drawn from 12 
 192 blocks, equally split over 5, 10 and 15 dB. Training runs 4101-4140 (40 per condition). Test: the
 200 shared blocks at 10 dB. Reported: relay and destination BER of LS and the twelve-unit DFE, their
 paired difference (two-way bootstrap over runs and blocks). The 12-block row must reproduce the archive.
+
+## Amendment 1 (written after parts A and B at 5 and 20 Hz and Echo64 were seen, before `tuned_echo.py` was run)
+On Echo64 every receiver, the linear DFE included, chose the largest step of the grid (0.2); the paper uses
+0.05 there. At the chosen steps the loss of NN2 to the DFE at 12 dB is unresolved. Section VIII therefore
+needs a comparison with tuned steps. `tuned_echo.py`:
+- receivers: DFE + soft Viterbi, NN2 + soft Viterbi, NN2 + learned parity (archived readout weights);
+- step grid {0.05, 0.1, 0.2, 0.3, 0.4, 0.6, 0.8}, tuned at 12 dB on blocks 200-399 (lowest mean BER, ties to
+  the smaller step), one step per receiver for all SNRs, assuming the Doppler is known;
+- test: fresh blocks 800-1199, 8 to 15 dB in 1 dB steps, at the tuned step and at 0.05.
+Reported: mean BER, blocks passing 1e-3, first SNR meeting each criterion with its bootstrap shift against
+the DFE, and paired differences at every SNR.
