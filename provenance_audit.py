@@ -448,6 +448,10 @@ REGISTRY = {
         "supplementary/dfe_study/transfer200/experiments_pack.py",
         ["supplementary/dfe_study/transfer200/experiments_training.zip", "supplementary/dfe_study/transfer200/experiments_urban.zip", "supplementary/dfe_study/transfer200/experiments_teaching.zip"],
         ["count archives read by operating.py, coded_margin.py, svc_report.py and small_report.py"]),
+    "Letter: linearity test, offline networks": (
+        "supplementary/dfe_study/letter_control/offline.py", ["supplementary/dfe_study/letter_control/offline.csv"], ["not in the article; supplementary/dfe_study/letter_control/README.md"]),
+    "Letter: linearity test, online training on the reference channel": (
+        "supplementary/dfe_study/letter_control/online.py", ["supplementary/dfe_study/letter_control/online.csv", "supplementary/dfe_study/letter_control/online_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_control/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
