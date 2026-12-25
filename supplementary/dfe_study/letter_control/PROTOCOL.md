@@ -80,3 +80,28 @@ Reading fixed in advance:
 - *the pilots*: Adam on 4096 pilots is not nonlinear, so 4096 symbols of one channel do not suffice for either method.
 The last can hold together with one of the first two. If the two starts disagree, or C1 and C2 disagree, that is reported
 as such. The tuning tables, with the disagreement at every step size, are published.
+
+# Part D: a tanh output in the online rule (`output.py`)
+
+Written after parts A to C, committed before any run of part D. Fresh tuning and test blocks throughout.
+12 units, random start of part B, 10 dB, true symbols as targets, weights frozen after training. q is the linear output,
+p = tanh(q), G the squared norm of the gradient of q (plus .01) and y the target. Per-sample rules:
+- `linear`: mu (y - q) dq / G, the rule of parts B and C;
+- `tanh`: mu (y - p)(1 - p^2) dq / G, squared error behind a tanh output, as in the offline training;
+- `logistic`: mu (y - p) dq / G, the logistic loss behind a tanh output;
+- `adam`: Adam applied sample by sample to the squared error behind a tanh output, moments .9 and .999.
+Step from {.0003, .001, .003, .01, .03, .1, .3} for the first three and {.00001, .00003, .0001, .0003, .001, .003, .01}
+for Adam, tuned per rule and amount of data for the lowest BER.
+
+**D1, family data** as in C1: 1, 30 and 300 passes; tuning on runs 4141-4145 with blocks 32800000+b (40); test on runs
+4101-4140 with blocks 32500000+b (200); closest linear rule fitted on 32400000+b (20).
+**D2, own channel** as in C2: one pass over 4096, 65,536 and 1,048,576 pilots; tuning on 40 channels (32600000+b), test on
+200 (32700000+b). On the same channels: least squares on 4096 and 1,048,576 pilots, the frozen offline network, and
+the offline network adapted on 4096 pilots with the `linear` rule at the step of part B (.01, output rescaled first).
+
+"Nonlinear" is defined as in part C. Reading fixed in advance:
+- *practical fix*: a rule with a tanh output is nonlinear on its own channel with at most 65,536 pilots;
+- *partial fix*: it is nonlinear only with 1,048,576 pilots or only on family data;
+- *no fix*: neither.
+If `tanh` or `logistic` is nonlinear in D1 at an amount of data where `linear` is not, the output layer is a cause of the
+linearity of the online rule. If only `adam` is, the cause is the plain gradient step.
