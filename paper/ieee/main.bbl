@@ -180,6 +180,11 @@ T.~Raviv, S.~Park, N.~Shlezinger, O.~Simeone, Y.~C. Eldar, and J.~Kang,
   non-stationary channels,'' in \emph{Proc. IEEE Int. Conf. Commun. Workshops
   (ICC Workshops)}, 2021.
 
+\bibitem{Shlezinger2020BCJRNet}
+N.~Shlezinger, N.~Farsad, Y.~C. Eldar, and A.~J. Goldsmith, ``Data-driven
+  factor graphs for deep symbol detection,'' in \emph{Proc. IEEE International
+  Symposium on Information Theory (ISIT)}, 2020.
+
 \bibitem{TsaiTeng2020BCJRNet}
 W.-C. Tsai, C.-F. Teng, H.-M. Ou, and A.-Y. Wu, ``Neural network-aided {BCJR}
   algorithm for joint symbol detection and channel decoding,'' in \emph{Proc.

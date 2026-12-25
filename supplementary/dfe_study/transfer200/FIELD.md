@@ -1,6 +1,6 @@
 # Factory channel follow-up
 
-This is an exploratory extension of the coded two-hop experiment. See Section VIII-F, Tables 9–10 and Figure 7 of main.pdf. The raw robot recording is available separately. The replication package includes a derived subset, receiver code, compiled-study inputs and per-trial outcomes. See FOCUSED.md for the parent experiments. Use a fresh copy of the extracted archive.
+This is an exploratory extension of the coded two-hop experiment. See Section VIII-F, Tables XI–XII and Figure 6 of main.pdf. The raw robot recording is available separately. The replication package includes a derived subset, receiver code, compiled-study inputs and per-trial outcomes. See FOCUSED.md for the parent experiments. Use a fresh copy of the extracted archive.
 
 ## Measured data
 

@@ -13,6 +13,7 @@ Run here on Linux with Python 3.11, NumPy, SciPy, pandas, Matplotlib and GCC. Us
     python operating.py
     python coded_plot.py
     python coded_margin.py
+    python coded_pass.py
 
 The original 200 by 200 reference counts and extended high-SNR counts must be present. The width files are stored separately. The three experiment ZIPs include training weights, the nominal Viterbi sweep and all follow-up channel counts. Running experiments_pack.py without arguments repacks the current count files.
 
@@ -60,3 +61,7 @@ To rerun the trials in a separate copy, use the following sequence. Only run tim
 The svc files contain destination bit and frame counts, indexed by trial and method. For wide files the order is 8 and 16 bits. The first range test was followed by a wider clipping range after observing the TDL-C results. For asymmetric.npz the three counts are relay bit, destination bit and destination frame errors. A frozen hop repeats its initial impulse response for that block. All repeat counts are 200 per condition. The receiver is causal with the declared lookahead. No simulation constitutes testing a particular industrial product.
 
 In replay_jump, replay_slow, replay_fixed and replay_fast, unpack bits on axis 2 with NumPy. Positions outside the scoring mask are zero. The mask and method order are defined in recovery.py and svc_report.py. The alarms array records the number of wrong pre-update signs in the first 128 pilots of each burst by trial, method, hop and burst. Method order is DFE, DFE replay, NN2, NN2 replay and NN2 reset. The replay.npz file without a suffix belongs to the earlier static industrial measurements.
+
+## Is the two-unit network linear?
+
+After `bash reproduce.sh build`, `python nn2_linearity.py` reruns archived NN2 trials (gradual Echo64 at 10 to 15 dB, both halls at 14 dB), checks every block against the archive, counts the decisions that differ from a linear rule with the same weights, and runs a twin without the tanh. It writes nn2_linearity.csv. This analysis is exploratory and was added after the other results were known.

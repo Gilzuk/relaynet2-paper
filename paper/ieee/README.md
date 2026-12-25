@@ -2,7 +2,7 @@
 
 `main.tex` is the article, written for IEEE Transactions on Machine Learning in Communications and
 Networking with the IEEEtran journal class. `supplementary.tex` is its supplementary material.
-`main.pdf` (18 pages) and `supplementary.pdf` (33 pages) are the compiled documents.
+`main.pdf` (18 pages) and `supplementary.pdf` (38 pages) are the compiled documents.
 
 ## Build
 
@@ -22,7 +22,7 @@ after a first pdflatex round and commit the two `.bbl` files.
 | `refs.bib` | Bibliography of both documents. |
 | `figures/` | Figures and generated tables stored beside the article. The map in the repository README names the script behind each one. |
 | `secondary.py` | Secondary analyses of the first decision-feedback checks: `figures/secondary.tex`, `seed_rows.tex`, `sat_rows.tex`, `relay_comparison.pdf`, `saturation_sweep.pdf` and `block_tail.pdf`. Reads `review_checks_part_r.csv` and `review_checks_part_s.csv` in `supplementary/dfe_study`. |
-| `qos_fig.py` | The policy-selection figure `figures/qos_front.pdf` (Fig. 9), from the files in `supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto`. |
+| `qos_fig.py` | The policy-selection figure `figures/qos_front.pdf` (Fig. 7), from the files in `supplementary/dfe_study/transfer200/step_control/adaptive_qos/pareto`. |
 | `make_figures.py` | `fig_chain.pdf`, `fig_levels.pdf`, `fig_pilot_sweep.pdf` and `figure_values.tex`. It reads thesis results and runs in a checkout of the study repository relaynet2. |
 | `site/` | Generator and template of the web page in `docs/`. |
 | `REPRODUCE.md` | Replication guide for the experiments. |
