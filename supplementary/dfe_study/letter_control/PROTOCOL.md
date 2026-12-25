@@ -105,3 +105,29 @@ the offline network adapted on 4096 pilots with the `linear` rule at the step of
 - *no fix*: neither.
 If `tanh` or `logistic` is nonlinear in D1 at an amount of data where `linear` is not, the output layer is a cause of the
 linearity of the online rule. If only `adam` is, the cause is the plain gradient step.
+
+# Part E: a second channel type (`second.py`)
+
+Written after parts A to C, the single-channel half of part D and the tuning of its family half were known; committed
+before any run of part E. No network result on this channel was looked at when it was chosen.
+
+**Channel.** Linear, no amplifier: taps (u0, 1, u2) with u0 and u2 uniform on [.3, .6], normalized to unit energy,
+unknown constant phase, white noise. The strongest tap is in the middle, so the channel has a precursor and is not
+minimum phase for part of the draws. In the first channel type the amplifier distorts the signal; here any gain
+of a nonlinear receiver comes from intersymbol interference alone. Inputs, network, training SNRs (5, 10, 15 dB), test SNR
+(10 dB), rules, step grids and the definition of "nonlinear" are those of part D.
+
+- Offline: Adam, tanh output, 30 passes over 160,000 examples of 12 channels, training runs 5101-5140.
+- E1, family data: `linear`, `tanh`, `logistic`, `adam` with 1 and 30 passes; tuning on runs 5141-5145 and 40 blocks
+  (33800000+b); test on 200 blocks (33500000+b); closest rule fitted on 33400000+b (20). 300 passes are left out for time.
+- E2, own channel: the same rules on 4096, 65,536 and 1,048,576 pilots; tuning on 40 channels (33600000+b), test on 200
+  (33700000+b); least squares on 4096 and 1,048,576 pilots; offline network (run 5101 + b mod 40) frozen, and adapted on
+  4096 pilots with the `linear` rule, step .01, output rescaled first.
+
+Predictions, each reported as confirmed or not:
+- P1 (control) the frozen offline network is nonlinear in E1. If not, the second channel says nothing about the others.
+- P2 `linear` is not nonlinear in E1 or E2 at any amount of data.
+- P3 `tanh` or `logistic` is nonlinear with 30 passes in E1 and with 1,048,576 pilots in E2.
+- P4 no rule started from scratch is nonlinear with 4096 or 65,536 pilots.
+- P5 the offline network adapted on 4096 pilots is nonlinear and has a lower BER than least squares on the same pilots,
+  with the 95% interval of the difference below zero.
