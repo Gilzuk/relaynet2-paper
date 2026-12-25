@@ -51,6 +51,9 @@
 \input{figures/secondary.tex}
 \input{figures/stream_values.tex}
 \input{figures/strong_values.tex}
+\input{figures/unfamiliar_values.tex}
+\newcommand{\unfamiliarcontrastrows}{\csname @@input\endcsname figures/unfamiliar_contrasts.tex }
+\newcommand{\unfamiliarberrows}{\csname @@input\endcsname figures/unfamiliar_ber.tex }
 \newcommand{\strongfamilyrows}{\csname @@input\endcsname figures/strong_families.tex }
 \newcommand{\strongcontrastrows}{\csname @@input\endcsname figures/strong_contrasts.tex }
 \newcommand{\strongcostrows}{\csname @@input\endcsname figures/strong_cost.tex }
@@ -62,7 +65,7 @@
 \markboth{Supplement to a manuscript submitted to IEEE Trans.\ Mach.\ Learn.\ Commun.\ Netw.}{Zukerman: Supplementary Material}
 \maketitle
 
-\noindent\textbf{Guide to the results.} For the factory relay controls, NR timing and adaptive policies, see Section~\ref{sec:extended}. For the repeated streaming benchmark and the tuned and sequence-model receivers, see Section~\ref{sec:streaming}. For the comparison with a Volterra DFE, ViterbiNet and relays that decode, see Section~\ref{sec:strong}. For the acquisition, coding and service results, see Section~\ref{sec:longonline}. For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and standardized propagation on both hops. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026,relaynet2repo}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
+\noindent\textbf{Guide to the results.} For the factory relay controls, NR timing and adaptive policies, see Section~\ref{sec:extended}. For the repeated streaming benchmark and the tuned and sequence-model receivers, see Section~\ref{sec:streaming}. For the comparison with a Volterra DFE, ViterbiNet and relays that decode, see Section~\ref{sec:strong}, and for unfamiliar channels with few pilots Section~\ref{sec:unfamiliar}. For the acquisition, coding and service results, see Section~\ref{sec:longonline}. For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and standardized propagation on both hops. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026,relaynet2repo}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
 
 \section{The Memoryless Comparison in Full}\label{sec:s-canonical}
 \subsection{Relay functions}
@@ -1178,8 +1181,51 @@ Taps & 3 & 5 & 7 & 3 & 5 & 7\\\midrule
 
 \paragraph*{Limits} Development runs on separate seeds had already shown the direction of the three prespecified results, so the test measures their size on new blocks. The intervals are conditional on the fitted receivers and do not cover refitting. Each receiver is tested on the family it was fitted to. The time for ViterbiNet reflects a Python implementation. The study uses BPSK, one amplifier setting and one code.
 
+\section{Unfamiliar channels and few pilots}\label{sec:unfamiliar}
+This section gives the settings and full results of the test on unfamiliar channels in main Section~\ref{M-sec:strong}. The protocol, code and error counts per block are in \path{supplementary/dfe_study/strong_relays/m3_unfamiliar}.
+
+\paragraph*{Channels} All channels have five taps, are static within a frame and are normalized to unit power. The two hops are independent. The \emph{familiar} type is the five-tap static family of Section~\ref{sec:strong} with $A=1.2$. In the \emph{broad set}, each of the four later taps is uniform on $\pm(0.7,0.5,0.35,0.25)$ before normalization and $A$ is log-uniform on $[0.8,3]$. \emph{Stronger distortion} draws the magnitudes from the upper 40\% of that range, with random signs, and sets $A=0.6$, outside the broad set. The \emph{other amplifier law} uses the taps of the broad set with the Saleh amplitude curve $2.1587v/(1+1.1517v^2)$ \cite{Saleh1981TWT}, which no receiver was told or trained on. The last three types are called unfamiliar: the first of them is new to receivers fitted to the familiar family, the other two are new to all.
+
+\paragraph*{Frame} A frame has 10, 25, 50 or 200 pilots, 2,000 scored symbols and eight tail symbols. For each length, the pilot sequence is the best of 4,000 random ones for a least-squares fit of five taps.
+
+\paragraph*{Receivers} All receivers know the memory length and look five symbols ahead. The linear DFE, the learned DFE, ViterbiNet and the trellis with stored averages are those of Section~\ref{sec:strong}, now trained on the broad set. The other trellises estimate the 16 free branch values from the pilots of each frame, with the noise level known, and refine them with a Kalman update at every decision. They differ only in the first estimate. The \emph{linear estimate} is the linear minimum mean-square error estimate under the mean and covariance of the broad set. The \emph{Rapp fit} finds the most probable taps and $A$ for a Rapp amplifier. The \emph{network} has layers of 32, 128, 128 and 16 units and corrects the linear estimate; it is trained on the broad set. The \emph{Bayesian estimate} averages over 20,000 stored channels of the broad set. It is too costly to be a practical receiver and shows how much any estimator trained on this set could gain. A trellis that knows the true branch values gives the bound. All settings are chosen on 300 frames of the broad set for each pilot length.
+
+\paragraph*{Test and stop rule} Each channel type and pilot length has 2,000 blocks, and 400 for ViterbiNet. The BER ratio of two receivers is averaged geometrically over the conditions, so that the hardest channels do not dominate. The two prespecified comparisons use the unfamiliar types with 10 and 25 pilots at 10~dB. The better classical estimate, chosen by validation, must leave at least 10\% more errors than the known channel, and the network must remove at least 5\% of its errors. Otherwise the direction is dropped. The second condition failed (Table~\ref{tab:ufcon}).
+
+\begin{table}[!t]\centering
+\caption{Change in destination BER (\%) of the first receiver relative to the second, pooled over the three unfamiliar channel types with 10 and 25 pilots. $^\ast$Prespecified at 10~dB, with 97.5\% intervals; all other intervals are 95\% and exploratory. $^\dagger$Added after the test.}\label{tab:ufcon}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrr@{}}\toprule
+ & \multicolumn{2}{c}{10 dB} & \multicolumn{2}{c}{15 dB}\\\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Comparison & Change & Interval & Change & Interval\\\midrule
+\unfamiliarcontrastrows
+\bottomrule\end{tabular}}
+\end{table}
+
+\begin{table*}[!t]\centering
+\caption{Destination BER ($\times10^{-3}$) with the same receiver at both nodes. Bold marks the lowest value before rounding, except for the known channel.}\label{tab:ufber}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlrrrrrrrrrr@{}}\toprule
+ & & & \multicolumn{4}{c}{Stored knowledge} & \multicolumn{4}{c}{Trellis, estimated from the pilots} & Trellis,\\\cmidrule(lr){4-7}\cmidrule(lr){8-11}
+ & & & Linear & Learned & Viterbi- & Trellis, & Linear & Rapp & Bayesian & & channel\\
+dB & Channel type & Pilots & DFE & DFE & Net & averages & estimate & fit & estimate & Network & known\\\midrule
+\unfamiliarberrows
+\bottomrule\end{tabular}
+\end{table*}
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.9\textwidth]{figures/unfamiliar.pdf}
+\caption{Destination BER at 10~dB against the number of pilots. Dotted lines: receivers with stored knowledge, trained on the broad set. Solid lines: trellises that estimate the channel from the pilots, and the one that knows it. The vertical scales differ.}\label{fig:unfamiliar}
+\end{figure*}
+
+\paragraph*{Results} On channels like those of the training set there is little left to learn: at 10~dB even the Bayesian estimate removes at most \ufBayesBest\% of the errors of the Rapp fit (Table~\ref{tab:ufber}). The room is where the amplifier follows another law. There the Rapp fit makes \ufLawRoomTen\% more errors than the known channel with 10 pilots and \ufLawRoomTwentyFive\% more with 25. The network gives no consistent gain: \ufLawTen\% fewer errors than the Rapp fit with 10 pilots and \ufLawTwentyFive\% more with 25. At 15~dB it makes \ufNetHigh\% fewer errors than the Rapp fit, pooled over the unfamiliar types, but the linear estimate, which assumes no amplifier law, does better still.
+
+Receivers that rely on stored knowledge fall far behind (Fig.~\ref{fig:unfamiliar}). At 10~dB the stored averages make \ufStoredMore\% more errors than the Rapp fit, and the learned DFE and ViterbiNet about five times as many. On the familiar and broad channels the learned DFE also loses to the linear DFE, so its advantage in Section~\ref{sec:strong} depends on training for one channel family.
+
+\paragraph*{Limits} Development runs on separate seeds had already shown the direction of the prespecified results. During development we also widened the ranges of the adaptation settings, made the channels with stronger distortion less extreme and replaced the mean BER by the geometric mean of ratios. The intervals are conditional on the trained receivers; there is one network estimator per pilot length and SNR. The test covers static channels, BPSK without a code, one memory length and one other amplifier law.
+
 \section{Experiment history}
-The repository \cite{relaynet2repo} contains the Study~T thesis sources at commit \texttt{d30bd82c} and the Study~D inputs at \texttt{ee3b7554} under \texttt{supplementary/dfe\_study}. The T1--T9 protocol and results are recorded at \texttt{446435a2} and \texttt{d7027cbf}, respectively. The accompanying \texttt{paper/ieee/secondary.py} generates the paired seed contrasts, absolute saturation results and distribution plots from the two committed block-level CSV files. The \texttt{transfer200} directory archives the SNR sweep, bounds, cascade and nonlinear Viterbi tests. See also \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}. The original \texttt{transfer} subdirectory contains the protocol (commit \texttt{b7631e1d}), fitted weights, error counts and analysis scripts for Sections~\ref{M-sec:transfer} and~\ref{sec:dynamics}. The memory and mobility protocols are recorded at \texttt{36209465} and \texttt{a22f01a2}. Tracking and refitting protocols appear at \texttt{f54cd38c} and \texttt{5a51ba7c}. Follow-up protocols, results and plots are archived at \texttt{58f57a51}, \texttt{856bcc5a} and \texttt{529f4a20}, respectively. The streaming trials of Section~\ref{sec:streaming} are in \path{supplementary/dfe_study/streaming}. The protocol of the stronger relays (Section~\ref{sec:strong}) is recorded at \texttt{68256490} and the results at \texttt{7b533a61}. The paper repository \cite{relaynet2paperrepo} holds a copy of \path{supplementary/dfe_study} and the sources of the article and this supplement.
+The repository \cite{relaynet2repo} contains the Study~T thesis sources at commit \texttt{d30bd82c} and the Study~D inputs at \texttt{ee3b7554} under \texttt{supplementary/dfe\_study}. The T1--T9 protocol and results are recorded at \texttt{446435a2} and \texttt{d7027cbf}, respectively. The accompanying \texttt{paper/ieee/secondary.py} generates the paired seed contrasts, absolute saturation results and distribution plots from the two committed block-level CSV files. The \texttt{transfer200} directory archives the SNR sweep, bounds, cascade and nonlinear Viterbi tests. See also \texttt{transfer/heldout.py} and \texttt{transfer200/sensitivity.py}. The original \texttt{transfer} subdirectory contains the protocol (commit \texttt{b7631e1d}), fitted weights, error counts and analysis scripts for Sections~\ref{M-sec:transfer} and~\ref{sec:dynamics}. The memory and mobility protocols are recorded at \texttt{36209465} and \texttt{a22f01a2}. Tracking and refitting protocols appear at \texttt{f54cd38c} and \texttt{5a51ba7c}. Follow-up protocols, results and plots are archived at \texttt{58f57a51}, \texttt{856bcc5a} and \texttt{529f4a20}, respectively. The streaming trials of Section~\ref{sec:streaming} are in \path{supplementary/dfe_study/streaming}. The protocol of the stronger relays (Section~\ref{sec:strong}) is recorded at \texttt{68256490} and the results at \texttt{7b533a61}; for the unfamiliar channels (Section~\ref{sec:unfamiliar}) these are \texttt{75c36831} and \texttt{1fc3268b}. The paper repository \cite{relaynet2paperrepo} holds a copy of \path{supplementary/dfe_study} and the sources of the article and this supplement.
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

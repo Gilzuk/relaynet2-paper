@@ -8,6 +8,9 @@ ViterbiNet with online training, a trellis with a learned table of branch means,
   was committed there in `68256490`, before any test block was scored.
 - `m1_pilot_selector/`: only the four shared files that `m2_strong_relays` imports (channel generator, pilots, trellis and
   neural DFE). The rest of that experiment is not used in the article.
+- `m3_unfamiliar/`: the test on unfamiliar channels with few pilots (Supplementary Section S28), with a README. Copied from
+  `experiments/m3_unfamiliar` of the same repository; protocol `75c36831`, results `1fc3268b`.
+- `unfamiliar_assets.py`: the same as `paper_assets.py`, for that test.
 - `paper_assets.py`: writes the article's tables, numbers and figure from the committed results. It simulates nothing.
 
 The fitted receivers (`checkpoints/`, 30 MB) are not copied. `m2_strong_relays/scripts/run_all.sh` rebuilds them and repeats

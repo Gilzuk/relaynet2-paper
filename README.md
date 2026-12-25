@@ -25,7 +25,7 @@ are in the study repository [Gilzuk/relaynet2](https://github.com/Gilzuk/relayne
 | `supplementary/dfe_study/transfer/` | 20 paired training runs with frozen transfer, memory-length and mobility grids, phase tracking and refits, with their protocols. |
 | `supplementary/dfe_study/transfer200/` | Study D2 (200 paired training runs) and the experiments built on it: cascades, trellis, channel-estimate, stress, mobility, service-target, factory and robot-route studies (Sections VI to IX). `FIELD.md`, `FOCUSED.md` and `reproduce.sh` are the guides. Its subfolders `matched_relay`, `streaming_nr`, `nr_side`, `residual_pilot` and `step_control` hold the studies of Section X. |
 | `supplementary/dfe_study/streaming/` | Streaming trials with counted operations (Section X-B), with `VERIFY.md` as their record. |
-| `supplementary/dfe_study/strong_relays/` | Stronger relays on the saturated channel: ViterbiNet, a Volterra DFE, a trellis with averaged branch values and relays that decode (Section VI-E). |
+| `supplementary/dfe_study/strong_relays/` | Stronger relays on the saturated channel: ViterbiNet, a Volterra DFE, a trellis with averaged branch values and relays that decode, and the test on unfamiliar channels with few pilots (`m3_unfamiliar/`) (Section VI-E). |
 | `docs/` | The generated web page, its figures and copies of the two PDFs. |
 
 Each experiment folder has a README with its requirements, commands and trial ranges.
@@ -55,6 +55,7 @@ Three scripts regenerate assets for the whole paper:
 ```bash
 python supplementary/dfe_study/streaming/paper_assets.py
 python supplementary/dfe_study/strong_relays/paper_assets.py
+python supplementary/dfe_study/strong_relays/unfamiliar_assets.py
 python paper/ieee/site/build_site.py --check
 ```
 
@@ -67,7 +68,7 @@ the stronger relays from the archived results.
 Numbers quoted in the text come from macro files generated with the tables:
 `supplementary/dfe_study/paper/values.tex` and `paper_values.tex` (`make_paper_assets.py`),
 `review_values.tex` (`make_review_assets.py`), `paper/ieee/figures/secondary.tex` (`secondary.py`),
-`stream_values.tex` (`streaming/paper_assets.py`), `strong_values.tex` (`strong_relays/paper_assets.py`) and `figure_values.tex` (`make_figures.py`).
+`stream_values.tex` (`streaming/paper_assets.py`), `strong_values.tex` (`strong_relays/paper_assets.py`), `unfamiliar_values.tex` (`strong_relays/unfamiliar_assets.py`) and `figure_values.tex` (`make_figures.py`).
 Tables that are typeset directly in the LaTeX source quote the archived results of the folders
 named in the article's *Data and Code Availability* section.
 
@@ -137,3 +138,6 @@ they are not regenerated here.
 | Supplement | Fig. S23 | 32 | `paper/ieee/figures/strong_relays.pdf` | `supplementary/dfe_study/strong_relays/paper_assets.py` |
 | Supplement | Table S43 | 32 | `paper/ieee/figures/strong_families.tex` | `supplementary/dfe_study/strong_relays/paper_assets.py` |
 | Supplement | Table S44 | 32 | `paper/ieee/figures/strong_cost.tex` | `supplementary/dfe_study/strong_relays/paper_assets.py` |
+| Supplement | Table S45 | 33 | `paper/ieee/figures/unfamiliar_contrasts.tex` | `supplementary/dfe_study/strong_relays/unfamiliar_assets.py` |
+| Supplement | Table S46 | 34 | `paper/ieee/figures/unfamiliar_ber.tex` | `supplementary/dfe_study/strong_relays/unfamiliar_assets.py` |
+| Supplement | Fig. S24 | 34 | `paper/ieee/figures/unfamiliar.pdf` | `supplementary/dfe_study/strong_relays/unfamiliar_assets.py` |
