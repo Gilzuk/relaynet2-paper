@@ -107,6 +107,11 @@ T.~Raviv, S.~Park, N.~Shlezinger, O.~Simeone, Y.~C. Eldar, and J.~Kang,
   non-stationary channels,'' in \emph{Proc. IEEE Int. Conf. Commun. Workshops
   (ICC Workshops)}, 2021.
 
+\bibitem{Saleh1981TWT}
+A.~A.~M. Saleh, ``Frequency-independent and frequency-dependent nonlinear
+  models of {TWT} amplifiers,'' \emph{IEEE Transactions on Communications},
+  vol.~29, no.~11, pp. 1715--1720, 1981.
+
 \bibitem{relaynet2paperrepo}
 G.~Zukerman, ``{relaynet2-paper}: Code, data and sources of the article,''
   \url{https://github.com/Gilzuk/relaynet2-paper}, 2026.

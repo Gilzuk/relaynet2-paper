@@ -1,5 +1,11 @@
 # IEEE article revision history
 
+## 2026-12-25 · R3 · Unfamiliar channels with few pilots
+
+[Article](main.pdf) · [Supplement](supplementary.pdf) · [Data](../../supplementary/dfe_study/strong_relays/m3_unfamiliar/README.md)
+
+New paragraph in Section VI-E and Supplementary Section S28 (Tables S45 and S46, Fig. S24). With 10 or 25 pilots on channels outside the training family, a trellis that estimates its branch values from the pilots does best. A neural estimate has 1.7% more errors than the classical one at 10 dB, so the prespecified stop rule ended this direction. No other result changed.
+
 ## 2026-12-25 · R3 · Stronger relays
 
 [Article](main.pdf) · [Supplement](supplementary.pdf) · [Data](../../supplementary/dfe_study/strong_relays/README.md)

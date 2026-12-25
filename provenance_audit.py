@@ -405,6 +405,19 @@ REGISTRY = {
         "supplementary/dfe_study/strong_relays/paper_assets.py",
         ["paper/ieee/figures/strong_" + f for f in ("values.tex", "uncoded.tex", "coded.tex", "families.tex", "contrasts.tex", "cost.tex", "relays.pdf")],
         ["IEEE paper Section VI-E, Tables VII-VIII; Supplementary Section S27, Tables S42-S44, Fig. S23"]),
+    "Unfamiliar channels: receiver settings": (
+        "supplementary/dfe_study/strong_relays/m3_unfamiliar/scripts/prepare.py", ["supplementary/dfe_study/strong_relays/m3_unfamiliar/results/preparation_snr%d.json" % s for s in (10, 15)],
+        ["IEEE paper Supplementary Section S28"]),
+    "Unfamiliar channels: two-hop block counts": (
+        "supplementary/dfe_study/strong_relays/m3_unfamiliar/scripts/evaluate.py", ["supplementary/dfe_study/strong_relays/m3_unfamiliar/counts/test_snr%d.npz" % s for s in (10, 15)],
+        ["IEEE paper Section VI-E, Supplementary Section S28"]),
+    "Unfamiliar channels: pooled results and paired intervals": (
+        "supplementary/dfe_study/strong_relays/m3_unfamiliar/scripts/analyse.py", ["supplementary/dfe_study/strong_relays/m3_unfamiliar/results/" + f for f in ("summary.csv", "contrasts.csv", "verdict.json")],
+        ["IEEE paper Section VI-E, Supplementary Tables S45-S46"]),
+    "Unfamiliar channels: IEEE paper tables, macros and figure": (
+        "supplementary/dfe_study/strong_relays/unfamiliar_assets.py",
+        ["paper/ieee/figures/unfamiliar" + f for f in ("_values.tex", "_contrasts.tex", "_ber.tex", ".pdf")],
+        ["IEEE paper Section VI-E; Supplementary Section S28, Tables S45-S46, Fig. S24"]),
     "IEEE paper: research web page": (
         "paper/ieee/site/build_site.py",
         ["docs/index.html", "docs/figures/ber_bounds.png", "docs/figures/coded.png",
