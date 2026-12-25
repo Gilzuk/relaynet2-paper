@@ -388,7 +388,23 @@ REGISTRY = {
     "Streaming relay: IEEE paper tables, macros and figure": (
         "supplementary/dfe_study/streaming/paper_assets.py",
         ["paper/ieee/figures/stream_values.tex", "paper/ieee/figures/stream_table.tex", "paper/ieee/figures/stream_tests.tex", "paper/ieee/figures/stream_timing.tex", "paper/ieee/figures/stream_snr.pdf"],
-        ["IEEE paper R2: Section X-B, Table 14; Supplementary Section S25, Tables S40-S41, Fig. S22"]),
+        ["IEEE paper R2: Section X-B, Table XVI; Supplementary Section S26, Tables S40-S41, Fig. S22"]),
+    "Stronger relays on the saturated channel: uncoded and coded tests (protocol 68256490 in relaynet2)": (
+        "supplementary/dfe_study/strong_relays/m2_strong_relays/scripts/evaluate.py",
+        [*("supplementary/dfe_study/strong_relays/m2_strong_relays/counts/uncoded_test_snr%d.npz" % s for s in (5, 10, 15)),
+         *("supplementary/dfe_study/strong_relays/m2_strong_relays/counts/coded_test_snr%d.npz" % s for s in (3, 4, 5, 6, 7))],
+        ["IEEE paper Section VI-E, Supplementary Section S27"]),
+    "Stronger relays: pooled results and paired intervals": (
+        "supplementary/dfe_study/strong_relays/m2_strong_relays/scripts/analyse.py",
+        ["supplementary/dfe_study/strong_relays/m2_strong_relays/results/" + f for f in ("summary.csv", "contrasts.csv", "per_family.csv")],
+        ["IEEE paper Tables VII-VIII, Supplementary Tables S42-S43"]),
+    "Stronger relays: stored numbers and time": (
+        "supplementary/dfe_study/strong_relays/m2_strong_relays/scripts/cost.py", ["supplementary/dfe_study/strong_relays/m2_strong_relays/results/cost.csv"],
+        ["IEEE paper Table VII, Supplementary Table S44"]),
+    "Stronger relays: IEEE paper tables, macros and figure": (
+        "supplementary/dfe_study/strong_relays/paper_assets.py",
+        ["paper/ieee/figures/strong_" + f for f in ("values.tex", "uncoded.tex", "coded.tex", "families.tex", "contrasts.tex", "cost.tex", "relays.pdf")],
+        ["IEEE paper Section VI-E, Tables VII-VIII; Supplementary Section S27, Tables S42-S44, Fig. S23"]),
     "IEEE paper: research web page": (
         "paper/ieee/site/build_site.py",
         ["docs/index.html", "docs/figures/ber_bounds.png", "docs/figures/coded.png",

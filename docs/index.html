@@ -14,10 +14,10 @@ Inputs (SHA-256 prefix):
   caa4eeacc582d41c  paper/ieee/figures/stream_snr.pdf
   c84e0db0fb6998ec  paper/ieee/figures/stream_table.tex
   980c87ebfa148a9c  paper/ieee/figures/stream_values.tex
-  ecd1f0bf89465a73  paper/ieee/main.pdf
-  78e984241a01dd82  paper/ieee/main.tex
-  f92657f9dcd438b0  paper/ieee/site/template.html
-  acc566a003e791aa  paper/ieee/supplementary.pdf
+  bd4998e53ea20b3d  paper/ieee/main.pdf
+  b644a916c2f094da  paper/ieee/main.tex
+  358a654d49d90cf7  paper/ieee/site/template.html
+  4c40faf7b4cb7d52  paper/ieee/supplementary.pdf
   c5ef2c3fc7f42d06  supplementary/dfe_study/transfer200/BER_bounds.pdf
   4e929cbf97dfec5f  supplementary/dfe_study/transfer200/coded.pdf
   9f7b044fc791d506  supplementary/dfe_study/transfer200/robot_route.pdf
@@ -152,8 +152,8 @@ footer p{max-width:52rem}
    <p class="affil">Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University</p>
    <p class="status">Manuscript prepared for submission to IEEE TMLCN &middot; December 2026</p>
    <ul class="actions">
-    <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 17 pages</small></a></li>
-    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 31 pages</small></a></li>
+    <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 18 pages</small></a></li>
+    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 33 pages</small></a></li>
     <li><a href="https://github.com/Gilzuk/relaynet2-paper">Code and data <small>GitHub</small></a></li>
     <li><a href="#cite">Cite</a></li>
    </ul>
@@ -204,7 +204,7 @@ footer p{max-width:52rem}
 <section id="abstract">
  <div class="wrap prose">
   <h2>Abstract</h2>
-  <p class="abstract">Small neural networks are an attractive replacement for a relay's equalizer and decoder: they learn a nonlinearity from data without modeling it. Most evidence for them comes from single links and the average bit error rate (BER). A relay link is less forgiving. Whatever the relay gets wrong reaches the destination, and a good average BER can hide blocks in which adaptation broke down. We put compact networks to this test on a two-hop decode-and-forward link with saturating amplifiers and multipath, and judge every receiver where it matters: at the destination, by its mean BER, by how many blocks meet the target, and by the arithmetic it spends. In the main comparisons, classical receivers get the same training data, inputs and decision delay. Learning does help where the linear model is wrong: on a saturated channel, for which we derive the maximum-likelihood threshold given past decisions, a learned decision-feedback equalizer (DFE) beats the least-squares (LS) DFE, although a short trellis that knows the amplifier does better still. On a time-varying channel, a two-unit network meets the mean BER target at the same signal-to-noise ratio (SNR) as a linear DFE but fails more blocks; letting it replace the decoder too costs 2&nbsp;dB. On a measured factory route, one deep fade causes almost all errors of every short receiver. Wherever learned and classical adaptation control both meet the service targets, the classical one is cheaper. For now, the linear DFE with soft Viterbi decoding remains the receiver to beat.</p>
+  <p class="abstract">Small neural networks are an attractive replacement for a relay's equalizer and decoder: they learn a nonlinearity from data without modeling it. Most evidence for them comes from single links and the average bit error rate (BER). On a relay link, the relay's mistakes reach the destination, and a good average BER can hide blocks in which adaptation broke down. We test compact networks on a two-hop decode-and-forward link with saturating amplifiers and multipath. Every receiver is judged at the destination by its mean BER, by how many blocks meet the target, and by its arithmetic. Learning does help where the linear model is wrong: on a saturated channel, for which we derive the maximum-likelihood threshold given past decisions, a learned decision-feedback equalizer (DFE) beats linear and Volterra DFEs fitted to the same data. It loses to ViterbiNet, and both lose to a plain trellis that averages its branch values from those data and costs no more than the learned DFE. In a coded link, letting the relay decode matters more than which equalizer it uses. On a time-varying channel, a two-unit network meets the mean BER target at the same signal-to-noise ratio as a linear DFE but fails more blocks; letting it replace the decoder too costs 2&nbsp;dB. On a measured factory route, one deep fade causes almost all errors of every short receiver. The receivers to beat are classical: the averaged trellis on short saturated channels, and the linear DFE with soft Viterbi decoding on long ones.</p>
   <p class="keywords"><b>Index terms:</b> Adaptive equalization, convolutional decoding, decision feedback, neural receivers, nonlinear relaying, quality of service.</p>
  </div>
 </section>
@@ -220,7 +220,7 @@ footer p{max-width:52rem}
    <li>
     <span class="qnum">1</span>
     <h3>What does learning add to feedback?</h3>
-    <p>On a saturated three-tap channel at 10&nbsp;dB per hop, learned decision feedback lowers relay BER from 0.01400 to 0.01079 relative to least squares. A four-state detector that knows the nominal taps and the amplifier law reaches 0.00685.</p>
+    <p>On a saturated three-tap channel at 10&nbsp;dB per hop, learned decision feedback lowers relay BER from 0.01400 to 0.01079 relative to least squares. A four-state detector that knows the nominal taps and the amplifier law reaches 0.00685. A trellis fitted to the same data, and a relay that decodes, gain more.</p>
     <a href="#feedback">Learned feedback &rarr;</a>
    </li>
    <li>
@@ -252,6 +252,8 @@ footer p{max-width:52rem}
    <h2>Learned decision feedback under saturation</h2>
    <p>The paper derives a conditional decision threshold for a saturating three-tap channel and bounds the loss from using a linear-channel threshold. It then compares least-squares (LS) and neural decision-feedback equalizers with identical training examples, input windows and decision delays.</p>
    <p>A learned score improves on LS when both have the same observations and feedback. A sequence detector with the amplifier law and nominal taps performs better at the same lookahead. On the longer channels, observation span and pilot acquisition limit performance even with online adaptation.</p>
+   <p>The comparison with stronger relays uses the saturated channel with three, five and seven taps. Without a code, the learned DFE beats a linear and a Volterra DFE fitted to the same data; at 10&nbsp;dB the Volterra DFE makes 11.7% more errors. ViterbiNet makes 29.4% fewer errors than the learned DFE, and a plain trellis that averages its branch values from the training data does best, at no more cost than the learned DFE.</p>
+   <p>With a rate-1/2 code at 5&nbsp;dB, a relay with the learned DFE that forwards symbol decisions fails 99.8% of blocks. When it decodes and re-encodes, 21.4% fail. With the averaged trellis this falls to 7.7%, and with iteration between equalizer and decoder to 0.2%. A relay that decodes must wait for a whole frame.</p>
   </div>
   <figure>
    <div class="frame"><img src="figures/ber_bounds.png" width="786" height="326" loading="lazy" alt="Two panels against nominal SNR per hop from 0 to 20 dB. Left: destination BER of the LS-DFE and the learned DFE, with a genie lower bound and a perfect-relay floor. Right: percentage excess of each receiver over the genie bound, largest at middle SNR and near zero at high SNR; the learned DFE stays below the LS-DFE."></div>
@@ -349,13 +351,14 @@ footer p{max-width:52rem}
   <p class="eyebrow">Conclusion</p>
   <h2>What to build first</h2>
   <div class="callout">
-   <p>For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. The most useful role for the small network in these tests is selective adjustment of the adaptation step under strong saturation, and even there the observed reduction in errors over skipping alone costs extra arithmetic. For the service targets studied, the paper would first implement classical update skipping and test any learned correction against that baseline.</p>
+   <p>For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. On short saturated channels, the paper would start from the averaged trellis and a relay that decodes, if one frame of delay is acceptable. The most useful role for the small network in these tests is selective adjustment of the adaptation step under strong saturation, and even there the observed reduction in errors over skipping alone costs extra arithmetic. For the service targets studied, the paper would first implement classical update skipping and test any learned correction against that baseline.</p>
   </div>
   <div class="limits">
    <h3>Scope</h3>
    <ul>
     <li>The simulations do not model a particular factory or its traffic.</li>
     <li>The coded experiment and the streaming trials are exploratory.</li>
+    <li>The stronger relays were each tested on the channel family they were fitted to. Unfamiliar channels and very short pilots remain open.</li>
     <li>The robot snapshots describe one route and cannot establish continuous tracking or independent field reliability.</li>
     <li>The service-target counts share blocks and are descriptive; they cannot establish a service guarantee.</li>
     <li>The results do not establish suitability for closed-loop control.</li>
@@ -372,8 +375,9 @@ footer p{max-width:52rem}
 <pre><code>git clone https://github.com/Gilzuk/relaynet2-paper.git
 cd relaynet2-paper
 bash paper/ieee/build.sh</code></pre>
-  <p>Regenerate the streaming tables, macros and SNR figure from the committed results, check that each experiment's data is committed and newer than its script, and rebuild this page:</p>
+  <p>Regenerate the tables, macros and figures of the streaming trials and the stronger relays from the committed results, check that each experiment's data is committed and newer than its script, and rebuild this page:</p>
 <pre><code>python supplementary/dfe_study/streaming/paper_assets.py
+python supplementary/dfe_study/strong_relays/paper_assets.py
 python provenance_audit.py
 python paper/ieee/site/build_site.py</code></pre>
   <ul class="files">
@@ -382,6 +386,7 @@ python paper/ieee/site/build_site.py</code></pre>
    <li><a href="https://github.com/Gilzuk/relaynet2-paper/blob/main/supplementary/dfe_study/transfer200/FOCUSED.md">FOCUSED.md</a> &mdash; width, acquisition and coding experiments</li>
    <li><a href="https://github.com/Gilzuk/relaynet2-paper/blob/main/supplementary/dfe_study/transfer200/FIELD.md">FIELD.md</a> &mdash; CA02 data provenance and replay</li>
    <li><a href="https://github.com/Gilzuk/relaynet2-paper/blob/main/supplementary/dfe_study/streaming/VERIFY.md">VERIFY.md</a> &mdash; record of the streaming trials</li>
+   <li><a href="https://github.com/Gilzuk/relaynet2-paper/blob/main/supplementary/dfe_study/strong_relays/README.md">Stronger relays</a> &mdash; ViterbiNet, Volterra DFE and relays that decode</li>
    <li><a href="https://github.com/Gilzuk/relaynet2-paper/blob/main/provenance_audit.py">provenance_audit.py</a> &mdash; script, data and commit for each experiment</li>
   </ul>
   <p>The protocols of the streaming detection trials were committed before their runs (<code>c1362e51</code>, <code>68cbff93</code>, <code>c9638037</code>, <code>30ef7c33</code>, <code>8eca7ce4</code>, <code>9c67f485</code>, <code>d0dc6f70</code>).</p>

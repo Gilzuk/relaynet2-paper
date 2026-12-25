@@ -1,5 +1,11 @@
 # IEEE article revision history
 
+## 2026-12-25 · R3 · Stronger relays
+
+[Article](main.pdf) · [Supplement](supplementary.pdf) · [Data](../../supplementary/dfe_study/strong_relays/README.md)
+
+New Section VI-E (Tables VII and VIII) and Supplementary Section S27 compare the learned DFE with a Volterra DFE, ViterbiNet, a trellis that averages its branch values from data, and coded relays that decode. The learned DFE beats the linear and Volterra DFEs and loses to both trellis receivers. Decoding at the relay gains more than a change of equalizer. The abstract, contributions, related work and conclusion follow. Later tables move up by two numbers. No earlier result changes. 18 and 33 pages.
+
 ## 2026-12-19 · R3 · IEEE TMLCN format
 
 [Article](main.pdf) · [Supplement](supplementary.pdf) · [Replication](REPRODUCE.md)

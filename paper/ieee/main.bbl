@@ -100,6 +100,18 @@ R.~Raheli, A.~Polydoros, and C.-K. Tzou, ``Per-survivor processing: A general
   approach to {MLSE} in uncertain environments,'' \emph{IEEE Transactions on
   Communications}, vol.~43, no. 2/3/4, pp. 354--364, 1995.
 
+\bibitem{MageeProakis1973AdaptiveMLSE}
+F.~R. Magee and J.~G. Proakis, ``Adaptive maximum-likelihood sequence
+  estimation for digital signaling in the presence of intersymbol
+  interference,'' \emph{IEEE Transactions on Information Theory}, vol.~19,
+  no.~1, pp. 120--124, 1973.
+
+\bibitem{Douillard1995TurboEqualization}
+C.~Douillard, M.~J{\'e}z{\'e}quel, C.~Berrou, A.~Picart, P.~Didier, and
+  A.~Glavieux, ``Iterative correction of intersymbol interference:
+  Turbo-equalization,'' \emph{European Transactions on Telecommunications},
+  vol.~6, no.~5, pp. 507--511, 1995.
+
 \bibitem{Godard1980SelfRecovering}
 D.~N. Godard, ``Self-recovering equalization and carrier tracking in
   two-dimensional data communication systems,'' \emph{IEEE Transactions on

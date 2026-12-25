@@ -210,7 +210,7 @@ footer p{max-width:52rem}
    <li>
     <span class="qnum">1</span>
     <h3>What does learning add to feedback?</h3>
-    <p>On a saturated three-tap channel at 10&nbsp;dB per hop, learned decision feedback lowers relay BER from 0.01400 to 0.01079 relative to least squares. A four-state detector that knows the nominal taps and the amplifier law reaches 0.00685.</p>
+    <p>On a saturated three-tap channel at 10&nbsp;dB per hop, learned decision feedback lowers relay BER from 0.01400 to 0.01079 relative to least squares. A four-state detector that knows the nominal taps and the amplifier law reaches 0.00685. A trellis fitted to the same data, and a relay that decodes, gain more.</p>
     <a href="#feedback">Learned feedback &rarr;</a>
    </li>
    <li>
@@ -242,6 +242,8 @@ footer p{max-width:52rem}
    <h2>Learned decision feedback under saturation</h2>
    <p>The paper derives a conditional decision threshold for a saturating three-tap channel and bounds the loss from using a linear-channel threshold. It then compares least-squares (LS) and neural decision-feedback equalizers with identical training examples, input windows and decision delays.</p>
    <p>A learned score improves on LS when both have the same observations and feedback. A sequence detector with the amplifier law and nominal taps performs better at the same lookahead. On the longer channels, observation span and pilot acquisition limit performance even with online adaptation.</p>
+   <p>The comparison with stronger relays uses the saturated channel with three, five and seven taps. Without a code, the learned DFE beats a linear and a Volterra DFE fitted to the same data; at 10&nbsp;dB the Volterra DFE makes 11.7% more errors. ViterbiNet makes 29.4% fewer errors than the learned DFE, and a plain trellis that averages its branch values from the training data does best, at no more cost than the learned DFE.</p>
+   <p>With a rate-1/2 code at 5&nbsp;dB, a relay with the learned DFE that forwards symbol decisions fails 99.8% of blocks. When it decodes and re-encodes, 21.4% fail. With the averaged trellis this falls to 7.7%, and with iteration between equalizer and decoder to 0.2%. A relay that decodes must wait for a whole frame.</p>
   </div>
   <figure>
    <div class="frame"><img {{fig:ber_bounds}} loading="lazy" alt="Two panels against nominal SNR per hop from 0 to 20 dB. Left: destination BER of the LS-DFE and the learned DFE, with a genie lower bound and a perfect-relay floor. Right: percentage excess of each receiver over the genie bound, largest at middle SNR and near zero at high SNR; the learned DFE stays below the LS-DFE."></div>
@@ -332,13 +334,14 @@ footer p{max-width:52rem}
   <p class="eyebrow">Conclusion</p>
   <h2>What to build first</h2>
   <div class="callout">
-   <p>For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. The most useful role for the small network in these tests is selective adjustment of the adaptation step under strong saturation, and even there the observed reduction in errors over skipping alone costs extra arithmetic. For the service targets studied, the paper would first implement classical update skipping and test any learned correction against that baseline.</p>
+   <p>For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. On short saturated channels, the paper would start from the averaged trellis and a relay that decodes, if one frame of delay is acceptable. The most useful role for the small network in these tests is selective adjustment of the adaptation step under strong saturation, and even there the observed reduction in errors over skipping alone costs extra arithmetic. For the service targets studied, the paper would first implement classical update skipping and test any learned correction against that baseline.</p>
   </div>
   <div class="limits">
    <h3>Scope</h3>
    <ul>
     <li>The simulations do not model a particular factory or its traffic.</li>
     <li>The coded experiment and the streaming trials are exploratory.</li>
+    <li>The stronger relays were each tested on the channel family they were fitted to. Unfamiliar channels and very short pilots remain open.</li>
     <li>The robot snapshots describe one route and cannot establish continuous tracking or independent field reliability.</li>
     <li>The service-target counts share blocks and are descriptive; they cannot establish a service guarantee.</li>
     <li>The results do not establish suitability for closed-loop control.</li>
@@ -355,8 +358,9 @@ footer p{max-width:52rem}
 <pre><code>git clone{{clone_branch}} {{repo}}.git
 cd relaynet2-paper
 bash paper/ieee/build.sh</code></pre>
-  <p>Regenerate the streaming tables, macros and SNR figure from the committed results, check that each experiment's data is committed and newer than its script, and rebuild this page:</p>
+  <p>Regenerate the tables, macros and figures of the streaming trials and the stronger relays from the committed results, check that each experiment's data is committed and newer than its script, and rebuild this page:</p>
 <pre><code>python supplementary/dfe_study/streaming/paper_assets.py
+python supplementary/dfe_study/strong_relays/paper_assets.py
 python provenance_audit.py
 python paper/ieee/site/build_site.py</code></pre>
   <ul class="files">
@@ -365,6 +369,7 @@ python paper/ieee/site/build_site.py</code></pre>
    <li><a href="{{repo_blob}}supplementary/dfe_study/transfer200/FOCUSED.md">FOCUSED.md</a> &mdash; width, acquisition and coding experiments</li>
    <li><a href="{{repo_blob}}supplementary/dfe_study/transfer200/FIELD.md">FIELD.md</a> &mdash; CA02 data provenance and replay</li>
    <li><a href="{{repo_blob}}supplementary/dfe_study/streaming/VERIFY.md">VERIFY.md</a> &mdash; record of the streaming trials</li>
+   <li><a href="{{repo_blob}}supplementary/dfe_study/strong_relays/README.md">Stronger relays</a> &mdash; ViterbiNet, Volterra DFE and relays that decode</li>
    <li><a href="{{repo_blob}}provenance_audit.py">provenance_audit.py</a> &mdash; script, data and commit for each experiment</li>
   </ul>
   <p>The protocols of the streaming detection trials were committed before their runs (<code>c1362e51</code>, <code>68cbff93</code>, <code>c9638037</code>, <code>30ef7c33</code>, <code>8eca7ce4</code>, <code>9c67f485</code>, <code>d0dc6f70</code>).</p>

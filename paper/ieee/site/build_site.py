@@ -8,7 +8,7 @@ The page is generated, never edited by hand. Its inputs are
   - paper/ieee/site/template.html          the page text and layout;
   - paper/ieee/main.tex                    abstract and keywords, copied verbatim;
   - paper/ieee/figures/stream_values.tex   streaming macros ({{st:Name}});
-  - paper/ieee/figures/stream_table.tex    rows of Table 14;
+  - paper/ieee/figures/stream_table.tex    rows of Table XVI;
   - paper/ieee/main.pdf, supplementary.pdf copied to docs/paper/, page counts;
   - the figure PDFs in FIGURES            rendered to docs/figures/*.png.
 
@@ -47,7 +47,8 @@ REF = "main"
 REPO = "https://github.com/Gilzuk/relaynet2-paper"
 # Sources whose numbers the page text may quote.
 NUMBER_SOURCES = ["paper/ieee/main.tex", "paper/ieee/supplementary.tex",
-                  "paper/ieee/figures/stream_values.tex", "paper/ieee/figures/stream_table.tex"]
+                  "paper/ieee/figures/stream_values.tex", "paper/ieee/figures/stream_table.tex",
+                  "paper/ieee/figures/strong_values.tex"]
 
 
 def sha(path):

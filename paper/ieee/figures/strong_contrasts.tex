@@ -1,0 +1,15 @@
+Volterra DFE $-$ learned DFE$^\ast$ & 10 & 3.62 & [3.46, 3.78] & 11.7\%\\
+ViterbiNet $-$ learned DFE$^\ast$ & 10 & $-$9.06 & [$-$9.24, $-$8.88] & $-$29.4\%\\
+Learned DFE $-$ linear DFE & 10 & $-$8.11 & [$-$8.28, $-$7.94] & $-$20.8\%\\
+ViterbiNet $-$ trellis & 5 & 4.01 & [3.83, 4.20] & 1.9\%\\
+ViterbiNet $-$ trellis & 10 & 2.03 & [1.94, 2.12] & 10.3\%\\
+ViterbiNet $-$ trellis & 15 & 0.025 & [0.010, 0.041] & 7.4\%\\
+\midrule\multicolumn{5}{@{}l}{Coded, information BER ($\times10^{-3}$)}\\
+Trellis, decode $-$ learned, forward$^\ast$ & 5 & $-$157.3 & [$-$160.0, $-$154.7] & $-$99.7\%\\
+\midrule\multicolumn{5}{@{}l}{Coded, failed blocks (percentage points)}\\
+Learned, decode $-$ learned, forward & 5 & $-$78.4 & [$-$79.7, $-$77.0] & \\
+Trellis, decode $-$ learned, decode & 5 & $-$13.8 & [$-$15.0, $-$12.6] & \\
+ViterbiNet, decode $-$ trellis, decode & 5 & 1.9 & [1.4, 2.5] & \\
+Trellis, iterate $-$ trellis, decode & 5 & $-$7.5 & [$-$8.4, $-$6.7] & \\
+Trellis, iterate $-$ error-free relay & 5 & 0.1 & [0.0, 0.2] & \\
+Learned at both nodes $-$ linear at both nodes & 5 & $-$3.7 & [$-$5.2, $-$2.2] & \\
