@@ -14,10 +14,10 @@ Inputs (SHA-256 prefix):
   caa4eeacc582d41c  paper/ieee/figures/stream_snr.pdf
   c84e0db0fb6998ec  paper/ieee/figures/stream_table.tex
   980c87ebfa148a9c  paper/ieee/figures/stream_values.tex
-  0c1b358c4b4d9b24  paper/ieee/main.pdf
-  c9ec19dd0273b206  paper/ieee/main.tex
-  4c34754f18421b59  paper/ieee/site/template.html
-  2365645ab719c50c  paper/ieee/supplementary.pdf
+  110cf67f37862409  paper/ieee/main.pdf
+  742001f3b7fd23f2  paper/ieee/main.tex
+  ed6bae78bb56fd10  paper/ieee/site/template.html
+  70154e358d2fb6e7  paper/ieee/supplementary.pdf
   c5ef2c3fc7f42d06  supplementary/dfe_study/transfer200/BER_bounds.pdf
   4e929cbf97dfec5f  supplementary/dfe_study/transfer200/coded.pdf
   9f7b044fc791d506  supplementary/dfe_study/transfer200/robot_route.pdf
@@ -152,8 +152,8 @@ footer p{max-width:52rem}
    <p class="affil">Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University</p>
    <p class="status">Manuscript prepared for submission to IEEE TMLCN &middot; December 2026</p>
    <ul class="actions">
-    <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 19 pages</small></a></li>
-    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 35 pages</small></a></li>
+    <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 18 pages</small></a></li>
+    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 38 pages</small></a></li>
     <li><a href="https://github.com/Gilzuk/relaynet2-paper">Code and data <small>GitHub</small></a></li>
     <li><a href="#cite">Cite</a></li>
    </ul>
@@ -269,7 +269,7 @@ footer p{max-width:52rem}
    <p class="eyebrow">Longer channels, coded links</p>
    <h2>Replacing the equalizer, then the decoder</h2>
    <p>Both nodes decode a rate-1/2 convolutional code, and the relay re-encodes its decisions. The linear DFE and the two-unit network (NN2) adapt on pilots and then on their own hard decisions. A separate logistic readout learns 15 weights on code-specific parity products and runs without a parallel equalizer or trellis; it still uses decision feedback, explicit code structure and frame buffering.</p>
-   <p>On the 64-path channel, retaining soft Viterbi decoding with a two-unit equalizer meets the mean 10<sup>&minus;3</sup> target at the same sampled SNR as a linear DFE, but with about twice the errors, and 178 blocks pass against 187. Its symbol decisions are almost always those of a linear rule, so the difference arises in online training. Eliminating the decoding trellis with a code-specific parity readout costs two decibels relative to the linear DFE and soft decoder under either criterion.</p>
+   <p>On the 64-path channel, retaining soft Viterbi decoding with a two-unit equalizer meets the mean 10<sup>&minus;3</sup> target at the same sampled SNR as a linear DFE, but with about twice the errors, and 178 blocks pass against 187. Its symbol decisions are almost always those of a linear rule, so the difference arises in online training. Tuning the adaptation steps lowers the required SNR of every chain by 1&ndash;2&nbsp;dB, and the network still trails. Eliminating the decoding trellis with a code-specific parity readout costs two decibels relative to the linear DFE and soft decoder under either criterion.</p>
   </div>
   <figure>
    <div class="frame"><img src="figures/coded.png" width="781" height="324" loading="lazy" alt="Two panels of destination information BER against nominal SNR per hop from 8 to 20 dB at 70 Hz, for a 64-path channel and for ETU. Four chains: DFE with soft Viterbi has the lowest BER, NN2 with soft Viterbi is next, and NN2 with hard Viterbi and NN2 with a parity readout are highest and nearly overlap."></div>
