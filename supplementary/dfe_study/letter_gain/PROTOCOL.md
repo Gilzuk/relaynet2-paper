@@ -161,3 +161,10 @@ Requested by the author: only NB-IoT and RedCap. Written after the exploration i
 - **Useful** if the version with repeated attempts delivers at least as many blocks as the joint receiver at all six points (95% interval not below zero) with fewer multiplications on average. The number of channel decodings is reported as well, since each attempt needs one.
 - Not claimed: anything for wide RedCap allocations, LDPC codes, 16QAM, cells that are not synchronised, or several interferers.
 - A check of the script used 1,000 blocks of the first choice of seeds before this commit; the seeds were then changed (780000000), so all test blocks are new.
+
+# Selector (`3gpp/selector_test.py`)
+Written after the exploration and before the test blocks existed.
+- **Link**: `3gpp/link.py`, NB-IoT downlink block; SNR 5 to 25 dB and SIR -3 to 15 dB drawn per block. Channels: EPA and ETU of 3GPP, and the **second half** of the robot route, which no part of the 3GPP work has used. 16,000 new blocks per channel (seeds 800001 to 800003).
+- **Trained once** on 72,000 blocks (EPA, ETU, first half of the route): network with 16 hidden units per decision, five trainings; opponents with the same decisions and inputs: linear (logistic) rule, best single threshold. Thresholds chosen on the training blocks, at most 0.2 points fewer correct blocks.
+- **Work**: joint attempts + D times channel decodings, D = 0.3, 1, 3 attempts, until both are measured on the chip.
+- **The network earns its place** if on all three channels and for all three D its work is below that of the linear rule (95% interval over blocks and trainings) while its correct blocks are at most 0.3 points below those of the linear rule and at most 0.5 points below the receiver without a selector.

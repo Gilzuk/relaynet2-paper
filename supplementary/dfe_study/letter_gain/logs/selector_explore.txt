@@ -1,0 +1,25 @@
+correct {'EPA': [0.656, 0.806, 0.806, 0.807, 0.806, np.float64(0.833)], 'ETU': [0.627, 0.746, 0.744, 0.746, 0.747, np.float64(0.793)], 'robot0': [0.65, 0.8, 0.8, 0.802, 0.801, np.float64(0.829)]}
+decoding/attempt 0.3, loss 0.002: threshold  correct 0.8168 (all 0.8182) cost 1.250 = 0.816 of no selector (1.532); decodings 1.59 of 1.95, attempts 0.77 of 0.95
+decoding/attempt 0.3, loss 0.002: linear     correct 0.8165 (all 0.8182) cost 1.217 = 0.794 of no selector (1.532); decodings 1.48 of 1.95, attempts 0.77 of 0.95
+decoding/attempt 0.3, loss 0.002: net 8      correct 0.8165 (all 0.8182) cost 1.020 = 0.666 of no selector (1.532); decodings 1.32 of 1.95, attempts 0.62 of 0.95
+decoding/attempt 0.3, loss 0.002: net 16     correct 0.8160 (all 0.8182) cost 0.994 = 0.649 of no selector (1.532); decodings 1.31 of 1.95, attempts 0.60 of 0.95
+decoding/attempt 0.3, loss 0.005: threshold  correct 0.8137 (all 0.8182) cost 1.055 = 0.689 of no selector (1.532); decodings 1.47 of 1.95, attempts 0.61 of 0.95
+decoding/attempt 0.3, loss 0.005: linear     correct 0.8141 (all 0.8182) cost 1.058 = 0.691 of no selector (1.532); decodings 1.31 of 1.95, attempts 0.66 of 0.95
+decoding/attempt 0.3, loss 0.005: net 8      correct 0.8135 (all 0.8182) cost 0.994 = 0.649 of no selector (1.532); decodings 1.21 of 1.95, attempts 0.63 of 0.95
+decoding/attempt 0.3, loss 0.005: net 16     correct 0.8140 (all 0.8182) cost 0.931 = 0.608 of no selector (1.532); decodings 1.20 of 1.95, attempts 0.57 of 0.95
+decoding/attempt 1.0, loss 0.002: threshold  correct 0.8167 (all 0.8182) cost 2.425 = 0.838 of no selector (2.895); decodings 1.58 of 1.95, attempts 0.85 of 0.95
+decoding/attempt 1.0, loss 0.002: linear     correct 0.8165 (all 0.8182) cost 2.253 = 0.778 of no selector (2.895); decodings 1.48 of 1.95, attempts 0.77 of 0.95
+decoding/attempt 1.0, loss 0.002: net 8      correct 0.8165 (all 0.8182) cost 1.943 = 0.671 of no selector (2.895); decodings 1.32 of 1.95, attempts 0.62 of 0.95
+decoding/attempt 1.0, loss 0.002: net 16     correct 0.8160 (all 0.8182) cost 1.910 = 0.660 of no selector (2.895); decodings 1.31 of 1.95, attempts 0.60 of 0.95
+decoding/attempt 1.0, loss 0.005: threshold  correct 0.8147 (all 0.8182) cost 2.326 = 0.804 of no selector (2.895); decodings 1.48 of 1.95, attempts 0.85 of 0.95
+decoding/attempt 1.0, loss 0.005: linear     correct 0.8147 (all 0.8182) cost 2.074 = 0.717 of no selector (2.895); decodings 1.32 of 1.95, attempts 0.75 of 0.95
+decoding/attempt 1.0, loss 0.005: net 8      correct 0.8145 (all 0.8182) cost 1.922 = 0.664 of no selector (2.895); decodings 1.27 of 1.95, attempts 0.65 of 0.95
+decoding/attempt 1.0, loss 0.005: net 16     correct 0.8145 (all 0.8182) cost 1.877 = 0.648 of no selector (2.895); decodings 1.25 of 1.95, attempts 0.63 of 0.95
+decoding/attempt 3.0, loss 0.002: threshold  correct 0.8167 (all 0.8182) cost 5.581 = 0.822 of no selector (6.789); decodings 1.58 of 1.95, attempts 0.85 of 0.95
+decoding/attempt 3.0, loss 0.002: linear     correct 0.8165 (all 0.8182) cost 5.213 = 0.768 of no selector (6.789); decodings 1.48 of 1.95, attempts 0.77 of 0.95
+decoding/attempt 3.0, loss 0.002: net 8      correct 0.8165 (all 0.8182) cost 4.582 = 0.675 of no selector (6.789); decodings 1.32 of 1.95, attempts 0.62 of 0.95
+decoding/attempt 3.0, loss 0.002: net 16     correct 0.8160 (all 0.8182) cost 4.527 = 0.667 of no selector (6.789); decodings 1.31 of 1.95, attempts 0.60 of 0.95
+decoding/attempt 3.0, loss 0.005: threshold  correct 0.8147 (all 0.8182) cost 5.284 = 0.778 of no selector (6.789); decodings 1.48 of 1.95, attempts 0.85 of 0.95
+decoding/attempt 3.0, loss 0.005: linear     correct 0.8147 (all 0.8182) cost 4.716 = 0.695 of no selector (6.789); decodings 1.32 of 1.95, attempts 0.75 of 0.95
+decoding/attempt 3.0, loss 0.005: net 8      correct 0.8145 (all 0.8182) cost 4.457 = 0.656 of no selector (6.789); decodings 1.27 of 1.95, attempts 0.65 of 0.95
+decoding/attempt 3.0, loss 0.005: net 16     correct 0.8145 (all 0.8182) cost 4.368 = 0.643 of no selector (6.789); decodings 1.25 of 1.95, attempts 0.63 of 0.95

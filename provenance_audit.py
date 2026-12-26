@@ -525,6 +525,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/ofdm.py", ["supplementary/dfe_study/letter_gain/3gpp/ofdm.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
     "Letter: NB-IoT downlink": (
         "supplementary/dfe_study/letter_gain/3gpp/nb_test.py", ["supplementary/dfe_study/letter_gain/3gpp/nb_10.csv", "supplementary/dfe_study/letter_gain/3gpp/nb_20.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: neural selector on NB-IoT": (
+        "supplementary/dfe_study/letter_gain/3gpp/selector_test.py", ["supplementary/dfe_study/letter_gain/3gpp/selector.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
