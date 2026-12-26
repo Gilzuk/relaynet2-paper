@@ -543,6 +543,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_test.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/rc_test.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-O3_16.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-Os_16.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-O3_0.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-Os_0.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: cycles of the RedCap parts": (
         "supplementary/dfe_study/letter_gain/3gpp/redcap/parts.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/parts-O3.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/parts-Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT deadline of 12 ms": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/deadline_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/deadline.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: more than one interfering cell": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/crowd_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/crowd.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

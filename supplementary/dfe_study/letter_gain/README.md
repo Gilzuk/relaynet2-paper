@@ -351,3 +351,38 @@ One packet of 6 resource blocks, 528 data bits, 5G LDPC code; 20,000 new packets
 
 **Both rules pass on all four channels**: 56 to 60% fewer cycles, 0.03 to 0.11 points fewer correct packets, 7 to 19% fewer cycles than the linear rule. The size of the advantage over the rule is uncertain at so few lost packets, because the rule's curve is steep there. `-Os` within 0.6 points.
 At other prices the interval against the linear rule includes zero once (TDL-C300, highest price). Not counted: CRC, gain control, noise estimation, random numbers, FFT.
+
+### NB-IoT with the deadline of 12 ms (`3gpp/chip/deadline_test.py`, `deadline.csv`, `logs/deadline.txt`)
+40,000 new blocks per channel; a block counts only if decoded within 12 ms. *Fixed*: no selector, better of two orders. Mean of the three channels, ranges over channels:
+| clock | fixed receiver, order | correct: fixed / linear / network | million cycles: fixed / linear / network | work saved by the network | useful | better than linear |
+|---|---|---|---|---|---|---|
+| 100 MHz | simple first | 63.6 / 63.5 / 63.5% | 0.41 / 0.35 / 0.34 | 15 to 17% | yes | **no** |
+| 130 MHz | joint at once | 78.8 / 78.7 / 78.7% | 1.44 / 0.88 / 0.81 | 43 to 44% | yes | yes |
+| 165 MHz | simple first | 79.9 / 79.8 / 79.8% | 0.93 / 0.79 / 0.74 | 20 to 21% | yes | yes |
+| 240 MHz | joint at once | 80.1 / 80.3 / 80.3% | 1.74 / 0.82 / 0.79 | 54 to 55% | **no** | yes |
+| 400 MHz | simple first | 81.8 / 81.5 / 81.6% | 1.48 / 1.00 / 0.95 | 35 to 37% | yes | yes |
+
+At 240 MHz the first rule fails narrowly: on EPA the interval of the loss reaches 0.52 points, 0.50 allowed. At 100 MHz the network is not better than the linear rule on ETU.
+**A joint attempt with its decoding takes 1.43 million cycles, so nothing helps below about 120 MHz.** An earlier version of the letter gave 78 to 99 MHz from the average time; that was misleading and is corrected.
+The thresholds have to be chosen for the clock: with the old ones the network delivers 5 to 9 points less at 130 MHz. Cycles are means of the parts; single blocks differ by up to 5%.
+
+### More than one interfering cell (`3gpp/chip/crowd_test.py`, `crowd.csv`, `logs/crowd.txt`)
+10,000 new blocks per case and channel; receiver and selector unchanged, made for one cell. Mean of the three channels, ranges over channels. *Told*: a receiver that knows the channels of the strongest / of up to three cells.
+| cells | correct: simple / full / network | told | gain over simple, points | work saved | points lost, at most | separation useful |
+|---|---|---|---|---|---|---|
+| 1 | 64.2 / 82.6 / 82.4% | 89 / 89% | 15.0 to 20.3 | 39 to 42% | 0.30 | yes |
+| 2, second 20 dB weaker | 63.9 / 81.1 / 80.9% | 88 / 88% | 13.9 to 18.7 | 39 to 41% | 0.30 | yes |
+| 2, second 15 dB weaker | 63.4 / 78.9 / 78.7% | 86 / 86% | 12.9 to 16.7 | 40 to 41% | 0.25 | yes |
+| 2, second 10 dB weaker | 62.5 / 74.3 / 74.1% | 82 / 85% | 9.2 to 13.1 | 39 to 39% | 0.30 | yes |
+| 2, second 6 dB weaker | 61.8 / 69.6 / 69.4% | 76 / 83% | 5.6 to 8.8 | 38 to 41% | 0.36 | yes |
+| 2, second 3 dB weaker | 61.7 / 67.4 / 67.3% | 74 / 82% | 4.2 to 6.8 | 39 to 39% | 0.23 | **no** |
+| 2, equal | 60.6 / 65.6 / 65.4% | 72 / 81% | 3.5 to 5.7 | 39 to 41% | 0.29 | **no** |
+| 3, equal | 59.4 / 62.2 / 62.0% | 67 / 73% | 2.0 to 3.1 | 42 to 45% | 0.30 | **no** |
+| 4, equal | 58.8 / 61.0 / 60.8% | 66 / 67% | 1.5 to 2.3 | 46 to 47% | 0.27 | **no** |
+| 8, equal | 58.3 / 60.0 / 59.8% | 65 / 65% | 1.2 to 1.8 | 49 to 50% | 0.34 | **no** |
+| 2, equal, each at full power | 48.9 / 55.1 / 55.0% | 63 / 79% | 3.8 to 7.9 | 34 to 38% | 0.23 | **no** |
+| 3, equal, each at full power | 39.7 / 42.6 / 42.5% | 48 / 66% | 2.0 to 3.5 | 38 to 42% | 0.18 | **no** |
+| 4, equal, each at full power | 32.6 / 34.5 / 34.3% | 38 / 41% | 1.7 to 1.8 | 42 to 45% | 0.22 | **no** |
+
+**Limit**: one dominant cell. Separation keeps at least 5 points if the second cell is 6 dB weaker or more. The selector itself stays useful in all 13 cases without new training. Against the linear rule at the same price it is better in 12; with one cell the interval includes zero in this smaller test.
+Two equal cells leave room: 81% with all channels known, 65% reached. A prototype for two unknown cells (`crowd3.py`, `SEARCH.md`) recovers only a small part of it.
