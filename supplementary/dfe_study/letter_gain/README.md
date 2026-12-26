@@ -66,3 +66,8 @@ Protocol in `PROTOCOL.md`, committed before the run. Correct packets per slot; t
 ## Larger Monte Carlo run (`mc.py`)
 20,000 frames per SNR, fixed before the run, on new seeds and with ten new networks. Classical settings are those of `sweep_tuning.csv`.
 More parts, for example from another machine, use other part numbers and are pooled by `python mc.py merge`.
+
+Result (part 0, `mc.csv`, `mc.png`): the run replaces the 3000-frame sweep and agrees with it. Against the best classical receiver other than
+the 65-pass joint trellis the network has 4% fewer errors at 10 and 12 dB, 6% [4, 8] at 14 dB, 10% [7, 12] at 16 dB, 19% [15, 22] at
+18 dB and 29% [25, 32] at 20 dB. All are resolved, 14 dB included. From 0 to 8 dB the trellis with I/Q cancellation has 2 to 4%
+fewer errors. The 65-pass trellis wins from 8 dB up; at 20 dB the network has 5.1 times its BER.
