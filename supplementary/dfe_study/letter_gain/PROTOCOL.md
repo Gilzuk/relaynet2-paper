@@ -118,3 +118,8 @@ Committed before the networks are trained. Of the results of "Online training" o
 type of channel; so far this rests on one type. Three 10-unit networks, same recipe and budget, seeds 21 to 23, are trained offline for the strong-echo channel only.
 **Test.** The strong-echo frames of `online_test.py`, SIR 8 and 12 dB, against the classical receiver whose cell values are fitted to 1024 known packets of that channel and whose search is tuned there. Same
 measures and intervals. *Supported* if the networks win most of the 6 cells and lose none. If not, the letter limits the claim to the first type of channel.
+
+**Test 2, version 2** (`online_loop2.py`). Written after version 1 ran: there a fixed threshold of 70% kept asking for pilots on the new site, where even the new coefficients deliver about 50%, and
+delayed the return to the old ones. Version 2 compares the last 200 packets with the level measured for the same coefficients after they came into use, and triggers at a drop of 12 points. After 64 known
+packets every stored set is checked against its own level (tolerance 20 points): one that fits is used at once, otherwise 256 packets are collected and a copy is trained. New packet streams, 90 runs, and a
+second visit to the new site. Both versions are reported.

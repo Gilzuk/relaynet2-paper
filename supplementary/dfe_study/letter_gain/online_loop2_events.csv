@@ -1,0 +1,559 @@
+seed,pilots,stream,packet,event
+1,0,0,1032,trigger
+1,0,0,2553,switch to new set
+1,0,0,4094,trigger
+1,0,0,4347,stored set first
+1,0,0,5522,trigger
+1,0,0,5775,stored set new
+1,0,1,1020,trigger
+1,0,1,2541,switch to new set
+1,0,1,4144,trigger
+1,0,1,4397,stored set first
+1,0,1,5536,trigger
+1,0,1,5789,stored set new
+1,0,2,1044,trigger
+1,0,2,2565,switch to new set
+1,0,2,4143,trigger
+1,0,2,4396,stored set first
+1,0,2,5534,trigger
+1,0,2,5787,stored set new
+1,0,3,1025,trigger
+1,0,3,2546,switch to new set
+1,0,3,4073,trigger
+1,0,3,4326,stored set first
+1,0,3,5529,trigger
+1,0,3,5782,stored set new
+1,0,4,1034,trigger
+1,0,4,2555,switch to new set
+1,0,4,4143,trigger
+1,0,4,4396,stored set first
+1,0,4,5531,trigger
+1,0,4,5784,stored set new
+1,0,5,1027,trigger
+1,0,5,2548,switch to new set
+1,0,5,4183,trigger
+1,0,5,4436,stored set first
+1,0,5,5529,trigger
+1,0,5,5782,stored set new
+1,0,6,1041,trigger
+1,0,6,2562,switch to new set
+1,0,6,4181,trigger
+1,0,6,4434,stored set first
+1,0,6,5538,trigger
+1,0,6,5791,stored set new
+1,0,7,1038,trigger
+1,0,7,2559,switch to new set
+1,0,7,4160,trigger
+1,0,7,4413,stored set first
+1,0,7,5535,trigger
+1,0,7,5788,stored set new
+1,0,8,1020,trigger
+1,0,8,2541,switch to new set
+1,0,8,4033,trigger
+1,0,8,4286,stored set first
+1,0,8,5526,trigger
+1,0,8,5779,stored set new
+1,0,9,1021,trigger
+1,0,9,2542,switch to new set
+1,0,9,4142,trigger
+1,0,9,4395,stored set first
+1,0,9,5534,trigger
+1,0,9,5787,stored set new
+1,1,0,1027,trigger
+1,1,0,2548,switch to new set
+1,1,0,4084,trigger
+1,1,0,4337,stored set first
+1,1,0,5527,trigger
+1,1,0,5780,stored set new
+1,1,1,1028,trigger
+1,1,1,2549,switch to new set
+1,1,1,4056,trigger
+1,1,1,4309,stored set first
+1,1,1,5524,trigger
+1,1,1,5777,stored set new
+1,1,2,1018,trigger
+1,1,2,2539,switch to new set
+1,1,2,4144,trigger
+1,1,2,4397,stored set first
+1,1,2,5535,trigger
+1,1,2,5788,stored set new
+1,1,3,1030,trigger
+1,1,3,2551,switch to new set
+1,1,3,4104,trigger
+1,1,3,4357,stored set first
+1,1,3,5530,trigger
+1,1,3,5783,stored set new
+1,1,4,1036,trigger
+1,1,4,2557,switch to new set
+1,1,4,4707,trigger
+1,1,4,4960,stored set first
+1,1,4,5528,trigger
+1,1,4,5781,stored set new
+1,1,5,1036,trigger
+1,1,5,2557,switch to new set
+1,1,5,3138,trigger
+1,1,5,3391,false alarm
+1,1,5,4091,trigger
+1,1,5,4344,stored set first
+1,1,5,5540,trigger
+1,1,5,5793,stored set new
+1,1,6,1032,trigger
+1,1,6,2553,switch to new set
+1,1,6,4234,trigger
+1,1,6,4487,stored set first
+1,1,6,5532,trigger
+1,1,6,5785,stored set new
+1,1,7,1023,trigger
+1,1,7,2544,switch to new set
+1,1,7,4165,trigger
+1,1,7,4418,stored set first
+1,1,7,5528,trigger
+1,1,7,5781,stored set new
+1,1,8,1030,trigger
+1,1,8,2551,switch to new set
+1,1,8,4137,trigger
+1,1,8,4390,stored set first
+1,1,8,5545,trigger
+1,1,8,5798,stored set new
+1,1,9,1040,trigger
+1,1,9,2561,switch to new set
+1,1,9,4168,trigger
+1,1,9,4421,stored set first
+1,1,9,5533,trigger
+1,1,9,5786,stored set new
+1,2,0,1034,trigger
+1,2,0,2555,switch to new set
+1,2,0,4190,trigger
+1,2,0,4443,stored set first
+1,2,0,5530,trigger
+1,2,0,5783,stored set new
+1,2,1,1033,trigger
+1,2,1,2554,switch to new set
+1,2,1,4154,trigger
+1,2,1,4407,stored set first
+1,2,1,5524,trigger
+1,2,1,5777,stored set new
+1,2,2,1042,trigger
+1,2,2,2563,switch to new set
+1,2,2,4074,trigger
+1,2,2,4327,stored set first
+1,2,2,5546,trigger
+1,2,2,5799,stored set new
+1,2,3,1038,trigger
+1,2,3,2559,switch to new set
+1,2,3,4245,trigger
+1,2,3,4498,stored set first
+1,2,3,5539,trigger
+1,2,3,5792,stored set new
+1,2,4,1026,trigger
+1,2,4,2547,switch to new set
+1,2,4,4157,trigger
+1,2,4,4410,stored set first
+1,2,4,5521,trigger
+1,2,4,5774,stored set new
+1,2,5,1028,trigger
+1,2,5,2549,switch to new set
+1,2,5,4118,trigger
+1,2,5,4371,stored set first
+1,2,5,5530,trigger
+1,2,5,5783,stored set new
+1,2,6,1035,trigger
+1,2,6,2556,switch to new set
+1,2,6,4095,trigger
+1,2,6,4348,stored set first
+1,2,6,5523,trigger
+1,2,6,5776,stored set new
+1,2,7,1031,trigger
+1,2,7,2552,switch to new set
+1,2,7,4150,trigger
+1,2,7,4403,stored set first
+1,2,7,5530,trigger
+1,2,7,5783,stored set new
+1,2,8,1029,trigger
+1,2,8,2550,switch to new set
+1,2,8,4202,trigger
+1,2,8,4455,stored set first
+1,2,8,5538,trigger
+1,2,8,5791,stored set new
+1,2,9,1018,trigger
+1,2,9,2539,switch to new set
+1,2,9,4181,trigger
+1,2,9,4434,stored set first
+1,2,9,5513,trigger
+1,2,9,5766,stored set new
+2,0,0,1035,trigger
+2,0,0,2556,switch to new set
+2,0,0,4119,trigger
+2,0,0,4372,stored set first
+2,0,0,5536,trigger
+2,0,0,5789,stored set new
+2,0,1,1034,trigger
+2,0,1,2555,switch to new set
+2,0,1,4061,trigger
+2,0,1,4314,stored set first
+2,0,1,5533,trigger
+2,0,1,5786,stored set new
+2,0,2,1036,trigger
+2,0,2,2557,switch to new set
+2,0,2,4171,trigger
+2,0,2,4424,stored set first
+2,0,2,5535,trigger
+2,0,2,5788,stored set new
+2,0,3,1031,trigger
+2,0,3,2552,switch to new set
+2,0,3,4139,trigger
+2,0,3,4392,stored set first
+2,0,3,5531,trigger
+2,0,3,5784,stored set new
+2,0,4,1040,trigger
+2,0,4,2561,switch to new set
+2,0,4,4016,trigger
+2,0,4,4269,stored set first
+2,0,4,5540,trigger
+2,0,4,5793,stored set new
+2,0,5,1026,trigger
+2,0,5,2547,switch to new set
+2,0,5,4196,trigger
+2,0,5,4449,stored set first
+2,0,5,5536,trigger
+2,0,5,5789,stored set new
+2,0,6,1024,trigger
+2,0,6,2545,switch to new set
+2,0,6,4151,trigger
+2,0,6,4404,stored set first
+2,0,6,5532,trigger
+2,0,6,5785,stored set new
+2,0,7,1026,trigger
+2,0,7,2547,switch to new set
+2,0,7,3578,trigger
+2,0,7,3831,false alarm
+2,0,7,4037,trigger
+2,0,7,4290,stored set first
+2,0,7,5529,trigger
+2,0,7,5782,stored set new
+2,0,7,6455,trigger
+2,0,8,1028,trigger
+2,0,8,2549,switch to new set
+2,0,8,4169,trigger
+2,0,8,4422,stored set first
+2,0,8,5527,trigger
+2,0,8,5780,stored set new
+2,0,8,6050,trigger
+2,0,8,6303,false alarm
+2,0,9,1033,trigger
+2,0,9,2554,switch to new set
+2,0,9,4158,trigger
+2,0,9,4411,stored set first
+2,0,9,5531,trigger
+2,0,9,5784,stored set new
+2,1,0,1038,trigger
+2,1,0,2559,switch to new set
+2,1,0,4175,trigger
+2,1,0,4428,stored set first
+2,1,0,5523,trigger
+2,1,0,5776,stored set new
+2,1,1,1025,trigger
+2,1,1,2546,switch to new set
+2,1,1,4168,trigger
+2,1,1,4421,stored set first
+2,1,1,5526,trigger
+2,1,1,5779,stored set new
+2,1,2,1033,trigger
+2,1,2,2554,switch to new set
+2,1,2,4145,trigger
+2,1,2,4398,stored set first
+2,1,2,5534,trigger
+2,1,2,5787,stored set new
+2,1,3,1021,trigger
+2,1,3,2542,switch to new set
+2,1,3,4154,trigger
+2,1,3,4407,stored set first
+2,1,3,5520,trigger
+2,1,3,5773,stored set new
+2,1,4,1028,trigger
+2,1,4,2549,switch to new set
+2,1,4,4068,trigger
+2,1,4,4321,stored set first
+2,1,4,5528,trigger
+2,1,4,5781,stored set new
+2,1,4,6009,trigger
+2,1,4,6262,false alarm
+2,1,5,1041,trigger
+2,1,5,2562,switch to new set
+2,1,5,4927,trigger
+2,1,5,5180,stored set first
+2,1,5,5531,trigger
+2,1,5,5784,stored set new
+2,1,6,1025,trigger
+2,1,6,2546,switch to new set
+2,1,6,5223,trigger
+2,1,6,5476,stored set first
+2,1,6,5676,trigger
+2,1,6,5929,stored set new
+2,1,7,1033,trigger
+2,1,7,2554,switch to new set
+2,1,7,4646,trigger
+2,1,7,4899,stored set first
+2,1,7,5535,trigger
+2,1,7,5788,stored set new
+2,1,8,1041,trigger
+2,1,8,2562,switch to new set
+2,1,8,4224,trigger
+2,1,8,4477,stored set first
+2,1,8,5534,trigger
+2,1,8,5787,stored set new
+2,1,9,1029,trigger
+2,1,9,2550,switch to new set
+2,2,0,1036,trigger
+2,2,0,2557,switch to new set
+2,2,0,4176,trigger
+2,2,0,4429,stored set first
+2,2,0,5536,trigger
+2,2,0,5789,stored set new
+2,2,1,1042,trigger
+2,2,1,2563,switch to new set
+2,2,1,4074,trigger
+2,2,1,4327,stored set first
+2,2,1,5543,trigger
+2,2,1,5796,stored set new
+2,2,2,1018,trigger
+2,2,2,2539,switch to new set
+2,2,2,4199,trigger
+2,2,2,4452,stored set first
+2,2,2,5524,trigger
+2,2,2,5777,stored set new
+2,2,3,1034,trigger
+2,2,3,2555,switch to new set
+2,2,3,4651,trigger
+2,2,3,4904,stored set first
+2,2,3,5533,trigger
+2,2,3,5786,stored set new
+2,2,4,1033,trigger
+2,2,4,2554,switch to new set
+2,2,4,4074,trigger
+2,2,4,4327,stored set first
+2,2,4,5520,trigger
+2,2,4,5773,stored set new
+2,2,5,1026,trigger
+2,2,5,2547,switch to new set
+2,2,5,4133,trigger
+2,2,5,4386,stored set first
+2,2,5,5522,trigger
+2,2,5,5775,stored set new
+2,2,6,1028,trigger
+2,2,6,2549,switch to new set
+2,2,6,4627,trigger
+2,2,6,4880,stored set first
+2,2,6,5521,trigger
+2,2,6,5774,stored set new
+2,2,7,1036,trigger
+2,2,7,2557,switch to new set
+2,2,7,4218,trigger
+2,2,7,4471,stored set first
+2,2,7,5543,trigger
+2,2,7,5796,stored set new
+2,2,8,1034,trigger
+2,2,8,2555,switch to new set
+2,2,8,4108,trigger
+2,2,8,4361,stored set first
+2,2,8,5537,trigger
+2,2,8,5790,stored set new
+2,2,9,1037,trigger
+2,2,9,2558,switch to new set
+2,2,9,3350,trigger
+2,2,9,3603,false alarm
+2,2,9,4124,trigger
+2,2,9,4377,stored set first
+2,2,9,5530,trigger
+2,2,9,5783,stored set new
+2,2,9,6070,trigger
+2,2,9,6323,false alarm
+3,0,0,1022,trigger
+3,0,0,2543,switch to new set
+3,0,0,4137,trigger
+3,0,0,4390,stored set first
+3,0,0,5531,trigger
+3,0,0,5784,stored set new
+3,0,1,1029,trigger
+3,0,1,2550,switch to new set
+3,0,1,4173,trigger
+3,0,1,4426,stored set first
+3,0,1,5530,trigger
+3,0,1,5783,stored set new
+3,0,2,1024,trigger
+3,0,2,2545,switch to new set
+3,0,2,4189,trigger
+3,0,2,4442,stored set first
+3,0,2,5526,trigger
+3,0,2,5779,stored set new
+3,0,3,1024,trigger
+3,0,3,2545,switch to new set
+3,0,3,4051,trigger
+3,0,3,4304,stored set first
+3,0,3,5525,trigger
+3,0,3,5778,stored set new
+3,0,4,1026,trigger
+3,0,4,2547,switch to new set
+3,0,4,4114,trigger
+3,0,4,4367,stored set first
+3,0,4,5537,trigger
+3,0,4,5790,stored set new
+3,0,5,1031,trigger
+3,0,5,2552,switch to new set
+3,0,5,4141,trigger
+3,0,5,4394,stored set first
+3,0,5,5524,trigger
+3,0,5,5777,stored set new
+3,0,6,1024,trigger
+3,0,6,2545,switch to new set
+3,0,6,3976,trigger
+3,0,6,4229,stored set first
+3,0,6,5518,trigger
+3,0,6,5771,stored set new
+3,0,7,1031,trigger
+3,0,7,2552,switch to new set
+3,0,7,4215,trigger
+3,0,7,4468,stored set first
+3,0,7,5530,trigger
+3,0,7,5783,stored set new
+3,0,8,1033,trigger
+3,0,8,2554,switch to new set
+3,0,8,4151,trigger
+3,0,8,4404,stored set first
+3,0,8,5534,trigger
+3,0,8,5787,stored set new
+3,0,9,1019,trigger
+3,0,9,2540,switch to new set
+3,0,9,4044,trigger
+3,0,9,4297,stored set first
+3,0,9,5522,trigger
+3,0,9,5775,stored set new
+3,0,9,6256,trigger
+3,1,0,1032,trigger
+3,1,0,2553,switch to new set
+3,1,0,2941,trigger
+3,1,0,4462,kept
+3,1,1,1023,trigger
+3,1,1,2544,switch to new set
+3,1,1,4145,trigger
+3,1,1,4398,stored set first
+3,1,1,5536,trigger
+3,1,1,5789,stored set new
+3,1,2,1030,trigger
+3,1,2,2551,switch to new set
+3,1,2,4241,trigger
+3,1,2,4494,stored set first
+3,1,2,5531,trigger
+3,1,2,5784,stored set new
+3,1,3,1026,trigger
+3,1,3,2547,switch to new set
+3,1,3,4147,trigger
+3,1,3,4400,stored set first
+3,1,3,5530,trigger
+3,1,3,5783,stored set new
+3,1,4,1030,trigger
+3,1,4,2551,switch to new set
+3,1,4,4460,trigger
+3,1,4,4713,stored set first
+3,1,4,5539,trigger
+3,1,4,5792,stored set new
+3,1,5,1025,trigger
+3,1,5,2546,switch to new set
+3,1,5,3583,trigger
+3,1,5,3836,false alarm
+3,1,5,4036,trigger
+3,1,5,4289,stored set first
+3,1,5,5507,trigger
+3,1,5,5760,stored set new
+3,1,5,6006,trigger
+3,1,5,6259,false alarm
+3,1,6,1011,trigger
+3,1,6,2532,switch to new set
+3,1,6,4365,trigger
+3,1,6,4618,stored set first
+3,1,6,5514,trigger
+3,1,6,5767,stored set new
+3,1,7,1016,trigger
+3,1,7,2537,switch to new set
+3,1,7,4170,trigger
+3,1,7,4423,stored set first
+3,1,7,5518,trigger
+3,1,7,5771,stored set new
+3,1,7,6144,trigger
+3,1,7,6397,false alarm
+3,1,8,1030,trigger
+3,1,8,2551,switch to new set
+3,1,8,4254,trigger
+3,1,8,4507,stored set first
+3,1,8,5530,trigger
+3,1,8,5783,stored set new
+3,1,9,1034,trigger
+3,1,9,2555,switch to new set
+3,1,9,4567,trigger
+3,1,9,4820,stored set first
+3,1,9,5520,trigger
+3,1,9,5773,stored set new
+3,2,0,1032,trigger
+3,2,0,2553,switch to new set
+3,2,0,3018,trigger
+3,2,0,3271,false alarm
+3,2,0,4396,trigger
+3,2,0,4649,stored set first
+3,2,0,5532,trigger
+3,2,0,5785,stored set new
+3,2,1,1027,trigger
+3,2,1,2548,switch to new set
+3,2,1,4190,trigger
+3,2,1,4443,stored set first
+3,2,1,5516,trigger
+3,2,1,5769,stored set new
+3,2,2,1028,trigger
+3,2,2,2549,switch to new set
+3,2,2,3714,trigger
+3,2,2,3967,false alarm
+3,2,2,4193,trigger
+3,2,2,4446,stored set first
+3,2,2,5528,trigger
+3,2,2,5781,stored set new
+3,2,3,1032,trigger
+3,2,3,2553,switch to new set
+3,2,3,4524,trigger
+3,2,3,4777,stored set first
+3,2,3,5530,trigger
+3,2,3,5783,stored set new
+3,2,4,1025,trigger
+3,2,4,2546,switch to new set
+3,2,4,4757,trigger
+3,2,4,5010,stored set first
+3,2,4,5515,trigger
+3,2,4,5768,stored set new
+3,2,5,1036,trigger
+3,2,5,2557,switch to new set
+3,2,5,2894,trigger
+3,2,5,3147,false alarm
+3,2,5,4186,trigger
+3,2,5,4439,stored set first
+3,2,5,5536,trigger
+3,2,5,5789,stored set new
+3,2,6,1024,trigger
+3,2,6,2545,switch to new set
+3,2,6,4240,trigger
+3,2,6,4493,stored set first
+3,2,6,5523,trigger
+3,2,6,5776,stored set new
+3,2,7,1022,trigger
+3,2,7,2543,switch to new set
+3,2,7,3281,trigger
+3,2,7,4802,kept
+3,2,8,1038,trigger
+3,2,8,2559,switch to new set
+3,2,8,4449,trigger
+3,2,8,4702,stored set first
+3,2,8,5539,trigger
+3,2,8,5792,stored set new
+3,2,9,1033,trigger
+3,2,9,2554,switch to new set
+3,2,9,4188,trigger
+3,2,9,4441,stored set first
+3,2,9,5534,trigger
+3,2,9,5787,stored set new

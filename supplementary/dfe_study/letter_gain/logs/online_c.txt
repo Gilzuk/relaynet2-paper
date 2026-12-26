@@ -1,0 +1,9 @@
+{'site': 'strong', 'sir': 8, 'pilots': 0, 'ber': np.float64(0.115634375), 'packets0': np.float64(0.4314), 'packets3': np.float64(0.4884), 'search': '((2, 3, 1, 4), 3.0)'} 26
+{'site': 'strong', 'sir': 8, 'pilots': 64, 'ber': np.float64(0.04007083333333333), 'packets0': np.float64(0.6928666666666666), 'packets3': np.float64(0.7731333333333333), 'search': '((4, 3, 1, 2), 3.0)'} 54
+{'site': 'strong', 'sir': 8, 'pilots': 256, 'ber': np.float64(0.04023020833333334), 'packets0': np.float64(0.6910666666666667), 'packets3': np.float64(0.7754), 'search': '((4, 3, 1, 2), 3.0)'} 82
+{'site': 'strong', 'sir': 8, 'pilots': 1024, 'ber': np.float64(0.040272916666666665), 'packets0': np.float64(0.6908), 'packets3': np.float64(0.7696), 'search': '((4, 3, 1, 2), 3.0)'} 108
+{'site': 'strong', 'sir': 12, 'pilots': 0, 'ber': np.float64(0.08224375), 'packets0': np.float64(0.4692), 'packets3': np.float64(0.5536), 'search': '((2, 3, 2, 2), 3.0)'} 123
+{'site': 'strong', 'sir': 12, 'pilots': 64, 'ber': np.float64(0.011035416666666667), 'packets0': np.float64(0.8468), 'packets3': np.float64(0.9147333333333333), 'search': '((4, 3, 2, 1), 30.0)'} 147
+{'site': 'strong', 'sir': 12, 'pilots': 256, 'ber': np.float64(0.010742708333333333), 'packets0': np.float64(0.8502), 'packets3': np.float64(0.9162666666666667), 'search': '((4, 3, 2, 1), 30.0)'} 172
+{'site': 'strong', 'sir': 12, 'pilots': 1024, 'ber': np.float64(0.010682291666666666), 'packets0': np.float64(0.8500666666666666), 'packets3': np.float64(0.9155333333333333), 'search': '((2, 3, 2, 2), 30.0)'} 198
+{'site': 'trained', 'sir': 8, 'pilots': 0, 'ber': np.float64(0.011178125), 'packets0': np.float64(0.8838), 'packets3': np.float64(0.9266), 'search': '((4, 3, 2, 1), 30.0)'} 214

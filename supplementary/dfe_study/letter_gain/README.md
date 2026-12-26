@@ -165,3 +165,23 @@ Protocol in `PROTOCOL.md`. **Confirmed**: seven further networks alone win 14 of
 | 12 | 0.0003 | 0.0012 | 72% [64, 79] | 0.990 (0.989 to 0.992) | 0.974 |
 
 In every one of the ten trainings the network has fewer bit errors and more error-free packets than the trellis at each of these SIRs (at 6 dB the difference in packets is small). These are the figures to quote.
+
+## Online training on known packets (`online.py`, `online_test.py`, `online_report.py`, `online.csv`, `online_network.csv`, `online_classical.csv`)
+Protocol in `PROTOCOL.md`. Site with strong echoes, SNR 20 dB, 10-unit T4 networks (3 trainings x 3 sets of known packets), 5000 new frames. Packets without error:
+
+| Known packets | SIR 8 dB: network | from random weights | classical | SIR 12 dB: network | from random weights | classical |
+|---|---|---|---|---|---|---|
+| 0 | 0.083 | 0 | 0.431 | 0.145 | 0 | 0.469 |
+| 64 | 0.426 | 0.182 | 0.693 | 0.560 | 0.482 | 0.847 |
+| 256 | 0.505 | 0.220 | 0.691 | 0.657 | 0.577 | 0.850 |
+| 1024 | 0.568 | 0.254 | 0.691 | 0.735 | 0.652 | 0.850 |
+
+- **Repaired: yes**, at every number of packets (5 to 7 times as many error-free packets at SIR 8 dB, 4 to 5 times at 12 dB). **Better than the classical receiver with the same packets: no**; it wins 17 of 18 cells,
+  the other (BER, SIR 8 dB, 1024 packets) is not resolved. The classical receiver has 8 cell values of two numbers each to fit and needs only 64 packets. Both as expected.
+- The number of training steps grows with the number of packets (600, 1000, 2000), so the two effects are not separated.
+- **Cost**: 1000 steps of 64 packets are about 1.4e10 multiplications (three times the 860 per symbol for forward and backward pass), as many as receiving 190,000 packets. This suits a gateway better than the device.
+- **Trigger and switching, version 1** (`online_loop.csv`): fixed threshold of 70%. The scheme switches to the new coefficients about 1500 packets after the change, then asks for pilots again without need, because 50% is all the
+  new coefficients reach there, and takes about 1300 packets to return to the old channel.
+- **Version 2** (`online_loop2.py`, 90 runs): each set is compared with its own level. No false alarm in 1000 packets on the original channel; trigger 31 packets after the change (median), switch after 1551
+  (1024 to collect the pilots, 500 assumed for training); on the way back the stored set is in use after 411 packets (median), at the second visit after 283, without training. 12 false alarms in 90 runs of 6500 packets,
+  each costing 64 pilots; in 3 of 90 runs the return was not made within 1500 packets, and likewise at the second visit in 3 of 90.

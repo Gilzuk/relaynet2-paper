@@ -489,6 +489,12 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/fair.py", ["supplementary/dfe_study/letter_gain/fair_cpu.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: ten trainings at the smallest budget": (
         "supplementary/dfe_study/letter_gain/fair_seeds.py", ["supplementary/dfe_study/letter_gain/fair_seeds.csv", "supplementary/dfe_study/letter_gain/fair_seeds_each.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: online training on known packets": (
+        "supplementary/dfe_study/letter_gain/online_test.py", ["supplementary/dfe_study/letter_gain/online_classical.csv", "supplementary/dfe_study/letter_gain/online_network.csv", "supplementary/dfe_study/letter_gain/online_loop.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: online training against classical": (
+        "supplementary/dfe_study/letter_gain/online_report.py", ["supplementary/dfe_study/letter_gain/online.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: switching of coefficients, version 2": (
+        "supplementary/dfe_study/letter_gain/online_loop2.py", ["supplementary/dfe_study/letter_gain/online_loop2.csv", "supplementary/dfe_study/letter_gain/online_loop2_events.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

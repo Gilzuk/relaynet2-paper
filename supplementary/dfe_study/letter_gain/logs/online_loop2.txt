@@ -1,0 +1,40 @@
+      pilot  correct  without
+part                         
+0     0.000    0.894    0.894
+1     0.089    0.278    0.083
+2     0.042    0.704    0.894
+3     0.066    0.381    0.083
+                        count  median   min   max
+part event                                       
+1    false alarm            7  2603.0  2147  2967
+     switch to new set     90  1551.0  1532  1565
+     trigger              100    31.0    11  2976
+2    kept                   2   632.0   462   802
+     stored set first      87   411.0   229  1476
+     trigger               86   159.0    16  1223
+3    false alarm            5   803.0   759   897
+     stored set new        87   283.0   260   429
+     trigger               94    31.0     7   955
+    block     site  pilots  delivered  without
+0       0  trained   0.000      0.892    0.892
+3       3  trained   0.000      0.895    0.895
+6       6  trained   0.000      0.891    0.891
+9       9  trained   0.000      0.897    0.897
+12     12   strong   0.250      0.066    0.087
+15     15   strong   0.250      0.065    0.086
+18     18   strong   0.250      0.062    0.082
+21     21   strong   0.000      0.079    0.079
+24     24   strong   0.000      0.085    0.085
+27     27   strong   0.000      0.511    0.084
+30     30   strong   0.008      0.499    0.083
+33     33   strong   0.010      0.502    0.080
+36     36   strong   0.011      0.489    0.084
+39     39   strong   0.007      0.497    0.084
+42     42  trained   0.198      0.306    0.890
+45     45  trained   0.014      0.800    0.897
+48     48  trained   0.014      0.834    0.892
+51     51  trained   0.002      0.861    0.890
+54     54  trained   0.002      0.875    0.895
+57     57   strong   0.206      0.147    0.085
+60     60   strong   0.008      0.502    0.084
+63     63   strong   0.006      0.503    0.088
