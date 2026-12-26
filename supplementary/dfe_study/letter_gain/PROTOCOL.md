@@ -141,3 +141,15 @@ Requested by the author; written after an exploration on used frames (`SEARCH.md
 - **Measures**: error-free packets, bit error rate, mean multiplications per symbol; 95% intervals over frames and networks.
 - **Confirmed** if the pair delivers more error-free packets than the 6,976 search alone at most SIRs, fewer at none, and needs less than half its multiplications at every SIR. The network earns its place in
   the pair if the same comparison of packets with the classical pair is also won at most SIRs and lost at none, with fewer multiplications.
+
+# Robot route (`robot.py`, `robot_test.py`)
+
+Requested by the author; written after the exploration in `SEARCH.md`, which used only the first half of the route, and committed before the second half is used. Channels: the 200 CA02 points of the article, its projection to 10 Msymbol/s,
+53 taps, unit energy per point; the wanted link and the interferer come from different points. Only the responses are measured; symbols, common phases, saturation, noise and SIR are simulated.
+- **Fitting**, points 0 to 99: networks 1 to 3 trained further on them, *short* (10,000 steps of 256 packets, CPU) and *long* (60,000 of 1024, T4); classical receiver: cell values fitted to packets of these points, and per SIR and budget the best
+  of 24 searches and 3 prior weights by error-free packets.
+- **Test**, points 100 to 199: 50 packets per point and SIR (4, 8, 12 dB), SNR 20 dB; the same packets for all receivers. Error-free packets, BER, mean multiplications. 95% intervals resample points and networks.
+- **Receivers**: network as published, short, long; 860 and 6,976 search; pair with each network; classical pair (860, then 6,976 with new starts).
+- **Pair useful on the route** if it delivers at least as many error-free packets as the 6,976 search alone (won or not resolved at all three SIRs, at least one won) with less than half its multiplications.
+- **The network earns its place** if the pair beats the classical pair in error-free packets at most SIRs, loses none, and needs no more multiplications. Judged separately for short and long; the long training decides, the short one is reported.
+- **Expected**: the networks as published fail; the pair is useful; the classical pair is as good or better, because the 860 search needs only the eight fitted cell values. All points come from one route and are not independent sites.

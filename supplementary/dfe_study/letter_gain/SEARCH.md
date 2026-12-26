@@ -68,3 +68,8 @@ better than 1e-3 throughout. 4096 packets were not reached (time limit). A smoke
 Requested by the author. The 10-unit network (860) decodes every packet; the 6,976 trellis search repeats only those that fail. Error-free packets at SIR 4/6/8/10/12 dB, with an ideal packet check:
 0.902/0.944/0.984/0.997/0.999 at 2304/2105/1627/1130/926 multiplications on average, against 0.887/0.935/0.978/0.993/0.998 for the 6,976 trellis alone. A trellis pair (860, then 6,976) gives
 0.888/0.936/0.978/0.995/0.998 at 2996/2153/1711/1358/1044. Without a packet check, the network's own confidence can select the packets (threshold 0.1 on its expected number of bit errors: 0.893 at 2690 at SIR 4 dB).
+
+# Robot route (exploration on points 0 to 99 of 200, trained on 0 to 69, checked on 70 to 99)
+Echoes there are weak (main tap 93% of the energy in the median; relative size of the next two 0.17 and 0.12) with arbitrary phases. Error-free packets at SIR 4/8/12 dB, SNR 20 dB: networks as published 0.24/0.49/0.72 and 0.23/0.46/0.70;
+after 1500 further steps of 256 packets 0.57/0.80/0.91 (both); from random weights 0.16/0.73/0.87. Classical, cell values fitted and search tuned on the same points: 860 search 0.72 at SIR 4 dB, 0.89 at 8 dB; 6,976 search 0.83 at 4 dB
+(0.39, 0.43 and 0.69 with the old cell values). So the fitted 860 search is ahead of the briefly trained network.
