@@ -44,3 +44,25 @@ frames, 3000 fresh frames, five networks. Best classical receiver other than the
 - 16, 18, 20 dB: it leads by 15% [8, 21], 20% [11, 27] and 29% [20, 37].
 - The 65-pass joint trellis wins from 8 dB up. At 6 dB and below it loses to the network.
 At 20 dB the lead is smaller than in the confirmation (38%), where the network was trained for 14 to 26 dB only.
+
+## Two short-packet links sharing a channel (`share.py`, `share.csv`)
+Protocol in `PROTOCOL.md`, committed before the run. Correct packets per slot; taking turns gives 1.00 (interval on the difference below).
+
+| SIR (dB) | 4 | 6 | 8 | 10 | 12 | 16 |
+|---|---|---|---|---|---|---|
+| Uncoded: network | 0.37 | 1.18 | 1.60 | 1.84 | 1.94 | 1.99 |
+| Uncoded: best classical except the 65-pass trellis | 1.46 | 1.66 | 1.77 | 1.85 | 1.95 | 2.00 |
+| Three errors corrected: network | 0.62 | 1.45 | 1.83 | 1.97 | 1.99 | 2.00 |
+| Three errors corrected: best classical except the 65-pass trellis | 1.56 | 1.74 | 1.82 | 1.93 | 1.99 | 2.00 |
+
+- Question 1: sharing with the network beats taking turns from SIR 6 dB up (+18% [12, 24] uncoded, +45% [42, 49] with the code).
+- Question 2: the network is ahead of every classical receiver except the 65-pass trellis only with the code at 10 dB (+0.039
+  [0.025, 0.052]) and 12 dB (+0.006 [0.001, 0.013]). Uncoded it never is; at 8 dB with the code it ties; at 4 and 6 dB the joint
+  trellis started from the pilots is clearly better.
+- So sharing raises capacity, but mostly not because of the network. A lower mean BER does not mean more correct packets: the
+  joint trellis fails completely on some frames and is nearly perfect on the rest, while the network spreads its errors.
+- Limits: symbol-synchronous links, equal SIR at both receivers, idealized code.
+
+## Larger Monte Carlo run (`mc.py`)
+20,000 frames per SNR, fixed before the run, on new seeds and with ten new networks. Classical settings are those of `sweep_tuning.csv`.
+More parts, for example from another machine, use other part numbers and are pooled by `python mc.py merge`.
