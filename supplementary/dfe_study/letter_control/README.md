@@ -119,3 +119,29 @@ On the own channel no rule is more than 0.0001 better than least squares with 1,
 Limits: the offline step (.003) and the adaptation step (.01) were carried over from the first channel and not tuned here,
 while the online rules were tuned; Adam per sample reaches a lower BER than the offline network, so that network can
 probably be improved. The best step of `tanh` and `logistic` at 30 passes is the largest of the grid (.3).
+
+## Part F: tuned retest on both channel types
+Protocol committed in e585f10. New training runs, tuning blocks and test blocks; relative criterion. "Gain" is the BER of
+the network relative to its closest linear rule, with its 95% interval.
+
+| Prediction | First channel (saturated) | Second channel (linear, strongest tap in the middle) |
+|---|---|---|
+| Q1 frozen offline network nonlinear, family data | Confirmed, -29% [-31, -28] | Confirmed, -29% [-33, -25] |
+| Q2 linear output never nonlinear | Confirmed, at most -0.6% | Confirmed, at most -1.9% |
+| Q3 tanh output nonlinear, family data, 30 passes | Confirmed, -31% (both losses) | Confirmed, -17% and -21% |
+| Q4 nothing from scratch nonlinear up to 65,536 pilots | Confirmed | Confirmed |
+| Q5 offline network adapted on 4096 pilots: nonlinear, beats least squares | Confirmed, 0.00757 against 0.01104 (-0.00348 [-0.00385, -0.00311]) | Confirmed, 0.00204 against 0.00228 (-0.00024 [-0.00035, -0.00014]) |
+| Q6 it beats the linear DFE with the same head start | Confirmed, 0.01124 (-0.00367 [-0.00405, -0.00331]) | Confirmed, 0.00241 (-0.00037 [-0.00046, -0.00028]) |
+
+- By the consequence fixed in advance, the linearity claim covers both channel types and "train offline, then adapt"
+  may be called a general remedy, within the limits below. This replaces the failed P5 of part E, whose steps were not tuned.
+- With 1,048,576 pilots from scratch, `tanh`, `logistic` and `adam` are nonlinear on the first channel (0.0075 to 0.0076
+  against 0.0110 for least squares on the same pilots). On the second only `adam` is (-8% [-10, -6]), and it is not better than
+  least squares.
+- The output layer also matters during adaptation (tuning blocks only, not a prediction): on the second channel the
+  `linear` rule makes the offline network worse at every step above .001 (from 0.0025 to 0.0052 at .1), while `tanh` improves
+  it to 0.0020.
+- The step of the adaptation on the second channel is the largest of its grid (.3).
+
+Limits: two channel types with three taps, static channel, 10 dB, true symbols as adaptation targets, relay BER only. The offline
+data come from the same channel family as the test. No trellis receiver is compared here.
