@@ -38,7 +38,7 @@ if __name__ == '__main__':
                     e = np.array([r[2] for r in p.map(job, [(b, sir, TUNE, [(c, 3.) for c in C]) for b in range(150)], chunksize=4)]); top = [C[i] for i in np.argsort(e.mean(0))[:10]]; cf = [(c, l) for c in top for l in (3., 30.)]
                     e = np.array([r[2] for r in p.map(job, [(b, sir, TUNE, cf) for b in range(1000, 2000)], chunksize=10)])
                 rows += [dict(width=w, budget=bud, sir=sir, search=str(c), prior=l, cost=round(cost(*c)), ber=e[:, i].mean() / 64, packets0=(e[:, i] == 0).mean(), packets3=(e[:, i] <= 3).mean()) for i, (c, l) in enumerate(cf)]
-                print(sir, round(time.time() - t0), rows[-20 + int(np.argmin(e.mean(0)))], flush=True)
+                print(sir, round(time.time() - t0), rows[int(np.argmin(e.mean(0))) - len(cf)], flush=True)
         pd.DataFrame(rows).to_csv(HERE / 'fair_tuning.csv', index=False, float_format='%.6g')
     else:
         tag = ARG[1]; seeds = (901, 902, 903) if tag == 'cpu' else (1, 2, 3); N = 5000; t = pd.read_csv(HERE / 'fair_tuning.csv'); raw = {}
