@@ -16,3 +16,18 @@ multiplications per symbol). The latter two and all re-estimated receivers need 
 **Primary test**: SNR 20 dB, SIR 8 dB, 64 payload symbols. The gain is confirmed if against *every* classical receiver
 except the reference the 95% interval of the relative BER difference lies below -20%. Intervals: bootstrap over frames
 and networks. The other nine conditions are secondary and all are reported, including those where the network loses.
+
+# Industrial IoT: does sharing the channel deliver more packets? (`share.py`)
+
+Committed before its run. Two short-packet links, each with its own receiver, use one channel. *Taking turns*: one link per slot, no
+interference. *Sharing*: both transmit in every slot, symbol-synchronous, and each receiver sees the other link SIR dB below its own signal.
+SNR 20 dB, 13 known and 64 payload symbols, SIR 4, 6, 8, 10, 12, 16 and 20 dB, same at both receivers.
+Correct packets per slot: 2 (1 - PER) when sharing, 1 - PER without interference when taking turns. PER counts packets with
+more than t bit errors: t = 0 (uncoded) and t = 3 (an idealized code correcting three errors, about rate 0.7, same for all).
+Network and classical priors: SNR 14 to 26 dB, SIR 2 to 22 dB. Taking turns uses the best classical receiver, with priors fitted
+to interference-free data. Classical settings are tuned for the most correct packets on 600 frames per SIR; test on 3000 fresh
+frames; five networks; bootstrap over frames and networks.
+
+Questions, all SIR values reported: (1) from which SIR does sharing with the network beat taking turns, by the 95% interval;
+(2) does the network deliver more packets when sharing than every classical receiver except the 65-pass joint trellis.
+The claim "more capacity than taking turns" needs (1); "because of the network" needs (2) at the same SIR.
