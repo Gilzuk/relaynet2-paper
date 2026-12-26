@@ -201,3 +201,20 @@ of the protocol; the ten networks give the same counts.
 - **Weak echoes: the earlier win was wrong.** The fitted classical receiver delivers 0.997 of the packets without error, the network 0.857.
 - **Two interferers**: the network wins (0.736); the fitted trellis reaches 0.468, the linear DFE of the earlier test, 0.623, remains the best classical receiver there.
 - With the strong-echo results: the advantage is limited to moderate echoes, the channel type of the training.
+
+## Two receivers in one device (`pair.py`, `pair.csv`)
+Protocol in `PROTOCOL.md`; 5000 new frames per SIR, SNR 20 dB, ten networks. The network decodes every packet, the 6,976 trellis search repeats those that fail an ideal packet check.
+Error-free packets, and mean multiplications per symbol (6,976 for the search alone):
+
+| SIR (dB) | Pair | Search alone | Classical pair | Pair without a check | Mult., pair | Mult., classical pair | Mult., pair without a check |
+|---|---|---|---|---|---|---|---|
+| 4 | 0.9117 | 0.8980 | 0.9024 | 0.9016 | 2237 (32%) | 2988 | 2552 |
+| 6 | 0.9537 | 0.9474 | 0.9516 | 0.9429 | 2019 (29%) | 2137 | 2319 |
+| 8 | 0.9855 | 0.9800 | 0.9828 | 0.9752 | 1585 (23%) | 1643 | 1961 |
+| 10 | 0.9958 | 0.9940 | 0.9954 | 0.9892 | 1114 (16%) | 1319 | 1341 |
+| 12 | 0.9989 | 0.9980 | 0.9984 | 0.9963 | 935 (13%) | 1030 | 1005 |
+
+- **Confirmed**: more error-free packets than the search alone at all five SIRs, with 13 to 32% of its multiplications.
+- **Against the classical pair**: 3 of 5 SIRs won in error-free packets, none lost, with 4 to 25% fewer multiplications. By the rule the network earns its place in the pair.
+- **Without a packet check** the pair still needs only 14 to 37% of the multiplications, but delivers fewer error-free packets than the search alone at 6 to 12 dB (by up to 0.005).
+- Limits: mean over packets; a packet that fails costs 7,836, 12% more than the search alone, and takes longer. Multiplications, not measured energy. The search is tuned for each SIR. One SNR and one type of channel.
