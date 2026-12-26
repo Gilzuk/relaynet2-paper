@@ -45,3 +45,18 @@ joint trellis, uncoded and with three errors corrected (8 comparisons with the b
 **Test 2, BER over SNR**: the 20,000 frames per SNR of `mc.py` part 0, so all receivers see the same frames. The results of
 the other receivers on them are known; the new networks have not seen them.
 The comparison with the 65-pass joint trellis is reported in both tests, whatever its sign.
+
+# Equal arithmetic (`fair.py`)
+
+Requested by the author; committed before the trellis is tuned and before networks of 10 and 24 units are trained. A smoke test of 60 frames
+at one setting suggested that the new trellis search is much stronger than those used above.
+**Budgets**, real multiplications per received symbol: 860, 4,080 and 6,976, the costs of recurrent networks of 10, 24 and 32 units.
+Counted for the trellis: 128 per pass and symbol, and 464 for each solution of its 11 x 11 system. Not counted: the network's 6 activations
+per unit and symbol; the trellis's additions, comparisons and matrix sums. Both read the whole frame before deciding.
+**Trellis.** Any search of the form: P random starts, K passes on the pilots, best S kept, R passes over the frame, best likelihood
+decided with full traceback; also without the pilot stage. Up to 60 searches costing 80 to 100% of the budget are tuned per budget and SIR on separate
+frames (150 frames, then the ten best with two prior weights on 1000), separately for BER and for packets.
+**Networks.** One training recipe, no tuning: three seeds per width. CPU set (8000 steps of 256) and T4 set (60,000 steps of 1024) are reported separately.
+**Test.** SNR 20 dB, SIR 4, 6, 8, 10, 12 dB, 5000 new frames per SIR, same frames for both. Measures: BER, packets without error, packets with at
+most three errors. For each of the 45 cells the 95% interval decides: network, trellis or not resolved. All are reported.
+The letter may claim an advantage *at equal arithmetic* only for budgets and SIRs where the network wins here.
