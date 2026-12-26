@@ -41,6 +41,16 @@ P.~A. Hoeher, S.~Badri-Hoeher, W.~Xu, and C.~Krakowski, ``Single-antenna
   co-channel interference cancellation for {TDMA} cellular radio systems,''
   \emph{IEEE Wireless Communications}, vol.~12, no.~2, pp. 30--37, 2005.
 
+\bibitem{Kienle2005Stop}
+F.~Kienle and N.~Wehn, ``Low complexity stopping criterion for {LDPC} code
+  decoders,'' in \emph{Proc. IEEE Vehicular Technology Conference (VTC
+  Spring)}, 2005, pp. 606--609.
+
+\bibitem{Gunturu2021Stop}
+A.~Gunturu, A.~Agrawal, A.~K.~R. Chavva, and S.~Pedamalli, ``Machine learning
+  based early termination for turbo and {LDPC} decoders,'' in \emph{Proc. IEEE
+  Wireless Communications and Networking Conference (WCNC)}, 2021, pp. 1--7.
+
 \bibitem{Strodthoff2019EHARQ}
 N.~Strodthoff, B.~G{\"o}ktepe, T.~Schierl, C.~Hellge, and W.~Samek, ``Enhanced
   machine learning techniques for early {HARQ} feedback prediction in {5G},''

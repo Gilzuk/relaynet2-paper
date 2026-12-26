@@ -547,6 +547,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/chip/deadline_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/deadline.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: more than one interfering cell": (
         "supplementary/dfe_study/letter_gain/3gpp/chip/crowd_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/crowd.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT with slower program memory": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/wait_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/wait.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: RedCap with slower program memory, classical stopping rule": (
+        "supplementary/dfe_study/letter_gain/3gpp/redcap/wait_test.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/wait.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/stopping.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

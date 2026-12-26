@@ -386,3 +386,16 @@ The thresholds have to be chosen for the clock: with the old ones the network de
 
 **Limit**: one dominant cell. Separation keeps at least 5 points if the second cell is 6 dB weaker or more. The selector itself stays useful in all 13 cases without new training. Against the linear rule at the same price it is better in 12; with one cell the interval includes zero in this smaller test.
 Two equal cells leave room: 81% with all channels known, 65% reached. A prototype for two unknown cells (`crowd3.py`, `SEARCH.md`) recovers only a small part of it.
+
+### Checks after a critical reading of the letter
+Both were made after the final tests, on the same test blocks, with nothing trained or tuned again except the two thresholds of the classical rule (on the threshold packets). They are descriptive, not a new confirmation.
+- **Slower program memory** (`3gpp/chip/wait_test.py`, `3gpp/redcap/wait_test.py`, `wait.csv`): one extra cycle per instruction fetch. All receivers take 1.5 to 1.6 times the cycles; the network's savings change by at most 0.1 points (NB-IoT 40 to 43%, RedCap 56 to 60%). One joint attempt with its decoding then needs 184 instead of about 120 MHz for the 12 ms.
+- **RedCap, classical stopping rule** (`3gpp/redcap/stopping.csv`): the decoder stops after four iterations if more than 499 (first decoding) or 550 (second) failed checks were counted; no cost charged for the rule.
+| channel | correct: full / stopping rule / linear / network | saved: stopping rule / linear / network |
+|---|---|---|
+| TDL-A30 | 78.39 / 78.33 / 78.31 / 78.36% | 40 / 55 / 59% |
+| TDL-C300 | 79.72 / 79.63 / 79.62 / 79.61% | 37 / 52 / 56% |
+| TDL-B100 | 79.43 / 79.36 / 79.33 / 79.36% | 38 / 54 / 58% |
+| robot1 | 77.64 / 77.56 / 77.57 / 77.59% | 40 / 56 / 60% |
+
+So about two thirds of the RedCap saving is available with a known rule for the decoder; the letter now says this and cites earlier stopping rules, including one with machine learning (Gunturu et al., WCNC 2021).
