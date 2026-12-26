@@ -196,3 +196,11 @@ Requested by the author. Written after an exploration on the 60,000 threshold bl
 - **Test**: 40,000 new blocks per channel (seeds 898001 to 898003): EPA, ETU, second half of the route.
 - **The network is useful at a clock** if on all channels it delivers at most 0.5 points fewer correct blocks than *fixed* and needs less work (95% intervals). **It is better than the linear rule at a clock** if its cycles + price x lost blocks are lower on all channels (95% interval).
 - **Expected**: at 100 MHz no receiver gains over the simple one, because no joint attempt fits; the largest saving at 130 MHz; at higher clocks as many correct blocks as *fixed*. The earlier guess that the network delivers clearly more blocks at a tight deadline was not supported by the exploration once *fixed* may choose its order.
+
+# More interferers (`3gpp/chip/crowd_test.py`)
+Requested by the author, who also asked for the limit. Written after an exploration on 2,000 blocks per case of EPA and ETU (`SEARCH.md`) and before the test blocks existed.
+- **Nothing is trained or tuned again**: receiver, networks, linear rule and thresholds (price 60 million, `-O3`) are those of the final test, all made for one interfering cell.
+- **Cases**: K cells with independent channels and data, aligned in time. *total*: they share the interference power of the block (SIR -3 to 15 dB): 1, 2, 3, 4, 8 equal cells, and two cells with the second 3, 6, 10, 15, 20 dB weaker. *each*: every cell has that power alone, so the interference grows: 2, 3, 4 cells.
+- **Test**: 10,000 new blocks per case and channel (EPA, ETU, second half of the route). Bound on 2,000 of them: a receiver told the true channels of the strongest cell, or of up to three.
+- **Separation is still useful** in a case if the receiver with the network delivers at least 5 points more correct blocks than the simple stage on all channels (lower end of the 95% interval). The limit is the last case for which this holds.
+- **The selector is still useful** if it loses at most 0.5 points against no selector and needs fewer cycles (95% intervals), all channels. Against the linear rule: cycles + price x lost blocks at the same price.

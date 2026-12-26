@@ -123,3 +123,10 @@ Correct blocks (million cycles used), mean of EPA, ETU and half 0 of the route; 
 | 400 MHz | 81.6% (1.48) | 80.7% (2.03) | 81.5% (0.95) | 81.7% (0.97) | 81.7% (0.91) |
 
 The average time says little about a deadline: a joint attempt with its decoding takes 1.43 million cycles and needs about 120 MHz on its own.
+
+### More than one interfering cell (`3gpp/chip/crowd.py`, `crowd3.py`)
+Receiver and selector as published in the final NB-IoT test, 2,000 blocks per case. Correct blocks simple / no selector / network, and a receiver told the strongest cell's channel / told all (up to three):
+- EPA, same total interference: 1 cell 64/85/85, told 88; 2 equal 62/68/68, told 72/82; 3 equal 61/64/64, told 68/75; 4 equal 59/62/62; 8 equal 59/61/61. Second cell 6 dB weaker 64/73/72, 10 dB weaker 65/78/77. ETU is worse: 2 equal 59/63/63.
+- Each cell as strong as the single one: EPA 2 cells 49/55/55, told 62/79; 3 cells 41/45/45; 4 cells 31/33/33.
+- The selector still saves 31 to 46% of the cycles and loses at most 0.3 points, without new training.
+- A joint attempt for two unknown cells (64 states, floating point, 8 starts, two attempts, 500 blocks): EPA 60 -> 70% (receiver for one cell in the same prototype 67%), ETU 65%, two cells of full strength 48 -> 61%; told all channels 77 to 84%. 24 starts instead of 8: 71 against 69% on 250 blocks. At least four times the states and larger equations for 2 to 6 points; not followed further. What is missing is knowledge of the channels: 8 known symbols for three unknown channels.
