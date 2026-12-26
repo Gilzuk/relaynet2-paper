@@ -535,6 +535,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/chip/joint_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/joint_cost_O3.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/joint_cost_Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: cycles of the whole NB-IoT receiver": (
         "supplementary/dfe_study/letter_gain/3gpp/cycles.py", ["supplementary/dfe_study/letter_gain/3gpp/cycles_O3.csv", "supplementary/dfe_study/letter_gain/3gpp/cycles_Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: deciders on one scale": (
+        "supplementary/dfe_study/letter_gain/3gpp/normalized.py", ["supplementary/dfe_study/letter_gain/3gpp/normalized_O3.csv", "supplementary/dfe_study/letter_gain/3gpp/normalized_Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

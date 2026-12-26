@@ -314,3 +314,15 @@ Million cycles per block with `-O3`, selector's own cost included (blocks and cl
 | robot, second half | 1.70 (83.1) | 1.15 (83.1) | 1.00 (82.9) | 0.41 (64.0) |
 
 The network saves 37 to 41% against no selector and 10 to 13% against the linear rule; with `-Os` 37 to 41% and 10 to 14%. Per correct block the simple receiver alone stays the cheapest; the joint search buys 16 to 19 more points. Not counted: CRC, random numbers.
+
+### Everything on one scale (`3gpp/normalized.py`, `normalized_O3.csv`, `normalized_Os.csv`; supersedes the network-against-linear comparison of the table above)
+Each decider now pays its own measured cost, both with 13 inputs (the largest used): network 1.27 / 2.46 thousand cycles per decision (`-O3` / `-Os`), linear rule 0.07 / 0.14. The linear rule is read at the same share of correct blocks as the network, its work interpolated between eight allowed losses. Cycles per block, no selector = 100, `-O3` (`-Os` within 0.9 points):
+
+| channel | correct blocks, network and linear | simple receiver alone | linear | network | network against linear |
+|---|---|---|---|---|---|
+| EPA | 83.7% (no selector 83.9) | 25 (64.6% correct) | 65.8 | 60.3 | -8% |
+| ETU | 78.2% (78.4) | 21 (62.1%) | 77.3 | 63.5 | -18% |
+| robot, second half | 82.9% (83.1) | 24 (64.0%) | 63.5 | 59.0 | -7% |
+
+At equal reliability the advantage over the linear rule is smaller than the 10 to 13% above on EPA and the robot route. On ETU the linear curve is steep at that point: its neighbour with 0.08 points fewer correct blocks needs 70.1, which would make the advantage 10%. Descriptive, on the blocks of `peek_test.py`; no intervals computed.
+The rerun of `cost.py` with the linear rule and 13 inputs changed the `-Os` decoder cycles by 6% (506 instead of 478 thousand per decoding; the compiler placed the code differently).

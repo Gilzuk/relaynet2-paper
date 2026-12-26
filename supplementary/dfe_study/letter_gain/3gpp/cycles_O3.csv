@@ -1,13 +1,13 @@
 channel,receiver,correct,cycles,against_no_selector,cycles_per_correct
 EPA,no selector,0.83925,1.65599e+06,1,1.97318e+06
-EPA,linear + peek,0.838333,1.14678e+06,0.692502,1.36793e+06
-EPA,network + peek,0.83675,997652,0.60245,1.19229e+06
+EPA,linear + peek,0.838333,1.14837e+06,0.693463,1.36982e+06
+EPA,network + peek,0.83675,999134,0.603345,1.19407e+06
 EPA,simple receiver alone,0.646083,413525,0.249715,640049
 ETU,no selector,0.784417,1.94295e+06,1,2.47693e+06
-ETU,linear + peek,0.780667,1.36653e+06,0.703329,1.75047e+06
-ETU,network + peek,0.781528,1.23135e+06,0.633755,1.57557e+06
+ETU,linear + peek,0.780667,1.36828e+06,0.704226,1.7527e+06
+ETU,network + peek,0.781528,1.23302e+06,0.634611,1.5777e+06
 ETU,simple receiver alone,0.621,413525,0.212834,665902
 robot1,no selector,0.831417,1.69568e+06,1,2.0395e+06
-robot1,linear + peek,0.830667,1.15375e+06,0.680409,1.38895e+06
-robot1,network + peek,0.829361,999159,0.589239,1.20473e+06
+robot1,linear + peek,0.830667,1.15535e+06,0.681351,1.39087e+06
+robot1,network + peek,0.829361,1.00064e+06,0.590114,1.20652e+06
 robot1,simple receiver alone,0.639833,413525,0.24387,646301
