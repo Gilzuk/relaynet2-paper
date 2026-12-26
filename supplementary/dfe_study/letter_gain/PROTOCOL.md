@@ -31,3 +31,17 @@ frames; five networks; bootstrap over frames and networks.
 Questions, all SIR values reported: (1) from which SIR does sharing with the network beat taking turns, by the 95% interval;
 (2) does the network deliver more packets when sharing than every classical receiver except the 65-pass joint trellis.
 The claim "more capacity than taking turns" needs (1); "because of the network" needs (2) at the same SIR.
+
+# Improved network: whole-frame recurrent receiver (`gru.py`, `gru_eval.py`)
+
+Committed after one development training (SEARCH.md), before the networks below are trained or tested.
+**Networks.** 32 units per direction, 6,976 real multiplications per symbol, against 8,320 for the 65-pass joint trellis. It needs the
+whole frame before deciding, like the classical receivers that re-estimate over the frame. Not adapted at the receiver.
+(a) *CPU set*: seeds 901 to 903, 8000 steps of 256 frames. (b) *T4 set*: seeds 1 to 3, 60,000 steps of 1024 frames, trained by the author
+in Colab with the same script; also one of 64 units. The two sets are reported separately and neither is selected by test results.
+**Test 1, sharing** as above: SNR 20 dB, SIR 4 to 16 dB, 3000 new frames per SIR, classical settings of `share_tuning.csv`.
+*Passed* if at SIR 4, 6, 8 and 10 dB the network delivers more correct packets per slot than every classical receiver except the 65-pass
+joint trellis, uncoded and with three errors corrected (8 comparisons with the best receiver, each 95% interval above zero).
+**Test 2, BER over SNR**: the 20,000 frames per SNR of `mc.py` part 0, so all receivers see the same frames. The results of
+the other receivers on them are known; the new networks have not seen them.
+The comparison with the 65-pass joint trellis is reported in both tests, whatever its sign.

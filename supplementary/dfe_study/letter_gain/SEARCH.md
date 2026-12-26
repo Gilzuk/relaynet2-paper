@@ -52,3 +52,8 @@ Taken to confirmation: PROTOCOL.md.
 
 Audit note: `provenance_audit.py` reports attempt 5 as stale because an import guard was added to `explore5.py` after its run. Attempts
 1 and 5 were rerun with the current code; both tables are byte-identical to the committed ones.
+
+## Improved network, development (`gru.py`)
+A bidirectional recurrent network that reads the whole frame, 32 units per direction, 6,976 multiplications per symbol. One
+CPU training of 2.3 million frames (seed 900, SNR 14 to 26 dB): at SNR 20 dB, packets without error 0.81, 0.91 and 0.99 at SIR 4, 8 and 12 dB.
+The training range was then widened to SNR 0 to 26 dB; seed 900 is not used further.
