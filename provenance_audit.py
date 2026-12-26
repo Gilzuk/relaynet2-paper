@@ -539,6 +539,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/normalized.py", ["supplementary/dfe_study/letter_gain/3gpp/normalized_O3.csv", "supplementary/dfe_study/letter_gain/3gpp/normalized_Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: complete integer receiver with selector": (
         "supplementary/dfe_study/letter_gain/3gpp/chip/rx_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/rx_test.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_parts-O3_network.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_parts-Os_network.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_parts-O3_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_parts-Os_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_chip-O3.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_chip-Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: RedCap receiver with selector": (
+        "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_test.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/rc_test.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-O3_16.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-Os_16.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-O3_0.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-Os_0.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the RedCap parts": (
+        "supplementary/dfe_study/letter_gain/3gpp/redcap/parts.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/parts-O3.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/parts-Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

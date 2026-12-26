@@ -104,3 +104,9 @@ search with 1, 2, 4 starts 0.762 (41), 0.856 (59), 0.873 (82). **The search is b
 Integers against floating point, 1,000 blocks each, any of five tries correct: EPA 0.857/0.841, ETU 0.804/0.800, robot first half 0.856/0.839; no overflow. Decisions on the chip identical on 12 blocks.
 Thresholds by the coordinate search of the earlier tests gave jumpy curves (linear rule 0.72 of the work at 0.21 points lost, 0.63 at 0.28). **With a smoother search (price per lost block) and the 36,000 training blocks the network and the linear rule are about equal** (0.64 at 0.17 points): part of the network's earlier advantage came from badly tuned thresholds of the rule.
 With 300,000 training blocks (both) and thresholds from 60,000 others, on the 48,000 blocks of before: 0.62 (16 units) against 0.67 (linear) at 0.16 points lost, 0.57 against 0.61 at 0.28, 0.54 against 0.58 at 0.41. 32 units are not better than 16.
+
+# RedCap (exploration, `3gpp/redcap/`)
+LDPC table (base graph 2, set 4) and TDL tables from the published Sionna package 0.19.2; every encoded word fulfils all parity checks. 150 packets per point, simple / joint: 0.52/0.98 (TDL-A30), 0.56/0.99 (TDL-C300), 0.53/0.99 (robot) at SNR 20, SIR 0.
+SNR 0 to 20, SIR -3 to 15 dB, correct after 0, 1, 2, 3, 4 joint attempts: 0.638, 0.779, 0.783, 0.785, 0.786 (TDL-A30), million cycles 5.4, 10.6, 14.5, 18.3, 22.1: attempts after the first are not worth it, so the reference has one.
+Development packets (30,000), work relative to no selector: linear rule 0.458 at 0.12 points lost, networks 0.403 at 0.10 to 0.11. Without a selector but with fewer iterations: 0.84 at 1.0 points (14), 0.73 at 2.5 (10).
+Complete receiver on the chip, 12 packets, four builds: decisions and results identical, cycles within 2.3% of the sum of the parts.
