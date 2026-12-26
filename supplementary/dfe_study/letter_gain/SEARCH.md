@@ -98,3 +98,4 @@ Work in units of a joint attempt, a decoding costing D; correct blocks at most 0
 # Network as quick decoder (exploration, `3gpp/quick.py`)
 One look at the block gives both channels, then 1 or 2 refinement steps. 2,500 steps of 255 blocks. Mean share of correct blocks over EPA, ETU, robot (first half) and SIR 0, 5, 10 dB at 20 dB SNR, multiplications per block in thousands: networks 0.793 (117), 0.799 (239), 0.807 (254); simple 0.668;
 search with 1, 2, 4 starts 0.762 (41), 0.856 (59), 0.873 (82). **The search is better with a quarter of the work.** Joint search with hard instead of soft decisions (cheaper on a chip): 1 to 4 points worse at the same number of starts.
+- A smaller quick decoder (12 units, 3,500 steps): 0.785 with 50 thousand multiplications, between the searches with 1 start (0.762, 41) and 2 starts (0.856, 59). The quick decoder is given up.

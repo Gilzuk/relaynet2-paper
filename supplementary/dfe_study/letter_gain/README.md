@@ -295,4 +295,22 @@ Not included yet: the work of the features and of the networks, real cycle count
 
 ### Clock cycles of the selector and the channel decoder (`3gpp/chip/`)
 CV32E40P (RV32IMC, no floating-point unit, memory without wait states), thousand cycles per block, `-O3` / `-Os`: simple receiver 11.6 / 12.6; features before decoding 9.4 / 9.7; one network of 16 units 0.92 / 1.65; first decoder round 132 / 157; peek features 8.4 / 10.7; rounds two and three 264 / 314; traceback 6.3 / 7.7.
-A complete decoding is 402 / 478. The integer receiver decoded the three test blocks without error. The networks have random weights here: their cost is measured, not their decisions. The joint attempt is not measured yet.
+A complete decoding is 402 / 478. The integer receiver decoded the three test blocks without error. The networks have random weights here: their cost is measured, not their decisions.
+
+### Selector with a peek into the decoder (`3gpp/peek_test.py`, `peek.csv`, `logs/peek_test.txt`)
+12,000 new blocks per channel, three trainings; a decoding can be stopped after its first of three rounds. Work left, no selector = 100%, decoding as expensive as one joint attempt (range for 0.3 to 3): EPA 59% (58 to 60), ETU 60% (59 to 62), robot route, second half, 58% (57 to 58).
+Without the peek 63/65/61%; linear rule with the peek 68/68/67%. By the rules of `PROTOCOL.md` the peek helps and the network earns its place at all nine points (every 95% interval). Correct blocks 0.21 to 0.30 points below no selector;
+on EPA and the robot route 0.13 to 0.16 points below the linear rule, on ETU 0.08 above, so a small part of the advantage there is bought with blocks.
+
+### Whole NB-IoT receiver in clock cycles (`3gpp/chip/joint_cost.py`, `joint_check.py`, `3gpp/cycles.py`)
+One joint attempt in integers: 1.01 million cycles with `-O3`, 1.35 with `-Os` (mean of six blocks, 0.95 to 1.10 and 1.28 to 1.45); a decoding 0.40 and 0.48, so D = 0.40 and 0.36. No integer overflow on 9,000 blocks; chip and computer give identical reliabilities.
+Correct blocks, floating-point search / integers, 1,000 blocks each, EPA, ETU, robot: 0.867/0.894, 0.720/0.729, 0.876/0.902 (SNR 20, SIR 0); 0.934/0.953, 0.857/0.829, 0.931/0.948 (20, 8); 0.697/0.728, 0.646/0.617, 0.681/0.705 (10, 5). On ETU the integers lose up to 3 points.
+Million cycles per block with `-O3`, selector's own cost included (blocks and classifiers of `peek_test.py`, thresholds chosen again on the training blocks for the measured D; so this is a conversion of the confirmed test, not a new one, and its block decisions come from the floating-point receiver):
+
+| channel | no selector | linear + peek | network + peek | simple receiver alone |
+|---|---|---|---|---|
+| EPA | 1.66 (83.9% correct) | 1.15 (83.8) | 1.00 (83.7) | 0.41 (64.6) |
+| ETU | 1.94 (78.4) | 1.37 (78.1) | 1.23 (78.2) | 0.41 (62.1) |
+| robot, second half | 1.70 (83.1) | 1.15 (83.1) | 1.00 (82.9) | 0.41 (64.0) |
+
+The network saves 37 to 41% against no selector and 10 to 13% against the linear rule; with `-Os` 37 to 41% and 10 to 14%. Per correct block the simple receiver alone stays the cheapest; the joint search buys 16 to 19 more points. Not counted: CRC, random numbers.

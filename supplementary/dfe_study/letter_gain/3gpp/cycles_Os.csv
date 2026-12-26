@@ -1,0 +1,13 @@
+channel,receiver,correct,cycles,against_no_selector,cycles_per_correct
+EPA,no selector,0.83925,2.09898e+06,1,2.50102e+06
+EPA,linear + peek,0.838333,1.44983e+06,0.690733,1.72942e+06
+EPA,network + peek,0.83675,1.25977e+06,0.60018,1.50555e+06
+EPA,simple receiver alone,0.646083,490913,0.233882,759829
+ETU,no selector,0.784417,2.47038e+06,1,3.14932e+06
+ETU,linear + peek,0.780667,1.73761e+06,0.703379,2.2258e+06
+ETU,network + peek,0.781528,1.56669e+06,0.634191,2.00465e+06
+ETU,simple receiver alone,0.621,490913,0.19872,790520
+robot1,no selector,0.831417,2.15034e+06,1,2.58636e+06
+robot1,linear + peek,0.830667,1.45961e+06,0.67878,1.75715e+06
+robot1,network + peek,0.829361,1.26259e+06,0.587158,1.52237e+06
+robot1,simple receiver alone,0.639833,490913,0.228295,767251
