@@ -1,0 +1,4 @@
+device cuda Tesla T4
+simulate 261276
+detect 352056
+train 117028
