@@ -37,3 +37,15 @@ close: no resolved gain at SIR 8, a gain at SIR 4 only at error rates above 0.13
 In attempt 4 the joint trellis got its start values from the pilots alone. Here Viterbi training runs over pilots and payload from
 several random starts, and the start with the best likelihood is kept. Real multiplications per payload symbol are counted:
 128 per pass of the joint trellis (64 branches, complex residual), against 800 for a 32-unit forward pass plus training.
+Result: no unconditional gain. Trained on the whole frame from 8 or 16 random starts, the joint trellis reaches 0.0018 to 0.0009
+at SIR 8 against 0.0078 for the network. It needs the whole frame in memory and 8,000 to 25,000 multiplications per symbol. With
+at most 9 passes (1,152 multiplications) it has 0.0212. At SIR 12 cheap joint trellises are about as good as the network.
+A 64-unit network is not better than a 32-unit one.
+
+## Attempt 6 (`explore6.py`): one frozen network for a range of conditions, against classical receivers of similar cost
+The network is trained once over SNR 14 to 26 dB and SIR 4 to 14 dB and not adapted (800 multiplications per symbol, lag 5).
+The classical priors come from the same data. New hybrid: joint trellis started from the pilots and refined over the frame
+up to 7 times. Classical receivers may re-estimate over the whole frame, and get their best setting per condition.
+Result: with 64 payload symbols the frozen 32-unit network has the lowest BER of all receivers except the 8 x 8 joint trellis in all
+five conditions, by 51% at SNR 20 and SIR 8 but only 4% at SIR 6. With 256 symbols it leads at SIR 8 for SNR 20 and 25 only.
+Taken to confirmation: PROTOCOL.md.

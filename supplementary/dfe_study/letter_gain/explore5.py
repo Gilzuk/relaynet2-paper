@@ -2,7 +2,7 @@
 import explore4 as X4
 from explore4 import *
 FR5 = ((8, 64), (8, 256), (16, 64), (16, 256)); BUD = ((1, 4), (2, 4), (4, 6), (8, 8), (16, 12)); SC5 = {'SIR 8, 1 interferer': (20, 8., 1), 'SIR 12, 1 interferer': (20, 12., 1)}
-SC.clear(); SC.update(SC5)
+if __name__ == "__main__": SC.clear(); SC.update(SC5)
 def whole(z, kn, w0, lam, g, S, K):
     n = len(z); best = (1e18,); D = np.diag(np.r_[np.full(8, lam), np.full(3, .01)]); x0 = np.r_[w0, np.zeros((3, 2))]; e0 = np.sqrt(np.mean(z[:, 1] ** 2) * 2)
     for _ in range(S):
