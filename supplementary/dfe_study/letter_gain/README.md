@@ -326,3 +326,15 @@ Each decider now pays its own measured cost, both with 13 inputs (the largest us
 
 At equal reliability the advantage over the linear rule is smaller than the 10 to 13% above on EPA and the robot route. On ETU the linear curve is steep at that point: its neighbour with 0.08 points fewer correct blocks needs 70.1, which would make the advantage 10%. Descriptive, on the blocks of `peek_test.py`; no intervals computed.
 The rerun of `cost.py` with the linear rule and 13 inputs changed the `-Os` decoder cycles by 6% (506 instead of 478 thousand per decoding; the compiler placed the code differently).
+
+### Final test: complete integer receiver with its selector (`3gpp/chip/rx_test.py`, `rx_test.csv`, `rx_chip-*.csv`, `logs/rx_test.txt`; supersedes the selector numbers above)
+40,000 new blocks per channel, SNR 5 to 25 dB, SIR -3 to 15 dB; one integer C program for correct blocks and cycles; protocol fixed before the blocks existed. Main setting, `-O3`, work relative to no selector, 95% intervals over blocks and trainings:
+
+| channel | correct: simple / no selector / network | work, network | linear rule, same correct blocks | network against linear |
+|---|---|---|---|---|
+| EPA | 64.9 / 85.1 / 84.8% | 58.5% [56.8, 59.8] | 63.4% | -7.8% [-10.3, -5.2] |
+| ETU | 62.1 / 77.6 / 77.4% | 60.5% [58.9, 61.9] | 63.6% | -4.9% [-8.6, -2.4] |
+| robot, second half | 63.9 / 84.1 / 83.8% | 57.4% [55.7, 58.7] | 62.1% | -7.5% [-10.2, -4.8] |
+
+**Both rules of the protocol pass on all channels**: the selector is useful (39 to 43% fewer cycles, 0.19 to 0.26 points fewer correct blocks) and the network earns its place (5 to 8% fewer cycles than the linear rule). With `-Os` the numbers differ by at most 0.2 points. At all other ten prices the network is below the linear rule too; at the lowest and highest price it lies outside the range of the rule's settings.
+Complete runs on the chip, 48 other blocks: decisions and results identical to this computer, cycles within 0.7% of the sum of the parts. Not counted: CRC, gain control, noise estimation, random numbers. The first start of the script failed on a name clash before it read any data.
