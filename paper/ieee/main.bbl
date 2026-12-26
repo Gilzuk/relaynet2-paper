@@ -280,12 +280,4 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
 G.~Zukerman, ``Decision-feedback equalization versus a learned relay on two-hop
   links with channel memory,'' 2026, manuscript, Tel Aviv University.
 
-\bibitem{relaynet2paperrepo}
-------, ``{relaynet2-paper}: Code, data and sources of the article,''
-  \url{https://github.com/Gilzuk/relaynet2-paper}, 2026.
-
-\bibitem{relaynet2repo}
-------, ``{relaynet2}: Simulation code, data and thesis sources,''
-  \url{https://github.com/Gilzuk/relaynet2}, 2026.
-
 \end{thebibliography}

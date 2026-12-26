@@ -5,7 +5,7 @@ Gil Zukerman, Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv Univers
 This repository holds the article, its supplementary material, and the code and archived results
 of every experiment the two documents report.
 
-- **Article:** [`paper/ieee/main.pdf`](paper/ieee/main.pdf), 18 pages, IEEEtran journal format
+- **Article:** [`paper/ieee/main.pdf`](paper/ieee/main.pdf), 17 pages, IEEEtran journal format
 - **Supplementary material:** [`paper/ieee/supplementary.pdf`](paper/ieee/supplementary.pdf), 38 pages
 - **Web page:** [`docs/index.html`](docs/index.html), served by GitHub Pages from `/docs`
 

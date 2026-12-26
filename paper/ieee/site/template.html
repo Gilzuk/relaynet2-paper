@@ -150,7 +150,6 @@ footer p{margin:0}
    <ul class="actions">
     <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, {{pages_main}} pages</small></a></li>
     <li><a href="paper/supplementary.pdf">Supplement <small>PDF, {{pages_supp}} pages</small></a></li>
-    <li><a href="{{repo}}">Code and data <small>GitHub</small></a></li>
     <li><a href="#cite">Cite</a></li>
    </ul>
   <svg class="link-diagram" viewBox="0 0 440 200" role="img" aria-labelledby="dgm-title dgm-desc">
@@ -501,25 +500,7 @@ footer p{margin:0}
  <div class="wrap prose">
   <p class="eyebrow">Open materials</p>
   <h2>Data and code availability</h2>
-  <p>The repository holds the simulation code, the committed results and count archives, and the LaTeX sources; the original CA02 recording remains with DaRUS. The two PDFs build without Python from the committed figures and bibliographies:</p>
-<pre><code>git clone{{clone_branch}} {{repo}}.git
-cd relaynet2-paper
-bash paper/ieee/build.sh</code></pre>
-  <p>Regenerate the tables, macros and figures of the streaming trials and the stronger relays from the committed results, and rebuild this page:</p>
-<pre><code>python supplementary/dfe_study/streaming/paper_assets.py
-python supplementary/dfe_study/strong_relays/paper_assets.py
-python supplementary/dfe_study/strong_relays/unfamiliar_assets.py
-python paper/ieee/site/build_site.py</code></pre>
-  <ul class="files">
-   <li><a href="{{repo_blob}}README.md">README.md</a> &mdash; contents, and the script behind each figure and table</li>
-   <li><a href="{{repo_blob}}paper/ieee/REPRODUCE.md">REPRODUCE.md</a> &mdash; replication guide</li>
-   <li><a href="{{repo_blob}}supplementary/dfe_study/transfer200/FOCUSED.md">FOCUSED.md</a> &mdash; width, acquisition and coding experiments</li>
-   <li><a href="{{repo_blob}}supplementary/dfe_study/transfer200/FIELD.md">FIELD.md</a> &mdash; CA02 data provenance and replay</li>
-   <li><a href="{{repo_blob}}supplementary/dfe_study/streaming/VERIFY.md">VERIFY.md</a> &mdash; record of the streaming trials</li>
-   <li><a href="{{repo_blob}}supplementary/dfe_study/strong_relays/README.md">Stronger relays</a> &mdash; ViterbiNet, Volterra DFE and relays that decode</li>
-   <li><a href="{{repo_blob}}supplementary/dfe_study/width_check/README.md">Width check</a> &mdash; hidden width, step size and training diversity</li>
-  </ul>
-  <p>The protocols of the streaming detection trials were committed to the study repository <a href="https://github.com/Gilzuk/relaynet2">relaynet2</a> before their runs (<code>c1362e51</code>, <code>68cbff93</code>, <code>c9638037</code>, <code>30ef7c33</code>, <code>8eca7ce4</code>, <code>9c67f485</code>, <code>d0dc6f70</code>).</p>
+  <p>The source code and data are available from the author upon request. They include the training and evaluation code, the archived trial and error counts, and the scripts that generate the tables and figures. The original CA02 recording is available from DaRUS.</p>
  </div>
 </section>
 
@@ -533,7 +514,7 @@ python paper/ieee/site/build_site.py</code></pre>
   title  = {{{title}}},
   note   = {Author manuscript},
   year   = {2026},
-  url    = {{{repo}}}
+  url    = {https://gilzuk.github.io/relaynet2-paper/}
 }</code></pre></div>
   <h3>Acknowledgment</h3>
   <p>The paper extends the author's M.Sc. thesis, <i>Deep Learning Architectures for Two-Hop Relay Communication</i>, Tel Aviv University. The author thanks the thesis supervisors, Dr.&nbsp;Anatoly Khina and Prof.&nbsp;Raja Giryes, for their guidance and support throughout this research. The paper's acknowledgment discloses the use of Anthropic Claude and OpenAI ChatGPT in drafting and revising the manuscript and in generating portions of the simulation, analysis and plotting code.</p>
