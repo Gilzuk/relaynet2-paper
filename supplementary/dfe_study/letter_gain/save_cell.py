@@ -8,7 +8,7 @@ blob = lambda b: hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()          # 
 class Sync:
     def __init__(self, token):
         self.token = (token or '').strip()
-        if self.token and not re.fullmatch(r'[A-Za-z0-9_]+', self.token): raise RuntimeError('The secret GITHUB_TOKEN is not a plain token (spaces, quotes or other text in it). ' + HELP)
+        if self.token and not re.fullmatch(r'[A-Za-z0-9_.-]+', self.token): raise RuntimeError('The secret GITHUB_TOKEN is not a plain token (spaces, quotes or other text in it). ' + HELP)
         self.branch()
     def call(self, method, path, body=None):
         h = {'Accept': 'application/vnd.github+json', 'User-Agent': 'colab-results', 'Content-Type': 'application/json'}

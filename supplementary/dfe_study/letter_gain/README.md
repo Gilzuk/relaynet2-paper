@@ -81,3 +81,27 @@ Protocol in `PROTOCOL.md`; three whole-frame recurrent networks of 32 units, 6,9
   65-pass trellis, which has 2.4 times fewer errors than the network. Below 8 dB the network is worse than the simple receivers.
 - These receivers do not have the same cost: the classical ones other than the 65-pass trellis are cheaper than the network. The comparison
   that counts is the one at equal arithmetic (`fair.py`).
+
+## Equal arithmetic, T4 set (`fair.py`, `fair_t4.csv`)
+Protocol in `PROTOCOL.md`. Networks trained in Colab on a T4, three per width; 5000 new frames per SIR, SNR 20 dB, the same frames for both sides.
+
+| Multiplications per symbol | Network better | Trellis better | Not resolved |
+|---|---|---|---|
+| 860 | 14 of 15 | 0 | 1 |
+| 4,080 | 1 | 11 | 3 |
+| 6,976 | 1 | 11 | 3 |
+
+- **860**: the network makes 37%, 33%, 48%, 67% and 73% fewer bit errors at SIR 4, 6, 8, 10 and 12 dB. Packets without error: 0.793 against 0.694 at 4 dB,
+  0.890 against 0.878 at 8 dB; not resolved at 6 dB (+0.007 [-0.005, +0.019]).
+- **4,080 and 6,976**: the trellis makes fewer bit errors from 4 to 10 dB (the network makes 1.6 to 2.0 times as many) and delivers more packets without error there.
+  The network's two wins are packets with at most three errors at 12 dB (4,080) and 10 dB (6,976), by 0.001 and 0.002.
+- Under the protocol, an advantage at equal arithmetic may be claimed for the smallest budget only.
+- Limits: multiplications only (60 tanh or sigmoid values per symbol for the 10-unit network, and the trellis's additions and comparisons, are not counted);
+  one SNR; one channel family, the one used for training; the classical side is one family of receivers, tuned over 9 searches at this budget; both need the whole frame.
+
+## Improved network, T4 set (`gru_eval.py`, `gru_t4_share.csv`, `gru_t4_sweep.csv`)
+Three networks of 32 units, the two tests of the CPU set.
+- Test 1 (sharing) **passed**, 8 of 8. The classical receivers in this test are the earlier ones; the trellis search of `fair.py` at the same
+  arithmetic is better than these networks, so this is not evidence of an advantage at equal cost.
+- Test 2 (BER, SIR 8 dB): at 20 dB 76% fewer errors than the old network and 83% fewer than the best earlier classical receiver other than the 65-pass
+  trellis, which still has fewer errors from 14 dB up.

@@ -475,6 +475,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/mc.py", ["supplementary/dfe_study/letter_gain/mc.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: whole-frame recurrent receiver, CPU set": (
         "supplementary/dfe_study/letter_gain/gru_eval.py", ["supplementary/dfe_study/letter_gain/gru_cpu_share.csv", "supplementary/dfe_study/letter_gain/gru_cpu_sweep.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: whole-frame recurrent receiver, T4 set": (
+        "supplementary/dfe_study/letter_gain/gru_eval.py", ["supplementary/dfe_study/letter_gain/gru_t4_share.csv", "supplementary/dfe_study/letter_gain/gru_t4_sweep.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: equal arithmetic, T4 set": (
+        "supplementary/dfe_study/letter_gain/fair.py", ["supplementary/dfe_study/letter_gain/fair_t4.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
