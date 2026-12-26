@@ -52,6 +52,10 @@ A.~E. Mostafa, Y.~Zhou, and V.~W.~S. Wong, ``Connection density maximization of
   narrowband {IoT} systems with {NOMA},'' \emph{IEEE Transactions on Wireless
   Communications}, vol.~18, no.~10, pp. 4708--4722, 2019.
 
+\bibitem{Zukerman2026TwoHop}
+G.~Zukerman, ``Compact neural equalization and decoding in nonlinear two-hop
+  links,'' 2026, manuscript, https://gilzuk.github.io/relaynet2-paper/.
+
 \bibitem{TS36212}
 {3GPP}, ``{E-UTRA}; multiplexing and channel coding,'' 3rd Generation
   Partnership Project, TS 36.212.
