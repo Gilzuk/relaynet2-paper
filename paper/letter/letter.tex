@@ -4,121 +4,113 @@
 \usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \input{values.tex}
-\hypersetup{pdftitle={Sharing an Industrial IoT Link: A Small Network First, a Classical Search if Needed},pdfauthor={Gil Zukerman}}
+\hypersetup{pdftitle={Is This Block Worth the Effort? A Tiny Neural Network Saves Receiver Work on Shared NB-IoT Channels},pdfauthor={Gil Zukerman}}
 \setlength{\emergencystretch}{1.5em}
 \begin{document}
-\title{Sharing an Industrial IoT Link: A Small Network\\First, a Classical Search if Needed}
+\title{Is This Block Worth the Effort? A Tiny Neural\\Network Saves Receiver Work on Shared\\NB-IoT Channels}
 \author{Gil~Zukerman%
 \thanks{G. Zukerman is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University, Tel Aviv, Israel. Code, data and the test rules, written before each run, are in \cite{relaynet2paperrepo}.}}
-\markboth{Draft for an IEEE Communications Society letter}{Zukerman: Sharing an Industrial IoT Link: A Small Network First, a Classical Search if Needed}
+\markboth{Draft for an IEEE Communications Society letter}{Zukerman: A Tiny Neural Network Saves Receiver Work on Shared NB-IoT Channels}
 \maketitle
 
 \begin{abstract}
-When two industrial wireless devices send at the same time on the same link, each receiver hears the other one's packet on top of its own. A classical receiver can separate them by searching for the unknown interfering channel, but the search is slow on a small microcontroller. We propose a simple arrangement. A tiny neural network, with 921 parameters, decodes every packet. Only if the packet fails its error check does the receiver run the classical search on the same samples. In simulations at 20~dB signal-to-noise ratio, this arrangement delivers more correct packets than the search alone and needs \vCycMin{} to \vCycMax\% fewer clock cycles in integer code on a small RISC-V processor. The network is not a replacement for the search. On its own it wins only when very little computation is available, and we report where it fails.
+When two NB-IoT cells use the same narrow channel at the same time, a simple device loses more than a third of its data blocks in our tests. A receiver that decodes both signals together recovers about half of these losses, but it needs four to five times as much computation, and much of it is spent on blocks that fail anyway. We add a tiny neural network that does not decode anything. It looks at a block and decides whether the next step is worth the effort. On two 3GPP channel models and on channels measured in a factory, the network saves \vSaveMin{} to \vSaveMax\% of the clock cycles of a small RISC-V processor and gives up at most \vLostMax{} percentage points of correct blocks. The whole receiver uses integers only, and the cost of the network is included. A simple linear rule already gives most of this saving; at the same reliability the network needs \vNetLinMin{} to \vNetLinMax\% fewer cycles than the rule.
 \end{abstract}
 \begin{IEEEkeywords}
-Co-channel interference, industrial Internet of Things, low-complexity receivers, neural receivers, short packets.
+Co-channel interference, industrial Internet of Things, low-complexity receivers, NB-IoT, neural networks.
 \end{IEEEkeywords}
 
 \section{The Problem}
-\IEEEPARstart{A}{} sensor on a machine typically sends short packets \cite{Durisi2016Short} to a gateway over a link with echoes \cite{curtinfactory}, using a cheap amplifier that is often driven into saturation. When many such devices share a band, they usually take turns. If two of them could send at the same time, the link would carry up to twice as many packets.
+\IEEEPARstart{N}{B-IoT} connects simple battery-powered devices, such as sensors on machines, over a channel only 180~kHz wide \cite{Wang2017NBIoT}. Many devices compete for this narrow channel. If neighbouring cells could use it at the same time, more data would get through.
 
-The price is interference. Each receiver now hears a second packet, sent by a similar device, through a channel it does not know. With several antennas the receiver could suppress the unwanted signal by its direction. Many small devices have only one. We study this on a simple single-carrier link; Section~\ref{sec:std} relates it to NB-IoT and 5G. A classical single-antenna receiver \cite{Hoeher2005SAIC,RaheliPolydorosTzou1995PSP} follows both signals at once: it guesses the unknown channel, decodes, improves the guess, and repeats this from several starting points. This works well, but on the processor of a battery-powered device it takes time and energy for every packet.
+The price is interference. The device then receives its own block and, on top of it, a block meant for somebody else, sent through a channel it does not know. Several antennas would help, but a cheap device has one. It can treat the second signal as noise, which is simple and often fails. Or it can estimate both channels and decode both signals together, as is known from single-antenna receivers for GSM \cite{Hoeher2005SAIC}. This works much better, but it is a search: the receiver starts from several guesses, improves them, and tries again if the result fails its error check.
 
-Neural networks can replace such a receiver \cite{Honkala2021DeepRx} or part of it \cite{Shlezinger2020ViterbiNet}. The question for a small device is a practical one: does a network that is small enough actually help, compared with a classical receiver that was tuned with the same care?
+The search has an unpleasant property. It takes longest for the blocks that cannot be saved. A block that fails is tried again and again, until the receiver gives up. In our tests this costs a device four to five times the computation of the simple receiver.
 
-\subsubsection*{Contribution} Our answer is to use both.
+\subsubsection*{Contribution} We let a tiny neural network decide how much work each block deserves.
 \begin{itemize}
-\item We let a tiny network decode every packet and call the classical search only when the packet check fails. The two together are more reliable than the search alone and far cheaper on average.
-\item We measure the cost in clock cycles, with integer code, on the hardware description of a small processor, and not only in multiplications.
-\item We compare against classical receivers tuned for each condition, and we report the conditions in which the network does not help.
+\item The network watches the receiver at six points and stops it when the next step is unlikely to help. Two of these points lie inside the channel decoder.
+\item We test it with NB-IoT blocks on 3GPP channel models and on measured factory channels, and count clock cycles on the hardware description of a small processor.
+\item We compare it with a linear rule that has the same inputs, the same training and the same choice of settings, so that the gain of the neural network itself is visible.
 \end{itemize}
+Predicting that a block will fail is not new. Strodthoff \emph{et al.} \cite{Strodthoff2019EHARQ} do it with machine learning to ask for a repetition earlier. We use the prediction for a different purpose, to save computation in a receiver that has several more expensive options left. Sharing an NB-IoT channel has also been studied for the base station \cite{Mostafa2019NOMA}; we look at the device.
 
 \section{The Link}
-A packet has 13 known symbols, 64 data symbols and 5 closing symbols, all $\pm1$. The receiver sees
+We simulate the NB-IoT downlink. A block fills one subframe of 1~ms: 12 subcarriers and 14 symbols, with 8 known reference symbols and 160 QPSK data symbols. It carries 120 data bits and a 24-bit checksum, protected by the tail-biting convolutional code and rate matching of the standard \cite{TS36212}. On resource element $n$ the device receives
 \begin{equation}
-y_n=e^{j\phi}f\big((h*s)_n\big)+10^{-\mathrm{SIR}/20}e^{j\theta}(g*b)_n+w_n .\label{eq:link}
+y_n=h_n s_n+10^{-\mathrm{SIR}/20}g_n b_n+w_n .\label{eq:link}
 \end{equation}
-The first term is the wanted packet $s$ after three channel taps $h$ and the saturating amplifier $f(u)=u/\sqrt{1+(u/A)^2}$ \cite{Rapp1991} with $A=1.2$. The second is the interfering packet $b$ through its own channel $g$, weaker by the signal-to-interference ratio (SIR). The third is noise, with variance $1/\gamma$, where $10\log_{10}\gamma$ is the signal-to-noise ratio (SNR) in dB. The taps are $[1,h_1,h_2]$, with $h_1$ between 0.3 and 0.7 and $h_2$ between 0.2 and 0.5, scaled to unit energy. Taps, phases and data are new in every packet, and nothing about the interferer is known. The two packets are aligned in time.
+Here $s_n$ is the wanted symbol, $b_n$ the unknown symbol of the other cell, $h_n$ and $g_n$ are the two channels, and $w_n$ is noise. SIR is the ratio of signal to interference in dB. The two cells are aligned in time.
+
+The channels $h$ and $g$ come from three sources: the 3GPP models EPA (short echoes) and ETU (long echoes) \cite{TS36101}, and a measured route of a robot through a factory \cite{CA02}. From the 200 points of the route we take random 180~kHz slices. The first 100 points are for training and the others for the test. Only the channels are measured; symbols, noise and interference strength are simulated. In every block the signal-to-noise ratio is drawn between 5 and 25~dB and the SIR between $-3$ and 15~dB.
 
 \section{The Solution}
+\subsubsection*{The receiver} The \emph{simple} stage estimates the wanted channel from the 8 known symbols and treats the interference as noise. If the checksum fails, a \emph{joint attempt} follows. It describes each channel by three numbers over frequency (level, slope and curvature), starts from four guesses, and improves them step by step on a part of the block. The best guess is refined on the whole block and then decoded. If the checksum fails again, a new attempt starts from new random guesses, up to four times.
+
+The channel decoder goes three times around the block, because the code has no fixed starting point. This gives a chance to look inside: after the first round it is already visible whether one path clearly wins.
+
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[font=\footnotesize,>=Stealth,b/.style={draw,rounded corners=1.5pt,align=center,minimum height=8mm,inner sep=3pt}]
-\node[b] (n) {Small network\\every packet};
-\node[b,right=6mm of n] (c) {Packet check};
-\node[b,right=13mm of c] (o) {Deliver};
-\node[b,below=6mm of c] (s) {Classical search\\\vRepMin{} to \vRepMax\% of packets};
-\draw[->] ([xshift=-5mm]n.west) -- (n);
-\draw[->] (n) -- (c);
-\draw[->] (c) -- node[above]{correct} (o);
-\draw[->] (c) -- node[right]{failed} (s);
-\draw[->] (s) -| (o);
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,b/.style={draw,rounded corners=1.5pt,align=center,minimum height=8mm,inner sep=3pt,minimum width=22mm},q/.style={circle,draw,fill=black!8,inner sep=1.2pt,font=\scriptsize}]
+\node[b] (s) {Simple stage};
+\node[b,right=14mm of s] (d1) {Decoder\\round 1};
+\node[b,right=8mm of d1] (d2) {Rounds 2, 3\\and checksum};
+\node[b,below=9mm of s] (j) {Joint attempt};
+\node[b,below=9mm of d1] (e1) {Decoder\\round 1};
+\node[b,below=9mm of d2] (e2) {Rounds 2, 3\\and checksum};
+\draw[->] (s) -- node[q]{1} (d1);
+\draw[->] (d1) -- node[q]{2} (d2);
+\draw[->] (j) -- node[q]{4} (e1);
+\draw[->] (e1) -- node[q]{5} (e2);
+\draw[->] (d2.south) -- ++(0,-3.2mm) -| node[q,pos=.25]{3} (j.north);
+\draw[->] (e2.south) -- ++(0,-4mm) -| node[q,pos=.25]{6} (j.south);
 \end{tikzpicture}
-\caption{The proposed receiver. The search uses the samples already received, so nothing is sent again.}\label{fig:idea}
+\caption{The receiver and the six questions of the network. If the checksum is correct, the block is delivered and nothing more is done. Questions 1, 2, 4 and 5 can skip a decoding; 3 and 6 can give up the block.}\label{fig:idea}
 \end{figure}
-Fig.~\ref{fig:idea} shows the idea. Most packets are easy, and a small network is enough for them. The few hard ones are worth the full search. The packet check that decides between the two is already part of most industrial protocols.
 
-\subsubsection*{The network} It is a recurrent network \cite{Cho2014GRU} with ten units that reads the packet forwards and ten that read it backwards. For each symbol it needs 860 multiplications. We trained it once, for about six minutes on a graphics processor, on simulated packets with many SNRs and SIRs. After that the weights stay fixed.
+\subsubsection*{The network} At each point in Fig.~\ref{fig:idea} a small network answers one yes-or-no question: is the next step likely to pay off? Its inputs are 6 to 13 numbers that the receiver has almost for free: signal strengths, noise level, how well the known symbols and the estimated signals fit, how reliable the symbols look, and, after the first round, how far the best path is ahead. Each of the six networks has one layer of 16 units; together they have \vParams{} parameters. If the answer is below a threshold, the step is skipped.
 
-\subsubsection*{The search} The classical receiver describes the wanted signal by eight stored values, one for each combination of three symbols, which also capture the saturation. It describes the interferer by three taps. It decodes both signals together on a trellis with 16 states, updates the eight values and the taps, and repeats. It starts from several random guesses and keeps the best. We chose the number of guesses and repetitions separately for every SIR, on packets not used in the tests. The full search needs up to 6976 multiplications per symbol. We also use a short version limited to 860, the same as the network.
+\subsubsection*{Training} The networks learn from 300\,000 simulated blocks for which all steps were carried out, so the right answers are known. The thresholds are chosen on 60\,000 other blocks. We set a price, in clock cycles, for losing a block that could have been saved, and look for the thresholds with the lowest total cost. A higher price means a more careful network. The price of our main setting was fixed before the test.
+
+\subsubsection*{The linear rule} A fair comparison needs a simple opponent. The linear rule answers the same six questions from the same inputs, but each answer is only a weighted sum. It was trained on the same blocks, and its thresholds were chosen in the same way.
 
 \section{Results}
+We tested on 40\,000 new blocks for each channel and repeated the training three times. Intervals are 95\% and cover blocks and trainings. The complete receiver, with its networks, is one program that uses integers only. We ran the same program on a computer, to count correct blocks, and on a clock-by-clock simulation of the CV32E40P \cite{cv32e40p}, an open 32-bit RISC-V processor without a floating-point unit, to count cycles. In \vChipBlocks{} further blocks that ran completely on the simulated processor, all decisions and results were the same, and the cycles agreed within \vChipDiff\% with the numbers reported here.
+
 \begin{table}[t]
-\caption{Correct packets and mean clock cycles per packet, 20 dB SNR}\label{tab:pair}
-\centering\setlength{\tabcolsep}{2.1pt}
-\begin{tabular}{@{}rccccccc@{}}
+\caption{Correct blocks and mean clock cycles per block}\label{tab:main}
+\centering\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lccccccc@{}}
 \toprule
-SIR & \multicolumn{4}{c}{Correct packets (\%)} & \multicolumn{3}{c}{Clock cycles (millions)}\\
-(dB) & Network & Search & Classical$^\dagger$ & \textbf{Proposed} & Search & Classical$^\dagger$ & \textbf{Proposed}\\
+ & \multicolumn{3}{c}{Correct blocks (\%)} & \multicolumn{4}{c}{Clock cycles (millions)}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-8}
+Channel & Simple & Full & \textbf{Network} & Simple & Full & Rule$^\dagger$ & \textbf{Network}\\
 \midrule
-\vPairRows
+\vRows
 \bottomrule
 \end{tabular}
 
-\vspace{2pt}\raggedright\footnotesize $^\dagger$The same arrangement with the short classical search in place of the network.
+\vspace{2pt}\raggedright\footnotesize Simple: interference treated as noise. Full: all steps of the receiver, nothing skipped. $^\dagger$The linear rule, set to deliver as many correct blocks as the network.
 \end{table}
-We tested on 5000 new packets for each SIR and repeated the training ten times; the tables show averages. When we say that one receiver is better, the 95\% interval of the difference, over packets and trainings, excludes zero. The packet check is assumed to find every error; a 16-bit check misses about one in 65\,000.
 
-\subsubsection*{More packets, less work} The proposed receiver delivers more correct packets than the full search at every SIR (Table~\ref{tab:pair}). This may look surprising, since the search is the stronger receiver. The reason is that the two often fail on different packets, so the second attempt rescues some that the search alone would lose. The search runs for only \vRepMin{} to \vRepMax\% of the packets.
+\subsubsection*{Same blocks, less work} Table~\ref{tab:main} shows the result. The full receiver delivers \vGainMin{} to \vGainMax{} percentage points more blocks than the simple one, but needs \vCostMin{} to \vCostMax{} times its cycles. With the network, \vSaveMin{} to \vSaveMax\% of these cycles disappear (interval over all channels: \vSaveLo{} to \vSaveHi\%). The price is \vLostMin{} to \vLostMax{} percentage points of correct blocks. At 64~MHz, a block on the EPA channel takes \vMsNet~ms instead of \vMsAll~ms on average. If the code is compiled for small size, the saving is the same (\vSaveSizeMin{} to \vSaveSizeMax\%).
 
-\subsubsection*{Cost on a small processor} Many low-cost chips have no floating-point unit, so we wrote both receivers with integers only and compiled them for small size. This changes the share of correct packets by at most \vFixDiff{} points. We then ran them on a clock-by-clock simulation of the CV32E40P \cite{cv32e40p}, an open 32-bit RISC-V processor. The network takes \vCycNet{} million cycles per packet and the full search \vCycBigMin{} to \vCycBigMax{} million. On average the proposed receiver saves \vCycMin{} to \vCycMax\% of the cycles. At 64~MHz and 4~dB SIR this means \vMsPair~ms instead of \vMsBig~ms per packet. Faster code, slower memory, and an Arm Cortex-M4, for which we counted instructions, all give savings between \vAllMin{} and \vAllMax\%. Both receivers together fit in about \vFlash~kB of program memory and \vRam~kB of data memory.
+\subsubsection*{Why it pays} Deciding is cheap and searching is not. One answer of the network takes about \vJudge{} cycles. Collecting its inputs takes about \vFeat\,000 cycles before the first decoding and \vPeek\,000 inside the decoder. A joint attempt takes \vJoint{} million cycles and a complete decoding \vDec{} million, of which \vRest{} million are saved if it stops after the first round.
 
-\subsubsection*{How much is due to the network?} Part of the saving comes simply from trying something cheap first. To separate the two effects, we replaced the network by the short classical search. The network version then still saves \vCycClMin{} to \vCycClMax\% of the cycles and delivers more correct packets at \vPairWinsCl{} of the five SIRs, with no clear difference at the other two.
+\subsubsection*{What the neural network adds} Most of the saving comes from having any good rule at all. The linear rule alone saves \vLinMin{} to \vLinMax\%. At the same share of correct blocks, the network needs \vNetLinMin{} to \vNetLinMax\% fewer cycles than the rule, and the interval excludes zero on every channel. Fig.~\ref{fig:work} shows that this holds from careful to bold settings. The advantage depends on enough training data: with 36\,000 blocks instead of 300\,000, the two were about equal. A designer who wants the simplest solution can take the linear rule and still get most of the benefit.
 
-\subsubsection*{The network alone} Fig.~\ref{fig:ber} explains both why the network is a good first stage and why it should not be the only one. With 860 multiplications per symbol it makes \vGainMin{} to \vGainMax\% fewer bit errors than the short search. With eight times as many, a larger network improves only a little, while the search overtakes it at every SIR below 12~dB. The network has learned a good shortcut. The search needs computation, but it uses it well.
 \begin{figure}[t]
-\centering\includegraphics{fig_ber.pdf}
-\caption{Bit errors at SNR 20 dB with 860 (filled) and 6976 (open) multiplications per symbol. Band: best and worst of ten trainings.}\label{fig:ber}
+\centering\includegraphics{fig_work.pdf}
+\caption{Work against lost blocks for eleven settings, mean of the three channels. Lower and further left is better.}\label{fig:work}
 \end{figure}
 
-\subsubsection*{What sharing brings} Two devices that take turns deliver one packet per time slot. If both send in every slot, the network alone already delivers \vShareNetTwo{} correct packets per slot when the interferer is only 2~dB weaker, and \vShareNetFour{} at 4~dB. The best classical receiver with the same number of multiplications delivers \vShareClTwo{} and \vShareClFour. From 6~dB on both are similar. At equal strength, sharing does not pay.
-
-%ROBOT%
-\section{Relation to Cellular IoT Standards}\label{sec:std}
-Our link is a generic single-carrier link, as in private industrial radios. It is not an implementation of a cellular standard, and the difference matters.
-
-\subsubsection*{NB-IoT} It uses only 180~kHz, with OFDM towards the device and single-carrier frequency-division access towards the network \cite{Wang2017NBIoT}, and its devices need only one antenna. In so narrow a band there are almost no echoes to undo: across 180~kHz, channels measured in a research factory \cite{CA02} vary by only \vFlatNb~dB (median), against \vFlatTen~dB across 10~MHz. Each signal then has a single tap, a joint receiver is already cheap, and we expect little gain from our network. Letting NB-IoT devices share a carrier has been studied at the base station, which decodes the stronger signal first and subtracts it \cite{Mostafa2019NOMA}.
-
-\subsubsection*{RedCap and 5G-Advanced} Reduced-capability devices use up to 20~MHz, and Release~18 limits their data channels to 5~MHz \cite{Docomo2024R18}. Echoes are strong there (\vFlatRed~dB across 5~MHz), but OFDM with a cyclic prefix turns them into one factor per subcarrier. The interferer remains, so the problem is similar while the receiver must be different.
-
-\subsubsection*{Closest standards} EC-GSM-IoT builds on the single-carrier bursts of GSM \cite{Liberg3GPP}, for which single-antenna interference cancellation was developed \cite{Hoeher2005SAIC}. Ambient IoT, new in Release~19, lets very simple devices answer with on-off keying or binary phase modulation \cite{TS38291}, but there the reader, not the device, has to separate the signals.
-
-What carries over is the principle: try a cheap receiver, check the packet, and search only on failure. It needs only stored samples and an error check. The savings reported here do not carry over without a new design and test for each standard.
+\subsubsection*{The network as a decoder} We first tried to let a network decode. In smaller tests, a network that estimates both channels in one look and leaves the rest to the classical steps delivered 79 to 81\% of the blocks. The classical search delivered 86\% with less than a quarter of the multiplications of the best of these networks. In this narrow channel the classical steps are already efficient. The network is more useful as the one who decides than as the one who decodes.
 
 \section{Limits}
-The results above hold for the kind of channel the network was trained on. We looked for the points where this ends.
-
-\subsubsection*{Noise} The network needs a good SNR. With 860 multiplications, the classical receivers are better at 8~dB, the comparison is mixed at 12~dB, and the network is clearly better only at 20 and 24~dB.
-
-\subsubsection*{Saturation} The network was trained at one saturation level. At stronger and weaker levels, and without saturation, it still makes \vSatMin{} to \vSatMax\% fewer bit errors than the classical receiver, which was refitted each time. In correct packets it falls behind in \vSatLoss{} of ten cases.
-
-\subsubsection*{Other echoes} With weaker or stronger echoes than in training, the refitted classical receiver is better. For strong echoes this remains true even if the network is trained for them. Known packets sent by the gateway can repair the network after a move: with 256 of them, its correct packets rise from \vBeforeEight{} to \vOnBEight\% on strong echoes at 8~dB SIR. The classical receiver, fitted to the same packets, reaches \vOnClBEight\%. The training costs as much as receiving 190\,000 packets, so it belongs in the gateway.
-
-\subsubsection*{Averages} The saving is an average. A packet that fails the check costs \vFailOver\% more than the search alone and arrives later. A system with strict deadlines must plan for that case.
+The results hold for one interfering cell that is aligned in time, for QPSK, for one subframe, and for channels that do not change within it. The saving is an average over the signal strengths we drew; other conditions will give other savings. The network makes the average block cheaper, not the worst one: a block that goes through all attempts still takes the full time. The noise level is assumed to be known, and the checksum, the gain control and the random numbers are not counted. The factory channels come from one route. Its test half was also used in two earlier tests of the network during this work, so there the blocks are new but the places are not. We did not measure energy, and the result has not been tested on RedCap, which uses a wider channel and another code.
 
 \section{Conclusion}
-Two devices can share a link if their receivers can afford to separate the signals. A tiny network makes this cheap for most packets, and a classical search takes care of the rest. Together they deliver more correct packets than the search alone, with \vCycMin{} to \vCycMax\% fewer clock cycles. We see the network as a fast first try, not as a replacement for the classical receiver. The next steps are a version for an OFDM-based standard such as RedCap, and energy measurements on a real device with its radio.
+A small device can share its NB-IoT channel if its receiver can afford to separate the signals. Most of the wasted effort goes into blocks that cannot be saved, and a tiny neural network recognises many of them in time. It removes \vSaveMin{} to \vSaveMax\% of the clock cycles and gives up at most \vLostMax{} percentage points of the blocks. The idea, asking before each expensive step whether it is worth it, needs no change in the transmitter or the standard. The next steps are RedCap and energy measurements on a real device.
 
 \bibliographystyle{IEEEtran}
 \bibliography{letter,../ieee/refs}
