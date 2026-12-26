@@ -1,0 +1,4 @@
+{"files": ["hello.py"],
+ "steps": [{"run": ["hello.py", "1"], "out": ["result1.json"]},
+           {"run": ["hello.py", "2"], "out": ["result2.json"]}],
+ "minutes": 10}
