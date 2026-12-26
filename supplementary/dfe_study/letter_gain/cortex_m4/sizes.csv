@@ -1,0 +1,9 @@
+chip,build,receiver,code,tables,ram,stack,flash,library
+Cortex-M4 (no FPU),-O3,network,1996,2556,0,552,4552,
+Cortex-M4 (no FPU),-O3,search,12296,588,3588,1000,12884,__aeabi_ldivmod memset
+Cortex-M4 (no FPU),-Os,network,656,2596,0,352,3252,
+Cortex-M4 (no FPU),-Os,search,2472,588,3588,624,3060,__aeabi_ldivmod memset
+RV32IMC,-O3,network,2384,2556,0,640,4940,
+RV32IMC,-O3,search,15236,588,3588,1072,15824,__divdi3 memset
+RV32IMC,-Os,network,860,2596,0,368,3456,
+RV32IMC,-Os,search,3066,588,3588,704,3654,__divdi3 memcpy memset

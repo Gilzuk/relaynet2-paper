@@ -507,6 +507,16 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/cortex_m4/run.py", ["supplementary/dfe_study/letter_gain/cortex_m4/cortex.csv"] + [f"supplementary/dfe_study/letter_gain/cortex_m4/cortex_{q}.csv" for q in (4, 6, 8, 10, 12)], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: instructions on RISC-V": (
         "supplementary/dfe_study/letter_gain/cortex_m4/run.py", [f"supplementary/dfe_study/letter_gain/cortex_m4/{n}{q}.csv" for n in ("riscv", "riscvsoft") for q in ("", "_4", "_6", "_8", "_10", "_12")], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: fixed-point receivers, decisions": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/fixed.py", [f"supplementary/dfe_study/letter_gain/cortex_m4/fixed_{q}.npz" for q in (4, 6, 8, 10, 12)], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: fixed-point receivers, comparisons": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/fixed_report.py", ["supplementary/dfe_study/letter_gain/cortex_m4/fixed.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: fixed-point receivers, instructions and cycles": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/run.py", [f"supplementary/dfe_study/letter_gain/cortex_m4/{n}{o}{q}.csv" for n in ("m4int", "rv32int", "cv32int", "cv32wait") for o in ("", "_os") for q in ("", "_4", "_6", "_8", "_10", "_12")], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: fixed-point receivers, memory": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/sizes.py", ["supplementary/dfe_study/letter_gain/cortex_m4/sizes.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles per instruction of a Cortex-M4": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/embench_m4.py", ["supplementary/dfe_study/letter_gain/cortex_m4/embench_m4.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

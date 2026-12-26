@@ -237,3 +237,23 @@ Same C code, 40 packets per SIR, QEMU `virt`, instructions from the instruction 
 - **RV32IMAFC, with floating-point unit**: network 0.34; 6,976 search 4.42/4.27/3.65/3.65/4.11; pair 1.21/1.05/0.72/0.48/0.39, 73 to 91% fewer than the search alone and 13 to 39% fewer than the classical pair.
 - **RV32IMAC, floating point in software**: everything needs 25 to 50 times as many instructions (network 16.6, search 107 to 131, pair 18.0 to 42.5). The pair still saves 68 to 86% against the search, but the classical pair needs fewer
   instructions at SIR 6 and 8 dB (35.5 against 37.9, 24.1 against 27.7), so there the network does not pay everywhere. Such chips would use a fixed-point version, which was not written or tested.
+
+### Fixed point, no floating-point unit; clock cycles (`cortex_m4/rx_q.c`, `fixed.py`, `run.py`, `rtl/`, `all.sh`)
+**These figures replace the floating-point ones in the letter.** 16-bit samples and weights, 32-bit sums, 64-bit products in the least-squares step only.
+- **Decisions** (`fixed.csv`, all 25,000 packets of `pair.py`, ten networks): error-free packets within 0.3 points of floating point for the network, the large search and the pair; same verdicts (pair above the search alone at 5 of 5 SIRs,
+  above the classical pair at 3 of 5, none lost).
+- **Clock cycles**: the hardware description of the CV32E40P (RV32IMC, commit in `rtl/build.sh`), simulated with Verilator; memory without wait states, or one wait state per instruction fetch (`cv32wait`). Two packets per SIR, because
+  the count varies by less than 1% between packets. Checks: same decisions as on the host; same instruction counts as QEMU, packet by packet; CoreMark 2.80 per MHz (GCC 13.2, `-O3 -funroll-loops`, 5 iterations, check values correct,
+  run shorter than the official 10 s), against about 2.9 quoted for this core on the OpenHW mailing list.
+- **Pair against search alone / classical pair**, percent saved, SIR 4 to 12 dB:
+
+| Target | `-Os` (size) | `-O3` (speed) |
+|---|---|---|
+| CV32E40P, cycles | 71 to 88 / 6 to 28 | 72 to 90 / 12 to 36 |
+| CV32E40P, one wait state, cycles | 72 to 90 / 11 to 35 | 72 to 90 / 14 to 39 |
+| Cortex-M4 without FPU, instructions | 73 to 91 / 15 to 41 | 73 to 91 / 16 to 44 |
+
+- **Memory** (`sizes.csv`), flash of network + search: Cortex-M4 6.3 kB with `-Os`, 17.4 kB with `-O3`; RV32IMC 7.1 and 20.8 kB, plus the library's 64-bit division. RAM 3.6 kB and at most 1.1 kB of stack. The size build needs 15% (search) to 33% (network) more cycles.
+- **Cortex-M4 cycles are an estimate**: published Embench-IoT times of an STM32F4 (16 MHz, FPU off) divided by instructions counted in QEMU give 1.1 to 1.7 cycles per instruction for 16 of 19 programs, 1.67 for the two multiply-heavy ones
+  (`edn`, `matmult-int`) (`embench_m4.csv`; compiler versions differ). No cycle-accurate model of that core was available.
+- Not covered: power, flash waits other than the one tested, a DSP version (dual 16-bit multiply-accumulate, `smlad`), the removal of the common phase, which all receivers share.

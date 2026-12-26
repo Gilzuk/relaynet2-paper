@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-Industrial Internet of Things (IoT) devices with one antenna can share a link only if the receiver separates a packet from a similar interferer, after multipath and a saturated amplifier. A classical receiver does this by an iterative search on a joint trellis, which is expensive for a microcontroller. We let a recurrent network of 921 parameters decode every packet and run the search only when the packet check fails. At 20~dB signal-to-noise ratio (SNR) and signal-to-interference ratios (SIR) of 4 to 12~dB, this pair delivers more error-free packets than the search alone and needs \vInsMin{} to \vInsMax\% fewer instructions on emulated Arm Cortex-M4 and RISC-V cores with floating-point units. Alone, the network makes \vGainMin{} to \vGainMax\% fewer bit errors than a search of the same small budget, but loses to searches with five times the arithmetic, at low SNR, and on channels with weaker or stronger echoes. Online training on known packets repairs it on a new channel, but a fitted classical receiver stays ahead there.
+Industrial Internet of Things (IoT) devices with one antenna can share a link only if the receiver separates a packet from a similar interferer, after multipath and a saturated amplifier. A classical receiver does this by an iterative search on a joint trellis, which is expensive for a microcontroller. We let a recurrent network of 921 parameters decode every packet and run the search only when the packet check fails. At 20~dB signal-to-noise ratio (SNR) and signal-to-interference ratios (SIR) of 4 to 12~dB, this pair delivers more error-free packets than the search alone and needs \vCycMin{} to \vCycMax\% fewer clock cycles in fixed-point code on a RISC-V core without floating-point unit. Alone, the network makes \vGainMin{} to \vGainMax\% fewer bit errors than a search of the same small budget, but loses to searches with five times the arithmetic, at low SNR, and on channels with weaker or stronger echoes. Online training on known packets repairs it on a new channel, but a fitted classical receiver stays ahead there.
 \end{abstract}
 \begin{IEEEkeywords}
 Co-channel interference, industrial Internet of Things, low-complexity receivers, neural receivers, short packets.
@@ -24,7 +24,7 @@ Co-channel interference, industrial Internet of Things, low-complexity receivers
 
 Learned receivers can replace such searches \cite{Honkala2021DeepRx} or parts of a trellis receiver \cite{Shlezinger2020ViterbiNet}, and can be retrained online \cite{Raviv2021MetaViterbiNet}. Their gains are hard to judge unless the classical receiver has the same arithmetic and is tuned as carefully. This letter asks when a small learned receiver helps an IoT device on a shared, saturated link, and how to combine it with a classical one. We contribute
 \begin{itemize}
-\item a pair of receivers, network first and search on failure, that is more reliable than the search alone at a fraction of its instructions;
+\item a pair of receivers, network first and search on failure, that is more reliable than the search alone at a fraction of its clock cycles, measured in fixed point on a small RISC-V core;
 \item a comparison at three budgets of multiplications, with ten independent trainings at the smallest, where the network wins;
 \item the limits of this advantage in budget, SNR, saturation and channel type, including the tests it fails; and
 \item a scheme that detects a change of channel, trains a copy in the background on known packets and switches to it, compared with a classical receiver fitted to the same packets.
@@ -73,11 +73,11 @@ This does not extend to larger budgets (Fig.~\ref{fig:ber}). At 4080 and at 6976
 
 \section{Network First, Search on Failure}\label{sec:pair}
 \begin{table}[t]
-\caption{Network first, 6976 search on failure: error-free packets and mean instructions per packet on a Cortex-M4F, SNR 20 dB}\label{tab:pair}
+\caption{Network first, 6976 search on failure: error-free packets and mean clock cycles per packet on a RISC-V core without floating-point unit, SNR 20 dB}\label{tab:pair}
 \centering\setlength{\tabcolsep}{3.4pt}
 \begin{tabular}{@{}rccccccc@{}}
 \toprule
-SIR & \multicolumn{4}{c}{Error-free packets (\%)} & \multicolumn{3}{c}{Instructions (millions)}\\
+SIR & \multicolumn{4}{c}{Error-free packets (\%)} & \multicolumn{3}{c}{Clock cycles (millions)}\\
 (dB) & Network & Search & Cl.\ pair & \textbf{Pair} & Search & Cl.\ pair & \textbf{Pair}\\
 \midrule
 \vPairRows
@@ -86,15 +86,15 @@ SIR & \multicolumn{4}{c}{Error-free packets (\%)} & \multicolumn{3}{c}{Instructi
 
 \vspace{2pt}\raggedright\footnotesize Cl.\ pair: the 860 search first, then the 6976 search.
 \end{table}
-The two receivers suit one device. The network decodes every packet; if the packet check fails, the 6976 search decodes the stored samples again. We assume an ideal check: 16 check bits miss about one failed packet in 65\,000. We test the pair on 5000 new frames per SIR with all ten networks, against the search on every packet and against a classical pair, in which the 860 search takes the place of the network.
+The two receivers suit one device. The network decodes every packet; if the packet check fails, the 6976 search decodes the stored samples again. The samples are stored after the common phase is removed; that step is the same for all receivers and not counted. We assume an ideal check: 16 check bits miss about one failed packet in 65\,000. We test the pair on 5000 new frames per SIR with all ten networks, against the search on every packet and against a classical pair, in which the 860 search takes the place of the network.
 
 The pair delivers more error-free packets than the search alone at all five SIRs (Table~\ref{tab:pair}), because the two receivers often fail on different packets. The search runs for \vRepMin{} to \vRepMax\% of the packets only, so the pair needs \vMulMin{} to \vMulMax\% fewer multiplications. Against the classical pair it delivers more packets at \vPairWinsCl{} SIRs; the other two are not resolved.
 
-Multiplications ignore the additions, comparisons and memory accesses of a trellis. We therefore wrote both receivers in single-precision C for an Arm Cortex-M4 with a floating-point unit, a common IoT microcontroller, and counted instructions in an emulator. The search uses precomputed branch values and a reduced least-squares system, and its random starts are free. The network takes \vInsNet{} million instructions per packet and the 6976 search \vInsBigMin{} to \vInsBigMax{} million. The pair then saves \vInsMin{} to \vInsMax\% of the instructions of the search alone, and \vInsClMin{} to \vInsClMax\% of those of the classical pair. As an illustration, at 64 million instructions per second and 4~dB SIR the search takes \vMsBig~ms per packet and the pair \vMsPair~ms on average.
+Multiplications ignore the additions, comparisons and memory accesses of a trellis, and many IoT chips have no floating-point unit. We therefore wrote both receivers in fixed-point C, with 16-bit samples and weights, and compiled them for size. On the 25\,000 test packets the error-free packets change by at most \vFixDiff{} points against floating point. Table~\ref{tab:pair} is measured with this code. The search uses precomputed branch values and a reduced least-squares system, and its random starts are free.
 
-The same code on an emulated 32-bit RISC-V core with a floating-point unit (RV32IMAFC) gives nearly the same result: \vRvNet{} million instructions for the network, \vRvBigMin{} to \vRvBigMax{} million for the search, and a saving of \vRvMin{} to \vRvMax\% against the search and \vRvClMin{} to \vRvClMax\% against the classical pair. Without that unit (RV32IMAC) the pair saves \vRsMin{} to \vRsMax\% against the search, but the network needs \vRsNet{} million instructions and the classical pair is cheaper at 6 and 8~dB SIR. Such cores need a fixed-point version, which we have not tested.
+Clock cycles come from a simulation of the hardware description of the CV32E40P \cite{cv32e40p}, an open 32-bit RISC-V core (RV32IMC), with memory that needs no wait states. The network takes \vCycNet{} million cycles per packet and the 6976 search \vCycBigMin{} to \vCycBigMax{} million. The pair saves \vCycMin{} to \vCycMax\% of the cycles of the search alone and \vCycClMin{} to \vCycClMax\% of those of the classical pair. The first figure is robust: compiled for speed, with one wait state per instruction fetch, or as instructions of an Arm Cortex-M4 without floating-point unit, the saving is \vAllMin{} to \vAllMax\%. Both receivers together need about \vFlash~kB of program memory, besides the compiler's library, and \vRam~kB of data memory. At 64~MHz and 4~dB SIR, the search takes \vMsBig~ms per packet and the pair \vMsPair~ms on average.
 
-The saving is an average: a packet that fails needs \vFailOver\% more instructions than the search alone, and its delay. If no check is available, the network's own confidence can select the packets, but the pair then delivers up to 0.5 points fewer error-free packets than the search at 6 to 12~dB SIR.
+The saving is an average: a packet that fails needs \vFailOver\% more cycles than the search alone, and its delay. If no check is available, the network's own confidence can select the packets, but the pair then delivers up to 0.5 points fewer error-free packets than the search at 6 to 12~dB SIR.
 
 \section{Limits of the Learned Receiver}
 This section tests the network alone at the smallest budget, with the first three networks, unchanged. The pair was tested at 20~dB SNR and moderate echoes only.
@@ -159,9 +159,9 @@ For operation (Fig.~\ref{fig:switch}) we keep the present weights in use while a
 One such training costs as many multiplications as the reception of about 190\,000 packets. It belongs in a gateway, which can send the 921 new parameters to the device.
 
 \section{Conclusion}
-For IoT devices that share a link, a small learned receiver and a classical search work better together than either does alone. The network decodes most packets with \vInsNet{} million instructions, the search repairs the rest, and the pair saves \vInsMin{} to \vInsMax\% of the instructions of the search while it delivers more error-free packets. The network is no general replacement: at larger budgets, low SNR, and weak or strong echoes the classical receiver is the better choice, also when both are fitted to the same known packets.
+For IoT devices that share a link, a small learned receiver and a classical search work better together than either does alone. The network decodes most packets in \vCycNet{} million clock cycles, the search repairs the rest, and the pair saves \vCycMin{} to \vCycMax\% of the cycles of the search while it delivers more error-free packets. The network is no general replacement: at larger budgets, low SNR, and weak or strong echoes the classical receiver is the better choice, also when both are fitted to the same known packets.
 
-The results rest on simulated channels, binary symbols without an outer code, synchronous links and emulated instruction counts. A measured industrial channel and the energy of a real device, radio included, are the next tests.
+The results rest on simulated channels, binary symbols without an outer code, synchronous links and a simulated processor. A measured industrial channel and the energy of a real device, radio included, are the next tests.
 
 \bibliographystyle{IEEEtran}
 \bibliography{letter,../ieee/refs}

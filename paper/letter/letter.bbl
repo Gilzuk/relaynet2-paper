@@ -76,6 +76,11 @@ K.~Cho, B.~van Merri{\"e}nboer, C.~Gulcehre, D.~Bahdanau, F.~Bougares,
   Empirical Methods in Natural Language Processing (EMNLP)}, 2014, pp.
   1724--1734.
 
+\bibitem{cv32e40p}
+{OpenHW Group}, ``{CV32E40P}: 4-stage in-order {RISC-V} core, hardware
+  description,'' \url{https://github.com/openhwgroup/cv32e40p}, commit b353438,
+  2026.
+
 \bibitem{KingmaBa2015Adam}
 D.~P. Kingma and J.~Ba, ``Adam: A method for stochastic optimization,'' in
   \emph{Proc. Int. Conf. Learning Representations (ICLR)}, 2015.
