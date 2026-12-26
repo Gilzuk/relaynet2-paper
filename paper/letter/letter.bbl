@@ -81,9 +81,6 @@ Y.-P.~E. Wang, X.~Lin, A.~Adhikary, A.~Gr{\"o}vlen, Y.~Sui, Y.~Blankenship,
   Things},'' \emph{IEEE Communications Magazine}, vol.~55, no.~3, pp. 117--123,
   2017.
 
-\bibitem{GSMA2016LPWA}
-{GSMA}, ``{3GPP} low power wide area technologies,'' GSMA, White Paper, 2016.
-
 \bibitem{CA02}
 F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
   {LoS} day 1,'' DaRUS, V1, file dichasus-ca02.tfrecords, 2022, doi:
@@ -92,14 +89,19 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
 \bibitem{Mostafa2019NOMA}
 A.~E. Mostafa, Y.~Zhou, and V.~W.~S. Wong, ``Connection density maximization of
   narrowband {IoT} systems with {NOMA},'' \emph{IEEE Transactions on Wireless
-  Communications}, 2019.
+  Communications}, vol.~18, no.~10, pp. 4708--4722, 2019.
 
 \bibitem{Docomo2024R18}
-{NTT DOCOMO}, ``Special articles on {3GPP} {Release 18} standardization
-  activities (1),'' NTT DOCOMO Technical Journal, vol. 26, no. 2, 2024.
+S.~Yoshioka, M.~Okano, T.~Min, M.~Okamura, and K.~Shima, ``Advanced
+  technologies for industry creation and solution co-creation in {3GPP}
+  {Release 18},'' \emph{NTT DOCOMO Technical Journal}, vol.~26, no.~2, 2024.
+
+\bibitem{Liberg3GPP}
+O.~Liberg, ``The cellular {Internet of Things},'' 3GPP News,
+  \url{https://www.3gpp.org/news-events/3gpp-news/c-iot}.
 
 \bibitem{TS38291}
 {3GPP}, ``{NR}; ambient {IoT} physical layer ({Release 19}),'' 3rd Generation
-  Partnership Project, TS 38.291, 2025.
+  Partnership Project, TS 38.291, V19.0.0, 2025.
 
 \end{thebibliography}
