@@ -485,6 +485,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/fair_more.py", ["supplementary/dfe_study/letter_gain/fair_more_tuning.csv", "supplementary/dfe_study/letter_gain/fair_more.csv", "supplementary/dfe_study/letter_gain/fair_more_capacity.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: wide training": (
         "supplementary/dfe_study/letter_gain/gru_wide.py", ["supplementary/dfe_study/letter_gain/fair_more_wide.csv", "supplementary/dfe_study/letter_gain/fair_more_wide_capacity.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: equal arithmetic, CPU set": (
+        "supplementary/dfe_study/letter_gain/fair.py", ["supplementary/dfe_study/letter_gain/fair_cpu.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

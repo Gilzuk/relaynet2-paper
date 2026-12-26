@@ -140,3 +140,15 @@ Three 10-unit networks trained over saturation levels, echo strengths and one or
 - **Cost**: on the original channel at SIR 8 dB 0.800 against 0.896 for the first networks and 0.889 for the classical receiver, which is better there.
 - Saturation needs no wide training: the first networks are better than the wide ones at every level.
 - So at this budget one network does not cover all channels: the advantage holds for networks trained for the range of channels in which they are used.
+
+## Equal arithmetic, CPU set (`fair_cpu.csv`)
+Same test, frames and trellis results as for the T4 set; networks trained on 2 million frames instead of 61 million (8000 steps of 256 instead of 60,000 of 1024).
+
+| Multiplications per symbol | Network better | Trellis better | Not resolved |
+|---|---|---|---|
+| 860 | 7 of 15 | 6 | 2 |
+| 4,080 | 0 | 14 | 1 |
+| 6,976 | 0 | 14 | 1 |
+
+With short training the 10-unit network is ahead only at weaker interference (SIR 10 and 12 dB, and in BER at 8 dB) and clearly behind at SIR 4 dB
+(0.547 of the packets without error against 0.694; the T4 set reaches 0.793). The advantage depends on long offline training. Number of steps and batch size changed together.
