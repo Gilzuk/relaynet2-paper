@@ -57,3 +57,8 @@ Audit note: `provenance_audit.py` reports attempt 5 as stale because an import g
 A bidirectional recurrent network that reads the whole frame, 32 units per direction, 6,976 multiplications per symbol. One
 CPU training of 2.3 million frames (seed 900, SNR 14 to 26 dB): at SNR 20 dB, packets without error 0.81, 0.91 and 0.99 at SIR 4, 8 and 12 dB.
 The training range was then widened to SNR 0 to 26 dB; seed 900 is not used further.
+
+## Online training (`online.py`)
+Site with strong echoes, SNR 20 dB, SIR 8 dB, one network per start, 3000 validation frames, packets without error; best of two learning rates:
+before 0.078; after 64 known packets 0.406 from the trained network, 0.485 from the widely trained one (0.402 before), 0.177 from random weights (0 before). With 256 packets only part of the
+grid finished (time limit of the exploration): 0.373 from the trained network at the smaller rate. A smoke test of 40 frames showed that the classical receiver also gains much from the same packets.

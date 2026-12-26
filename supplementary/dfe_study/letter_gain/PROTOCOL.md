@@ -98,3 +98,16 @@ so this shows what one network can cover, not generalization to unknown channels
 Committed before the networks are trained. The main result (budget 860, SNR 20 dB) rests on three trained networks. Seven more are trained with the same recipe on a T4, seeds 4 to 10;
 none is left out. The test of `fair.py` at budget 860 is repeated with these seven alone, on the same 5000 frames per SIR and against the same trellis results.
 *Confirmed* if the seven win most of the 15 cells and lose none. The result with all ten is then the one to quote, with the spread over the trainings.
+
+# Online training (`online.py`, `online_test.py`)
+
+Requested by the author; committed before the run, after the exploration in SEARCH.md.
+**Scheme.** The receiver counts packets that pass the check sum (assumed perfect). When fewer than 70% of the last 100 are correct it asks for known packets, 77 known symbols each, one packet
+in four, and goes on receiving with its present coefficients. A copy of the network is trained in the background on the known packets only (Adam, 5e-3, batch 64; 600, 1000, 2000 steps for 64, 256, 1024
+packets; one in five held out to choose the step). Between two packets the receiver switches to the copy if it is better on the held-out packets. Earlier sets of coefficients are kept and tried first.
+**Test 1.** Site with strong echoes (a new channel in every packet), SNR 20 dB, SIR 8 and 12 dB; three T4 networks, three sets of known packets, 5000 new frames.
+Classical receiver, budget 860: with its old cell values and with cell values fitted to *the same known packets*; its search is tuned again in each case on 1000 separate frames.
+*Repaired*: the network after training delivers at least twice the error-free packets of before. *Better than classical*: higher than the classical receiver with the same known packets, 95% interval above zero.
+Also: the same training from random weights.
+**Test 2.** The whole scheme over 1000 packets of the original channel, 3000 of the new site, 1500 of the original one; 256 known packets; training time set to 500 packets (an assumption).
+**Expected.** Repaired: yes. Better than the classical receiver with the same packets: no.
