@@ -1,0 +1,142 @@
+levels {0.6: np.float64(1.528), 0.8: np.float64(1.255), 1.0: np.float64(1.099), 1.2: np.float64(1.0), 1.6: np.float64(0.885), 1000000.0: np.float64(0.689)}
+saturation 0.6  4 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 41
+saturation 0.6  8 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 71
+saturation 0.8  4 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 101
+saturation 0.8  8 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 129
+saturation 1.0  4 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 161
+saturation 1.0  8 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 189
+saturation 1.6  4 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 219
+saturation 1.6  8 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 245
+saturation 1000000.0  4 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 274
+saturation 1000000.0  8 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 300
+interference 1.2  0 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 340
+interference 1.2  2 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 387
+interference 1.2  4 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 420
+interference 1.2  6 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 451
+interference 1.2  8 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 478
+interference 1.2  10 {'ber': 'linear DFE', 'packets0': 'joint, tuned search', 'packets3': 'linear DFE'} 508
+interference 1.2  12 {'ber': 'linear DFE', 'packets0': 'linear DFE', 'packets3': 'linear DFE'} 533
+interference 1.2  16 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 558
+interference 1.2  20 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 584
+interference 1.2  99 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 610
+channel 1.2 mild 8 {'ber': 'linear DFE', 'packets0': 'trellis', 'packets3': 'linear DFE'} 637
+channel 1.2 strong 8 {'ber': 'joint, tuned search', 'packets0': 'joint, tuned search', 'packets3': 'joint, tuned search'} 667
+channel 1.2 two interferers 8 {'ber': 'linear DFE', 'packets0': 'linear DFE', 'packets3': 'linear DFE'} 691
+            part          A             kind  sir   measure              against  network  classical  difference      lo      hi        winner
+0     saturation        0.6                     4       ber  joint, tuned search   0.0314     0.0492     -0.3622 -0.4217 -0.3013       network
+1     saturation        0.6                     4  packets0  joint, tuned search   0.7605     0.7148      0.0457  0.0300  0.0622       network
+2     saturation        0.6                     4  packets3  joint, tuned search   0.8323     0.7822      0.0501  0.0370  0.0636       network
+3     saturation        0.6                     8       ber  joint, tuned search   0.0106     0.0148     -0.2872 -0.3584 -0.2146       network
+4     saturation        0.6                     8  packets0  joint, tuned search   0.8321     0.8298      0.0023 -0.0103  0.0158  not resolved
+5     saturation        0.6                     8  packets3  joint, tuned search   0.9195     0.8970      0.0225  0.0129  0.0326       network
+6     saturation        0.8                     4       ber  joint, tuned search   0.0296     0.0479     -0.3825 -0.4401 -0.3242       network
+7     saturation        0.8                     4  packets0  joint, tuned search   0.7839     0.7162      0.0677  0.0524  0.0833       network
+8     saturation        0.8                     4  packets3  joint, tuned search   0.8457     0.7844      0.0613  0.0479  0.0747       network
+9     saturation        0.8                     8       ber  joint, tuned search   0.0077     0.0123     -0.3724 -0.4375 -0.3006       network
+10    saturation        0.8                     8  packets0  joint, tuned search   0.8645     0.8676     -0.0031 -0.0135  0.0082  not resolved
+11    saturation        0.8                     8  packets3  joint, tuned search   0.9401     0.9168      0.0233  0.0142  0.0322       network
+12    saturation        1.0                     4       ber  joint, tuned search   0.0290     0.0466     -0.3768 -0.4319 -0.3202       network
+13    saturation        1.0                     4  packets0  joint, tuned search   0.7948     0.7218      0.0730  0.0591  0.0877       network
+14    saturation        1.0                     4  packets3  joint, tuned search   0.8503     0.7848      0.0655  0.0523  0.0787       network
+15    saturation        1.0                     8       ber  joint, tuned search   0.0062     0.0114     -0.4563 -0.5239 -0.3849       network
+16    saturation        1.0                     8  packets0  joint, tuned search   0.8853     0.8638      0.0215  0.0103  0.0336       network
+17    saturation        1.0                     8  packets3  joint, tuned search   0.9534     0.9246      0.0288  0.0200  0.0376       network
+18    saturation        1.6                     4       ber  joint, tuned search   0.0292     0.0515     -0.4332 -0.4773 -0.3867       network
+19    saturation        1.6                     4  packets0  joint, tuned search   0.8030     0.7002      0.1028  0.0889  0.1163       network
+20    saturation        1.6                     4  packets3  joint, tuned search   0.8559     0.7634      0.0925  0.0806  0.1046       network
+21    saturation        1.6                     8       ber  joint, tuned search   0.0050     0.0112     -0.5570 -0.6105 -0.4978       network
+22    saturation        1.6                     8  packets0  joint, tuned search   0.9037     0.8880      0.0157  0.0041  0.0266       network
+23    saturation        1.6                     8  packets3  joint, tuned search   0.9633     0.9266      0.0367  0.0282  0.0445       network
+24    saturation  1000000.0                     4       ber  joint, tuned search   0.0329     0.0669     -0.5082 -0.5415 -0.4748       network
+25    saturation  1000000.0                     4  packets0  joint, tuned search   0.7845     0.6560      0.1285  0.1139  0.1435       network
+26    saturation  1000000.0                     4  packets3  joint, tuned search   0.8417     0.7114      0.1303  0.1185  0.1428       network
+27    saturation  1000000.0                     8       ber  joint, tuned search   0.0068     0.0181     -0.6210 -0.6568 -0.5810       network
+28    saturation  1000000.0                     8  packets0  joint, tuned search   0.8831     0.8548      0.0283  0.0177  0.0383       network
+29    saturation  1000000.0                     8  packets3  joint, tuned search   0.9456     0.8864      0.0592  0.0496  0.0683       network
+30  interference        1.2                     0       ber  joint, tuned search   0.1245     0.1655     -0.2476 -0.3413 -0.1748       network
+31  interference        1.2                     0  packets0  joint, tuned search   0.4411     0.4698     -0.0287 -0.0820  0.0360  not resolved
+32  interference        1.2                     0  packets3  joint, tuned search   0.5435     0.4920      0.0515  0.0041  0.1084       network
+33  interference        1.2                     2       ber  joint, tuned search   0.0536     0.1158     -0.5377 -0.5771 -0.4998       network
+34  interference        1.2                     2  packets0  joint, tuned search   0.7116     0.4976      0.2140  0.1901  0.2392       network
+35  interference        1.2                     2  packets3  joint, tuned search   0.7813     0.5520      0.2293  0.2085  0.2508       network
+36  interference        1.2                     4       ber  joint, tuned search   0.0290     0.0472     -0.3854 -0.4391 -0.3294       network
+37  interference        1.2                     4  packets0  joint, tuned search   0.8001     0.7174      0.0827  0.0689  0.0972       network
+38  interference        1.2                     4  packets3  joint, tuned search   0.8539     0.7816      0.0723  0.0592  0.0854       network
+39  interference        1.2                     6       ber  joint, tuned search   0.0157     0.0230     -0.3156 -0.3855 -0.2383       network
+40  interference        1.2                     6  packets0  joint, tuned search   0.8297     0.8214      0.0083 -0.0035  0.0205  not resolved
+41  interference        1.2                     6  packets3  joint, tuned search   0.8896     0.8696      0.0200  0.0084  0.0316       network
+42  interference        1.2                     8       ber  joint, tuned search   0.0054     0.0109     -0.5006 -0.5650 -0.4301       network
+43  interference        1.2                     8  packets0  joint, tuned search   0.8957     0.8886      0.0071 -0.0039  0.0185  not resolved
+44  interference        1.2                     8  packets3  joint, tuned search   0.9605     0.9300      0.0305  0.0225  0.0388       network
+45  interference        1.2                    10       ber           linear DFE   0.0013     0.0046     -0.7075 -0.7521 -0.6588       network
+46  interference        1.2                    10  packets0  joint, tuned search   0.9651     0.9326      0.0325  0.0249  0.0403       network
+47  interference        1.2                    10  packets3           linear DFE   0.9942     0.9716      0.0226  0.0179  0.0272       network
+48  interference        1.2                    12       ber           linear DFE   0.0003     0.0012     -0.7825 -0.8425 -0.7134       network
+49  interference        1.2                    12  packets0           linear DFE   0.9923     0.9722      0.0201  0.0158  0.0245       network
+50  interference        1.2                    12  packets3           linear DFE   0.9997     0.9938      0.0059  0.0039  0.0080       network
+51  interference        1.2                    16       ber  joint, tuned search   0.0000     0.0001     -0.9048 -1.0000 -0.6667       network
+52  interference        1.2                    16  packets0  joint, tuned search   0.9997     0.9978      0.0019  0.0007  0.0033       network
+53  interference        1.2                    16  packets3  joint, tuned search   1.0000     0.9994      0.0006 -0.0000  0.0014  not resolved
+54  interference        1.2                    20       ber  joint, tuned search   0.0000     0.0000     -1.0000 -1.0000 -1.0000       network
+55  interference        1.2                    20  packets0  joint, tuned search   1.0000     0.9998      0.0002 -0.0000  0.0006  not resolved
+56  interference        1.2                    20  packets3  joint, tuned search   1.0000     1.0000      0.0000 -0.0000 -0.0000  not resolved
+57  interference        1.2                    99       ber  joint, tuned search   0.0000     0.0000     -1.0000 -1.0000 -1.0000       network
+58  interference        1.2                    99  packets0  joint, tuned search   1.0000     1.0000      0.0000 -0.0000 -0.0000  not resolved
+59  interference        1.2                    99  packets3  joint, tuned search   1.0000     1.0000      0.0000 -0.0000 -0.0000  not resolved
+60       channel        1.2             mild    8       ber           linear DFE   0.0079     0.0171     -0.5363 -0.6346 -0.4293       network
+61       channel        1.2             mild    8  packets0              trellis   0.8571     0.7718      0.0853  0.0631  0.1102       network
+62       channel        1.2             mild    8  packets3           linear DFE   0.9407     0.8638      0.0769  0.0596  0.0935       network
+63       channel        1.2           strong    8       ber  joint, tuned search   0.1765     0.1134      0.5557  0.4763  0.6470     classical
+64       channel        1.2           strong    8  packets0  joint, tuned search   0.0808     0.4340     -0.3532 -0.3723 -0.3332     classical
+65       channel        1.2           strong    8  packets3  joint, tuned search   0.1619     0.4900     -0.3281 -0.3554 -0.3013     classical
+66       channel        1.2  two interferers    8       ber           linear DFE   0.0166     0.0276     -0.3987 -0.4277 -0.3682       network
+67       channel        1.2  two interferers    8  packets0           linear DFE   0.7363     0.6234      0.1129  0.1001  0.1254       network
+68       channel        1.2  two interferers    8  packets3           linear DFE   0.8678     0.7752      0.0926  0.0811  0.1041       network
+winner                                  classical  network  not resolved
+part         A         kind                                             
+channel      1.2       mild                     0        3             0
+                       strong                   3        0             0
+                       two interferers          0        3             0
+interference 1.2                                0       22             8
+saturation   0.6                                0        5             1
+             0.8                                0        5             1
+             1.0                                0        6             0
+             1.6                                0        6             0
+             1000000.0                          0        6             0
+     measure  sir   receiver  turns  sharing   gain     lo     hi
+0   packets0    0    network    1.0    0.882  0.882  0.781  1.014
+1   packets0    0  classical    1.0    0.940  0.940  0.911  0.968
+2   packets0    2    network    1.0    1.423  1.423  1.383  1.468
+3   packets0    2  classical    1.0    0.995  0.995  0.966  1.023
+4   packets0    4    network    1.0    1.600  1.600  1.576  1.625
+5   packets0    4  classical    1.0    1.435  1.435  1.410  1.459
+6   packets0    6    network    1.0    1.659  1.659  1.636  1.682
+7   packets0    6  classical    1.0    1.643  1.643  1.622  1.664
+8   packets0    8    network    1.0    1.791  1.791  1.771  1.811
+9   packets0    8  classical    1.0    1.777  1.777  1.760  1.795
+10  packets0   10    network    1.0    1.930  1.930  1.919  1.941
+11  packets0   10  classical    1.0    1.865  1.865  1.852  1.879
+12  packets0   12    network    1.0    1.985  1.985  1.980  1.989
+13  packets0   12  classical    1.0    1.944  1.944  1.935  1.953
+14  packets0   16    network    1.0    1.999  1.999  1.998  2.000
+15  packets0   16  classical    1.0    1.996  1.996  1.993  1.998
+16  packets0   20    network    1.0    2.000  2.000  2.000  2.000
+17  packets0   20  classical    1.0    2.000  2.000  1.999  2.000
+18  packets3    0    network    1.0    1.087  1.087  0.996  1.203
+19  packets3    0  classical    1.0    0.984  0.984  0.955  1.012
+20  packets3    2    network    1.0    1.563  1.563  1.530  1.597
+21  packets3    2  classical    1.0    1.104  1.104  1.077  1.131
+22  packets3    4    network    1.0    1.708  1.708  1.685  1.730
+23  packets3    4  classical    1.0    1.563  1.563  1.540  1.586
+24  packets3    6    network    1.0    1.779  1.779  1.759  1.799
+25  packets3    6  classical    1.0    1.739  1.739  1.721  1.758
+26  packets3    8    network    1.0    1.921  1.921  1.909  1.933
+27  packets3    8  classical    1.0    1.860  1.860  1.846  1.874
+28  packets3   10    network    1.0    1.988  1.988  1.984  1.992
+29  packets3   10  classical    1.0    1.943  1.943  1.934  1.952
+30  packets3   12    network    1.0    1.999  1.999  1.998  2.000
+31  packets3   12  classical    1.0    1.988  1.988  1.983  1.992
+32  packets3   16    network    1.0    2.000  2.000  2.000  2.000
+33  packets3   16  classical    1.0    1.999  1.999  1.997  2.000
+34  packets3   20    network    1.0    2.000  2.000  2.000  2.000
+35  packets3   20  classical    1.0    2.000  2.000  2.000  2.000

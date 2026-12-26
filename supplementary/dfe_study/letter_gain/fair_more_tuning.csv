@@ -1,0 +1,277 @@
+point,part,A,kind,sir,measure,receiver,setting,tuning,chosen
+0,saturation,0.6,,4,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.04725,True
+0,saturation,0.6,,4,ber,linear DFE,"('iq', 30.0, 2)",0.207422,False
+0,saturation,0.6,,4,ber,trellis,"(1, 3.0, 2, 2)",0.184281,False
+0,saturation,0.6,,4,ber,"joint, whole frame, 1 x 4","(30.0,)",0.214156,False
+0,saturation,0.6,,4,packets0,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.721,True
+0,saturation,0.6,,4,packets0,linear DFE,"('iq', 30.0, 2)",0.14,False
+0,saturation,0.6,,4,packets0,trellis,"(1, 3.0, 2, 2)",0.231,False
+0,saturation,0.6,,4,packets0,"joint, whole frame, 1 x 4","(3.0,)",0.262,False
+0,saturation,0.6,,4,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.777,True
+0,saturation,0.6,,4,packets3,linear DFE,"('iq', 30.0, 2)",0.181,False
+0,saturation,0.6,,4,packets3,trellis,"(1, 3.0, 2, 2)",0.28,False
+0,saturation,0.6,,4,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.325,False
+1,saturation,0.6,,8,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.0144531,True
+1,saturation,0.6,,8,ber,linear DFE,"('iq', 300.0, 1)",0.0324375,False
+1,saturation,0.6,,8,ber,trellis,"(1, 30.0, 2, 2)",0.0260781,False
+1,saturation,0.6,,8,ber,"joint, whole frame, 1 x 4","(30.0,)",0.0461094,False
+1,saturation,0.6,,8,packets0,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.848,True
+1,saturation,0.6,,8,packets0,linear DFE,"('iq', 30.0, 1)",0.602,False
+1,saturation,0.6,,8,packets0,trellis,"(1, 3.0, 2, 2)",0.686,False
+1,saturation,0.6,,8,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.659,False
+1,saturation,0.6,,8,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.898,True
+1,saturation,0.6,,8,packets3,linear DFE,"('iq', 300.0, 1)",0.76,False
+1,saturation,0.6,,8,packets3,trellis,"(1, 3.0, 2, 2)",0.789,False
+1,saturation,0.6,,8,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.731,False
+2,saturation,0.8,,4,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.0454063,True
+2,saturation,0.8,,4,ber,linear DFE,"('iq', 30.0, 2)",0.209922,False
+2,saturation,0.8,,4,ber,trellis,"(1, 3.0, 2, 2)",0.186391,False
+2,saturation,0.8,,4,ber,"joint, whole frame, 1 x 4","(30.0,)",0.208156,False
+2,saturation,0.8,,4,packets0,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.717,True
+2,saturation,0.8,,4,packets0,linear DFE,"('iq', 30.0, 2)",0.145,False
+2,saturation,0.8,,4,packets0,trellis,"(1, 3.0, 0, 2)",0.226,False
+2,saturation,0.8,,4,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.284,False
+2,saturation,0.8,,4,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.783,True
+2,saturation,0.8,,4,packets3,linear DFE,"('iq', 30.0, 2)",0.19,False
+2,saturation,0.8,,4,packets3,trellis,"(1, 3.0, 2, 2)",0.271,False
+2,saturation,0.8,,4,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.34,False
+3,saturation,0.8,,8,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.0096875,True
+3,saturation,0.8,,8,ber,linear DFE,"('iq', 300.0, 1)",0.0239219,False
+3,saturation,0.8,,8,ber,trellis,"(1, 30.0, 2, 2)",0.0222187,False
+3,saturation,0.8,,8,ber,"joint, whole frame, 1 x 4","(30.0,)",0.0444063,False
+3,saturation,0.8,,8,packets0,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.874,True
+3,saturation,0.8,,8,packets0,linear DFE,"('iq', 30.0, 2)",0.654,False
+3,saturation,0.8,,8,packets0,trellis,"(1, 3.0, 2, 2)",0.701,False
+3,saturation,0.8,,8,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.684,False
+3,saturation,0.8,,8,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.931,True
+3,saturation,0.8,,8,packets3,linear DFE,"('iq', 300.0, 1)",0.822,False
+3,saturation,0.8,,8,packets3,trellis,"(1, 30.0, 2, 2)",0.816,False
+3,saturation,0.8,,8,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.742,False
+4,saturation,1,,4,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.0467969,True
+4,saturation,1,,4,ber,linear DFE,"('iq', 30.0, 2)",0.210203,False
+4,saturation,1,,4,ber,trellis,"(1, 3.0, 2, 2)",0.191016,False
+4,saturation,1,,4,ber,"joint, whole frame, 1 x 4","(30.0,)",0.207359,False
+4,saturation,1,,4,packets0,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.714,True
+4,saturation,1,,4,packets0,linear DFE,"('iq', 30.0, 2)",0.16,False
+4,saturation,1,,4,packets0,trellis,"(1, 3.0, 2, 2)",0.23,False
+4,saturation,1,,4,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.29,False
+4,saturation,1,,4,packets3,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.773,True
+4,saturation,1,,4,packets3,linear DFE,"('iq', 30.0, 2)",0.199,False
+4,saturation,1,,4,packets3,trellis,"(1, 3.0, 2, 2)",0.269,False
+4,saturation,1,,4,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.342,False
+5,saturation,1,,8,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.00985938,True
+5,saturation,1,,8,ber,linear DFE,"('iq', 300.0, 0)",0.0184375,False
+5,saturation,1,,8,ber,trellis,"(1, 30.0, 2, 2)",0.019875,False
+5,saturation,1,,8,ber,"joint, whole frame, 1 x 4","(30.0,)",0.0454375,False
+5,saturation,1,,8,packets0,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.882,True
+5,saturation,1,,8,packets0,linear DFE,"('i', 300.0, 2)",0.724,False
+5,saturation,1,,8,packets0,trellis,"(1, 3.0, 2, 2)",0.718,False
+5,saturation,1,,8,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.692,False
+5,saturation,1,,8,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.933,True
+5,saturation,1,,8,packets3,linear DFE,"('i', 300.0, 0)",0.858,False
+5,saturation,1,,8,packets3,trellis,"(1, 30.0, 2, 2)",0.844,False
+5,saturation,1,,8,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.742,False
+6,saturation,1.6,,4,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.05175,True
+6,saturation,1.6,,4,ber,linear DFE,"('iq', 30.0, 2)",0.217234,False
+6,saturation,1.6,,4,ber,trellis,"(1, 3.0, 2, 2)",0.200531,False
+6,saturation,1.6,,4,ber,"joint, whole frame, 1 x 4","(30.0,)",0.205547,False
+6,saturation,1.6,,4,packets0,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.702,True
+6,saturation,1.6,,4,packets0,linear DFE,"('iq', 30.0, 2)",0.163,False
+6,saturation,1.6,,4,packets0,trellis,"(1, 3.0, 2, 2)",0.221,False
+6,saturation,1.6,,4,packets0,"joint, whole frame, 1 x 4","(3.0,)",0.287,False
+6,saturation,1.6,,4,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.753,True
+6,saturation,1.6,,4,packets3,linear DFE,"('iq', 30.0, 2)",0.206,False
+6,saturation,1.6,,4,packets3,trellis,"(1, 3.0, 2, 2)",0.244,False
+6,saturation,1.6,,4,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.338,False
+7,saturation,1.6,,8,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.00978125,True
+7,saturation,1.6,,8,ber,linear DFE,"('iq', 300.0, 1)",0.0144688,False
+7,saturation,1.6,,8,ber,trellis,"(1, 30.0, 2, 2)",0.0203281,False
+7,saturation,1.6,,8,ber,"joint, whole frame, 1 x 4","(30.0,)",0.0500625,False
+7,saturation,1.6,,8,packets0,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.895,True
+7,saturation,1.6,,8,packets0,linear DFE,"('iq', 30.0, 2)",0.784,False
+7,saturation,1.6,,8,packets0,trellis,"(1, 3.0, 2, 2)",0.719,False
+7,saturation,1.6,,8,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.677,False
+7,saturation,1.6,,8,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.934,True
+7,saturation,1.6,,8,packets3,linear DFE,"('iq', 300.0, 1)",0.887,False
+7,saturation,1.6,,8,packets3,trellis,"(1, 30.0, 2, 2)",0.838,False
+7,saturation,1.6,,8,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.727,False
+8,saturation,1e+06,,4,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.0684844,True
+8,saturation,1e+06,,4,ber,linear DFE,"('iq', 30.0, 2)",0.236016,False
+8,saturation,1e+06,,4,ber,trellis,"(1, 3.0, 2, 2)",0.222031,False
+8,saturation,1e+06,,4,ber,"joint, whole frame, 1 x 4","(30.0,)",0.226266,False
+8,saturation,1e+06,,4,packets0,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.659,True
+8,saturation,1e+06,,4,packets0,linear DFE,"('iq', 30.0, 2)",0.141,False
+8,saturation,1e+06,,4,packets0,trellis,"(1, 3.0, 2, 2)",0.187,False
+8,saturation,1e+06,,4,packets0,"joint, whole frame, 1 x 4","(3.0,)",0.264,False
+8,saturation,1e+06,,4,packets3,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.7,True
+8,saturation,1e+06,,4,packets3,linear DFE,"('iq', 30.0, 2)",0.172,False
+8,saturation,1e+06,,4,packets3,trellis,"(1, 3.0, 2, 2)",0.213,False
+8,saturation,1e+06,,4,packets3,"joint, whole frame, 1 x 4","(3.0,)",0.294,False
+9,saturation,1e+06,,8,ber,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.0145313,True
+9,saturation,1e+06,,8,ber,linear DFE,"('iq', 30.0, 2)",0.0182187,False
+9,saturation,1e+06,,8,ber,trellis,"(1, 30.0, 2, 2)",0.0305625,False
+9,saturation,1e+06,,8,ber,"joint, whole frame, 1 x 4","(30.0,)",0.0599375,False
+9,saturation,1e+06,,8,packets0,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.875,True
+9,saturation,1e+06,,8,packets0,linear DFE,"('iq', 30.0, 2)",0.745,False
+9,saturation,1e+06,,8,packets0,trellis,"(1, 3.0, 2, 2)",0.698,False
+9,saturation,1e+06,,8,packets0,"joint, whole frame, 1 x 4","(3.0,)",0.629,False
+9,saturation,1e+06,,8,packets3,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.906,True
+9,saturation,1e+06,,8,packets3,linear DFE,"('iq', 30.0, 2)",0.86,False
+9,saturation,1e+06,,8,packets3,trellis,"(1, 3.0, 2, 2)",0.759,False
+9,saturation,1e+06,,8,packets3,"joint, whole frame, 1 x 4","(3.0,)",0.677,False
+10,interference,1.2,,0,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.174328,True
+10,interference,1.2,,0,ber,linear DFE,"('iq', 30.0, 0)",0.477781,False
+10,interference,1.2,,0,ber,trellis,"(1, 3.0, 0, 0)",0.440109,False
+10,interference,1.2,,0,ber,"joint, whole frame, 1 x 4","(30.0,)",0.407172,False
+10,interference,1.2,,0,packets0,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.451,True
+10,interference,1.2,,0,packets0,linear DFE,"('i', 30.0, 0)",0,False
+10,interference,1.2,,0,packets0,trellis,"(0, 3.0, 0, 0)",0,False
+10,interference,1.2,,0,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.045,False
+10,interference,1.2,,0,packets3,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.467,True
+10,interference,1.2,,0,packets3,linear DFE,"('i', 30.0, 0)",0,False
+10,interference,1.2,,0,packets3,trellis,"(0, 3.0, 0, 0)",0,False
+10,interference,1.2,,0,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.055,False
+11,interference,1.2,,2,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.123156,True
+11,interference,1.2,,2,ber,linear DFE,"('iq', 30.0, 0)",0.426781,False
+11,interference,1.2,,2,ber,trellis,"(1, 3.0, 0, 0)",0.381297,False
+11,interference,1.2,,2,ber,"joint, whole frame, 1 x 4","(30.0,)",0.355703,False
+11,interference,1.2,,2,packets0,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.483,True
+11,interference,1.2,,2,packets0,linear DFE,"('i', 30.0, 0)",0,False
+11,interference,1.2,,2,packets0,trellis,"(1, 3.0, 0, 2)",0.003,False
+11,interference,1.2,,2,packets0,"joint, whole frame, 1 x 4","(3.0,)",0.065,False
+11,interference,1.2,,2,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.547,True
+11,interference,1.2,,2,packets3,linear DFE,"('i', 30.0, 0)",0,False
+11,interference,1.2,,2,packets3,trellis,"(1, 3.0, 0, 2)",0.005,False
+11,interference,1.2,,2,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.082,False
+12,interference,1.2,,4,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.0492031,True
+12,interference,1.2,,4,ber,linear DFE,"('iq', 30.0, 2)",0.212234,False
+12,interference,1.2,,4,ber,trellis,"(1, 3.0, 2, 2)",0.194828,False
+12,interference,1.2,,4,ber,"joint, whole frame, 1 x 4","(30.0,)",0.207594,False
+12,interference,1.2,,4,packets0,"joint, tuned search","((4, 3, 1, 2), 3.0)",0.71,True
+12,interference,1.2,,4,packets0,linear DFE,"('iq', 30.0, 2)",0.161,False
+12,interference,1.2,,4,packets0,trellis,"(1, 3.0, 2, 2)",0.226,False
+12,interference,1.2,,4,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.285,False
+12,interference,1.2,,4,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.764,True
+12,interference,1.2,,4,packets3,linear DFE,"('iq', 30.0, 2)",0.202,False
+12,interference,1.2,,4,packets3,trellis,"(1, 3.0, 2, 2)",0.256,False
+12,interference,1.2,,4,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.335,False
+13,interference,1.2,,6,ber,"joint, tuned search","((4, 3, 2, 1), 30.0)",0.0229062,True
+13,interference,1.2,,6,ber,linear DFE,"('iq', 300.0, 1)",0.0640312,False
+13,interference,1.2,,6,ber,trellis,"(1, 30.0, 2, 2)",0.0738437,False
+13,interference,1.2,,6,ber,"joint, whole frame, 1 x 4","(30.0,)",0.103547,False
+13,interference,1.2,,6,packets0,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.821,True
+13,interference,1.2,,6,packets0,linear DFE,"('iq', 30.0, 2)",0.449,False
+13,interference,1.2,,6,packets0,trellis,"(1, 3.0, 2, 2)",0.498,False
+13,interference,1.2,,6,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.504,False
+13,interference,1.2,,6,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.88,True
+13,interference,1.2,,6,packets3,linear DFE,"('iq', 300.0, 1)",0.562,False
+13,interference,1.2,,6,packets3,trellis,"(1, 3.0, 2, 2)",0.566,False
+13,interference,1.2,,6,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.563,False
+14,interference,1.2,,8,ber,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.00957812,True
+14,interference,1.2,,8,ber,linear DFE,"('iq', 300.0, 1)",0.0159688,False
+14,interference,1.2,,8,ber,trellis,"(1, 30.0, 2, 2)",0.0190469,False
+14,interference,1.2,,8,ber,"joint, whole frame, 1 x 4","(30.0,)",0.0473906,False
+14,interference,1.2,,8,packets0,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.892,True
+14,interference,1.2,,8,packets0,linear DFE,"('iq', 300.0, 2)",0.753,False
+14,interference,1.2,,8,packets0,trellis,"(1, 3.0, 2, 2)",0.724,False
+14,interference,1.2,,8,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.69,False
+14,interference,1.2,,8,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.938,True
+14,interference,1.2,,8,packets3,linear DFE,"('iq', 300.0, 2)",0.88,False
+14,interference,1.2,,8,packets3,trellis,"(1, 300.0, 2, 1)",0.853,False
+14,interference,1.2,,8,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.742,False
+15,interference,1.2,,10,ber,"joint, tuned search","((2, 3, 2, 2), 30.0)",0.00409375,False
+15,interference,1.2,,10,ber,linear DFE,"('iq', 30.0, 1)",0.00348438,True
+15,interference,1.2,,10,ber,trellis,"(1, 30.0, 2, 2)",0.00371875,False
+15,interference,1.2,,10,ber,"joint, whole frame, 1 x 4","(30.0,)",0.0144531,False
+15,interference,1.2,,10,packets0,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.936,True
+15,interference,1.2,,10,packets0,linear DFE,"('iq', 30.0, 2)",0.925,False
+15,interference,1.2,,10,packets0,trellis,"(1, 30.0, 2, 2)",0.917,False
+15,interference,1.2,,10,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.848,False
+15,interference,1.2,,10,packets3,"joint, tuned search","((4, 3, 2, 1), 3.0)",0.969,False
+15,interference,1.2,,10,packets3,linear DFE,"('iq', 30.0, 1)",0.978,True
+15,interference,1.2,,10,packets3,trellis,"(1, 30.0, 2, 1)",0.975,False
+15,interference,1.2,,10,packets3,"joint, whole frame, 1 x 4","(3.0,)",0.904,False
+16,interference,1.2,,12,ber,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.0011875,False
+16,interference,1.2,,12,ber,linear DFE,"('i', 30.0, 2)",0.000625,True
+16,interference,1.2,,12,ber,trellis,"(1, 3.0, 2, 2)",0.00078125,False
+16,interference,1.2,,12,ber,"joint, whole frame, 1 x 4","(3.0,)",0.00270312,False
+16,interference,1.2,,12,packets0,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.976,False
+16,interference,1.2,,12,packets0,linear DFE,"('i', 30.0, 2)",0.982,True
+16,interference,1.2,,12,packets0,trellis,"(1, 3.0, 2, 2)",0.98,False
+16,interference,1.2,,12,packets0,"joint, whole frame, 1 x 4","(3.0,)",0.953,False
+16,interference,1.2,,12,packets3,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.992,False
+16,interference,1.2,,12,packets3,linear DFE,"('i', 30.0, 2)",0.998,True
+16,interference,1.2,,12,packets3,trellis,"(0, 30.0, 2, 1)",0.998,False
+16,interference,1.2,,12,packets3,"joint, whole frame, 1 x 4","(3.0,)",0.985,False
+17,interference,1.2,,16,ber,"joint, tuned search","((0, 0, 1, 5), 3.0)",0,True
+17,interference,1.2,,16,ber,linear DFE,"('i', 30.0, 1)",6.25e-05,False
+17,interference,1.2,,16,ber,trellis,"(0, 3.0, 2, 1)",0,False
+17,interference,1.2,,16,ber,"joint, whole frame, 1 x 4","(3.0,)",0,False
+17,interference,1.2,,16,packets0,"joint, tuned search","((0, 0, 1, 5), 3.0)",1,True
+17,interference,1.2,,16,packets0,linear DFE,"('i', 30.0, 1)",0.998,False
+17,interference,1.2,,16,packets0,trellis,"(0, 3.0, 2, 1)",1,False
+17,interference,1.2,,16,packets0,"joint, whole frame, 1 x 4","(3.0,)",1,False
+17,interference,1.2,,16,packets3,"joint, tuned search","((0, 0, 1, 5), 3.0)",1,True
+17,interference,1.2,,16,packets3,linear DFE,"('i', 30.0, 0)",1,False
+17,interference,1.2,,16,packets3,trellis,"(0, 3.0, 0, 0)",1,False
+17,interference,1.2,,16,packets3,"joint, whole frame, 1 x 4","(3.0,)",1,False
+18,interference,1.2,,20,ber,"joint, tuned search","((0, 0, 1, 5), 3.0)",0,True
+18,interference,1.2,,20,ber,linear DFE,"('i', 30.0, 0)",0,False
+18,interference,1.2,,20,ber,trellis,"(0, 3.0, 0, 0)",0,False
+18,interference,1.2,,20,ber,"joint, whole frame, 1 x 4","(3.0,)",0,False
+18,interference,1.2,,20,packets0,"joint, tuned search","((0, 0, 1, 5), 3.0)",1,True
+18,interference,1.2,,20,packets0,linear DFE,"('i', 30.0, 0)",1,False
+18,interference,1.2,,20,packets0,trellis,"(0, 3.0, 0, 0)",1,False
+18,interference,1.2,,20,packets0,"joint, whole frame, 1 x 4","(3.0,)",1,False
+18,interference,1.2,,20,packets3,"joint, tuned search","((0, 0, 1, 5), 3.0)",1,True
+18,interference,1.2,,20,packets3,linear DFE,"('i', 30.0, 0)",1,False
+18,interference,1.2,,20,packets3,trellis,"(0, 3.0, 0, 0)",1,False
+18,interference,1.2,,20,packets3,"joint, whole frame, 1 x 4","(3.0,)",1,False
+19,interference,1.2,,99,ber,"joint, tuned search","((0, 0, 1, 5), 3.0)",0,True
+19,interference,1.2,,99,ber,linear DFE,"('i', 30.0, 0)",0,False
+19,interference,1.2,,99,ber,trellis,"(0, 3.0, 0, 0)",0,False
+19,interference,1.2,,99,ber,"joint, whole frame, 1 x 4","(3.0,)",0,False
+19,interference,1.2,,99,packets0,"joint, tuned search","((0, 0, 1, 5), 3.0)",1,True
+19,interference,1.2,,99,packets0,linear DFE,"('i', 30.0, 0)",1,False
+19,interference,1.2,,99,packets0,trellis,"(0, 3.0, 0, 0)",1,False
+19,interference,1.2,,99,packets0,"joint, whole frame, 1 x 4","(3.0,)",1,False
+19,interference,1.2,,99,packets3,"joint, tuned search","((0, 0, 1, 5), 3.0)",1,True
+19,interference,1.2,,99,packets3,linear DFE,"('i', 30.0, 0)",1,False
+19,interference,1.2,,99,packets3,trellis,"(0, 3.0, 0, 0)",1,False
+19,interference,1.2,,99,packets3,"joint, whole frame, 1 x 4","(3.0,)",1,False
+20,channel,1.2,mild,8,ber,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.0291406,False
+20,channel,1.2,mild,8,ber,linear DFE,"('iq', 30.0, 2)",0.01575,True
+20,channel,1.2,mild,8,ber,trellis,"(1, 3.0, 0, 2)",0.0182187,False
+20,channel,1.2,mild,8,ber,"joint, whole frame, 1 x 4","(3.0,)",0.0392187,False
+20,channel,1.2,mild,8,packets0,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.754,False
+20,channel,1.2,mild,8,packets0,linear DFE,"('iq', 30.0, 2)",0.767,False
+20,channel,1.2,mild,8,packets0,trellis,"(1, 3.0, 0, 2)",0.779,True
+20,channel,1.2,mild,8,packets0,"joint, whole frame, 1 x 4","(3.0,)",0.701,False
+20,channel,1.2,mild,8,packets3,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.816,False
+20,channel,1.2,mild,8,packets3,linear DFE,"('iq', 30.0, 2)",0.872,True
+20,channel,1.2,mild,8,packets3,trellis,"(1, 3.0, 0, 2)",0.857,False
+20,channel,1.2,mild,8,packets3,"joint, whole frame, 1 x 4","(3.0,)",0.756,False
+21,channel,1.2,strong,8,ber,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.113531,True
+21,channel,1.2,strong,8,ber,linear DFE,"('iq', 30.0, 0)",0.212891,False
+21,channel,1.2,strong,8,ber,trellis,"(1, 3.0, 2, 2)",0.143969,False
+21,channel,1.2,strong,8,ber,"joint, whole frame, 1 x 4","(3.0,)",0.176609,False
+21,channel,1.2,strong,8,packets0,"joint, tuned search","((2, 3, 1, 4), 3.0)",0.455,True
+21,channel,1.2,strong,8,packets0,linear DFE,"('i', 30.0, 2)",0.061,False
+21,channel,1.2,strong,8,packets0,trellis,"(1, 3.0, 0, 2)",0.28,False
+21,channel,1.2,strong,8,packets0,"joint, whole frame, 1 x 4","(3.0,)",0.261,False
+21,channel,1.2,strong,8,packets3,"joint, tuned search","((2, 3, 1, 4), 3.0)",0.502,True
+21,channel,1.2,strong,8,packets3,linear DFE,"('iq', 30.0, 2)",0.102,False
+21,channel,1.2,strong,8,packets3,trellis,"(1, 3.0, 0, 2)",0.348,False
+21,channel,1.2,strong,8,packets3,"joint, whole frame, 1 x 4","(3.0,)",0.307,False
+22,channel,1.2,two interferers,8,ber,"joint, tuned search","((2, 3, 2, 2), 30.0)",0.0456875,False
+22,channel,1.2,two interferers,8,ber,linear DFE,"('iq', 300.0, 1)",0.0267187,True
+22,channel,1.2,two interferers,8,ber,trellis,"(1, 30.0, 2, 2)",0.0272656,False
+22,channel,1.2,two interferers,8,ber,"joint, whole frame, 1 x 4","(30.0,)",0.06825,False
+22,channel,1.2,two interferers,8,packets0,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.496,False
+22,channel,1.2,two interferers,8,packets0,linear DFE,"('iq', 300.0, 1)",0.635,True
+22,channel,1.2,two interferers,8,packets0,trellis,"(1, 30.0, 2, 2)",0.621,False
+22,channel,1.2,two interferers,8,packets0,"joint, whole frame, 1 x 4","(30.0,)",0.403,False
+22,channel,1.2,two interferers,8,packets3,"joint, tuned search","((2, 3, 2, 2), 3.0)",0.668,False
+22,channel,1.2,two interferers,8,packets3,linear DFE,"('iq', 300.0, 2)",0.791,True
+22,channel,1.2,two interferers,8,packets3,trellis,"(1, 30.0, 2, 2)",0.771,False
+22,channel,1.2,two interferers,8,packets3,"joint, whole frame, 1 x 4","(30.0,)",0.546,False

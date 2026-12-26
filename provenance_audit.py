@@ -481,6 +481,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/fair.py", ["supplementary/dfe_study/letter_gain/fair_t4.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: smallest budget at other SNRs": (
         "supplementary/dfe_study/letter_gain/fair_snr.py", ["supplementary/dfe_study/letter_gain/fair_snr_tuning.csv", "supplementary/dfe_study/letter_gain/fair_snr.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: saturation, capacity and other channels": (
+        "supplementary/dfe_study/letter_gain/fair_more.py", ["supplementary/dfe_study/letter_gain/fair_more_tuning.csv", "supplementary/dfe_study/letter_gain/fair_more.csv", "supplementary/dfe_study/letter_gain/fair_more_capacity.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

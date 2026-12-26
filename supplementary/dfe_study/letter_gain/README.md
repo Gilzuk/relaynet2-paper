@@ -120,3 +120,15 @@ Protocol in `PROTOCOL.md`: the three 10-unit T4 networks against the classical r
   there the network has fewer bit errors at all three SIRs but delivers fewer error-free packets at SIR 8 dB (0.747 against 0.767).
 - At 8 dB the classical receivers are better; at 12 dB the result is mixed, with the network ahead at SIR 4 dB only on all three measures.
 - At SNR 24 dB, SIR 12 dB, both error rates are very small (below 0.03%), so the relative figure is of little practical weight.
+
+## Saturation, capacity and other channels (`fair_more.py`, `fair_more.csv`, `fair_more_capacity.csv`, `fair_more.png`)
+Protocol in `PROTOCOL.md`: the three 10-unit T4 networks, trained at saturation level A = 1.2, against the classical receiver tuned at each point; budget 860, SNR 20 dB, 5000 new frames per point.
+- **Saturation**: the network is robust by the rule fixed before the run at every level (A = 0.6, 0.8, 1.0, 1.6 and none): 28 of 30 cells won, none lost. Fewer bit errors:
+  29 to 36% at A = 0.6, 38 to 46% at A = 1.0, 51 to 62% without saturation. The expectation written in the protocol, a loss of the advantage at the ends of the range, was wrong.
+  The advantage is largest without saturation, so it does not come from the saturation.
+- **Interference**: 22 of 30 cells won, none lost, from SIR 0 dB to no interferer; the largest gain in packets is at SIR 2 dB (0.712 against 0.498 without error).
+- **Sharing**, packets without error per slot, taking turns = 1: at SIR 0, 2, 4, 6, 8, 10, 12 dB the network gives 0.88, 1.42, 1.60, 1.66, 1.79, 1.93, 1.99 and the classical
+  receiver 0.94, 1.00, 1.44, 1.64, 1.78, 1.87, 1.94. Sharing pays from 2 dB for the network and from 4 dB for the classical receiver; at 0 dB for neither. Most of the gain from 4 dB up
+  comes from sharing itself. The count assumes both receivers see the same SIR; it is a packet count, not a channel capacity.
+- **Other channels**, SIR 8 dB: the network wins all three cells with weak echoes and with two interferers, and **fails with strong echoes** (0.081 of the packets against 0.434), which lie outside its training range.
+- `fair_more.npz` (frames, 72 MB) is not in the repository; `python fair_more.py run` makes it again from its seeds.
