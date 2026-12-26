@@ -265,3 +265,18 @@ Strongest minus weakest tone of the measured robot channels, median: 0.4 dB in 1
 200 measured points of CA02; fitted on points 0 to 99, tested on 100 to 199 (5,000 packets per SIR). Error-free packets at SIR 4/8/12 dB: networks as published 0.183/0.433/0.657, after short training 0.557/0.827/0.918; 860 search 0.704/0.910/0.965; 6,976 search 0.811/0.955/0.972;
 pair with short training 0.824/0.958/0.975; **classical pair 0.825/0.962/0.980 with fewer multiplications**. By the rules of `PROTOCOL.md` the pair is useful against the search alone, but the network does not earn its place: the classical pair is better at 8 and 12 dB and not resolved at 4 dB.
 The long training (Colab task 040), which decides by the rules, is still missing.
+
+### NB-IoT downlink, simple receiver first, joint receiver until the CRC passes (`3gpp/nb_test.py`, `nb_10.csv`, `nb_20.csv`)
+No network. 10,000 new blocks per point, one unknown interfering cell, Rayleigh fading, one antenna. Correct blocks in %, SIR 0/5/10 dB:
+
+| | SNR 20 dB | SNR 10 dB |
+|---|---|---|
+| simple receiver | 46.8 / 72.8 / 88.5 | 41.0 / 65.0 / 79.4 |
+| joint receiver on every block (491 multiplications per element) | 95.9 / 96.7 / 96.7 | 73.8 / 73.0 / 79.7 |
+| **simple first, joint until the CRC passes** | **96.3 / 96.9 / 96.9** | **75.1 / 74.3 / 81.0** |
+| its mean multiplications per element | 190 / 109 / 64 | 384 / 319 / 220 |
+| its mean number of channel decodings | 1.7 / 1.4 / 1.2 | 2.4 / 2.1 / 1.8 |
+| told both channels | 98.6 / 98.2 / 97.7 | 80.0 / 77.4 / 82.2 |
+
+By the rules of `PROTOCOL.md` it is useful: better than the joint receiver at all six points (0.2 to 1.4 points, every 95% interval above zero) with 22 to 87% fewer multiplications. No wrong block passed the CRC. The price is more channel decodings, whose cost is not in the multiplications.
+RedCap was only tested as one uncoded resource block (`ofdm.csv`).
