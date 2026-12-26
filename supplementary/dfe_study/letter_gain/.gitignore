@@ -3,3 +3,4 @@ __pycache__/
 fair_more.npz
 online_frames.npz
 online_nets/
+build_*/

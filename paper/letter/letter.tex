@@ -3,27 +3,28 @@
 \usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
 \usepackage[hidelinks]{hyperref}
 \input{values.tex}
-\hypersetup{pdftitle={A 921-Parameter Receiver for Short Packets on a Shared, Saturated Link},pdfauthor={Gil Zukerman}}
+\hypersetup{pdftitle={Learned First, Search on Failure: A Receiver for Industrial IoT Devices That Share a Link},pdfauthor={Gil Zukerman}}
 \setlength{\emergencystretch}{1.5em}
 \begin{document}
-\title{A 921-Parameter Receiver for Short Packets\\on a Shared, Saturated Link}
+\title{Learned First, Search on Failure: A Receiver for\\Industrial IoT Devices That Share a Link}
 \author{Gil~Zukerman%
 \thanks{G. Zukerman is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University, Tel Aviv, Israel. Code, data and the test rules, written before each run, are in \cite{relaynet2paperrepo}.}}
-\markboth{Draft for an IEEE Communications Society letter}{Zukerman: A 921-Parameter Receiver for Short Packets on a Shared, Saturated Link}
+\markboth{Draft for an IEEE Communications Society letter}{Zukerman: Learned First, Search on Failure: A Receiver for Industrial IoT Devices That Share a Link}
 \maketitle
 
 \begin{abstract}
-Industrial devices with one antenna can share a link only if the receiver separates a packet from a similar interferer, after multipath and a saturated amplifier. We compare a recurrent network of 921 parameters, trained offline, with a joint trellis receiver tuned to use no more multiplications. At 860 multiplications per symbol and 20~dB signal-to-noise ratio (SNR), the network makes \vGainMin{} to \vGainMax\% fewer bit errors at signal-to-interference ratios (SIR) of 4 to 12~dB, averaged over ten trainings. At 2~dB SIR it lets two links share a slot for \vShareNetTwo{} error-free packets instead of \vShareClTwo. The advantage has clear limits: with five times the arithmetic the trellis is better, as it is at low SNR and on channels with weaker or stronger echoes. Online training on known packets repairs the network on a new channel, but a trellis receiver fitted to the same packets stays ahead.
+Industrial Internet of Things (IoT) devices with one antenna can share a link only if the receiver separates a packet from a similar interferer, after multipath and a saturated amplifier. A classical receiver does this by an iterative search on a joint trellis, which is expensive for a microcontroller. We let a recurrent network of 921 parameters decode every packet and run the search only when the packet check fails. At 20~dB signal-to-noise ratio (SNR) and signal-to-interference ratios (SIR) of 4 to 12~dB, this pair delivers more error-free packets than the search alone and needs \vInsMin{} to \vInsMax\% fewer instructions on emulated Arm Cortex-M4 and RISC-V cores with floating-point units. Alone, the network makes \vGainMin{} to \vGainMax\% fewer bit errors than a search of the same small budget, but loses to searches with five times the arithmetic, at low SNR, and on channels with weaker or stronger echoes. Online training on known packets repairs it on a new channel, but a fitted classical receiver stays ahead there.
 \end{abstract}
 \begin{IEEEkeywords}
-Co-channel interference, industrial Internet of Things, neural receiver, online training, short packets.
+Co-channel interference, industrial Internet of Things, low-complexity receivers, neural receivers, short packets.
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{I}{ndustrial} sensors and actuators send short packets \cite{Durisi2016Short} over links with multipath \cite{curtinfactory}, often with an amplifier driven into saturation. If two such links transmit at once, the capacity in packets per slot can double, but only if each receiver copes with the other link. With one antenna the interferer cannot be nulled in space. Classical single-antenna receivers estimate both channels and detect both signals on a joint trellis \cite{Hoeher2005SAIC,RaheliPolydorosTzou1995PSP}. The interferer sends no known symbols here, so this estimate needs an iterative search from several starting points, and the search consumes the arithmetic.
+\IEEEPARstart{I}{ndustrial} sensors and actuators send short packets \cite{Durisi2016Short} over links with multipath \cite{curtinfactory}, often with an amplifier driven into saturation. If two such links transmit at once, the capacity in packets per slot can double, but only if each receiver copes with the other link. With one antenna the interferer cannot be nulled in space. Classical single-antenna receivers estimate both channels and detect both signals on a joint trellis \cite{Hoeher2005SAIC,RaheliPolydorosTzou1995PSP}. The interferer sends no known symbols here, so this estimate needs an iterative search from several starting points, and the search consumes the energy and time of a small processor.
 
-Learned receivers can replace such searches \cite{Honkala2021DeepRx} or parts of a trellis receiver \cite{Shlezinger2020ViterbiNet}, and can be retrained online \cite{Raviv2021MetaViterbiNet}. Their gains are hard to judge unless the classical receiver has the same arithmetic and is tuned as carefully. This letter asks one question: \emph{at equal arithmetic, when does a small learned receiver beat a tuned classical one on a shared, saturated link?} We contribute
+Learned receivers can replace such searches \cite{Honkala2021DeepRx} or parts of a trellis receiver \cite{Shlezinger2020ViterbiNet}, and can be retrained online \cite{Raviv2021MetaViterbiNet}. Their gains are hard to judge unless the classical receiver has the same arithmetic and is tuned as carefully. This letter asks when a small learned receiver helps an IoT device on a shared, saturated link, and how to combine it with a classical one. We contribute
 \begin{itemize}
+\item a pair of receivers, network first and search on failure, that is more reliable than the search alone at a fraction of its instructions;
 \item a comparison at three budgets of multiplications, with ten independent trainings at the smallest, where the network wins;
 \item the limits of this advantage in budget, SNR, saturation and channel type, including the tests it fails; and
 \item a scheme that detects a change of channel, trains a copy in the background on known packets and switches to it, compared with a classical receiver fitted to the same packets.
@@ -70,8 +71,33 @@ At the smallest budget (Table~\ref{tab:main}) the network wins \vMainWins{} of \
 
 This does not extend to larger budgets (Fig.~\ref{fig:ber}). At 4080 and at 6976 multiplications the trellis wins \vLossM{} of 15 comparisons and the network one. From 4 to 10~dB SIR the larger networks make \vBigLo{} to \vBigHi{} times as many bit errors. Long training also matters: with 2 instead of 61 million frames, the smallest network wins only \vWinsSCpu{} comparisons and loses \vLossSCpu.
 
-\section{Limits of the Advantage}
-The tests in this section use the smallest budget and the first three networks, unchanged.
+\section{Network First, Search on Failure}\label{sec:pair}
+\begin{table}[t]
+\caption{Network first, 6976 search on failure: error-free packets and mean instructions per packet on a Cortex-M4F, SNR 20 dB}\label{tab:pair}
+\centering\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rccccccc@{}}
+\toprule
+SIR & \multicolumn{4}{c}{Error-free packets (\%)} & \multicolumn{3}{c}{Instructions (millions)}\\
+(dB) & Network & Search & Cl.\ pair & \textbf{Pair} & Search & Cl.\ pair & \textbf{Pair}\\
+\midrule
+\vPairRows
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\raggedright\footnotesize Cl.\ pair: the 860 search first, then the 6976 search.
+\end{table}
+The two receivers suit one device. The network decodes every packet; if the packet check fails, the 6976 search decodes the stored samples again. We assume an ideal check: 16 check bits miss about one failed packet in 65\,000. We test the pair on 5000 new frames per SIR with all ten networks, against the search on every packet and against a classical pair, in which the 860 search takes the place of the network.
+
+The pair delivers more error-free packets than the search alone at all five SIRs (Table~\ref{tab:pair}), because the two receivers often fail on different packets. The search runs for \vRepMin{} to \vRepMax\% of the packets only, so the pair needs \vMulMin{} to \vMulMax\% fewer multiplications. Against the classical pair it delivers more packets at \vPairWinsCl{} SIRs; the other two are not resolved.
+
+Multiplications ignore the additions, comparisons and memory accesses of a trellis. We therefore wrote both receivers in single-precision C for an Arm Cortex-M4 with a floating-point unit, a common IoT microcontroller, and counted instructions in an emulator. The search uses precomputed branch values and a reduced least-squares system, and its random starts are free. The network takes \vInsNet{} million instructions per packet and the 6976 search \vInsBigMin{} to \vInsBigMax{} million. The pair then saves \vInsMin{} to \vInsMax\% of the instructions of the search alone, and \vInsClMin{} to \vInsClMax\% of those of the classical pair. As an illustration, at 64 million instructions per second and 4~dB SIR the search takes \vMsBig~ms per packet and the pair \vMsPair~ms on average.
+
+The same code on an emulated 32-bit RISC-V core with a floating-point unit (RV32IMAFC) gives nearly the same result: \vRvNet{} million instructions for the network, \vRvBigMin{} to \vRvBigMax{} million for the search, and a saving of \vRvMin{} to \vRvMax\% against the search and \vRvClMin{} to \vRvClMax\% against the classical pair. Without that unit (RV32IMAC) the pair saves \vRsMin{} to \vRsMax\% against the search, but the network needs \vRsNet{} million instructions and the classical pair is cheaper at 6 and 8~dB SIR. Such cores need a fixed-point version, which we have not tested.
+
+The saving is an average: a packet that fails needs \vFailOver\% more instructions than the search alone, and its delay. If no check is available, the network's own confidence can select the packets, but the pair then delivers up to 0.5 points fewer error-free packets than the search at 6 to 12~dB SIR.
+
+\section{Limits of the Learned Receiver}
+This section tests the network alone at the smallest budget, with the first three networks, unchanged. The pair was tested at 20~dB SNR and moderate echoes only.
 
 \begin{table}[t]
 \caption{Other SNRs, smallest budget: bit errors of the network relative to the best classical receiver, and comparisons won, lost and not resolved}\label{tab:snr}
@@ -133,9 +159,9 @@ For operation (Fig.~\ref{fig:switch}) we keep the present weights in use while a
 One such training costs as many multiplications as the reception of about 190\,000 packets. It belongs in a gateway, which can send the 921 new parameters to the device.
 
 \section{Conclusion}
-At a budget of 860 multiplications per symbol, a recurrent receiver trained offline has \vGainMin{} to \vGainMax\% fewer bit errors than a tuned joint trellis at 20~dB SNR, and lets two links share a slot with an interferer 2~dB stronger. The trellis cannot afford its full search at this budget. Where it can, or where the SNR is low or the echoes are weak or strong, the classical receiver is the better choice, also when both are fitted to the same known packets. A small learned receiver thus suits the simplest devices on a known type of channel.
+For IoT devices that share a link, a small learned receiver and a classical search work better together than either does alone. The network decodes most packets with \vInsNet{} million instructions, the search repairs the rest, and the pair saves \vInsMin{} to \vInsMax\% of the instructions of the search while it delivers more error-free packets. The network is no general replacement: at larger budgets, low SNR, and weak or strong echoes the classical receiver is the better choice, also when both are fitted to the same known packets.
 
-The results rest on simulated channels, binary symbols without an outer code, synchronous links and a count of multiplications only. Measured industrial channels and the energy of an implementation are the next tests.
+The results rest on simulated channels, binary symbols without an outer code, synchronous links and emulated instruction counts. A measured industrial channel and the energy of a real device, radio included, are the next tests.
 
 \bibliographystyle{IEEEtran}
 \bibliography{letter,../ieee/refs}

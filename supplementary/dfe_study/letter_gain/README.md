@@ -224,3 +224,16 @@ Estimated, not measured: multiplications, additions and activations at 45 nm ene
 Arithmetic per packet at SIR 4/6/8/10/12 dB: pair 0.38/0.35/0.28/0.20/0.17 uJ, search alone 1.16 uJ: 67 to 86% less, 3.1 to 6.9 times as many error-free packets per joule. Classical pair 0.50/0.36/0.27/0.22/0.17 uJ:
 the network's saving over it is 23% at 4 dB and 10% at 10 dB, but only 2% at 6 and 12 dB and none at 8 dB. The saving over the search alone is not sensitive to the energy values: 60 to 79% without counting
 additions, 73 to 91% if every operation costs the same. Radio, memory traffic of the search, control and leakage are not included.
+
+### Instructions on a Cortex-M4F (`cortex_m4/`: `rx.c`, `main.c`, `run.py`, `cortex.csv`)
+Both receivers in single-precision C, compiled with `gcc -O3 -ffast-math` for a Cortex-M4 with floating-point unit and run in the QEMU emulator (mps2-an386, one instruction per time step); 40 packets per SIR, first network.
+The search is helped where possible: branch values computed once per pass, the eight cell values eliminated from the least-squares system, random starts taken from memory for free; states excluded by the known symbols are skipped.
+Per packet: network 0.337 million instructions, 6,976 search 3.90 to 4.77 million, 860 search 0.449 to 0.579 million. The network and the large search make the same number of bit errors as the original code on all 200 packets;
+the small search on 195 of 200 (single precision). With the shares of repeated packets of `pair.csv`, SIR 4/6/8/10/12 dB: pair 1.28/1.11/0.74/0.48/0.38 million, 73 to 91% fewer than the search alone and 15 to 44% fewer than the classical pair.
+The network gains more here than in multiplications, because its work is mostly multiply-accumulate and the trellis also adds, compares and stores. Instructions are not clock cycles; not measured on a board; no fixed-point version.
+
+### The same on RISC-V (`cortex_m4/riscv.csv`, `riscvsoft.csv`; `python run.py SIR riscv`)
+Same C code, 40 packets per SIR, QEMU `virt`, instructions from the instruction counter (`instret`). Same agreement with the original as on the Cortex-M4 (small search 195 of 200 packets, others all). Millions of instructions per packet, SIR 4/6/8/10/12 dB:
+- **RV32IMAFC, with floating-point unit**: network 0.34; 6,976 search 4.42/4.27/3.65/3.65/4.11; pair 1.21/1.05/0.72/0.48/0.39, 73 to 91% fewer than the search alone and 13 to 39% fewer than the classical pair.
+- **RV32IMAC, floating point in software**: everything needs 25 to 50 times as many instructions (network 16.6, search 107 to 131, pair 18.0 to 42.5). The pair still saves 68 to 86% against the search, but the classical pair needs fewer
+  instructions at SIR 6 and 8 dB (35.5 against 37.9, 24.1 against 27.7), so there the network does not pay everywhere. Such chips would use a fixed-point version, which was not written or tested.

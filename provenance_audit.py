@@ -503,6 +503,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/pair.py", ["supplementary/dfe_study/letter_gain/pair.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: energy estimate of the pair": (
         "supplementary/dfe_study/letter_gain/pair_energy.py", ["supplementary/dfe_study/letter_gain/pair_energy.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: instructions on a Cortex-M4": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/run.py", ["supplementary/dfe_study/letter_gain/cortex_m4/cortex.csv"] + [f"supplementary/dfe_study/letter_gain/cortex_m4/cortex_{q}.csv" for q in (4, 6, 8, 10, 12)], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: instructions on RISC-V": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/run.py", [f"supplementary/dfe_study/letter_gain/cortex_m4/{n}{q}.csv" for n in ("riscv", "riscvsoft") for q in ("", "_4", "_6", "_8", "_10", "_12")], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
