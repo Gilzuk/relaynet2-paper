@@ -111,3 +111,10 @@ Classical receiver, budget 860: with its old cell values and with cell values fi
 Also: the same training from random weights.
 **Test 2.** The whole scheme over 1000 packets of the original channel, 3000 of the new site, 1500 of the original one; 256 known packets; training time set to 500 packets (an assumption).
 **Expected.** Repaired: yes. Better than the classical receiver with the same packets: no.
+
+# Trained for the site (`gru_site.py`)
+
+Committed before the networks are trained. Of the results of "Online training" only the classical receiver at SIR 12 dB with 1024 packets had been seen (0.850 without error). The letter would say that the advantage holds for networks trained offline for their own
+type of channel; so far this rests on one type. Three 10-unit networks, same recipe and budget, seeds 21 to 23, are trained offline for the strong-echo channel only.
+**Test.** The strong-echo frames of `online_test.py`, SIR 8 and 12 dB, against the classical receiver whose cell values are fitted to 1024 known packets of that channel and whose search is tuned there. Same
+measures and intervals. *Supported* if the networks win most of the 6 cells and lose none. If not, the letter limits the claim to the first type of channel.

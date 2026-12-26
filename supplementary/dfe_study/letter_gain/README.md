@@ -152,3 +152,16 @@ Same test, frames and trellis results as for the T4 set; networks trained on 2 m
 
 With short training the 10-unit network is ahead only at weaker interference (SIR 10 and 12 dB, and in BER at 8 dB) and clearly behind at SIR 4 dB
 (0.547 of the packets without error against 0.694; the T4 set reaches 0.793). The advantage depends on long offline training. Number of steps and batch size changed together.
+
+## Ten trainings at the smallest budget (`fair_seeds.py`, `fair_seeds.csv`)
+Protocol in `PROTOCOL.md`. **Confirmed**: seven further networks alone win 14 of 15 cells and lose none, on the frames and trellis results of `fair.py`. With all ten:
+
+| SIR (dB) | BER, network | BER, trellis | Fewer errors [95%] | Packets without error, network (worst to best training) | trellis |
+|---|---|---|---|---|---|
+| 4 | 0.0316 | 0.0501 | 37% [32, 41] | 0.792 (0.781 to 0.801) | 0.694 |
+| 6 | 0.0169 | 0.0257 | 34% [29, 39] | 0.823 (0.817 to 0.832) | 0.815 (not resolved) |
+| 8 | 0.0058 | 0.0116 | 50% [44, 55] | 0.893 (0.883 to 0.900) | 0.878 |
+| 10 | 0.0015 | 0.0046 | 68% [63, 73] | 0.962 (0.958 to 0.965) | 0.929 |
+| 12 | 0.0003 | 0.0012 | 72% [64, 79] | 0.990 (0.989 to 0.992) | 0.974 |
+
+In every one of the ten trainings the network has fewer bit errors and more error-free packets than the trellis at each of these SIRs (at 6 dB the difference in packets is small). These are the figures to quote.

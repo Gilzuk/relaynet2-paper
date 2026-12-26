@@ -1,0 +1,37 @@
+      networks  sir   measure  network   worst    best  trellis  difference      lo      hi        winner
+0   seeds 4-10    4       ber   0.0317  0.0346  0.0296   0.0501     -0.3667 -0.4133 -0.3170       network
+1   seeds 4-10    4  packets0   0.7918  0.7812  0.8008   0.6938      0.0980  0.0852  0.1108       network
+2   seeds 4-10    4  packets3   0.8409  0.8324  0.8476   0.7688      0.0721  0.0600  0.0842       network
+3   seeds 4-10    6       ber   0.0167  0.0171  0.0160   0.0257     -0.3493 -0.3998 -0.2918       network
+4   seeds 4-10    6  packets0   0.8230  0.8186  0.8320   0.8146      0.0084 -0.0025  0.0191  not resolved
+5   seeds 4-10    6  packets3   0.8811  0.8776  0.8860   0.8634      0.0177  0.0076  0.0278       network
+6   seeds 4-10    8       ber   0.0057  0.0060  0.0055   0.0116     -0.5071 -0.5570 -0.4474       network
+7   seeds 4-10    8  packets0   0.8940  0.8886  0.8996   0.8780      0.0160  0.0061  0.0258       network
+8   seeds 4-10    8  packets3   0.9562  0.9546  0.9580   0.9210      0.0352  0.0272  0.0428       network
+9   seeds 4-10   10       ber   0.0015  0.0017  0.0014   0.0046     -0.6831 -0.7305 -0.6267       network
+10  seeds 4-10   10  packets0   0.9620  0.9582  0.9652   0.9286      0.0334  0.0262  0.0405       network
+11  seeds 4-10   10  packets3   0.9926  0.9898  0.9938   0.9630      0.0296  0.0244  0.0349       network
+12  seeds 4-10   12       ber   0.0003  0.0004  0.0003   0.0012     -0.7208 -0.7948 -0.6295       network
+13  seeds 4-10   12  packets0   0.9904  0.9888  0.9916   0.9736      0.0168  0.0123  0.0213       network
+14  seeds 4-10   12  packets3   0.9990  0.9982  0.9996   0.9912      0.0078  0.0053  0.0105       network
+15     all ten    4       ber   0.0316  0.0346  0.0296   0.0501     -0.3687 -0.4129 -0.3214       network
+16     all ten    4  packets0   0.7922  0.7812  0.8008   0.6938      0.0984  0.0857  0.1107       network
+17     all ten    4  packets3   0.8408  0.8324  0.8476   0.7688      0.0720  0.0597  0.0837       network
+18     all ten    6       ber   0.0169  0.0181  0.0160   0.0257     -0.3423 -0.3940 -0.2851       network
+19     all ten    6  packets0   0.8225  0.8172  0.8320   0.8146      0.0079 -0.0026  0.0186  not resolved
+20     all ten    6  packets3   0.8796  0.8716  0.8860   0.8634      0.0162  0.0061  0.0266       network
+21     all ten    8       ber   0.0058  0.0065  0.0055   0.0116     -0.5004 -0.5528 -0.4393       network
+22     all ten    8  packets0   0.8928  0.8832  0.8996   0.8780      0.0148  0.0049  0.0246       network
+23     all ten    8  packets3   0.9553  0.9492  0.9582   0.9210      0.0343  0.0262  0.0422       network
+24     all ten   10       ber   0.0015  0.0017  0.0014   0.0046     -0.6806 -0.7288 -0.6262       network
+25     all ten   10  packets0   0.9618  0.9582  0.9652   0.9286      0.0332  0.0259  0.0405       network
+26     all ten   10  packets3   0.9925  0.9898  0.9938   0.9630      0.0295  0.0244  0.0348       network
+27     all ten   12       ber   0.0003  0.0004  0.0003   0.0012     -0.7227 -0.7940 -0.6356       network
+28     all ten   12  packets0   0.9904  0.9888  0.9916   0.9736      0.0168  0.0125  0.0214       network
+29     all ten   12  packets3   0.9990  0.9982  0.9996   0.9912      0.0078  0.0054  0.0105       network
+networks    winner      
+all ten     network         14
+            not resolved     1
+seeds 4-10  network         14
+            not resolved     1
+dtype: int64
