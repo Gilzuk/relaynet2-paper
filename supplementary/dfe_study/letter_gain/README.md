@@ -280,3 +280,15 @@ No network. 10,000 new blocks per point, one unknown interfering cell, Rayleigh 
 
 By the rules of `PROTOCOL.md` it is useful: better than the joint receiver at all six points (0.2 to 1.4 points, every 95% interval above zero) with 22 to 87% fewer multiplications. No wrong block passed the CRC. The price is more channel decodings, whose cost is not in the multiplications.
 RedCap was only tested as one uncoded resource block (`ofdm.csv`).
+
+### Neural selector on NB-IoT (`3gpp/selector.py`, `selector_test.py`, `selector.csv`)
+Four networks of 16 hidden units (708 parameters together) decide whether to decode the simple receiver, go straight to the joint receiver, drop an attempt unread, or give up. Channels: EPA, ETU, and the second half of the robot route, unseen before; 16,000 new blocks each, five trainings.
+
+| Work, decoding as expensive as 0.3 / 1 / 3 joint attempts | EPA | ETU | robot |
+|---|---|---|---|
+| network against no selector | -37 / -35 / -34% | -31 / -31 / -32% | -38 / -36 / -35% |
+| network against linear rule | -20 / -17 / -14% | -15 / -12 / -11% | -20 / -17 / -15% |
+| correct blocks, network (no selector) | 83.0 (83.2)% | 78.7 (79.0)% | 82.4 (82.6)% |
+
+By the rules of `PROTOCOL.md` the network earns its place at all nine points (every 95% interval of the work below the linear rule; correct blocks within 0.1 points of it and 0.16 to 0.27 points below no selector).
+Not included yet: the work of the features and of the networks, real cycle counts of a joint attempt and a decoding, RedCap with its own code. Work saved on blocks that are given up assumes that the network repeats them, as it also does after a failed CRC.
