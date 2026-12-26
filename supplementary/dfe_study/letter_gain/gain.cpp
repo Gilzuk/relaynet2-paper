@@ -42,3 +42,40 @@ void trellis(long n,long from,int m,int Tn,int p,const double*mean,const double*
   int a=std::min_element(c2.begin(),c2.end())-c2.begin();double lo=c2[a];for(int s=0;s<S;s++)c[s]=c2[s]-lo;h.swap(h2);e.swap(e2);
   if(k-5>=from)t[k-5]=h[a*Q+5];}}
 }
+extern "C" {
+// Joint trellis over (s,s1,s2) and one interferer (i,i1,i2): value = mean[cell of s] + q.i. Known symbols: known[k]!=0 forces s.
+// Decisions with lag 5 (lag<0: full traceback) for s and i.
+void joint(long n,const double*mean,const double*q,const double*z,const double*known,int lag,double*so,double*io){
+ std::vector<unsigned char> bp(n*16);std::vector<int> end(n);double c[16]={0},d[16];
+ double qv[8];for(int a=0;a<8;a++)qv[a]=((a&1)?1:-1)*q[0]+((a&2)?1:-1)*q[1]+((a&4)?1:-1)*q[2];
+ for(long k=0;k<n;k++){double lo=1e18;
+  for(int ns=0;ns<16;ns++){int a=ns&3,b=ns>>2;d[ns]=1e18;if(known[k]!=0&&(known[k]>0)!=(a&1))continue; // a: s,s1  b: i,i1
+   for(int u=0;u<2;u++)for(int w=0;w<2;w++){int pa=(a>>1)|(u<<1),pb=(b>>1)|(w<<1),ps=pa|(pb<<2);double r=z[k]-mean[(pa<<1)|(a&1)]-qv[(pb<<1)|(b&1)],C=c[ps]+r*r;
+    if(C<d[ns]){d[ns]=C;bp[k*16+ns]=ps;}}
+   if(d[ns]<lo){lo=d[ns];end[k]=ns;}}
+  for(int s=0;s<16;s++)c[s]=std::min(d[s]-lo,1e17);
+  if(lag>=0&&k>=lag){int s=end[k];for(int j=0;j<lag;j++)s=bp[(k-j)*16+s];so[k-lag]=(s&1)?1:-1;io[k-lag]=(s&4)?1:-1;}}
+ if(lag<0){int s=end[n-1];for(long k=n-1;k>=0;k--){so[k]=(s&1)?1:-1;io[k]=(s&4)?1:-1;s=bp[k*16+s];}}
+}}
+extern "C" {
+// Joint trellis with a complex metric; mean[8][2], q[3][2], z[n][2]. known as in joint; full traceback or lag.
+void joint2(long n,const double*mean,const double*q,const double*z,const double*known,int lag,double*so,double*io){
+ std::vector<unsigned char> bp(n*16);std::vector<int> end(n);double c[16]={0},d[16],qv[8][2];
+ for(int a=0;a<8;a++)for(int f=0;f<2;f++)qv[a][f]=((a&1)?1:-1)*q[f]+((a&2)?1:-1)*q[2+f]+((a&4)?1:-1)*q[4+f];
+ for(long k=0;k<n;k++){double lo=1e18;
+  for(int ns=0;ns<16;ns++){int a=ns&3,b=ns>>2;d[ns]=1e18;if(known[k]!=0&&(known[k]>0)!=(a&1))continue;
+   for(int u=0;u<2;u++)for(int w=0;w<2;w++){int pa=(a>>1)|(u<<1),pb=(b>>1)|(w<<1),ps=pa|(pb<<2),x=(pa<<1)|(a&1),y=(pb<<1)|(b&1);
+    double r=z[2*k]-mean[2*x]-qv[y][0],t=z[2*k+1]-mean[2*x+1]-qv[y][1],C=c[ps]+r*r+t*t;if(C<d[ns]){d[ns]=C;bp[k*16+ns]=ps;}}
+   if(d[ns]<lo){lo=d[ns];end[k]=ns;}}
+  for(int s=0;s<16;s++)c[s]=std::min(d[s]-lo,1e17);
+  if(lag>=0&&k>=lag){int s=end[k];for(int j=0;j<lag;j++)s=bp[(k-j)*16+s];so[k-lag]=(s&1)?1:-1;io[k-lag]=(s&4)?1:-1;}}
+ if(lag<0){int s=end[n-1];for(long k=n-1;k>=0;k--){so[k]=(s&1)?1:-1;io[k]=(s&4)?1:-1;s=bp[k*16+s];}}
+}
+// DFE with 22 observation inputs (11 I, 11 Q) and F decisions
+void dfe2(long n,long from,int F,int H,const double*W,const double*v,const double*z,double*t){
+ int D=22+F;std::vector<double>x(D);
+ for(long i=from;i<n-5;i++){for(int r=0;r<11;r++){x[r]=z[2*(i+r-5)];x[11+r]=z[2*(i+r-5)+1];}for(int r=0;r<F;r++)x[22+r]=t[i-1-r];double q=0;
+  if(!H)for(int r=0;r<D;r++)q+=W[r]*x[r];
+  for(int j=0;j<H;j++){double a=0;for(int r=0;r<D;r++)a+=W[j*D+r]*x[r];q+=v[j]*std::tanh(a);}
+  t[i]=q>=0?1:-1;}}
+}

@@ -36,3 +36,10 @@ def adapt(W, v, X, Y, mu, passes=1):
     W, v = W.copy(), v.copy(); T = np.zeros(1)
     for _ in range(passes): L.train(len(Y), W.shape[1], len(v), P(X), P(Y), None, 1, mu, P(W), P(v), None, None, P(T))
     return W, v
+L.joint.argtypes = [N, V, V, V, V, I, V, V]; L.joint.restype = None
+def joint(z, mean, q, known, lag): a, b = np.ones(len(z)), np.ones(len(z)); L.joint(len(z), P(np.ascontiguousarray(mean)), P(np.ascontiguousarray(q)), P(z), P(known), lag, P(a), P(b)); return a, b
+L.joint2.argtypes = L.joint.argtypes; L.joint2.restype = None; L.dfe2.argtypes = L.dfe.argtypes; L.dfe2.restype = None
+def joint2(z, mean, q, known, lag): a, b = np.ones(len(z)), np.ones(len(z)); L.joint2(len(z), P(np.ascontiguousarray(mean)), P(np.ascontiguousarray(q)), P(z), P(known), lag, P(a), P(b)); return a, b
+def rot(y): u = y * np.exp(-.5j * np.angle(np.sum(y ** 2))); return np.ascontiguousarray(np.c_[u.real, u.imag])
+def win(x, a, b): return np.lib.stride_tricks.sliding_window_view(x, 11)[a - 5:b - 5]
+def feats2(z, s, a, b, F): return np.ascontiguousarray(np.c_[win(z[:, 0], a, b), win(z[:, 1], a, b), np.stack([s[a - 1 - r:b - 1 - r] for r in range(F)], 1)])

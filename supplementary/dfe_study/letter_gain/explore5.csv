@@ -1,0 +1,321 @@
+channel,pilots,payload,receiver,setting,ber,se
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 1 starts x 4","(3.0,)",0.055365,0.0038103
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 1 starts x 4","(30.0,)",0.050417,0.0037207
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 2 starts x 4","(3.0,)",0.024948,0.0026774
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 2 starts x 4","(30.0,)",0.021198,0.0023679
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 4 starts x 6","(3.0,)",0.005651,0.0010786
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 4 starts x 6","(30.0,)",0.0067187,0.0011907
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 8 starts x 8","(3.0,)",0.0018229,0.00054412
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 8 starts x 8","(30.0,)",0.0027083,0.00058858
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 16 starts x 12","(3.0,)",0.00088542,0.00037776
+"SIR 8, 1 interferer",8,64,"joint, whole frame, 16 starts x 12","(30.0,)",0.0017188,0.0004398
+"SIR 8, 1 interferer",8,64,"joint trellis, blind","(3.0, 0)",0.02888,0.0026179
+"SIR 8, 1 interferer",8,64,"joint trellis, blind","(3.0, 1)",0.020859,0.0024452
+"SIR 8, 1 interferer",8,64,"joint trellis, blind","(3.0, 2)",0.019062,0.00249
+"SIR 8, 1 interferer",8,64,"joint trellis, blind","(30.0, 0)",0.029375,0.0025182
+"SIR 8, 1 interferer",8,64,"joint trellis, blind","(30.0, 1)",0.021641,0.002337
+"SIR 8, 1 interferer",8,64,"joint trellis, blind","(30.0, 2)",0.01901,0.002318
+"SIR 8, 1 interferer",8,64,trellis,"(1, 30.0, 2, 0)",0.02724,0.0018397
+"SIR 8, 1 interferer",8,64,trellis,"(1, 30.0, 2, 1)",0.02263,0.001802
+"SIR 8, 1 interferer",8,64,trellis,"(1, 30.0, 2, 2)",0.021745,0.0017855
+"SIR 8, 1 interferer",8,64,linear DFE,"('iq', 30.0, 0)",0.022786,0.0017192
+"SIR 8, 1 interferer",8,64,linear DFE,"('iq', 30.0, 1)",0.021224,0.0017757
+"SIR 8, 1 interferer",8,64,linear DFE,"('iq', 30.0, 2)",0.021432,0.0018065
+"SIR 8, 1 interferer",8,64,network 32,"(0, 0.1, 0)",0.0079688,0.00099313
+"SIR 8, 1 interferer",8,64,network 32,"(0, 0.1, 1)",0.0079688,0.00099313
+"SIR 8, 1 interferer",8,64,network 32,"(0, 0.1, 2)",0.0079688,0.00099313
+"SIR 8, 1 interferer",8,64,network 32,"(5, 0.3, 0)",0.0078125,0.00099383
+"SIR 8, 1 interferer",8,64,network 32,"(5, 0.3, 1)",0.0078125,0.00099383
+"SIR 8, 1 interferer",8,64,network 32,"(5, 0.3, 2)",0.0078125,0.00099383
+"SIR 8, 1 interferer",8,64,network 32,"(5, 0.1, 0)",0.0078646,0.00098903
+"SIR 8, 1 interferer",8,64,network 32,"(5, 0.1, 1)",0.0078646,0.00098903
+"SIR 8, 1 interferer",8,64,network 32,"(5, 0.1, 2)",0.0078646,0.00098903
+"SIR 8, 1 interferer",8,64,network 64,"(0, 0.1, 0)",0.0082031,0.00097368
+"SIR 8, 1 interferer",8,64,network 64,"(0, 0.1, 1)",0.0082031,0.00097368
+"SIR 8, 1 interferer",8,64,network 64,"(0, 0.1, 2)",0.0082031,0.00097368
+"SIR 8, 1 interferer",8,64,network 64,"(5, 0.3, 0)",0.0082031,0.00097368
+"SIR 8, 1 interferer",8,64,network 64,"(5, 0.3, 1)",0.0082031,0.00097368
+"SIR 8, 1 interferer",8,64,network 64,"(5, 0.3, 2)",0.0082031,0.00097368
+"SIR 8, 1 interferer",8,64,network 64,"(5, 0.1, 0)",0.0082031,0.00097368
+"SIR 8, 1 interferer",8,64,network 64,"(5, 0.1, 1)",0.0082031,0.00097368
+"SIR 8, 1 interferer",8,64,network 64,"(5, 0.1, 2)",0.0082031,0.00097368
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 1 starts x 4","(3.0,)",0.043236,0.0031495
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 1 starts x 4","(30.0,)",0.042533,0.0030698
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 2 starts x 4","(3.0,)",0.016283,0.0018803
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 2 starts x 4","(30.0,)",0.017077,0.0019061
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 4 starts x 6","(3.0,)",0.003457,0.00078003
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 4 starts x 6","(30.0,)",0.0035742,0.00068941
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 8 starts x 8","(3.0,)",0.00085938,0.0003036
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 8 starts x 8","(30.0,)",0.0011328,0.00032249
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 16 starts x 12","(3.0,)",0.00028646,7.9476e-05
+"SIR 8, 1 interferer",8,256,"joint, whole frame, 16 starts x 12","(30.0,)",0.00057292,0.00013339
+"SIR 8, 1 interferer",8,256,"joint trellis, blind","(3.0, 0)",0.028457,0.0023866
+"SIR 8, 1 interferer",8,256,"joint trellis, blind","(3.0, 1)",0.017799,0.0021088
+"SIR 8, 1 interferer",8,256,"joint trellis, blind","(3.0, 2)",0.014766,0.0019451
+"SIR 8, 1 interferer",8,256,"joint trellis, blind","(30.0, 0)",0.028919,0.002373
+"SIR 8, 1 interferer",8,256,"joint trellis, blind","(30.0, 1)",0.018561,0.0021402
+"SIR 8, 1 interferer",8,256,"joint trellis, blind","(30.0, 2)",0.015807,0.0020898
+"SIR 8, 1 interferer",8,256,trellis,"(1, 30.0, 2, 0)",0.027552,0.0015517
+"SIR 8, 1 interferer",8,256,trellis,"(1, 30.0, 2, 1)",0.015143,0.0013391
+"SIR 8, 1 interferer",8,256,trellis,"(1, 30.0, 2, 2)",0.013542,0.0013015
+"SIR 8, 1 interferer",8,256,linear DFE,"('iq', 30.0, 0)",0.022884,0.001487
+"SIR 8, 1 interferer",8,256,linear DFE,"('iq', 30.0, 1)",0.015482,0.0015123
+"SIR 8, 1 interferer",8,256,linear DFE,"('iq', 30.0, 2)",0.015462,0.0016246
+"SIR 8, 1 interferer",8,256,network 32,"(0, 0.1, 0)",0.0078385,0.00077047
+"SIR 8, 1 interferer",8,256,network 32,"(0, 0.1, 1)",0.0078385,0.00077047
+"SIR 8, 1 interferer",8,256,network 32,"(0, 0.1, 2)",0.0078385,0.00077047
+"SIR 8, 1 interferer",8,256,network 32,"(5, 0.3, 0)",0.0076693,0.00074978
+"SIR 8, 1 interferer",8,256,network 32,"(5, 0.3, 1)",0.0076693,0.00074978
+"SIR 8, 1 interferer",8,256,network 32,"(5, 0.3, 2)",0.0076693,0.00074978
+"SIR 8, 1 interferer",8,256,network 32,"(5, 0.1, 0)",0.0077474,0.00075836
+"SIR 8, 1 interferer",8,256,network 32,"(5, 0.1, 1)",0.0077344,0.00075735
+"SIR 8, 1 interferer",8,256,network 32,"(5, 0.1, 2)",0.0077344,0.00075735
+"SIR 8, 1 interferer",8,256,network 64,"(0, 0.1, 0)",0.0083398,0.00076716
+"SIR 8, 1 interferer",8,256,network 64,"(0, 0.1, 1)",0.0083398,0.00076716
+"SIR 8, 1 interferer",8,256,network 64,"(0, 0.1, 2)",0.0083398,0.00076716
+"SIR 8, 1 interferer",8,256,network 64,"(5, 0.3, 0)",0.0083268,0.00076684
+"SIR 8, 1 interferer",8,256,network 64,"(5, 0.3, 1)",0.0083268,0.00076684
+"SIR 8, 1 interferer",8,256,network 64,"(5, 0.3, 2)",0.0083268,0.00076684
+"SIR 8, 1 interferer",8,256,network 64,"(5, 0.1, 0)",0.0083398,0.00076738
+"SIR 8, 1 interferer",8,256,network 64,"(5, 0.1, 1)",0.0083398,0.00076738
+"SIR 8, 1 interferer",8,256,network 64,"(5, 0.1, 2)",0.0083398,0.00076738
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 1 starts x 4","(3.0,)",0.048854,0.003619
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 1 starts x 4","(30.0,)",0.045,0.0034944
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 2 starts x 4","(3.0,)",0.021094,0.0022132
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 2 starts x 4","(30.0,)",0.019661,0.0021389
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 4 starts x 6","(3.0,)",0.0056771,0.001117
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 4 starts x 6","(30.0,)",0.0052083,0.0010649
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 8 starts x 8","(3.0,)",0.0020052,0.00057524
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 8 starts x 8","(30.0,)",0.002474,0.00061565
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 16 starts x 12","(3.0,)",0.00091146,0.00040625
+"SIR 8, 1 interferer",16,64,"joint, whole frame, 16 starts x 12","(30.0,)",0.0015885,0.00047404
+"SIR 8, 1 interferer",16,64,"joint trellis, blind","(3.0, 0)",0.0068229,0.00099233
+"SIR 8, 1 interferer",16,64,"joint trellis, blind","(3.0, 1)",0.0038021,0.00076631
+"SIR 8, 1 interferer",16,64,"joint trellis, blind","(3.0, 2)",0.0030729,0.00069389
+"SIR 8, 1 interferer",16,64,"joint trellis, blind","(30.0, 0)",0.01,0.0014395
+"SIR 8, 1 interferer",16,64,"joint trellis, blind","(30.0, 1)",0.0063281,0.0011774
+"SIR 8, 1 interferer",16,64,"joint trellis, blind","(30.0, 2)",0.0058854,0.0011843
+"SIR 8, 1 interferer",16,64,trellis,"(1, 30.0, 2, 0)",0.025703,0.0017603
+"SIR 8, 1 interferer",16,64,trellis,"(1, 30.0, 2, 1)",0.021562,0.0016926
+"SIR 8, 1 interferer",16,64,trellis,"(1, 30.0, 2, 2)",0.021094,0.0017136
+"SIR 8, 1 interferer",16,64,linear DFE,"('iq', 30.0, 0)",0.025443,0.0018719
+"SIR 8, 1 interferer",16,64,linear DFE,"('iq', 30.0, 1)",0.023828,0.0019538
+"SIR 8, 1 interferer",16,64,linear DFE,"('iq', 30.0, 2)",0.02388,0.0019927
+"SIR 8, 1 interferer",16,64,network 32,"(0, 0.1, 0)",0.0084635,0.001037
+"SIR 8, 1 interferer",16,64,network 32,"(0, 0.1, 1)",0.0084635,0.001037
+"SIR 8, 1 interferer",16,64,network 32,"(0, 0.1, 2)",0.0084635,0.001037
+"SIR 8, 1 interferer",16,64,network 32,"(5, 0.3, 0)",0.008125,0.0010067
+"SIR 8, 1 interferer",16,64,network 32,"(5, 0.3, 1)",0.008125,0.0010067
+"SIR 8, 1 interferer",16,64,network 32,"(5, 0.3, 2)",0.008125,0.0010067
+"SIR 8, 1 interferer",16,64,network 32,"(5, 0.1, 0)",0.008151,0.0010174
+"SIR 8, 1 interferer",16,64,network 32,"(5, 0.1, 1)",0.008151,0.0010174
+"SIR 8, 1 interferer",16,64,network 32,"(5, 0.1, 2)",0.008151,0.0010174
+"SIR 8, 1 interferer",16,64,network 64,"(0, 0.1, 0)",0.0081771,0.00099985
+"SIR 8, 1 interferer",16,64,network 64,"(0, 0.1, 1)",0.0081771,0.00099985
+"SIR 8, 1 interferer",16,64,network 64,"(0, 0.1, 2)",0.0081771,0.00099985
+"SIR 8, 1 interferer",16,64,network 64,"(5, 0.3, 0)",0.0081771,0.00099985
+"SIR 8, 1 interferer",16,64,network 64,"(5, 0.3, 1)",0.0081771,0.00099985
+"SIR 8, 1 interferer",16,64,network 64,"(5, 0.3, 2)",0.0081771,0.00099985
+"SIR 8, 1 interferer",16,64,network 64,"(5, 0.1, 0)",0.0081771,0.00099985
+"SIR 8, 1 interferer",16,64,network 64,"(5, 0.1, 1)",0.0081771,0.00099985
+"SIR 8, 1 interferer",16,64,network 64,"(5, 0.1, 2)",0.0081771,0.00099985
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 1 starts x 4","(3.0,)",0.038867,0.0029926
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 1 starts x 4","(30.0,)",0.038366,0.0028999
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 2 starts x 4","(3.0,)",0.01498,0.0017895
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 2 starts x 4","(30.0,)",0.015983,0.0018055
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 4 starts x 6","(3.0,)",0.0024479,0.00052856
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 4 starts x 6","(30.0,)",0.0029557,0.00057445
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 8 starts x 8","(3.0,)",0.00053385,0.00016494
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 8 starts x 8","(30.0,)",0.00085938,0.00019966
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 16 starts x 12","(3.0,)",0.00028646,7.9476e-05
+"SIR 8, 1 interferer",16,256,"joint, whole frame, 16 starts x 12","(30.0,)",0.00057292,0.00013211
+"SIR 8, 1 interferer",16,256,"joint trellis, blind","(3.0, 0)",0.0067318,0.00097799
+"SIR 8, 1 interferer",16,256,"joint trellis, blind","(3.0, 1)",0.003099,0.00076412
+"SIR 8, 1 interferer",16,256,"joint trellis, blind","(3.0, 2)",0.0026237,0.00070943
+"SIR 8, 1 interferer",16,256,"joint trellis, blind","(30.0, 0)",0.0095573,0.0012686
+"SIR 8, 1 interferer",16,256,"joint trellis, blind","(30.0, 1)",0.005,0.0010355
+"SIR 8, 1 interferer",16,256,"joint trellis, blind","(30.0, 2)",0.004043,0.00094931
+"SIR 8, 1 interferer",16,256,trellis,"(1, 30.0, 2, 0)",0.025553,0.0014888
+"SIR 8, 1 interferer",16,256,trellis,"(1, 30.0, 2, 1)",0.014382,0.0013144
+"SIR 8, 1 interferer",16,256,trellis,"(1, 30.0, 2, 2)",0.01321,0.0012863
+"SIR 8, 1 interferer",16,256,linear DFE,"('iq', 30.0, 0)",0.024707,0.001566
+"SIR 8, 1 interferer",16,256,linear DFE,"('iq', 30.0, 1)",0.01651,0.0015344
+"SIR 8, 1 interferer",16,256,linear DFE,"('iq', 30.0, 2)",0.016081,0.0016374
+"SIR 8, 1 interferer",16,256,network 32,"(0, 0.1, 0)",0.0078255,0.00077201
+"SIR 8, 1 interferer",16,256,network 32,"(0, 0.1, 1)",0.0078255,0.00077201
+"SIR 8, 1 interferer",16,256,network 32,"(0, 0.1, 2)",0.0078255,0.00077201
+"SIR 8, 1 interferer",16,256,network 32,"(5, 0.3, 0)",0.0074479,0.00073084
+"SIR 8, 1 interferer",16,256,network 32,"(5, 0.3, 1)",0.0074479,0.00073084
+"SIR 8, 1 interferer",16,256,network 32,"(5, 0.3, 2)",0.0074479,0.00073084
+"SIR 8, 1 interferer",16,256,network 32,"(5, 0.1, 0)",0.0076042,0.00075179
+"SIR 8, 1 interferer",16,256,network 32,"(5, 0.1, 1)",0.0076172,0.00075439
+"SIR 8, 1 interferer",16,256,network 32,"(5, 0.1, 2)",0.0076042,0.00075179
+"SIR 8, 1 interferer",16,256,network 64,"(0, 0.1, 0)",0.0083398,0.00077984
+"SIR 8, 1 interferer",16,256,network 64,"(0, 0.1, 1)",0.0083398,0.00077984
+"SIR 8, 1 interferer",16,256,network 64,"(0, 0.1, 2)",0.0083398,0.00077984
+"SIR 8, 1 interferer",16,256,network 64,"(5, 0.3, 0)",0.0083138,0.00077616
+"SIR 8, 1 interferer",16,256,network 64,"(5, 0.3, 1)",0.0083138,0.00077616
+"SIR 8, 1 interferer",16,256,network 64,"(5, 0.3, 2)",0.0083138,0.00077616
+"SIR 8, 1 interferer",16,256,network 64,"(5, 0.1, 0)",0.0083138,0.00077616
+"SIR 8, 1 interferer",16,256,network 64,"(5, 0.1, 1)",0.0083138,0.00077616
+"SIR 8, 1 interferer",16,256,network 64,"(5, 0.1, 2)",0.0083138,0.00077616
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 1 starts x 4","(3.0,)",0.0038542,0.00074974
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 1 starts x 4","(30.0,)",0.0038542,0.00069716
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 2 starts x 4","(3.0,)",0.00057292,0.00018648
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 2 starts x 4","(30.0,)",0.00125,0.00033394
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 4 starts x 6","(3.0,)",0.00026042,0.0001375
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 4 starts x 6","(30.0,)",0.00072917,0.00025362
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 8 starts x 8","(3.0,)",5.2083e-05,5.2083e-05
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 8 starts x 8","(30.0,)",0.00036458,0.00018735
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 16 starts x 12","(3.0,)",5.2083e-05,5.2083e-05
+"SIR 12, 1 interferer",8,64,"joint, whole frame, 16 starts x 12","(30.0,)",0.0003125,0.00014688
+"SIR 12, 1 interferer",8,64,"joint trellis, blind","(3.0, 0)",0.0064323,0.001156
+"SIR 12, 1 interferer",8,64,"joint trellis, blind","(3.0, 1)",0.004349,0.00112
+"SIR 12, 1 interferer",8,64,"joint trellis, blind","(3.0, 2)",0.0036719,0.0011057
+"SIR 12, 1 interferer",8,64,"joint trellis, blind","(30.0, 0)",0.0070573,0.0011628
+"SIR 12, 1 interferer",8,64,"joint trellis, blind","(30.0, 1)",0.0048177,0.0011562
+"SIR 12, 1 interferer",8,64,"joint trellis, blind","(30.0, 2)",0.0041927,0.0011532
+"SIR 12, 1 interferer",8,64,trellis,"(1, 30.0, 2, 0)",0.0018229,0.00037211
+"SIR 12, 1 interferer",8,64,trellis,"(1, 30.0, 2, 1)",0.0013021,0.00031258
+"SIR 12, 1 interferer",8,64,trellis,"(1, 30.0, 2, 2)",0.0013021,0.00031258
+"SIR 12, 1 interferer",8,64,linear DFE,"('iq', 30.0, 0)",0.0015625,0.00037769
+"SIR 12, 1 interferer",8,64,linear DFE,"('iq', 30.0, 1)",0.0013021,0.00036844
+"SIR 12, 1 interferer",8,64,linear DFE,"('iq', 30.0, 2)",0.0013021,0.00036844
+"SIR 12, 1 interferer",8,64,network 32,"(0, 0.1, 0)",0.00026042,0.00011607
+"SIR 12, 1 interferer",8,64,network 32,"(0, 0.1, 1)",0.00026042,0.00011607
+"SIR 12, 1 interferer",8,64,network 32,"(0, 0.1, 2)",0.00026042,0.00011607
+"SIR 12, 1 interferer",8,64,network 32,"(5, 0.3, 0)",0.00026042,0.00011607
+"SIR 12, 1 interferer",8,64,network 32,"(5, 0.3, 1)",0.00026042,0.00011607
+"SIR 12, 1 interferer",8,64,network 32,"(5, 0.3, 2)",0.00026042,0.00011607
+"SIR 12, 1 interferer",8,64,network 32,"(5, 0.1, 0)",0.00026042,0.00011607
+"SIR 12, 1 interferer",8,64,network 32,"(5, 0.1, 1)",0.00026042,0.00011607
+"SIR 12, 1 interferer",8,64,network 32,"(5, 0.1, 2)",0.00026042,0.00011607
+"SIR 12, 1 interferer",8,64,network 64,"(0, 0.1, 0)",0.0003125,0.00012704
+"SIR 12, 1 interferer",8,64,network 64,"(0, 0.1, 1)",0.0003125,0.00012704
+"SIR 12, 1 interferer",8,64,network 64,"(0, 0.1, 2)",0.0003125,0.00012704
+"SIR 12, 1 interferer",8,64,network 64,"(5, 0.3, 0)",0.0003125,0.00012704
+"SIR 12, 1 interferer",8,64,network 64,"(5, 0.3, 1)",0.0003125,0.00012704
+"SIR 12, 1 interferer",8,64,network 64,"(5, 0.3, 2)",0.0003125,0.00012704
+"SIR 12, 1 interferer",8,64,network 64,"(5, 0.1, 0)",0.0003125,0.00012704
+"SIR 12, 1 interferer",8,64,network 64,"(5, 0.1, 1)",0.0003125,0.00012704
+"SIR 12, 1 interferer",8,64,network 64,"(5, 0.1, 2)",0.0003125,0.00012704
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 1 starts x 4","(3.0,)",0.0015104,0.00033008
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 1 starts x 4","(30.0,)",0.0016016,0.00034473
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 2 starts x 4","(3.0,)",0.0003125,0.0001067
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 2 starts x 4","(30.0,)",0.00048177,0.00013958
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 4 starts x 6","(3.0,)",0,0
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 4 starts x 6","(30.0,)",5.2083e-05,4.1155e-05
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 8 starts x 8","(3.0,)",0,0
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 8 starts x 8","(30.0,)",3.9063e-05,2.2515e-05
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 16 starts x 12","(3.0,)",0,0
+"SIR 12, 1 interferer",8,256,"joint, whole frame, 16 starts x 12","(30.0,)",2.6042e-05,1.8399e-05
+"SIR 12, 1 interferer",8,256,"joint trellis, blind","(3.0, 0)",0.006543,0.00094049
+"SIR 12, 1 interferer",8,256,"joint trellis, blind","(3.0, 1)",0.0036198,0.00089731
+"SIR 12, 1 interferer",8,256,"joint trellis, blind","(3.0, 2)",0.0023828,0.00076402
+"SIR 12, 1 interferer",8,256,"joint trellis, blind","(30.0, 0)",0.0074935,0.0010298
+"SIR 12, 1 interferer",8,256,"joint trellis, blind","(30.0, 1)",0.0041536,0.00092032
+"SIR 12, 1 interferer",8,256,"joint trellis, blind","(30.0, 2)",0.0028385,0.00079939
+"SIR 12, 1 interferer",8,256,trellis,"(1, 30.0, 2, 0)",0.0018034,0.00027898
+"SIR 12, 1 interferer",8,256,trellis,"(1, 30.0, 2, 1)",0.00057292,0.00014557
+"SIR 12, 1 interferer",8,256,trellis,"(1, 30.0, 2, 2)",0.00048177,0.00012548
+"SIR 12, 1 interferer",8,256,linear DFE,"('iq', 30.0, 0)",0.0016471,0.00027754
+"SIR 12, 1 interferer",8,256,linear DFE,"('iq', 30.0, 1)",0.00059896,0.00014184
+"SIR 12, 1 interferer",8,256,linear DFE,"('iq', 30.0, 2)",0.00050781,0.00012118
+"SIR 12, 1 interferer",8,256,network 32,"(0, 0.1, 0)",0.00053385,0.00011487
+"SIR 12, 1 interferer",8,256,network 32,"(0, 0.1, 1)",0.00053385,0.00011487
+"SIR 12, 1 interferer",8,256,network 32,"(0, 0.1, 2)",0.00053385,0.00011487
+"SIR 12, 1 interferer",8,256,network 32,"(5, 0.3, 0)",0.00052083,0.00011423
+"SIR 12, 1 interferer",8,256,network 32,"(5, 0.3, 1)",0.00052083,0.00011423
+"SIR 12, 1 interferer",8,256,network 32,"(5, 0.3, 2)",0.00052083,0.00011423
+"SIR 12, 1 interferer",8,256,network 32,"(5, 0.1, 0)",0.00052083,0.00011423
+"SIR 12, 1 interferer",8,256,network 32,"(5, 0.1, 1)",0.00052083,0.00011423
+"SIR 12, 1 interferer",8,256,network 32,"(5, 0.1, 2)",0.00052083,0.00011423
+"SIR 12, 1 interferer",8,256,network 64,"(0, 0.1, 0)",0.00056641,0.00011065
+"SIR 12, 1 interferer",8,256,network 64,"(0, 0.1, 1)",0.00056641,0.00011065
+"SIR 12, 1 interferer",8,256,network 64,"(0, 0.1, 2)",0.00056641,0.00011065
+"SIR 12, 1 interferer",8,256,network 64,"(5, 0.3, 0)",0.00056641,0.00011065
+"SIR 12, 1 interferer",8,256,network 64,"(5, 0.3, 1)",0.00056641,0.00011065
+"SIR 12, 1 interferer",8,256,network 64,"(5, 0.3, 2)",0.00056641,0.00011065
+"SIR 12, 1 interferer",8,256,network 64,"(5, 0.1, 0)",0.00056641,0.00011065
+"SIR 12, 1 interferer",8,256,network 64,"(5, 0.1, 1)",0.00056641,0.00011065
+"SIR 12, 1 interferer",8,256,network 64,"(5, 0.1, 2)",0.00056641,0.00011065
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 1 starts x 4","(3.0,)",0.003125,0.00065106
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 1 starts x 4","(30.0,)",0.0028906,0.00054948
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 2 starts x 4","(3.0,)",0.00072917,0.00023121
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 2 starts x 4","(30.0,)",0.00091146,0.0002316
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 4 starts x 6","(3.0,)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 4 starts x 6","(30.0,)",0.00049479,0.00018132
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 8 starts x 8","(3.0,)",5.2083e-05,5.2083e-05
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 8 starts x 8","(30.0,)",0.00036458,0.00015567
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 16 starts x 12","(3.0,)",0,0
+"SIR 12, 1 interferer",16,64,"joint, whole frame, 16 starts x 12","(30.0,)",0.00036458,0.00015567
+"SIR 12, 1 interferer",16,64,"joint trellis, blind","(3.0, 0)",0.0027604,0.00062076
+"SIR 12, 1 interferer",16,64,"joint trellis, blind","(3.0, 1)",0.0020833,0.00055615
+"SIR 12, 1 interferer",16,64,"joint trellis, blind","(3.0, 2)",0.001849,0.00053197
+"SIR 12, 1 interferer",16,64,"joint trellis, blind","(30.0, 0)",0.0026042,0.00066004
+"SIR 12, 1 interferer",16,64,"joint trellis, blind","(30.0, 1)",0.0021615,0.00063282
+"SIR 12, 1 interferer",16,64,"joint trellis, blind","(30.0, 2)",0.0019792,0.00060811
+"SIR 12, 1 interferer",16,64,trellis,"(1, 30.0, 2, 0)",0.0014323,0.00033373
+"SIR 12, 1 interferer",16,64,trellis,"(1, 30.0, 2, 1)",0.0011198,0.00029247
+"SIR 12, 1 interferer",16,64,trellis,"(1, 30.0, 2, 2)",0.0010677,0.00027852
+"SIR 12, 1 interferer",16,64,linear DFE,"('iq', 30.0, 0)",0.0014583,0.00037839
+"SIR 12, 1 interferer",16,64,linear DFE,"('iq', 30.0, 1)",0.0010938,0.00028677
+"SIR 12, 1 interferer",16,64,linear DFE,"('iq', 30.0, 2)",0.0010417,0.00028232
+"SIR 12, 1 interferer",16,64,network 32,"(0, 0.1, 0)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 32,"(0, 0.1, 1)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 32,"(0, 0.1, 2)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 32,"(5, 0.3, 0)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 32,"(5, 0.3, 1)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 32,"(5, 0.3, 2)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 32,"(5, 0.1, 0)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 32,"(5, 0.1, 1)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 32,"(5, 0.1, 2)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 64,"(0, 0.1, 0)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 64,"(0, 0.1, 1)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 64,"(0, 0.1, 2)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 64,"(5, 0.3, 0)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 64,"(5, 0.3, 1)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 64,"(5, 0.3, 2)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 64,"(5, 0.1, 0)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 64,"(5, 0.1, 1)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,64,network 64,"(5, 0.1, 2)",0.00026042,0.00011607
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 1 starts x 4","(3.0,)",0.0013802,0.00033257
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 1 starts x 4","(30.0,)",0.0015625,0.00034626
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 2 starts x 4","(3.0,)",0.0002474,9.6116e-05
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 2 starts x 4","(30.0,)",0.00039063,0.00011979
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 4 starts x 6","(3.0,)",0,0
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 4 starts x 6","(30.0,)",3.9063e-05,2.9096e-05
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 8 starts x 8","(3.0,)",0,0
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 8 starts x 8","(30.0,)",3.9063e-05,2.2515e-05
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 16 starts x 12","(3.0,)",0,0
+"SIR 12, 1 interferer",16,256,"joint, whole frame, 16 starts x 12","(30.0,)",2.6042e-05,1.8399e-05
+"SIR 12, 1 interferer",16,256,"joint trellis, blind","(3.0, 0)",0.0025195,0.00043958
+"SIR 12, 1 interferer",16,256,"joint trellis, blind","(3.0, 1)",0.0013737,0.00034125
+"SIR 12, 1 interferer",16,256,"joint trellis, blind","(3.0, 2)",0.00095703,0.00030346
+"SIR 12, 1 interferer",16,256,"joint trellis, blind","(30.0, 0)",0.0025,0.00044519
+"SIR 12, 1 interferer",16,256,"joint trellis, blind","(30.0, 1)",0.001556,0.00037937
+"SIR 12, 1 interferer",16,256,"joint trellis, blind","(30.0, 2)",0.0012174,0.00035895
+"SIR 12, 1 interferer",16,256,trellis,"(1, 30.0, 2, 0)",0.0017253,0.00029429
+"SIR 12, 1 interferer",16,256,trellis,"(1, 30.0, 2, 1)",0.00055339,0.00013989
+"SIR 12, 1 interferer",16,256,trellis,"(1, 30.0, 2, 2)",0.00044922,0.00011381
+"SIR 12, 1 interferer",16,256,linear DFE,"('iq', 30.0, 0)",0.0015299,0.00025378
+"SIR 12, 1 interferer",16,256,linear DFE,"('iq', 30.0, 1)",0.00057943,0.00012897
+"SIR 12, 1 interferer",16,256,linear DFE,"('iq', 30.0, 2)",0.00044922,0.00010528
+"SIR 12, 1 interferer",16,256,network 32,"(0, 0.1, 0)",0.00057943,0.00012631
+"SIR 12, 1 interferer",16,256,network 32,"(0, 0.1, 1)",0.00057943,0.00012631
+"SIR 12, 1 interferer",16,256,network 32,"(0, 0.1, 2)",0.00057943,0.00012631
+"SIR 12, 1 interferer",16,256,network 32,"(5, 0.3, 0)",0.00056641,0.00012574
+"SIR 12, 1 interferer",16,256,network 32,"(5, 0.3, 1)",0.00056641,0.00012574
+"SIR 12, 1 interferer",16,256,network 32,"(5, 0.3, 2)",0.00056641,0.00012574
+"SIR 12, 1 interferer",16,256,network 32,"(5, 0.1, 0)",0.00056641,0.00012574
+"SIR 12, 1 interferer",16,256,network 32,"(5, 0.1, 1)",0.00056641,0.00012574
+"SIR 12, 1 interferer",16,256,network 32,"(5, 0.1, 2)",0.00056641,0.00012574
+"SIR 12, 1 interferer",16,256,network 64,"(0, 0.1, 0)",0.00059245,0.00011641
+"SIR 12, 1 interferer",16,256,network 64,"(0, 0.1, 1)",0.00059245,0.00011641
+"SIR 12, 1 interferer",16,256,network 64,"(0, 0.1, 2)",0.00059245,0.00011641
+"SIR 12, 1 interferer",16,256,network 64,"(5, 0.3, 0)",0.00059245,0.00011641
+"SIR 12, 1 interferer",16,256,network 64,"(5, 0.3, 1)",0.00059245,0.00011641
+"SIR 12, 1 interferer",16,256,network 64,"(5, 0.3, 2)",0.00059245,0.00011641
+"SIR 12, 1 interferer",16,256,network 64,"(5, 0.1, 0)",0.00059245,0.00011641
+"SIR 12, 1 interferer",16,256,network 64,"(5, 0.1, 1)",0.00059245,0.00011641
+"SIR 12, 1 interferer",16,256,network 64,"(5, 0.1, 2)",0.00059245,0.00011641
