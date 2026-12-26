@@ -90,3 +90,7 @@ At the author's request the network now decides which receiver runs. First look 
 simple receiver succeeds 0.854/0.981/0.989; block can be rescued at all 0.923/0.952/0.976; a joint attempt succeeded, seen before decoding 0.936/0.961/0.980; further attempts help 0.879/0.888/0.913.
 From here on everything uses the channel models of the standard (EPA, ETU) and the measured robot route (`link.py`). Correct blocks at 20 dB SNR, SIR 0/5/10 dB, 1,000 blocks each: simple 0.45/0.70/0.87 (EPA), 0.39/0.67/0.86 (ETU), 0.43/0.69/0.87 (robot, first half);
 joint, 4 starts 0.88/0.92/0.94, 0.72/0.83/0.89, 0.87/0.92/0.95; told both channels 0.98 to 1.00. With a slope but no curvature in the channel model ETU gave 0.68/0.78/0.86.
+
+# Peeks (exploration, `3gpp/peek_data.py`, `peek.py`, `logs/peek_*.txt`; idea of the author)
+36,000 blocks for training, 12,000 for the check (EPA, ETU, robot first half). Two more classifiers: after the short searches of a joint attempt, and after the first of three rounds of the channel decoder. The second one is almost certain (AUC 0.998); the first adds nearly nothing.
+Work in units of a joint attempt, a decoding costing D; correct blocks at most 0.3 points below no selector. The numbers are in the logs. Not confirmed on new blocks yet.
