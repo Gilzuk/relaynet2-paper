@@ -132,3 +132,11 @@ Protocol in `PROTOCOL.md`: the three 10-unit T4 networks, trained at saturation 
   comes from sharing itself. The count assumes both receivers see the same SIR; it is a packet count, not a channel capacity.
 - **Other channels**, SIR 8 dB: the network wins all three cells with weak echoes and with two interferers, and **fails with strong echoes** (0.081 of the packets against 0.434), which lie outside its training range.
 - `fair_more.npz` (frames, 72 MB) is not in the repository; `python fair_more.py run` makes it again from its seeds.
+
+## Wide training (`gru_wide.py`, `fair_more_wide.csv`, `fair_more_wide_capacity.csv`)
+Three 10-unit networks trained over saturation levels, echo strengths and one or two interferers, on the frames of the previous section. Of 69 cells they win 15, lose 29 and tie 25; the networks trained on one channel win 56, lose 3 and tie 10.
+- **Strong echoes**: 0.414 of the packets without error against 0.081 for the first networks and 0.434 for the classical receiver (still behind it); 29% fewer bit errors than the classical receiver.
+  With weak echoes they are the best of the three (0.903).
+- **Cost**: on the original channel at SIR 8 dB 0.800 against 0.896 for the first networks and 0.889 for the classical receiver, which is better there.
+- Saturation needs no wide training: the first networks are better than the wide ones at every level.
+- So at this budget one network does not cover all channels: the advantage holds for networks trained for the range of channels in which they are used.

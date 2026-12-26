@@ -1,0 +1,70 @@
+part,A,kind,sir,measure,against,network,classical,difference,lo,hi,winner
+saturation,0.6,,4,ber,"joint, tuned search",0.051199,0.0492219,0.0401668,-0.0287552,0.112224,not resolved
+saturation,0.6,,4,packets0,"joint, tuned search",0.677667,0.7148,-0.0371333,-0.0519333,-0.0227983,classical
+saturation,0.6,,4,packets3,"joint, tuned search",0.758933,0.7822,-0.0232667,-0.0362017,-0.010265,classical
+saturation,0.6,,8,ber,"joint, tuned search",0.0209094,0.0148,0.412796,0.303258,0.531374,classical
+saturation,0.6,,8,packets0,"joint, tuned search",0.754667,0.8298,-0.0751333,-0.091,-0.0576,classical
+saturation,0.6,,8,packets3,"joint, tuned search",0.846067,0.897,-0.0509333,-0.0608,-0.0404,classical
+saturation,0.8,,4,ber,"joint, tuned search",0.0493229,0.0479,0.029706,-0.0393836,0.107494,not resolved
+saturation,0.8,,4,packets0,"joint, tuned search",0.701067,0.7162,-0.0151333,-0.0296667,-0.00106667,classical
+saturation,0.8,,4,packets3,"joint, tuned search",0.771333,0.7844,-0.0130667,-0.0262683,-1.66256e-15,not resolved
+saturation,0.8,,8,ber,"joint, tuned search",0.019151,0.0123469,0.551084,0.418173,0.696493,classical
+saturation,0.8,,8,packets0,"joint, tuned search",0.774267,0.8676,-0.0933333,-0.107602,-0.0779967,classical
+saturation,0.8,,8,packets3,"joint, tuned search",0.857067,0.9168,-0.0597333,-0.069935,-0.0498,classical
+saturation,1,,4,ber,"joint, tuned search",0.0481969,0.0465906,0.0344758,-0.0356625,0.11442,not resolved
+saturation,1,,4,packets0,"joint, tuned search",0.716467,0.7218,-0.00533333,-0.0196667,0.009135,not resolved
+saturation,1,,4,packets3,"joint, tuned search",0.779667,0.7848,-0.00513333,-0.0182,0.007735,not resolved
+saturation,1,,8,ber,"joint, tuned search",0.0176115,0.0113531,0.551243,0.410554,0.707565,classical
+saturation,1,,8,packets0,"joint, tuned search",0.789267,0.8638,-0.0745333,-0.086135,-0.0626,classical
+saturation,1,,8,packets3,"joint, tuned search",0.8672,0.9246,-0.0574,-0.0670683,-0.0474,classical
+saturation,1.6,,4,ber,"joint, tuned search",0.0473427,0.0515313,-0.0812816,-0.144857,-0.00797741,network
+saturation,1.6,,4,packets0,"joint, tuned search",0.7344,0.7002,0.0342,0.0179333,0.0514667,network
+saturation,1.6,,4,packets3,"joint, tuned search",0.790133,0.7634,0.0267333,0.0116667,0.0414033,network
+saturation,1.6,,8,ber,"joint, tuned search",0.0153844,0.0111906,0.374756,0.249044,0.521433,classical
+saturation,1.6,,8,packets0,"joint, tuned search",0.813133,0.888,-0.0748667,-0.0859333,-0.0644,classical
+saturation,1.6,,8,packets3,"joint, tuned search",0.883,0.9266,-0.0436,-0.0534,-0.0341333,classical
+saturation,1e+06,,4,ber,"joint, tuned search",0.0496667,0.0668906,-0.257494,-0.313628,-0.198398,network
+saturation,1e+06,,4,packets0,"joint, tuned search",0.728533,0.656,0.0725333,0.0507983,0.0976017,network
+saturation,1e+06,,4,packets3,"joint, tuned search",0.7842,0.7114,0.0728,0.0555983,0.0918,network
+saturation,1e+06,,8,ber,"joint, tuned search",0.0152729,0.0180531,-0.154002,-0.220089,-0.0759494,network
+saturation,1e+06,,8,packets0,"joint, tuned search",0.822267,0.8548,-0.0325333,-0.0438,-0.0214667,classical
+saturation,1e+06,,8,packets3,"joint, tuned search",0.8864,0.8864,0,-0.009335,0.0092,not resolved
+interference,1.2,,0,ber,"joint, tuned search",0.197567,0.165491,0.193824,0.140736,0.250598,classical
+interference,1.2,,0,packets0,"joint, tuned search",0.232267,0.4698,-0.237533,-0.2828,-0.1824,classical
+interference,1.2,,0,packets3,"joint, tuned search",0.328133,0.492,-0.163867,-0.208867,-0.116198,classical
+interference,1.2,,2,ber,"joint, tuned search",0.0938771,0.115841,-0.189601,-0.250359,-0.118649,network
+interference,1.2,,2,packets0,"joint, tuned search",0.570467,0.4976,0.0728667,0.0355967,0.118472,network
+interference,1.2,,2,packets3,"joint, tuned search",0.651733,0.552,0.0997333,0.0688667,0.1344,network
+interference,1.2,,4,ber,"joint, tuned search",0.0476177,0.0471562,0.00978573,-0.0593612,0.0921758,not resolved
+interference,1.2,,4,packets0,"joint, tuned search",0.7254,0.7174,0.008,-0.00666667,0.0236667,not resolved
+interference,1.2,,4,packets3,"joint, tuned search",0.785067,0.7816,0.00346667,-0.0106017,0.0170667,not resolved
+interference,1.2,,6,ber,"joint, tuned search",0.0319115,0.0230031,0.387266,0.292209,0.496449,classical
+interference,1.2,,6,packets0,"joint, tuned search",0.755267,0.8214,-0.0661333,-0.0776,-0.0545333,classical
+interference,1.2,,6,packets3,"joint, tuned search",0.816467,0.8696,-0.0531333,-0.0646,-0.0422667,classical
+interference,1.2,,8,ber,"joint, tuned search",0.0165729,0.0108719,0.524384,0.384886,0.692204,classical
+interference,1.2,,8,packets0,"joint, tuned search",0.799933,0.8886,-0.0886667,-0.099535,-0.078,classical
+interference,1.2,,8,packets3,"joint, tuned search",0.874667,0.93,-0.0553333,-0.0647333,-0.0462,classical
+interference,1.2,,10,ber,linear DFE,0.005325,0.00459063,0.159973,0.0204053,0.324561,classical
+interference,1.2,,10,packets0,"joint, tuned search",0.8936,0.9326,-0.039,-0.0491333,-0.0295983,classical
+interference,1.2,,10,packets3,linear DFE,0.961533,0.9716,-0.0100667,-0.0160683,-0.00413167,classical
+interference,1.2,,12,ber,linear DFE,0.00117708,0.0011875,-0.00877193,-0.245583,0.285106,not resolved
+interference,1.2,,12,packets0,linear DFE,0.9682,0.9722,-0.004,-0.0106,0.00286667,not resolved
+interference,1.2,,12,packets3,linear DFE,0.9952,0.9938,0.0014,-0.00160167,0.00440167,not resolved
+interference,1.2,,16,ber,"joint, tuned search",3.22917e-05,8.75e-05,-0.630952,-0.907449,0.0926587,not resolved
+interference,1.2,,16,packets0,"joint, tuned search",0.998933,0.9978,0.00113333,-0.000466667,0.00273333,not resolved
+interference,1.2,,16,packets3,"joint, tuned search",1,0.9994,0.0006,-1.77636e-15,0.0014,not resolved
+interference,1.2,,20,ber,"joint, tuned search",7.29167e-06,6.25e-06,0.166667,-1,16665.7,not resolved
+interference,1.2,,20,packets0,"joint, tuned search",0.999733,0.9998,-6.66667e-05,-0.0006,0.000533333,not resolved
+interference,1.2,,20,packets3,"joint, tuned search",1,1,0,-2.22045e-15,-1.33227e-15,not resolved
+interference,1.2,,99,ber,"joint, tuned search",1.04167e-06,0,1040.67,-1,6249,not resolved
+interference,1.2,,99,packets0,"joint, tuned search",0.999933,1,-6.66667e-05,-0.0004,-1.33227e-15,not resolved
+interference,1.2,,99,packets3,"joint, tuned search",1,1,0,-2.22045e-15,-1.33227e-15,not resolved
+channel,1.2,mild,8,ber,linear DFE,0.00541771,0.0171219,-0.68358,-0.762675,-0.59307,network
+channel,1.2,mild,8,packets0,trellis,0.902533,0.7718,0.130733,0.1184,0.1432,network
+channel,1.2,mild,8,packets3,linear DFE,0.9634,0.8638,0.0996,0.08393,0.1148,network
+channel,1.2,strong,8,ber,"joint, tuned search",0.0804469,0.113447,-0.290885,-0.308351,-0.273215,network
+channel,1.2,strong,8,packets0,"joint, tuned search",0.413667,0.434,-0.0203333,-0.033935,-0.00659833,classical
+channel,1.2,strong,8,packets3,"joint, tuned search",0.556933,0.49,0.0669333,0.054665,0.0792,network
+channel,1.2,two interferers,8,ber,linear DFE,0.028349,0.0275719,0.0281839,-0.0432064,0.0950513,not resolved
+channel,1.2,two interferers,8,packets0,linear DFE,0.6192,0.6234,-0.0042,-0.024135,0.0160683,not resolved
+channel,1.2,two interferers,8,packets3,linear DFE,0.782733,0.7752,0.00753333,-0.0106,0.026135,not resolved

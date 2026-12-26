@@ -92,3 +92,9 @@ second tap U(0,1), third U(0,.9), one or two interferers. Trained once; no choic
 **Test.** The frames and classical results of `fair_more.py` (all three parts), which these networks have not seen, by the same rules. Reported next to the networks trained at A = 1.2.
 **Question.** Does wide training keep an advantage where the first networks lose it, and what does it cost at A = 1.2? The conditions of parts 1 and 3 lie inside this training range,
 so this shows what one network can cover, not generalization to unknown channels.
+
+# Ten trainings at the smallest budget
+
+Committed before the networks are trained. The main result (budget 860, SNR 20 dB) rests on three trained networks. Seven more are trained with the same recipe on a T4, seeds 4 to 10;
+none is left out. The test of `fair.py` at budget 860 is repeated with these seven alone, on the same 5000 frames per SIR and against the same trellis results.
+*Confirmed* if the seven win most of the 15 cells and lose none. The result with all ten is then the one to quote, with the spread over the trainings.
