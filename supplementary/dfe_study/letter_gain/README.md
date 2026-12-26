@@ -399,3 +399,20 @@ Both were made after the final tests, on the same test blocks, with nothing trai
 | robot1 | 77.64 / 77.56 / 77.57 / 77.59% | 40 / 56 / 60% |
 
 So about two thirds of the RedCap saving is available with a known rule for the decoder; the letter now says this and cites earlier stopping rules, including one with machine learning (Gunturu et al., WCNC 2021).
+
+### RedCap with one HARQ retransmission (`3gpp/redcap/harq.py`, `harq_test.py`, `harq_test.csv`)
+A packet that fails is sent once more with redundancy version 2; the receiver adds both copies. 20,000 new packets per channel and case; the channels of the second copy are the same (static) or new. Both rules of `PROTOCOL.md` are met in all eight cases.
+| case | delivered after both: simple / full / linear / network | cycles of both saved: linear / network | points lost by the network | lost if only reliabilities are kept |
+|---|---|---|---|---|
+| static, TDL-A30 | 76.6 / 88.0 / 87.9 / 87.9% | 53 / 59% | 0.05 (up to 0.09) | 1.04 |
+| static, TDL-C300 | 80.2 / 90.2 / 90.1 / 90.1% | 50 / 54% | 0.06 (up to 0.10) | 0.81 |
+| static, TDL-B100 | 77.9 / 89.3 / 89.3 / 89.2% | 52 / 56% | 0.07 (up to 0.10) | 1.03 |
+| static, robot1 | 74.7 / 87.1 / 87.0 / 87.0% | 54 / 60% | 0.07 (up to 0.11) | 1.14 |
+| new, TDL-A30 | 83.5 / 93.2 / 93.0 / 92.9% | 48 / 53% | 0.28 (up to 0.36) | 1.10 |
+| new, TDL-C300 | 86.7 / 94.6 / 94.5 / 94.5% | 47 / 50% | 0.17 (up to 0.23) | 0.89 |
+| new, TDL-B100 | 85.5 / 94.2 / 94.0 / 94.0% | 48 / 52% | 0.20 (up to 0.27) | 0.93 |
+| new, robot1 | 82.6 / 92.8 / 92.6 / 92.5% | 50 / 54% | 0.26 (up to 0.34) | 1.15 |
+
+- **Giving up has a hidden cost**: a joint attempt that was skipped on the first copy leaves poorer reliabilities for the second. The receiver therefore also keeps the samples of the first copy (936 complex samples) and makes up the skipped attempt when the second copy needs one.
+- At most 0.12 more transmissions per 100 packets. Cycles + price x lost packets of the network are 1 to 2% below the linear rule (95% intervals below 1 in all cases); its cycles alone are 6 to 13% lower, with up to 0.09 points fewer packets.
+- Cycles from measured parts, no complete run on the simulated chip. ACK/NACK errors, delay between the copies and a third transmission are not simulated. NB-IoT repetitions and retransmissions were not tested.
