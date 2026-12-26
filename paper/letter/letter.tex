@@ -4,50 +4,54 @@
 \usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \input{values.tex}
-\hypersetup{pdftitle={Is This Block Worth the Effort? A Tiny Neural Network Saves Receiver Work on Shared NB-IoT Channels},pdfauthor={Gil Zukerman}}
+\hypersetup{pdftitle={Is This Block Worth the Effort? A Tiny Neural Network Saves Receiver Work on Shared Cellular IoT Channels},pdfauthor={Gil Zukerman}}
 \setlength{\emergencystretch}{1.5em}
 \begin{document}
-\title{Is This Block Worth the Effort? A Tiny Neural\\Network Saves Receiver Work on Shared\\NB-IoT Channels}
+\title{Is This Block Worth the Effort? A Tiny Neural\\Network Saves Receiver Work on Shared\\Cellular IoT Channels}
 \author{Gil~Zukerman%
 \thanks{G. Zukerman is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University, Tel Aviv, Israel. Code, data and the test rules, written before each run, are in \cite{relaynet2paperrepo}.}}
-\markboth{Draft for an IEEE Communications Society letter}{Zukerman: A Tiny Neural Network Saves Receiver Work on Shared NB-IoT Channels}
+\markboth{Draft for an IEEE Communications Society letter}{Zukerman: A Tiny Neural Network Saves Receiver Work on Shared Cellular IoT Channels}
 \maketitle
 
 \begin{abstract}
-When two NB-IoT cells use the same narrow channel at the same time, a simple device loses more than a third of its data blocks in our tests. A receiver that decodes both signals together recovers about half of these losses, but it needs four to five times as much computation, and much of it is spent on blocks that fail anyway. We add a tiny neural network that does not decode anything. It looks at a block and decides whether the next step is worth the effort. On two 3GPP channel models and on channels measured in a factory, the network saves \vSaveMin{} to \vSaveMax\% of the clock cycles of a small RISC-V processor and gives up at most \vLostMax{} percentage points of correct blocks. The whole receiver uses integers only, and the cost of the network is included. A simple linear rule already gives most of this saving; at the same reliability the network needs \vNetLinMin{} to \vNetLinMax\% fewer cycles than the rule.
+When two cells use the same radio channel at the same time, a simple single-antenna device loses more than a third of its packets in our tests. A receiver that decodes both signals together recovers a large part of these losses, but it needs two to five times as much computation, and much of it is spent on packets that fail anyway. We add a tiny neural network that does not decode anything. It looks at a packet and decides whether the next step is worth the effort. We test it with the two cellular standards for simple devices, on 3GPP channel models and on channels measured in a factory. For NB-IoT it saves \vSaveMin{} to \vSaveMax\% of the clock cycles of a small RISC-V processor, and for RedCap \vRcSaveMin{} to \vRcSaveMax\%, while giving up at most \vLostMax{} percentage points of correct packets. The receivers use integers only, and the cost of the network is included. A simple linear rule already gives most of this saving; at the same reliability the network needs \vNetLinMin{} to \vRcNetLinMax\% fewer cycles than the rule.
 \end{abstract}
 \begin{IEEEkeywords}
-Co-channel interference, industrial Internet of Things, low-complexity receivers, NB-IoT, neural networks.
+Co-channel interference, industrial Internet of Things, low-complexity receivers, NB-IoT, neural networks, RedCap.
 \end{IEEEkeywords}
 
 \section{The Problem}
-\IEEEPARstart{N}{B-IoT} connects simple battery-powered devices, such as sensors on machines, over a channel only 180~kHz wide \cite{Wang2017NBIoT}. Many devices compete for this narrow channel. If neighbouring cells could use it at the same time, more data would get through.
+\IEEEPARstart{N}{B-IoT} connects simple battery-powered devices, such as sensors on machines, over a channel only 180~kHz wide \cite{Wang2017NBIoT}. Its larger relative in 5G, RedCap, serves devices that need more data, with a channel of up to 20~MHz \cite{Docomo2024R18}. Many devices compete for these channels. If neighbouring cells could use the same one at the same time, more data would get through.
 
 The price is interference. The device then receives its own block and, on top of it, a block meant for somebody else, sent through a channel it does not know. Several antennas would help, but a cheap device has one. It can treat the second signal as noise, which is simple and often fails. Or it can estimate both channels and decode both signals together, as is known from single-antenna receivers for GSM \cite{Hoeher2005SAIC}. This works much better, but it is a search: the receiver starts from several guesses, improves them, and tries again if the result fails its error check.
 
-The search has an unpleasant property. It takes longest for the blocks that cannot be saved. A block that fails is tried again and again, until the receiver gives up. In our tests this costs a device four to five times the computation of the simple receiver.
+The search has an unpleasant property. It takes longest for the blocks that cannot be saved. A block that fails is tried again and again, until the receiver gives up. In our tests a device needs two to five times the computation of the simple receiver.
 
 \subsubsection*{Contribution} We let a tiny neural network decide how much work each block deserves.
 \begin{itemize}
-\item The network watches the receiver at six points and stops it when the next step is unlikely to help. Two of these points lie inside the channel decoder.
-\item We test it with NB-IoT blocks on 3GPP channel models and on measured factory channels, and count clock cycles on the hardware description of a small processor.
+\item The network watches the receiver at several points and stops it when the next step is unlikely to help. Two of these points lie inside the channel decoder.
+\item We test it with NB-IoT and RedCap packets on 3GPP channel models and on measured factory channels, and count clock cycles on the hardware description of a small processor.
 \item We compare it with a linear rule that has the same inputs, the same training and the same choice of settings, so that the gain of the neural network itself is visible.
 \end{itemize}
 Predicting that a block will fail is not new. Strodthoff \emph{et al.} \cite{Strodthoff2019EHARQ} do it with machine learning to ask for a repetition earlier. We use the prediction for a different purpose, to save computation in a receiver that has several more expensive options left. Sharing an NB-IoT channel has also been studied for the base station \cite{Mostafa2019NOMA}; we look at the device.
 
 \section{The Link}
-We simulate the NB-IoT downlink. A block fills one subframe of 1~ms: 12 subcarriers and 14 symbols, with 8 known reference symbols and 160 QPSK data symbols. It carries 120 data bits and a 24-bit checksum, protected by the tail-biting convolutional code and rate matching of the standard \cite{TS36212}. On resource element $n$ the device receives
+\subsubsection*{NB-IoT} We simulate the downlink. A block fills one subframe of 1~ms: 12 subcarriers and 14 symbols, with 8 known reference symbols and 160 QPSK data symbols. It carries 120 data bits and a 24-bit checksum, protected by the tail-biting convolutional code and rate matching of the standard \cite{TS36212}. On resource element $n$ the device receives
 \begin{equation}
 y_n=h_n s_n+10^{-\mathrm{SIR}/20}g_n b_n+w_n .\label{eq:link}
 \end{equation}
 Here $s_n$ is the wanted symbol, $b_n$ the unknown symbol of the other cell, $h_n$ and $g_n$ are the two channels, and $w_n$ is noise. SIR is the ratio of signal to interference in dB. The two cells are aligned in time.
 
-The channels $h$ and $g$ come from three sources: the 3GPP models EPA (short echoes) and ETU (long echoes) \cite{TS36101}, and a measured route of a robot through a factory \cite{CA02}. From the 200 points of the route we take random 180~kHz slices. The first 100 points are for training and the others for the test. Only the channels are measured; symbols, noise and interference strength are simulated. In every block the signal-to-noise ratio is drawn between 5 and 25~dB and the SIR between $-3$ and 15~dB.
+For NB-IoT, the channels $h$ and $g$ come from three sources: the 3GPP models EPA (short echoes) and ETU (long echoes) \cite{TS36101}, and a measured route of a robot through a factory \cite{CA02}. From the 200 points of the route we take random 180~kHz slices. The first 100 points are for training and the others for the test. Only the channels are measured; symbols, noise and interference strength are simulated. In every block the signal-to-noise ratio is drawn between 5 and 25~dB and the SIR between $-3$ and 15~dB.
+
+\subsubsection*{RedCap} A small packet covers six such pieces of 180~kHz side by side. It carries 528 data bits with the LDPC code of 5G \cite{TS38212}. In each piece, 12 symbols are known. The channels are the 3GPP models TDL-A, TDL-B and TDL-C with 30, 100 and 300~ns delay spread \cite{TS38101}, and the factory route. Two things differ from NB-IoT: the channel changes over the wider band, and one code ties all six pieces together. The signal-to-noise ratio is between 0 and 20~dB.
 
 \section{The Solution}
 \subsubsection*{The receiver} The \emph{simple} stage estimates the wanted channel from the 8 known symbols and treats the interference as noise. If the checksum fails, a \emph{joint attempt} follows. It describes each channel by three numbers over frequency (level, slope and curvature), starts from four guesses, and improves them step by step on a part of the block. The best guess is refined on the whole block and then decoded. If the checksum fails again, a new attempt starts from new random guesses, up to four times.
 
 The channel decoder goes three times around the block, because the code has no fixed starting point. This gives a chance to look inside: after the first round it is already visible whether one path clearly wins.
+
+For RedCap, the same steps run separately on each of the six pieces, and the LDPC decoder then works on the whole packet in up to 20 rounds. Here a second joint attempt adds less than one percentage point, so the receiver makes only one. The network looks inside the decoder after four rounds, by counting the parity checks that still fail.
 
 \begin{figure}[t]
 \centering
@@ -65,52 +69,58 @@ The channel decoder goes three times around the block, because the code has no f
 \draw[->] (d2.south) -- ++(0,-3.2mm) -| node[q,pos=.25]{3} (j.north);
 \draw[->] (e2.south) -- ++(0,-4mm) -| node[q,pos=.25]{6} (j.south);
 \end{tikzpicture}
-\caption{The receiver and the six questions of the network. If the checksum is correct, the block is delivered and nothing more is done. Questions 1, 2, 4 and 5 can skip a decoding; 3 and 6 can give up the block.}\label{fig:idea}
+\caption{The NB-IoT receiver and the six questions of the network. If the checksum is correct, the block is delivered and nothing more is done. Questions 1, 2, 4 and 5 can skip a decoding; 3 and 6 can give up the block. RedCap uses questions 1 to 5.}\label{fig:idea}
 \end{figure}
 
-\subsubsection*{The network} At each point in Fig.~\ref{fig:idea} a small network answers one yes-or-no question: is the next step likely to pay off? Its inputs are 6 to 13 numbers that the receiver has almost for free: signal strengths, noise level, how well the known symbols and the estimated signals fit, how reliable the symbols look, and, after the first round, how far the best path is ahead. Each of the six networks has one layer of 16 units; together they have \vParams{} parameters. If the answer is below a threshold, the step is skipped.
+\subsubsection*{The network} At each point in Fig.~\ref{fig:idea} a small network answers one yes-or-no question: is the next step likely to pay off? Its inputs are 6 to 13 numbers that the receiver has almost for free: signal strengths, noise level, how well the known symbols and the estimated signals fit, how reliable the symbols look, and, after the first round, how far the best path is ahead. Each of the networks has one layer of 16 units; the six for NB-IoT together have \vParams{} parameters. If the answer is below a threshold, the step is skipped.
 
-\subsubsection*{Training} The networks learn from 300\,000 simulated blocks for which all steps were carried out, so the right answers are known. The thresholds are chosen on 60\,000 other blocks. We set a price, in clock cycles, for losing a block that could have been saved, and look for the thresholds with the lowest total cost. A higher price means a more careful network. The price of our main setting was fixed before the test.
+\subsubsection*{Training} The networks learn from simulated packets for which all steps were carried out, so the right answers are known: 300\,000 for NB-IoT and 135\,000 for RedCap. The thresholds are chosen on 60\,000 and 45\,000 other packets. We set a price, in clock cycles, for losing a block that could have been saved, and look for the thresholds with the lowest total cost. A higher price means a more careful network. The price of our main setting was fixed before the test.
 
-\subsubsection*{The linear rule} A fair comparison needs a simple opponent. The linear rule answers the same six questions from the same inputs, but each answer is only a weighted sum. It was trained on the same blocks, and its thresholds were chosen in the same way.
+\subsubsection*{The linear rule} A fair comparison needs a simple opponent. The linear rule answers the same questions from the same inputs, but each answer is only a weighted sum. It was trained on the same blocks, and its thresholds were chosen in the same way.
 
 \section{Results}
-We tested on 40\,000 new blocks for each channel and repeated the training three times. Intervals are 95\% and cover blocks and trainings. The complete receiver, with its networks, is one program that uses integers only. We ran the same program on a computer, to count correct blocks, and on a clock-by-clock simulation of the CV32E40P \cite{cv32e40p}, an open 32-bit RISC-V processor without a floating-point unit, to count cycles. In \vChipBlocks{} further blocks that ran completely on the simulated processor, all decisions and results were the same, and the cycles agreed within \vChipDiff\% with the numbers reported here.
+We tested on 40\,000 new NB-IoT blocks and 20\,000 new RedCap packets for each channel and repeated the training three times. Intervals are 95\% and cover blocks and trainings. The complete receiver, with its networks, is one program that uses integers only. We ran the same program on a computer, to count correct blocks, and on a clock-by-clock simulation of the CV32E40P \cite{cv32e40p}, an open 32-bit RISC-V processor without a floating-point unit, to count cycles. In \vChipBlocks{} further NB-IoT blocks that ran completely on the simulated processor, all decisions and results were the same, and the cycles agreed within \vChipDiff\% with the numbers reported here.
 
 \begin{table}[t]
-\caption{Correct blocks and mean clock cycles per block}\label{tab:main}
+\caption{Correct packets and mean clock cycles per packet}\label{tab:main}
 \centering\setlength{\tabcolsep}{3.2pt}
 \begin{tabular}{@{}lccccccc@{}}
 \toprule
- & \multicolumn{3}{c}{Correct blocks (\%)} & \multicolumn{4}{c}{Clock cycles (millions)}\\
+ & \multicolumn{3}{c}{Correct packets (\%)} & \multicolumn{4}{c}{Clock cycles (millions)}\\
 \cmidrule(lr){2-4}\cmidrule(l){5-8}
 Channel & Simple & Full & \textbf{Network} & Simple & Full & Rule$^\dagger$ & \textbf{Network}\\
 \midrule
+\multicolumn{8}{@{}l}{\emph{NB-IoT}}\\
 \vRows
+\midrule
+\multicolumn{8}{@{}l}{\emph{RedCap}}\\
+\vRcRows
 \bottomrule
 \end{tabular}
 
-\vspace{2pt}\raggedright\footnotesize Simple: interference treated as noise. Full: all steps of the receiver, nothing skipped. $^\dagger$The linear rule, set to deliver as many correct blocks as the network.
+\vspace{2pt}\raggedright\footnotesize Simple: interference treated as noise. Full: all steps of the receiver, nothing skipped. $^\dagger$The linear rule, set to deliver as many correct packets as the network. $^\ddagger$Channel model not used in training.
 \end{table}
 
-\subsubsection*{Same blocks, less work} Table~\ref{tab:main} shows the result. The full receiver delivers \vGainMin{} to \vGainMax{} percentage points more blocks than the simple one, but needs \vCostMin{} to \vCostMax{} times its cycles. With the network, \vSaveMin{} to \vSaveMax\% of these cycles disappear (interval over all channels: \vSaveLo{} to \vSaveHi\%). The price is \vLostMin{} to \vLostMax{} percentage points of correct blocks. At 64~MHz, a block on the EPA channel takes \vMsNet~ms instead of \vMsAll~ms on average. If the code is compiled for small size, the saving is the same (\vSaveSizeMin{} to \vSaveSizeMax\%).
+\subsubsection*{NB-IoT: same blocks, less work} Table~\ref{tab:main} shows the result. The full receiver delivers \vGainMin{} to \vGainMax{} percentage points more blocks than the simple one, but needs \vCostMin{} to \vCostMax{} times its cycles. With the network, \vSaveMin{} to \vSaveMax\% of these cycles disappear (interval over all channels: \vSaveLo{} to \vSaveHi\%). The price is \vLostMin{} to \vLostMax{} percentage points of correct blocks. At 64~MHz, a block on the EPA channel takes \vMsNet~ms instead of \vMsAll~ms on average. If the code is compiled for small size, the saving is the same (\vSaveSizeMin{} to \vSaveSizeMax\%).
 
-\subsubsection*{Why it pays} Deciding is cheap and searching is not. One answer of the network takes about \vJudge{} cycles. Collecting its inputs takes about \vFeat\,000 cycles before the first decoding and \vPeek\,000 inside the decoder. A joint attempt takes \vJoint{} million cycles and a complete decoding \vDec{} million, of which \vRest{} million are saved if it stops after the first round.
+\subsubsection*{RedCap: more to save} For RedCap the network removes \vRcSaveMin{} to \vRcSaveMax\% of the cycles and gives up at most \vRcLostMax{} percentage points of the packets. There are two reasons for the larger saving. A joint attempt now covers six pieces and takes \vRcJoint{} million cycles, so skipping one saves more. And the LDPC decoder spends all its 20 rounds, about \vRcIter{} million cycles each, on a packet that fails, while most correct packets need only a few. The saving is just as large on TDL-B, a channel model that was not used in training. In complete runs on the simulated processor the decisions were again identical, and the cycles agreed within 3\%.
 
-\subsubsection*{What the neural network adds} Most of the saving comes from having any good rule at all. The linear rule alone saves \vLinMin{} to \vLinMax\%. At the same share of correct blocks, the network needs \vNetLinMin{} to \vNetLinMax\% fewer cycles than the rule, and the interval excludes zero on every channel. Fig.~\ref{fig:work} shows that this holds from careful to bold settings. The advantage depends on enough training data: with 36\,000 blocks instead of 300\,000, the two were about equal. A designer who wants the simplest solution can take the linear rule and still get most of the benefit.
+\subsubsection*{Why it pays} Deciding is cheap and searching is not. For NB-IoT, one answer of the network takes about \vJudge{} cycles. Collecting its inputs takes about \vFeat\,000 cycles before the first decoding and \vPeek\,000 inside the decoder. A joint attempt takes \vJoint{} million cycles and a complete decoding \vDec{} million, of which \vRest{} million are saved if it stops after the first round.
+
+\subsubsection*{What the neural network adds} Most of the saving comes from having any good rule at all. The linear rule alone saves \vLinMin{} to \vLinMax\% for NB-IoT and \vRcLinMin{} to \vRcLinMax\% for RedCap. At the same share of correct packets, the network needs \vNetLinMin{} to \vNetLinMax\% and \vRcNetLinMin{} to \vRcNetLinMax\% fewer cycles than the rule, and the interval excludes zero on every channel. The RedCap figures are less certain, because so few packets are lost there. Fig.~\ref{fig:work} shows for NB-IoT that the advantage holds from careful to bold settings. It depends on enough training data: with 36\,000 blocks instead of 300\,000, the two were about equal. A designer who wants the simplest solution can take the linear rule and still get most of the benefit.
 
 \begin{figure}[t]
 \centering\includegraphics{fig_work.pdf}
-\caption{Work against lost blocks for eleven settings, mean of the three channels. Lower and further left is better.}\label{fig:work}
+\caption{NB-IoT: work against lost blocks for eleven settings, mean of the three channels. Lower and further left is better.}\label{fig:work}
 \end{figure}
 
-\subsubsection*{The network as a decoder} We first tried to let a network decode. In smaller tests, a network that estimates both channels in one look and leaves the rest to the classical steps delivered 79 to 81\% of the blocks. The classical search delivered 86\% with less than a quarter of the multiplications of the best of these networks. In this narrow channel the classical steps are already efficient. The network is more useful as the one who decides than as the one who decodes.
+\subsubsection*{The network as a decoder} We first tried to let a network decode. In smaller NB-IoT tests, a network that estimates both channels in one look and leaves the rest to the classical steps delivered 79 to 81\% of the blocks. The classical search delivered 86\% with less than a quarter of the multiplications of the best of these networks. In this narrow channel the classical steps are already efficient. The network is more useful as the one who decides than as the one who decodes.
 
 \section{Limits}
-The results hold for one interfering cell that is aligned in time, for QPSK, for one subframe, and for channels that do not change within it. The saving is an average over the signal strengths we drew; other conditions will give other savings. The network makes the average block cheaper, not the worst one: a block that goes through all attempts still takes the full time. The noise level is assumed to be known, and the checksum, the gain control and the random numbers are not counted. The factory channels come from one route. Its test half was also used in two earlier tests of the network during this work, so there the blocks are new but the places are not. We did not measure energy, and the result has not been tested on RedCap, which uses a wider channel and another code.
+The results hold for one interfering cell that is aligned in time, for QPSK, and for channels that do not change within a packet. For RedCap we tested one packet size, not the full bandwidth. The saving is an average over the signal strengths we drew; other conditions will give other savings. The network makes the average block cheaper, not the worst one: a packet that goes through all steps still takes the full time. The noise level is assumed to be known, and the checksum, the gain control and the random numbers are not counted. The factory channels come from one route. Its test half was also used in two earlier NB-IoT tests during this work, so there the packets are new but the places are not. We did not measure energy.
 
 \section{Conclusion}
-A small device can share its NB-IoT channel if its receiver can afford to separate the signals. Most of the wasted effort goes into blocks that cannot be saved, and a tiny neural network recognises many of them in time. It removes \vSaveMin{} to \vSaveMax\% of the clock cycles and gives up at most \vLostMax{} percentage points of the blocks. The idea, asking before each expensive step whether it is worth it, needs no change in the transmitter or the standard. The next steps are RedCap and energy measurements on a real device.
+A small device can share its channel if its receiver can afford to separate the signals. Most of the wasted effort goes into packets that cannot be saved, and a tiny neural network recognises many of them in time. It removes \vSaveMin{} to \vSaveMax\% of the clock cycles for NB-IoT and \vRcSaveMin{} to \vRcSaveMax\% for RedCap, and gives up at most \vLostMax{} percentage points of the packets. The idea, asking before each expensive step whether it is worth it, needs no change in the transmitter or the standard. The next step is to measure the energy on a real device.
 
 \bibliographystyle{IEEEtran}
 \bibliography{letter,../ieee/refs}
