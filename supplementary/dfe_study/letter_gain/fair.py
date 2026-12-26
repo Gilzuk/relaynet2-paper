@@ -1,5 +1,6 @@
 """Equal-arithmetic comparison; see PROTOCOL.md, part "Equal arithmetic".
 python fair.py tune                     -> fair_tuning.csv
+python fair.py trellis                  -> fair_trellis.npz, the trellis side of the test: frames and error counts, used by every TAG
 python fair.py test TAG                 -> fair_{TAG}.csv, networks gru/h{10,24,32}_s*.pt of the set TAG (cpu: seeds 901-903, t4: 1-3)"""
 import sys; ARG = sys.argv[1:]; sys.argv[1:] = ['dev']
 import share, explore6 as G
@@ -40,8 +41,9 @@ if __name__ == '__main__':
                 rows += [dict(width=w, budget=bud, sir=sir, search=str(c), prior=l, cost=round(cost(*c)), ber=e[:, i].mean() / 64, packets0=(e[:, i] == 0).mean(), packets3=(e[:, i] <= 3).mean()) for i, (c, l) in enumerate(cf)]
                 print(sir, round(time.time() - t0), rows[int(np.argmin(e.mean(0))) - len(cf)], flush=True)
         pd.DataFrame(rows).to_csv(HERE / 'fair_tuning.csv', index=False, float_format='%.6g')
-    else:
-        tag = ARG[1]; seeds = (901, 902, 903) if tag == 'cpu' else (1, 2, 3); N = 5000; t = pd.read_csv(HERE / 'fair_tuning.csv'); raw = {}
+    CACHE = HERE / 'fair_trellis.npz'; N = 5000; raw = {}
+    if ARG[0] != 'tune' and not CACHE.exists():
+        t = pd.read_csv(HERE / 'fair_tuning.csv')
         for sir in SIRS:
             cf = []
             for w in WIDTH:
@@ -49,6 +51,9 @@ if __name__ == '__main__':
                 for m, best in (('ber', e.ber.idxmin()), ('packets0', e.packets0.idxmax()), ('packets3', e.packets3.idxmax())): cf.append((eval(e.search[best]), e.prior[best]))
             with Pool(4) as p: r = p.map(job, [(b, sir, TEST, cf) for b in range(N)], chunksize=20)
             raw[sir] = (np.stack([a[0] for a in r]), np.stack([a[1] for a in r]), np.array([a[2] for a in r])); print('trellis', sir, round(time.time() - t0), flush=True)
+        tmp = HERE / 'fair_trellis_tmp.npz'; np.savez_compressed(tmp, **{f'{k}{sir}': a.astype(d) for sir, r in raw.items() for k, a, d in zip('sze', r, (np.int8, np.float32, np.uint8))}); tmp.rename(CACHE)
+    if ARG[0] == 'test':
+        tag = ARG[1]; seeds = (901, 902, 903) if tag == 'cpu' else (1, 2, 3); c = np.load(CACHE); raw = {sir: tuple(c[f'{k}{sir}'] for k in 'sze') for sir in SIRS}
         import torch, gru
         g = np.random.default_rng(22); wb = g.multinomial(N, np.full(N, 1 / N), 4000) / N; wr = g.multinomial(3, np.full(3, 1 / 3), 4000) / 3; ci = lambda x: np.quantile(x, [.025, .975]); rows = []
         for sir, (s, z, e) in raw.items():
