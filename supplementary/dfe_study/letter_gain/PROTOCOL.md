@@ -60,3 +60,13 @@ frames (150 frames, then the ten best with two prior weights on 1000), separatel
 **Test.** SNR 20 dB, SIR 4, 6, 8, 10, 12 dB, 5000 new frames per SIR, same frames for both. Measures: BER, packets without error, packets with at
 most three errors. For each of the 45 cells the 95% interval decides: network, trellis or not resolved. All are reported.
 The letter may claim an advantage *at equal arithmetic* only for budgets and SIRs where the network wins here.
+
+# Smallest budget at other SNRs (`fair_snr.py`)
+
+Written after the T4 result at SNR 20 dB and committed before the run (a smoke test of 8 frames only checked that the code runs).
+**Question.** Does the advantage of the 10-unit T4 networks (860 multiplications per symbol) hold at SNR 8, 12, 16 and 24 dB, SIR 4, 8 and 12 dB?
+**Classical side.** At each SNR, SIR and measure: the receiver and setting that tune best on 1000 separate frames, among the trellis searches within the budget with
+three prior weights, the linear DFE, the plain trellis and the one-start joint trellis. The last three were strongest at low SNR in earlier sweeps; they are
+admitted whatever their cost. The networks are the three trained ones, unchanged and with one setting for all SNRs.
+**Test.** 5000 new frames per point, same frames for both; BER, packets without error, packets with at most three errors; 95% intervals; all 36 cells reported.
+**Expected.** An advantage at 16 and 24 dB; none, or the opposite, at 8 dB. The letter may claim an advantage only at the SNRs where the network wins most cells and loses none.
