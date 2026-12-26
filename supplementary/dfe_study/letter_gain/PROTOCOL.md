@@ -160,3 +160,4 @@ Requested by the author: only NB-IoT and RedCap. Written after the exploration i
 - **Receivers**: simple (interferer as noise); joint with 8 starts for every block; simple first, joint (4 starts) once on failure; the same with up to 4 new attempts until the CRC passes; joint told both channels (bound). No network: it was no better than the simple receiver in the exploration.
 - **Useful** if the version with repeated attempts delivers at least as many blocks as the joint receiver at all six points (95% interval not below zero) with fewer multiplications on average. The number of channel decodings is reported as well, since each attempt needs one.
 - Not claimed: anything for wide RedCap allocations, LDPC codes, 16QAM, cells that are not synchronised, or several interferers.
+- A check of the script used 1,000 blocks of the first choice of seeds before this commit; the seeds were then changed (780000000), so all test blocks are new.

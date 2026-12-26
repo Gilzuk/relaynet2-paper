@@ -82,5 +82,5 @@ after 1500 further steps of 256 packets 0.57/0.80/0.91 (both); from random weigh
 
 # Trellis with table metrics (`cortex_m4/rx_q.c`, `-DTABLE`; targets `*_table`)
 |z-u-v|^2 needs 22 instead of 128 real multiplications per sample and pass; the other operations are additions. **The comparisons "at equal multiplications" in this folder therefore charge the classical receiver about five times too much in multiplications.**
-Clock cycles on the CV32E40P hardly change, because additions, memory and comparisons dominate: 6,976 search 5.72/5.51/4.73/4.73/5.31 million (`-O3`, before 6.04/5.80/5.03/5.03/5.55), with `-Os` 7.25/6.93/6.09/6.09/... million (before 6.96/6.66/5.84/5.84/...), so slightly more.
+Clock cycles on the CV32E40P hardly change, because additions, memory and comparisons dominate: 6,976 search 5.72/5.51/4.73/4.73/5.31 million (`-O3`, before 6.04/5.80/5.03/5.03/5.55), with `-Os` 7.25/6.93/6.09/6.09/6.61 million (before 6.96/6.66/5.84/5.84/6.35), so slightly more.
 Decisions agree with the first version on the packets tested (one of 40 differs for the small search at 4 dB). At `-O3` the network (0.50 million) and the small search (0.56 to 0.69) cost about the same number of cycles.

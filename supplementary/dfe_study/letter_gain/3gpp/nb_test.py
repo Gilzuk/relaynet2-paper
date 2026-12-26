@@ -6,7 +6,7 @@ if __name__ == '__main__':
     for sir in (0, 5, 10):
         P = []
         for part in range(N_ // 1000):
-            g = torch.Generator().manual_seed(770000000 + 1000 * sir + part + int(snr) * 100000); c, x, y, b = blocks(1000, snr, sir, g); s, ps = good(simple(y, x)[0], c); ok, done, wrong = s.clone(), ps.clone(), ps & ~s; cost_, dec = torch.full((1000,), 4.), torch.ones(1000)
+            g = torch.Generator().manual_seed(780000000 + 1000 * sir + part + int(snr) * 100000); c, x, y, b = blocks(1000, snr, sir, g); s, ps = good(simple(y, x)[0], c); ok, done, wrong = s.clone(), ps.clone(), ps & ~s; cost_, dec = torch.full((1000,), 4.), torch.ones(1000)
             for k in range(TRIES):                        # new random starts for every block whose CRC still fails
                 i = torch.nonzero(~done)[:, 0]
                 if len(i) == 0: break
