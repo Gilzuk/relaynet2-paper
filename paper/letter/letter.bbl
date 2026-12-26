@@ -79,4 +79,12 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
   description,'' \url{https://github.com/openhwgroup/cv32e40p}, commit b353438,
   2026.
 
+\bibitem{TS36213}
+{3GPP}, ``{E-UTRA}; physical layer procedures, {Section} 16.4.2,'' 3rd
+  Generation Partnership Project, TS 36.213.
+
+\bibitem{TS38214}
+------, ``{NR}; physical layer procedures for data, {Section} 5.3,'' 3rd
+  Generation Partnership Project, TS 38.214.
+
 \end{thebibliography}
