@@ -130,3 +130,14 @@ In "Saturation, capacity and other channels" the search of the classical receive
 showed that fitting them matters on a changed channel. Correction, committed before the run: at the 10 saturation points, weak echoes and two interferers the cell values are fitted to 256 known packets of the
 point, the search is tuned again on 1000 separate frames, and the test is repeated on the same 5000 frames. The networks stay as they are, trained at A = 1.2 and without any known packets. The verdict
 on robustness is replaced by this one: *robust* at a level if the network wins most of its 6 cells and loses none.
+
+# Two receivers in one device (`pair.py`)
+
+Requested by the author; written after an exploration on used frames (`SEARCH.md`) and committed before the run. SNR 20 dB, SIR 4 to 12 dB, 5000 new frames per SIR, all ten 10-unit T4 networks.
+- **Pair**: the network (860) decodes every packet. If the packet check fails, the 6,976 trellis search (setting tuned for error-free packets, `fair_tuning.csv`) decodes it again. The check is ideal: undetected
+  errors, about 1 in 65,000 failed packets for 16 check bits, are neglected, and so is the share of the payload that the check takes.
+- **Pair without a check**: the search runs if the network's expected number of bit errors, the sum of log(1 + exp(-|L|)) over the payload, exceeds 0.1 (fixed from the exploration).
+- **Against**: the 6,976 search on every packet; and a classical pair, the 860 search followed by the 6,976 search with new random starts, with the same ideal check.
+- **Measures**: error-free packets, bit error rate, mean multiplications per symbol; 95% intervals over frames and networks.
+- **Confirmed** if the pair delivers more error-free packets than the 6,976 search alone at most SIRs, fewer at none, and needs less than half its multiplications at every SIR. The network earns its place in
+  the pair if the same comparison of packets with the classical pair is also won at most SIRs and lost at none, with fewer multiplications.

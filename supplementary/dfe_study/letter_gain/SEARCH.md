@@ -63,3 +63,8 @@ Site with strong echoes, SNR 20 dB, SIR 8 dB, one network per start, 3000 valida
 before 0.078; after 64 known packets 0.406 from the trained network, 0.485 from the widely trained one (0.402 before), 0.177 from random weights (0 before). With 256 and 1024 packets, 600 steps each
 (these runs ended after the protocol was committed): 0.469 and 0.451 from the trained network, 0.562 and 0.562 from the widely trained one, 0.210 and 0.205 from random weights; the rate 5e-3 was
 better than 1e-3 throughout. 4096 packets were not reached (time limit). A smoke test of 40 frames showed that the classical receiver also gains much from the same packets.
+
+# Two receivers in one device (exploration on the frames of `fair_trellis.npz`, already used)
+Requested by the author. The 10-unit network (860) decodes every packet; the 6,976 trellis search repeats only those that fail. Error-free packets at SIR 4/6/8/10/12 dB, with an ideal packet check:
+0.902/0.944/0.984/0.997/0.999 at 2304/2105/1627/1130/926 multiplications on average, against 0.887/0.935/0.978/0.993/0.998 for the 6,976 trellis alone. A trellis pair (860, then 6,976) gives
+0.888/0.936/0.978/0.995/0.998 at 2996/2153/1711/1358/1044. Without a packet check, the network's own confidence can select the packets (threshold 0.1 on its expected number of bit errors: 0.893 at 2690 at SIR 4 dB).
