@@ -1,0 +1,142 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
+\usepackage[hidelinks]{hyperref}
+\input{values.tex}
+\hypersetup{pdftitle={A 921-Parameter Receiver for Short Packets on a Shared, Saturated Link},pdfauthor={Gil Zukerman}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{A 921-Parameter Receiver for Short Packets\\on a Shared, Saturated Link}
+\author{Gil~Zukerman%
+\thanks{G. Zukerman is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University, Tel Aviv, Israel. Code, data and the test rules, written before each run, are in \cite{relaynet2paperrepo}.}}
+\markboth{Draft for an IEEE Communications Society letter}{Zukerman: A 921-Parameter Receiver for Short Packets on a Shared, Saturated Link}
+\maketitle
+
+\begin{abstract}
+Industrial devices with one antenna can share a link only if the receiver separates a packet from a similar interferer, after multipath and a saturated amplifier. We compare a recurrent network of 921 parameters, trained offline, with a joint trellis receiver tuned to use no more multiplications. At 860 multiplications per symbol and 20~dB signal-to-noise ratio (SNR), the network makes \vGainMin{} to \vGainMax\% fewer bit errors at signal-to-interference ratios (SIR) of 4 to 12~dB, averaged over ten trainings. At 2~dB SIR it lets two links share a slot for \vShareNetTwo{} error-free packets instead of \vShareClTwo. The advantage has clear limits: with five times the arithmetic the trellis is better, as it is at low SNR and on channels with weaker or stronger echoes. Online training on known packets repairs the network on a new channel, but a trellis receiver fitted to the same packets stays ahead.
+\end{abstract}
+\begin{IEEEkeywords}
+Co-channel interference, industrial Internet of Things, neural receiver, online training, short packets.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{I}{ndustrial} sensors and actuators send short packets \cite{Durisi2016Short} over links with multipath \cite{curtinfactory}, often with an amplifier driven into saturation. If two such links transmit at once, the capacity in packets per slot can double, but only if each receiver copes with the other link. With one antenna the interferer cannot be nulled in space. Classical single-antenna receivers estimate both channels and detect both signals on a joint trellis \cite{Hoeher2005SAIC,RaheliPolydorosTzou1995PSP}. The interferer sends no known symbols here, so this estimate needs an iterative search from several starting points, and the search consumes the arithmetic.
+
+Learned receivers can replace such searches \cite{Honkala2021DeepRx} or parts of a trellis receiver \cite{Shlezinger2020ViterbiNet}, and can be retrained online \cite{Raviv2021MetaViterbiNet}. Their gains are hard to judge unless the classical receiver has the same arithmetic and is tuned as carefully. This letter asks one question: \emph{at equal arithmetic, when does a small learned receiver beat a tuned classical one on a shared, saturated link?} We contribute
+\begin{itemize}
+\item a comparison at three budgets of multiplications, with ten independent trainings at the smallest, where the network wins;
+\item the limits of this advantage in budget, SNR, saturation and channel type, including the tests it fails; and
+\item a scheme that detects a change of channel, trains a copy in the background on known packets and switches to it, compared with a classical receiver fitted to the same packets.
+\end{itemize}
+
+\section{Link and Receivers}
+\subsection{Link}
+A frame has 13 known symbols, 64 payload symbols and 5 tail symbols, all binary, $s_n=\pm1$. Its samples are
+\begin{equation}
+y_n=e^{j\phi}f\big((h*s)_n\big)+10^{-\mathrm{SIR}/20}e^{j\theta}(g*b)_n+w_n ,\label{eq:link}
+\end{equation}
+with $f(u)=u/\sqrt{1+(u/A)^2}$ \cite{Rapp1991} and $A=1.2$. The taps $h=[1,h_1,h_2]$, with $h_1\sim U(0.3,0.7)$ and $h_2\sim U(0.2,0.5)$, are scaled to unit energy; $g$ is drawn from the same law, and the interfering symbols $b_n$ are random and unknown. Phases, taps and symbols are new in every frame. The noise $w_n$ is complex Gaussian with variance $1/\gamma$, $\gamma=10^{\mathrm{SNR}/10}$. Only the desired link saturates, and the two links are symbol-synchronous. Every receiver first removes the common phase, resolves its sign on the known symbols, and decodes the payload differentially.
+
+\subsection{Learned Receiver}
+The network is a bidirectional gated recurrent unit \cite{Cho2014GRU} over the whole frame. Its inputs per symbol are the two components of the rotated sample and the known symbol (zero in the payload); one linear output gives the soft bit. With $H$ units per direction it needs $6H(H+3)+8H$ real multiplications per symbol: 860, 4080 and 6976 for $H=10$, 24 and 32. The smallest has 921 parameters. It also evaluates 60 $\tanh$ or sigmoid values per symbol, which we do not count.
+
+Training takes 60\,000 steps of 1024 simulated frames, about six minutes on one graphics processor. SNR is drawn mainly from 14 to 26~dB and SIR from 2 to 22~dB. The loss is the bit cross-entropy, replaced for the last 40\% of the steps mainly by a smooth packet error rate. One set of weights then serves all SNRs and SIRs.
+
+\subsection{Classical Receiver}
+The desired signal is described by eight complex cell values, one for each combination of three symbols, which include the saturation; the interferer by its three taps. A trellis with 16 states detects both symbols jointly at 128 multiplications per symbol and pass. Detection and least-squares re-estimation alternate. A search has $P$ random starts with $K$ passes over the known symbols; the best $S$ then get $R$ passes over the frame. Cell values are regularized towards those of the average channel. For each budget and SIR, up to 60 searches that use 80 to 100\% of the budget, with two regularization weights for the ten best, are tuned on separate frames, separately for each error measure. The classical receiver is thus tuned to each SIR, whereas the network is not. In the tests at other SNRs and channels we also admit a linear decision-feedback equalizer, a trellis without the interferer and a joint trellis with one start, at their own cost, and take whichever tunes best.
+
+\section{Equal Arithmetic}
+\begin{table}[t]
+\caption{Smallest budget (860 multiplications per symbol), SNR 20 dB: mean of ten trainings against the tuned joint trellis}\label{tab:main}
+\centering\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}rccccc@{}}
+\toprule
+SIR & \multicolumn{2}{c}{BER (\%)} & Fewer errors & \multicolumn{2}{c}{Error-free packets (\%)}\\
+(dB) & Network & Trellis & (\%) [95\% int.] & Network & Trellis\\
+\midrule
+\vMainRows
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\raggedright\footnotesize $^*$Difference not resolved at the 95\% level.
+\end{table}
+\begin{figure}[t]
+\centering\includegraphics{fig_ber.pdf}
+\caption{Bit error rate at SNR 20 dB for the smallest budget (filled, mean of ten trainings; band: best to worst) and the largest (open, three trainings).}\label{fig:ber}
+\end{figure}
+Each test uses 5000 new frames per point, the same for both receivers. We compare bit error rate (BER), error-free packets and packets with at most three errors. The 95\% intervals resample frames and trainings; a comparison is \emph{won} if its interval excludes zero.
+
+At the smallest budget (Table~\ref{tab:main}) the network wins \vMainWins{} of \vMainCells{} comparisons and loses none. A first set of three trainings gave this result; seven more, tested alone, confirmed it with the same count. A likely reason is that the trellis affords only about six passes here, too few for its search, whereas the network was trained in advance and needs no search.
+
+This does not extend to larger budgets (Fig.~\ref{fig:ber}). At 4080 and at 6976 multiplications the trellis wins \vLossM{} of 15 comparisons and the network one. From 4 to 10~dB SIR the larger networks make \vBigLo{} to \vBigHi{} times as many bit errors. Long training also matters: with 2 instead of 61 million frames, the smallest network wins only \vWinsSCpu{} comparisons and loses \vLossSCpu.
+
+\section{Limits of the Advantage}
+The tests in this section use the smallest budget and the first three networks, unchanged.
+
+\begin{table}[t]
+\caption{Other SNRs, smallest budget: bit errors of the network relative to the best classical receiver, and comparisons won, lost and not resolved}\label{tab:snr}
+\centering
+\begin{tabular}{@{}rcccc@{}}
+\toprule
+SNR & \multicolumn{3}{c}{Difference in BER (\%) at SIR} & Won/lost/\\
+(dB) & 4 dB & 8 dB & 12 dB & not resolved\\
+\midrule
+\vSnrRows
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\raggedright\footnotesize $^*$Not resolved at the 95\% level.
+\end{table}
+\subsubsection{SNR} Table~\ref{tab:snr} shows that the network needs a high SNR. At 8~dB the classical receivers are better, and at 12~dB the result is mixed. At 16~dB the network has fewer bit errors throughout but delivers fewer error-free packets at 8~dB SIR (\vSixteenNet{} against \vSixteenCl\%). Under our rule, most comparisons won and none lost, we claim an advantage at 20 and 24~dB only.
+
+\subsubsection{Saturation} We vary $A$ from 0.6 to 1.6 and remove the saturation, at 4 and 8~dB SIR and with the amplifier output scaled to the same power. The cell values of the classical receiver are fitted to 256 known packets of each condition; the network keeps its weights from $A=1.2$. It has \vSatMin{} to \vSatMax\% fewer bit errors at all ten points and wins \vSatWins{} of 30 comparisons. It loses \vSatLoss, all in error-free packets at 8~dB SIR, for $A=0.6$, $A=0.8$ and no saturation. The advantage remains without saturation, so it comes from handling the interferer and not from the nonlinearity.
+
+\subsubsection{Channel type} At 8~dB SIR, with weak echoes ($h_1<0.3$, $h_2<0.2$) the fitted trellis delivers \vMildCl\% error-free packets and the network \vMildNet\%. With two interferers of the same total power the network leads, \vTwoNet{} against \vTwoCl\%. With strong echoes ($h_1>0.7$, $h_2>0.5$) it fails (Section~\ref{sec:online}). Training for that channel is not enough: three networks trained offline for strong echoes only reach \vSiteEight{} and \vSiteTwelve\% at 8 and 12~dB SIR, the fitted classical receiver \vSiteClEight{} and \vSiteClTwelve\%. The advantage is therefore established for moderate echoes only.
+
+\section{Sharing the Link}
+\begin{figure}[t]
+\centering\includegraphics{fig_share.pdf}
+\caption{Two links in the same slot, SNR 20 dB, 860 multiplications per symbol. Bands: 95\% intervals. Taking turns gives one packet per slot.}\label{fig:share}
+\end{figure}
+Two links that take turns deliver at most one packet per slot. If both transmit in every slot and see the same SIR, they deliver twice the probability of an error-free packet. This counts packets and is not an information-theoretic capacity.
+
+At 0~dB SIR sharing does not pay with either receiver (Fig.~\ref{fig:share}). At 2~dB the network delivers \vShareNetTwo{} packets per slot and the classical receiver \vShareClTwo, no more than taking turns. At 4~dB they deliver \vShareNetFour{} and \vShareClFour; from 6~dB they are within a few percent of each other, and most of the gain comes from sharing itself. The learned receiver thus extends sharing to interferers about 2~dB stronger.
+
+\section{Online Training on Known Packets}\label{sec:online}
+\begin{table}[t]
+\caption{Error-free packets (\%) on a new channel with strong echoes after fitting to known packets, SNR 20 dB}\label{tab:online}
+\centering\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rcccccc@{}}
+\toprule
+Known & \multicolumn{3}{c}{SIR 8 dB} & \multicolumn{3}{c}{SIR 12 dB}\\
+packets & Network & Random$^\dagger$ & Classical & Network & Random$^\dagger$ & Classical\\
+\midrule
+0 & \vBeforeEight & 0.0 & \vClBeforeEight & \vBeforeTwelve & 0.0 & \vClBeforeTwelve\\
+64 & \vOnAEight & \vScrAEight & \vOnClAEight & \vOnATwelve & \vScrATwelve & \vOnClATwelve\\
+256 & \vOnBEight & \vScrBEight & \vOnClBEight & \vOnBTwelve & \vScrBTwelve & \vOnClBTwelve\\
+1024 & \vOnCEight & \vScrCEight & \vOnClCEight & \vOnCTwelve & \vScrCTwelve & \vOnClCTwelve\\
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\raggedright\footnotesize $^\dagger$Network trained online from random weights, without offline training.
+\end{table}
+A receiver that is moved can meet a channel it was not trained for. We let the transmitter send packets known to the receiver, and train a copy of the network on them with Adam \cite{KingmaBa2015Adam}; one packet in five is held out and selects the training step. The classical receiver fits its cell values to the same packets and is tuned again. The number of training steps grows with the number of packets (600, 1000 and 2000), so the two effects are not separated.
+
+Table~\ref{tab:online} shows the result on strong echoes. Online training multiplies the error-free packets of the network by four to seven, and offline training remains useful as its starting point. Still, the classical receiver wins 17 of 18 comparisons and the last is not resolved. It has only eight cell values to fit, and 64 packets are enough for it.
+
+\begin{figure}[t]
+\centering\includegraphics{fig_switch.pdf}
+\caption{Switching between sets of weights as the channel changes (shaded: strong echoes), SIR 8 dB, mean of 90 runs. Known packets are not counted as data.}\label{fig:switch}
+\end{figure}
+For operation (Fig.~\ref{fig:switch}) we keep the present weights in use while a copy is trained. The receiver compares the error-free packets among the last 200 with the level first measured for the weights in use, and a drop of 12 points triggers a request for known packets, one in four. After 64 of them it tests all stored sets of weights and reuses one that performs near its own level; otherwise it collects 256, trains, and switches if the copy is better on the held-out packets. We simulated 90 runs at 8~dB SIR, assuming that training lasts 500 packets. A change of channel is detected after \vSwDet{} packets (median) and the new weights are in use after \vSwNew. When the first channel returns, its stored weights are back after \vSwBack{} packets (median); three runs did not switch back within 1500. At the second change to the strong echoes the stored weights are found without training. Over all runs, 12 false alarms cost 64 known packets each. A fixed threshold of 70\% failed: the new weights never reach it on the harder channel, and the receiver kept asking for known packets.
+
+One such training costs as many multiplications as the reception of about 190\,000 packets. It belongs in a gateway, which can send the 921 new parameters to the device.
+
+\section{Conclusion}
+At a budget of 860 multiplications per symbol, a recurrent receiver trained offline has \vGainMin{} to \vGainMax\% fewer bit errors than a tuned joint trellis at 20~dB SNR, and lets two links share a slot with an interferer 2~dB stronger. The trellis cannot afford its full search at this budget. Where it can, or where the SNR is low or the echoes are weak or strong, the classical receiver is the better choice, also when both are fitted to the same known packets. A small learned receiver thus suits the simplest devices on a known type of channel.
+
+The results rest on simulated channels, binary symbols without an outer code, synchronous links and a count of multiplications only. Measured industrial channels and the energy of an implementation are the next tests.
+
+\bibliographystyle{IEEEtran}
+\bibliography{letter,../ieee/refs}
+\end{document}

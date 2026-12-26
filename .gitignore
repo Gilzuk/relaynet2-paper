@@ -10,3 +10,4 @@ paper/ieee/*.build
 # Python
 __pycache__/
 *.pyc
+paper/letter/*.build
