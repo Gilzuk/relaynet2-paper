@@ -49,3 +49,6 @@ up to 7 times. Classical receivers may re-estimate over the whole frame, and get
 Result: with 64 payload symbols the frozen 32-unit network has the lowest BER of all receivers except the 8 x 8 joint trellis in all
 five conditions, by 51% at SNR 20 and SIR 8 but only 4% at SIR 6. With 256 symbols it leads at SIR 8 for SNR 20 and 25 only.
 Taken to confirmation: PROTOCOL.md.
+
+Audit note: `provenance_audit.py` reports attempt 5 as stale because an import guard was added to `explore5.py` after its run. Attempts
+1 and 5 were rerun with the current code; both tables are byte-identical to the committed ones.

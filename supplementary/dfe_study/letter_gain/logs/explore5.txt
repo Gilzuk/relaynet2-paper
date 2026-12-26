@@ -1,6 +1,6 @@
-fits 77.51683831214905
-SIR 8, 1 interferer 141.97515225410461
-SIR 12, 1 interferer 210.02895069122314
+fits 77.04967641830444
+SIR 8, 1 interferer 140.6490821838379
+SIR 12, 1 interferer 203.1864471435547
 pilots                                                                            8                                                         16                             
 payload                                                                          64                           256                          64                           256
 channel              receiver                                                                                                                                              
