@@ -15,7 +15,7 @@ def joint2(y, x, n0, P, K1, e1, S2, K2, g):
     sc = torch.stack([c[0] for c in C], 1); o = sc.argsort(1)[:, :S2]; HH, GG = torch.cat([c[1] for c in C], 1), torch.cat([c[2] for c in C], 1); best = None
     for j in range(S2):
         H, G = HH.gather(1, o[:, j:j + 1]), GG.gather(1, o[:, j:j + 1])
-        for i in range(K2): H, G = step(y, H, G, torch.full((n, 1), n0))
+        for i in range(K2): H, G = step(y, H, G, n0 * torch.ones(n, 1))
         q = score(y, H, G); best = (q, H, G) if best is None else (torch.minimum(q, best[0]), torch.where((q < best[0])[:, None], H, best[1]), torch.where((q < best[0])[:, None], G, best[2]))
     return best[1], best[2]
 cost = lambda P, K1, e1, S2, K2: 32 + 60 * (P * (K1 * e1 + e1 / 2) + S2 * (K2 + .5) * NR) / NR

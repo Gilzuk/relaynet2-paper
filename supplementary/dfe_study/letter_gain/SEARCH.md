@@ -84,3 +84,9 @@ after 1500 further steps of 256 packets 0.57/0.80/0.91 (both); from random weigh
 |z-u-v|^2 needs 22 instead of 128 real multiplications per sample and pass; the other operations are additions. **The comparisons "at equal multiplications" in this folder therefore charge the classical receiver about five times too much in multiplications.**
 Clock cycles on the CV32E40P hardly change, because additions, memory and comparisons dominate: 6,976 search 5.72/5.51/4.73/4.73/5.31 million (`-O3`, before 6.04/5.80/5.03/5.03/5.55), with `-Os` 7.25/6.93/6.09/6.09/6.61 million (before 6.96/6.66/5.84/5.84/6.35), so slightly more.
 Decisions agree with the first version on the packets tested (one of 40 differs for the small search at 4 dB). At `-O3` the network (0.50 million) and the small search (0.56 to 0.69) cost about the same number of cycles.
+
+# Neural selector (exploration, `3gpp/selector.py`)
+At the author's request the network now decides which receiver runs. First look on flat Rayleigh blocks (42,000 for training, 14,000 for the check, SNR 5 to 25 dB, SIR -3 to 15 dB), area under the ROC curve, best single threshold / linear rule / network with 8 hidden units:
+simple receiver succeeds 0.854/0.981/0.989; block can be rescued at all 0.923/0.952/0.976; a joint attempt succeeded, seen before decoding 0.936/0.961/0.980; further attempts help 0.879/0.888/0.913.
+From here on everything uses the channel models of the standard (EPA, ETU) and the measured robot route (`link.py`). Correct blocks at 20 dB SNR, SIR 0/5/10 dB, 1,000 blocks each: simple 0.45/0.70/0.87 (EPA), 0.39/0.67/0.86 (ETU), 0.43/0.69/0.87 (robot, first half);
+joint, 4 starts 0.88/0.92/0.94, 0.72/0.83/0.89, 0.87/0.92/0.95; told both channels 0.98 to 1.00. With a slope but no curvature in the channel model ETU gave 0.68/0.78/0.86.
