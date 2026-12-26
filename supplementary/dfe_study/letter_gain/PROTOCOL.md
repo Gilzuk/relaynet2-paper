@@ -168,3 +168,8 @@ Written after the exploration and before the test blocks existed.
 - **Trained once** on 72,000 blocks (EPA, ETU, first half of the route): network with 16 hidden units per decision, five trainings; opponents with the same decisions and inputs: linear (logistic) rule, best single threshold. Thresholds chosen on the training blocks, at most 0.2 points fewer correct blocks.
 - **Work**: joint attempts + D times channel decodings, D = 0.3, 1, 3 attempts, until both are measured on the chip.
 - **The network earns its place** if on all three channels and for all three D its work is below that of the linear rule (95% interval over blocks and trainings) while its correct blocks are at most 0.3 points below those of the linear rule and at most 0.5 points below the receiver without a selector.
+
+# Selector with a peek (`3gpp/peek_test.py`)
+Written after the exploration, before the test blocks existed. Trained on the 36,000 blocks of the exploration (seeds 810001 to 810003), three trainings; tested on 12,000 new blocks each of EPA, ETU and the second half of the robot route (seeds 830001 to 830003). That half was used once before, for the selector without the peek.
+- Work: a joint attempt is 1, a decoding D = 0.3, 1, 3, a decoding stopped after its first of three rounds D/3.
+- **The peek helps** if the work of the network with the peek is below that of the network without it (95% interval) on all channels and for all D. **The network earns its place** if it is also below the linear rule with the peek. In both cases correct blocks at most 0.5 points below no selector.
