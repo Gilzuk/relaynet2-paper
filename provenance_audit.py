@@ -473,6 +473,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/share.py", ["supplementary/dfe_study/letter_gain/share.csv", "supplementary/dfe_study/letter_gain/share_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: gain with an interferer, 20,000 frames per SNR": (
         "supplementary/dfe_study/letter_gain/mc.py", ["supplementary/dfe_study/letter_gain/mc.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: whole-frame recurrent receiver, CPU set": (
+        "supplementary/dfe_study/letter_gain/gru_eval.py", ["supplementary/dfe_study/letter_gain/gru_cpu_share.csv", "supplementary/dfe_study/letter_gain/gru_cpu_sweep.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

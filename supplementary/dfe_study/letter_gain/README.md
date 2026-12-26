@@ -71,3 +71,13 @@ Result (part 0, `mc.csv`, `mc.png`): the run replaces the 3000-frame sweep and a
 the 65-pass joint trellis the network has 4% fewer errors at 10 and 12 dB, 6% [4, 8] at 14 dB, 10% [7, 12] at 16 dB, 19% [15, 22] at
 18 dB and 29% [25, 32] at 20 dB. All are resolved, 14 dB included. From 0 to 8 dB the trellis with I/Q cancellation has 2 to 4%
 fewer errors. The 65-pass trellis wins from 8 dB up; at 20 dB the network has 5.1 times its BER.
+
+## Improved network, CPU set (`gru.py`, `gru_eval.py`)
+Protocol in `PROTOCOL.md`; three whole-frame recurrent networks of 32 units, 6,976 multiplications per symbol.
+- **Test 1 (sharing) not passed**: 7 of 8 comparisons are won, but at SIR 6 dB uncoded the network ties with the joint trellis started from
+  the pilots (-0.004 [-0.034, +0.025]). Elsewhere from SIR 4 to 10 dB it delivers 0.03 to 0.13 more packets per slot than the best classical receiver
+  other than the 65-pass trellis. Against that one it delivers fewer packets from 4 to 10 dB (-0.10 to -0.18 at 4 and 6 dB).
+- Test 2 (BER, SIR 8 dB): 52% fewer errors than the old network at 20 dB and 66% fewer than the best classical receiver other than the
+  65-pass trellis, which has 2.4 times fewer errors than the network. Below 8 dB the network is worse than the simple receivers.
+- These receivers do not have the same cost: the classical ones other than the 65-pass trellis are cheaper than the network. The comparison
+  that counts is the one at equal arithmetic (`fair.py`).
