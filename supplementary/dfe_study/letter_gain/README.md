@@ -338,3 +338,16 @@ The rerun of `cost.py` with the linear rule and 13 inputs changed the `-Os` deco
 
 **Both rules of the protocol pass on all channels**: the selector is useful (39 to 43% fewer cycles, 0.19 to 0.26 points fewer correct blocks) and the network earns its place (5 to 8% fewer cycles than the linear rule). With `-Os` the numbers differ by at most 0.2 points. At all other ten prices the network is below the linear rule too; at the lowest and highest price it lies outside the range of the rule's settings.
 Complete runs on the chip, 48 other blocks: decisions and results identical to this computer, cycles within 0.7% of the sum of the parts. Not counted: CRC, gain control, noise estimation, random numbers. The first start of the script failed on a name clash before it read any data.
+
+### RedCap (`3gpp/redcap/rc_test.py`, `rc_test.csv`, `rc_chip-*.csv`, `logs/rc_test.txt`)
+One packet of 6 resource blocks, 528 data bits, 5G LDPC code; 20,000 new packets per channel, SNR 0 to 20 dB, SIR -3 to 15 dB; protocol fixed before the packets existed. Main setting, `-O3`, work relative to the same receiver without a selector (one joint attempt), 95% intervals:
+
+| channel | correct: simple / no selector / network | million cycles, no selector | work, network | linear rule, same correct packets | network against linear |
+|---|---|---|---|---|---|
+| TDL-A30 | 64.5 / 78.39 / 78.36% | 11.08 | 40.7% [40.1, 41.3] | 50.1% | -18.8% [-25.0, -11.5] |
+| TDL-C300 | 66.3 / 79.72 / 79.61% | 10.80 | 43.8% [43.2, 44.5] | 47.3% | -7.4% [-11.4, -4.8] |
+| TDL-B100 (never seen) | 65.7 / 79.43 / 79.36% | 10.85 | 42.3% [41.7, 43.0] | 48.1% | -12.0% [-19.8, -7.7] |
+| robot1, second half | 63.4 / 77.64 / 77.59% | 11.34 | 39.6% [38.9, 40.2] | 45.1% | -12.2% [-16.7, -7.9] |
+
+**Both rules pass on all four channels**: 56 to 60% fewer cycles, 0.03 to 0.11 points fewer correct packets, 7 to 19% fewer cycles than the linear rule. The size of the advantage over the rule is uncertain at so few lost packets, because the rule's curve is steep there. `-Os` within 0.6 points.
+At other prices the interval against the linear rule includes zero once (TDL-C300, highest price). Not counted: CRC, gain control, noise estimation, random numbers, FFT.

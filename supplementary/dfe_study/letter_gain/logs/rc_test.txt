@@ -1,0 +1,36 @@
+TDL-A30 -O3   100   correct 0.6454 0.7839 -> 0.7816 (lost 0.0016 to 0.0030) Mcycles 11.08 work 0.3671 [0.3608, 0.3731] linear 0.4150 ratio 0.8847 [0.8621, 0.9070] covers True
+TDL-A30 -O3   200   correct 0.6454 0.7839 -> 0.7834 (lost 0.0002 to 0.0007) Mcycles 11.08 work 0.3947 [0.3888, 0.4010] linear 0.4722 ratio 0.8359 [0.7329, 0.8807] covers True
+TDL-A30 -O3   300   correct 0.6454 0.7839 -> 0.7834 (lost 0.0002 to 0.0007) Mcycles 11.08 work 0.3952 [0.3892, 0.4013] linear 0.4722 ratio 0.8368 [0.7340, 0.8810] covers True
+TDL-A30 -O3   400 * correct 0.6454 0.7839 -> 0.7836 (lost 0.0001 to 0.0005) Mcycles 11.08 work 0.4065 [0.4005, 0.4130] linear 0.5007 ratio 0.8119 [0.7495, 0.8846] covers True
+TDL-A30 -O3   600   correct 0.6454 0.7839 -> 0.7837 (lost 0.0000 to 0.0004) Mcycles 11.08 work 0.4258 [0.4201, 0.4323] linear 0.5259 ratio 0.8097 [0.7845, 0.9038] covers True
+TDL-A30 -O3  1000   correct 0.6454 0.7839 -> 0.7837 (lost 0.0000 to 0.0004) Mcycles 11.08 work 0.4258 [0.4201, 0.4323] linear 0.5259 ratio 0.8097 [0.7845, 0.9038] covers True
+TDL-A30 -O3  2000   correct 0.6454 0.7839 -> 0.7837 (lost 0.0000 to 0.0004) Mcycles 11.08 work 0.4505 [0.4440, 0.4575] linear 0.5259 ratio 0.8566 [0.8296, 0.9571] covers True
+TDL-A30 -O3  5000   correct 0.6454 0.7839 -> 0.7837 (lost 0.0000 to 0.0003) Mcycles 11.08 work 0.4705 [0.4598, 0.4798] linear 0.5392 ratio 0.8725 [0.8580, 0.9887] covers False
+TDL-A30 -Os   400 * correct 0.6454 0.7839 -> 0.7836 (lost 0.0001 to 0.0005) Mcycles 13.04 work 0.4117 [0.4055, 0.4182] linear 0.5078 ratio 0.8106 [0.7495, 0.8808] covers True
+TDL-C300 -O3   100   correct 0.6627 0.7972 -> 0.7934 (lost 0.0029 to 0.0046) Mcycles 10.80 work 0.3930 [0.3866, 0.3990] linear 0.4329 ratio 0.9079 [0.8896, 0.9285] covers True
+TDL-C300 -O3   200   correct 0.6627 0.7972 -> 0.7957 (lost 0.0009 to 0.0020) Mcycles 10.80 work 0.4249 [0.4188, 0.4312] linear 0.4660 ratio 0.9117 [0.8867, 0.9368] covers True
+TDL-C300 -O3   300   correct 0.6627 0.7972 -> 0.7957 (lost 0.0009 to 0.0020) Mcycles 10.80 work 0.4255 [0.4193, 0.4317] linear 0.4660 ratio 0.9130 [0.8887, 0.9385] covers True
+TDL-C300 -O3   400 * correct 0.6627 0.7972 -> 0.7961 (lost 0.0007 to 0.0016) Mcycles 10.80 work 0.4384 [0.4320, 0.4449] linear 0.4733 ratio 0.9263 [0.8862, 0.9520] covers True
+TDL-C300 -O3   600   correct 0.6627 0.7972 -> 0.7967 (lost 0.0002 to 0.0008) Mcycles 10.80 work 0.4594 [0.4534, 0.4655] linear 0.5074 ratio 0.9053 [0.8146, 0.9481] covers True
+TDL-C300 -O3  1000   correct 0.6627 0.7972 -> 0.7967 (lost 0.0002 to 0.0008) Mcycles 10.80 work 0.4594 [0.4534, 0.4655] linear 0.5074 ratio 0.9053 [0.8146, 0.9481] covers True
+TDL-C300 -O3  2000   correct 0.6627 0.7972 -> 0.7968 (lost 0.0001 to 0.0006) Mcycles 10.80 work 0.4860 [0.4796, 0.4924] linear 0.5284 ratio 0.9197 [0.8511, 0.9816] covers True
+TDL-C300 -O3  5000   correct 0.6627 0.7972 -> 0.7970 (lost 0.0000 to 0.0004) Mcycles 10.80 work 0.5090 [0.4980, 0.5198] linear 0.5471 ratio 0.9303 [0.8809, 1.0057] covers True
+TDL-C300 -Os   400 * correct 0.6627 0.7972 -> 0.7961 (lost 0.0007 to 0.0016) Mcycles 12.70 work 0.4437 [0.4372, 0.4504] linear 0.4816 ratio 0.9213 [0.8809, 0.9484] covers True
+TDL-B100 -O3   100   correct 0.6567 0.7943 -> 0.7906 (lost 0.0029 to 0.0046) Mcycles 10.85 work 0.3821 [0.3759, 0.3883] linear 0.4227 ratio 0.9040 [0.8873, 0.9220] covers True
+TDL-B100 -O3   200   correct 0.6567 0.7943 -> 0.7933 (lost 0.0006 to 0.0015) Mcycles 10.85 work 0.4117 [0.4052, 0.4180] linear 0.4599 ratio 0.8953 [0.8569, 0.9123] covers True
+TDL-B100 -O3   300   correct 0.6567 0.7943 -> 0.7933 (lost 0.0006 to 0.0015) Mcycles 10.85 work 0.4122 [0.4059, 0.4184] linear 0.4617 ratio 0.8928 [0.8548, 0.9124] covers True
+TDL-B100 -O3   400 * correct 0.6567 0.7943 -> 0.7936 (lost 0.0003 to 0.0011) Mcycles 10.85 work 0.4233 [0.4167, 0.4295] linear 0.4809 ratio 0.8802 [0.8016, 0.9230] covers True
+TDL-B100 -O3   600   correct 0.6567 0.7943 -> 0.7940 (lost 0.0001 to 0.0006) Mcycles 10.85 work 0.4430 [0.4363, 0.4495] linear 0.5224 ratio 0.8480 [0.7995, 0.9083] covers True
+TDL-B100 -O3  1000   correct 0.6567 0.7943 -> 0.7940 (lost 0.0001 to 0.0006) Mcycles 10.85 work 0.4430 [0.4363, 0.4495] linear 0.5224 ratio 0.8480 [0.7995, 0.9083] covers True
+TDL-B100 -O3  2000   correct 0.6567 0.7943 -> 0.7941 (lost 0.0000 to 0.0004) Mcycles 10.85 work 0.4674 [0.4604, 0.4745] linear 0.5500 ratio 0.8498 [0.8424, 0.9373] covers False
+TDL-B100 -O3  5000   correct 0.6567 0.7943 -> 0.7942 (lost 0.0000 to 0.0003) Mcycles 10.85 work 0.4872 [0.4773, 0.4959] linear 0.5500 ratio 0.8858 [0.8703, 0.9355] covers False
+TDL-B100 -Os   400 * correct 0.6567 0.7943 -> 0.7936 (lost 0.0003 to 0.0011) Mcycles 12.76 work 0.4287 [0.4220, 0.4350] linear 0.4896 ratio 0.8756 [0.8018, 0.9190] covers True
+robot1 -O3   100   correct 0.6343 0.7764 -> 0.7736 (lost 0.0022 to 0.0037) Mcycles 11.34 work 0.3574 [0.3508, 0.3630] linear 0.3986 ratio 0.8965 [0.8823, 0.9142] covers True
+robot1 -O3   200   correct 0.6343 0.7764 -> 0.7757 (lost 0.0004 to 0.0012) Mcycles 11.34 work 0.3857 [0.3786, 0.3916] linear 0.4366 ratio 0.8834 [0.8397, 0.9130] covers True
+robot1 -O3   300   correct 0.6343 0.7764 -> 0.7757 (lost 0.0004 to 0.0012) Mcycles 11.34 work 0.3861 [0.3790, 0.3922] linear 0.4366 ratio 0.8844 [0.8405, 0.9140] covers True
+robot1 -O3   400 * correct 0.6343 0.7764 -> 0.7759 (lost 0.0003 to 0.0009) Mcycles 11.34 work 0.3961 [0.3891, 0.4025] linear 0.4511 ratio 0.8780 [0.8333, 0.9211] covers True
+robot1 -O3   600   correct 0.6343 0.7764 -> 0.7763 (lost 0.0000 to 0.0004) Mcycles 11.34 work 0.4159 [0.4090, 0.4222] linear 0.4909 ratio 0.8472 [0.7814, 0.8957] covers True
+robot1 -O3  1000   correct 0.6343 0.7764 -> 0.7763 (lost 0.0000 to 0.0004) Mcycles 11.34 work 0.4159 [0.4090, 0.4222] linear 0.4909 ratio 0.8472 [0.7814, 0.8957] covers True
+robot1 -O3  2000   correct 0.6343 0.7764 -> 0.7763 (lost 0.0000 to 0.0003) Mcycles 11.34 work 0.4411 [0.4332, 0.4481] linear 0.4995 ratio 0.8831 [0.8257, 0.9450] covers True
+robot1 -O3  5000   correct 0.6343 0.7764 -> 0.7763 (lost 0.0000 to 0.0003) Mcycles 11.34 work 0.4606 [0.4499, 0.4705] linear 0.5024 ratio 0.9168 [0.8557, 0.9879] covers True
+robot1 -Os   400 * correct 0.6343 0.7764 -> 0.7759 (lost 0.0003 to 0.0009) Mcycles 13.35 work 0.4012 [0.3941, 0.4077] linear 0.4594 ratio 0.8734 [0.8302, 0.9169] covers True
