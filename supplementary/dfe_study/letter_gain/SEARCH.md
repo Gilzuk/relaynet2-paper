@@ -99,3 +99,8 @@ Work in units of a joint attempt, a decoding costing D; correct blocks at most 0
 One look at the block gives both channels, then 1 or 2 refinement steps. 2,500 steps of 255 blocks. Mean share of correct blocks over EPA, ETU, robot (first half) and SIR 0, 5, 10 dB at 20 dB SNR, multiplications per block in thousands: networks 0.793 (117), 0.799 (239), 0.807 (254); simple 0.668;
 search with 1, 2, 4 starts 0.762 (41), 0.856 (59), 0.873 (82). **The search is better with a quarter of the work.** Joint search with hard instead of soft decisions (cheaper on a chip): 1 to 4 points worse at the same number of starts.
 - A smaller quick decoder (12 units, 3,500 steps): 0.785 with 50 thousand multiplications, between the searches with 1 start (0.762, 41) and 2 starts (0.856, 59). The quick decoder is given up.
+
+# Integer receiver with selector (exploration, `3gpp/chip/rx.h`, `rx.py`, `rx_sel.py`)
+Integers against floating point, 1,000 blocks each, any of five tries correct: EPA 0.857/0.841, ETU 0.804/0.800, robot first half 0.856/0.839; no overflow. Decisions on the chip identical on 12 blocks.
+Thresholds by the coordinate search of the earlier tests gave jumpy curves (linear rule 0.72 of the work at 0.21 points lost, 0.63 at 0.28). **With a smoother search (price per lost block) and the 36,000 training blocks the network and the linear rule are about equal** (0.64 at 0.17 points): part of the network's earlier advantage came from badly tuned thresholds of the rule.
+With 300,000 training blocks (both) and thresholds from 60,000 others, on the 48,000 blocks of before: 0.62 (16 units) against 0.67 (linear) at 0.16 points lost, 0.57 against 0.61 at 0.28, 0.54 against 0.58 at 0.41. 32 units are not better than 16.

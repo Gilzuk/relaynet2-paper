@@ -1,6 +1,6 @@
 /* Joint attempt of link.py (joint3) in integers. Samples Q12, block power 1; channel values Q16; noise floor n0 in Q20 of the block power. Tables BAS, PIN, SCI, A32, A168, EXPT from cost.py / joint_check.py. */
 typedef int32_t i32;typedef int64_t i64;
-static i32 HT[12][2],GT[12][2],E2[12][16],LL[320];
+static i32 HT[12][2],GT[12][2],E2[12][16],LL[320],RES;
 static const int8_t SR[4]={1,1,-1,-1},SI[4]={1,-1,1,-1};
 static uint32_t isq(uint32_t x){uint32_t r=0,b=1u<<30;while(b>x)b>>=2;while(b){if(x>=r+b){x-=r+b;r=(r>>1)+b;}else r>>=1;b>>=2;}return r;}
 static void tables(const i32 th[6][2]){                                          /* channels / sqrt 2 on 12 subcarriers, Q12; E2: |u + v|^2 / 2 for the 16 pairs, Q16 */
@@ -37,4 +37,4 @@ void joint_attempt(const int16_t(*y)[2],const uint8_t*k,i32 n0,const int16_t(*rn
   i32 v=4*n0+104858;for(int i=0;i<4;i++){emstep(y,k,th,v,n0,32);v/=3;if(v<n0)v=n0;}
   tables(th);i32 e=score(y,k);if(e<bs){bs=e;for(int i=0;i<6;i++)for(int f=0;f<2;f++)bt[i][f]=th[i][f];}}
  for(int i=0;i<2;i++)emstep(y,k,bt,n0,n0,168);
- tables(bt);for(int n=8;n<168;n++){i32 d[16],m[4];dist(y[n],SCI[n],d);for(int i=0;i<4;i++){i32*p=d+4*i,z=p[0];for(int j=1;j<4;j++)if(p[j]<z)z=p[j];m[i]=z;}i32 a=m[2]<m[3]?m[2]:m[3],b=m[0]<m[1]?m[0]:m[1];LL[2*n-16]=a-b;a=m[1]<m[3]?m[1]:m[3];b=m[0]<m[2]?m[0]:m[2];LL[2*n-15]=a-b;}}
+ RES=0;tables(bt);for(int n=8;n<168;n++){i32 d[16],m[4];dist(y[n],SCI[n],d);for(int i=0;i<4;i++){i32*p=d+4*i,z=p[0];for(int j=1;j<4;j++)if(p[j]<z)z=p[j];m[i]=z;}i32 a=m[2]<m[3]?m[2]:m[3],b=m[0]<m[1]?m[0]:m[1];LL[2*n-16]=a-b;a=m[1]<m[3]?m[1]:m[3];b=m[0]<m[2]?m[0]:m[2];LL[2*n-15]=a-b;RES+=a<b?a:b;}}
