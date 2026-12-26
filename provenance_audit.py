@@ -497,6 +497,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/online_loop2.py", ["supplementary/dfe_study/letter_gain/online_loop2.csv", "supplementary/dfe_study/letter_gain/online_loop2_events.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: trained for the site": (
         "supplementary/dfe_study/letter_gain/site_test.py", ["supplementary/dfe_study/letter_gain/site.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: saturation, classical receiver fitted": (
+        "supplementary/dfe_study/letter_gain/fair_fit.py", ["supplementary/dfe_study/letter_gain/fair_fit.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

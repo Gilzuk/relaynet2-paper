@@ -122,6 +122,8 @@ Protocol in `PROTOCOL.md`: the three 10-unit T4 networks against the classical r
 - At SNR 24 dB, SIR 12 dB, both error rates are very small (below 0.03%), so the relative figure is of little practical weight.
 
 ## Saturation, capacity and other channels (`fair_more.py`, `fair_more.csv`, `fair_more_capacity.csv`, `fair_more.png`)
+**The saturation and other-channel results of this section are replaced by "Saturation again, classical receiver fitted" below**: the classical receiver kept the cell values of the original channel here. The interference and sharing results stand.
+
 Protocol in `PROTOCOL.md`: the three 10-unit T4 networks, trained at saturation level A = 1.2, against the classical receiver tuned at each point; budget 860, SNR 20 dB, 5000 new frames per point.
 - **Saturation**: the network is robust by the rule fixed before the run at every level (A = 0.6, 0.8, 1.0, 1.6 and none): 28 of 30 cells won, none lost. Fewer bit errors:
   29 to 36% at A = 0.6, 38 to 46% at A = 1.0, 51 to 62% without saturation. The expectation written in the protocol, a loss of the advantage at the ends of the range, was wrong.
@@ -190,3 +192,12 @@ Protocol in `PROTOCOL.md`. Site with strong echoes, SNR 20 dB, 10-unit T4 networ
 Protocol in `PROTOCOL.md`. Three 10-unit networks trained offline for strong echoes only, against the classical receiver fitted to that channel: **not supported**. The classical receiver wins 5 of 6 cells,
 one is not resolved (packets without error 0.628 against 0.691 at SIR 8 dB, 0.772 against 0.850 at 12 dB). The advantage at the smallest budget is therefore limited to the first type of channel (moderate echoes)
 and cannot be claimed for any channel a network is trained for.
+
+## Saturation again, classical receiver fitted (`fair_fit.py`, `fair_fit.csv`)
+Protocol in `PROTOCOL.md`: same frames as `fair_more.py`; cell values of the classical receiver fitted to 256 known packets of each point; networks trained at A = 1.2, without known packets. Verdict for the three T4 networks
+of the protocol; the ten networks give the same counts.
+- **Saturation**: 23 of 30 cells won, 3 lost, 4 not resolved. *Robust* by the rule at A = 1.0 and 1.6; **not** at A = 0.6, 0.8 and without saturation, where the classical receiver delivers more error-free packets at SIR 8 dB
+  (0.872 against 0.832, 0.880 against 0.865, 0.901 against 0.883). The network has fewer bit errors at all ten points (14 to 51%) and more error-free packets at SIR 4 dB at every level.
+- **Weak echoes: the earlier win was wrong.** The fitted classical receiver delivers 0.997 of the packets without error, the network 0.857.
+- **Two interferers**: the network wins (0.736); the fitted trellis reaches 0.468, the linear DFE of the earlier test, 0.623, remains the best classical receiver there.
+- With the strong-echo results: the advantage is limited to moderate echoes, the channel type of the training.
