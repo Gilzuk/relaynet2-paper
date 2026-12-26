@@ -185,3 +185,8 @@ Protocol in `PROTOCOL.md`. Site with strong echoes, SNR 20 dB, 10-unit T4 networ
 - **Version 2** (`online_loop2.py`, 90 runs): each set is compared with its own level. No false alarm in 1000 packets on the original channel; trigger 31 packets after the change (median), switch after 1551
   (1024 to collect the pilots, 500 assumed for training); on the way back the stored set is in use after 411 packets (median), at the second visit after 283, without training. 12 false alarms in 90 runs of 6500 packets,
   each costing 64 pilots; in 3 of 90 runs the return was not made within 1500 packets, and likewise at the second visit in 3 of 90.
+
+## Trained for the site (`gru_site.py`, `site_test.py`, `site.csv`)
+Protocol in `PROTOCOL.md`. Three 10-unit networks trained offline for strong echoes only, against the classical receiver fitted to that channel: **not supported**. The classical receiver wins 5 of 6 cells,
+one is not resolved (packets without error 0.628 against 0.691 at SIR 8 dB, 0.772 against 0.850 at 12 dB). The advantage at the smallest budget is therefore limited to the first type of channel (moderate echoes)
+and cannot be claimed for any channel a network is trained for.

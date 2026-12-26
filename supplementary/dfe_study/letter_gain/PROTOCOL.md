@@ -123,3 +123,10 @@ measures and intervals. *Supported* if the networks win most of the 6 cells and 
 delayed the return to the old ones. Version 2 compares the last 200 packets with the level measured for the same coefficients after they came into use, and triggers at a drop of 12 points. After 64 known
 packets every stored set is checked against its own level (tolerance 20 points): one that fits is used at once, otherwise 256 packets are collected and a copy is trained. New packet streams, 90 runs, and a
 second visit to the new site. Both versions are reported.
+
+# Saturation again, classical receiver fitted (`fair_fit.py`)
+
+In "Saturation, capacity and other channels" the search of the classical receiver was tuned at every point, but its cell values were those of the original channel (A = 1.2). The part on online training
+showed that fitting them matters on a changed channel. Correction, committed before the run: at the 10 saturation points, weak echoes and two interferers the cell values are fitted to 256 known packets of the
+point, the search is tuned again on 1000 separate frames, and the test is repeated on the same 5000 frames. The networks stay as they are, trained at A = 1.2 and without any known packets. The verdict
+on robustness is replaced by this one: *robust* at a level if the network wins most of its 6 cells and loses none.

@@ -1,0 +1,7 @@
+   sir   measure  network   worst    best  classical  difference      lo      hi        winner
+0    8       ber   0.0422  0.0456  0.0375     0.0403      0.0486 -0.0638  0.1504  not resolved
+1    8  packets0   0.6279  0.6010  0.6640     0.6908     -0.0629 -0.0917 -0.0298     classical
+2    8  packets3   0.7353  0.7146  0.7632     0.7696     -0.0343 -0.0570 -0.0079     classical
+3   12       ber   0.0128  0.0137  0.0117     0.0107      0.1987  0.0815  0.3232     classical
+4   12  packets0   0.7722  0.7564  0.7944     0.8501     -0.0779 -0.0969 -0.0558     classical
+5   12  packets3   0.8959  0.8878  0.9060     0.9155     -0.0196 -0.0311 -0.0079     classical
