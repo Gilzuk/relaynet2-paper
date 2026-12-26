@@ -1,167 +1,113 @@
 \documentclass[journal]{IEEEtran}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
 \usepackage[hidelinks]{hyperref}
 \input{values.tex}
-\hypersetup{pdftitle={Learned First, Search on Failure: A Receiver for Industrial IoT Devices That Share a Link},pdfauthor={Gil Zukerman}}
+\hypersetup{pdftitle={Sharing an Industrial IoT Link: A Small Network First, a Classical Search if Needed},pdfauthor={Gil Zukerman}}
 \setlength{\emergencystretch}{1.5em}
 \begin{document}
-\title{Learned First, Search on Failure: A Receiver for\\Industrial IoT Devices That Share a Link}
+\title{Sharing an Industrial IoT Link: A Small Network\\First, a Classical Search if Needed}
 \author{Gil~Zukerman%
 \thanks{G. Zukerman is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University, Tel Aviv, Israel. Code, data and the test rules, written before each run, are in \cite{relaynet2paperrepo}.}}
-\markboth{Draft for an IEEE Communications Society letter}{Zukerman: Learned First, Search on Failure: A Receiver for Industrial IoT Devices That Share a Link}
+\markboth{Draft for an IEEE Communications Society letter}{Zukerman: Sharing an Industrial IoT Link: A Small Network First, a Classical Search if Needed}
 \maketitle
 
 \begin{abstract}
-Industrial Internet of Things (IoT) devices with one antenna can share a link only if the receiver separates a packet from a similar interferer, after multipath and a saturated amplifier. A classical receiver does this by an iterative search on a joint trellis, which is expensive for a microcontroller. We let a recurrent network of 921 parameters decode every packet and run the search only when the packet check fails. At 20~dB signal-to-noise ratio (SNR) and signal-to-interference ratios (SIR) of 4 to 12~dB, this pair delivers more error-free packets than the search alone and needs \vCycMin{} to \vCycMax\% fewer clock cycles in fixed-point code on a RISC-V core without floating-point unit. Alone, the network makes \vGainMin{} to \vGainMax\% fewer bit errors than a search of the same small budget, but loses to searches with five times the arithmetic, at low SNR, and on channels with weaker or stronger echoes. Online training on known packets repairs it on a new channel, but a fitted classical receiver stays ahead there.
+When two industrial wireless devices send at the same time on the same link, each receiver hears the other one's packet on top of its own. A classical receiver can separate them by searching for the unknown interfering channel, but the search is slow on a small microcontroller. We propose a simple arrangement. A tiny neural network, with 921 parameters, decodes every packet. Only if the packet fails its error check does the receiver run the classical search on the same samples. In simulations at 20~dB signal-to-noise ratio, this arrangement delivers more correct packets than the search alone and needs \vCycMin{} to \vCycMax\% fewer clock cycles in integer code on a small RISC-V processor. The network is not a replacement for the search. On its own it wins only when very little computation is available, and we report where it fails.
 \end{abstract}
 \begin{IEEEkeywords}
 Co-channel interference, industrial Internet of Things, low-complexity receivers, neural receivers, short packets.
 \end{IEEEkeywords}
 
-\section{Introduction}
-\IEEEPARstart{I}{ndustrial} sensors and actuators send short packets \cite{Durisi2016Short} over links with multipath \cite{curtinfactory}, often with an amplifier driven into saturation. If two such links transmit at once, the capacity in packets per slot can double, but only if each receiver copes with the other link. With one antenna the interferer cannot be nulled in space. Classical single-antenna receivers estimate both channels and detect both signals on a joint trellis \cite{Hoeher2005SAIC,RaheliPolydorosTzou1995PSP}. The interferer sends no known symbols here, so this estimate needs an iterative search from several starting points, and the search consumes the energy and time of a small processor.
+\section{The Problem}
+\IEEEPARstart{A}{} sensor on a machine typically sends short packets \cite{Durisi2016Short} to a gateway over a link with echoes \cite{curtinfactory}, using a cheap amplifier that is often driven into saturation. When many such devices share a band, they usually take turns. If two of them could send at the same time, the link would carry up to twice as many packets.
 
-Learned receivers can replace such searches \cite{Honkala2021DeepRx} or parts of a trellis receiver \cite{Shlezinger2020ViterbiNet}, and can be retrained online \cite{Raviv2021MetaViterbiNet}. Their gains are hard to judge unless the classical receiver has the same arithmetic and is tuned as carefully. This letter asks when a small learned receiver helps an IoT device on a shared, saturated link, and how to combine it with a classical one. We contribute
+The price is interference. Each receiver now hears a second packet, sent by a similar device, through a channel it does not know. With several antennas the receiver could suppress the unwanted signal by its direction. Many small devices have only one. A classical single-antenna receiver \cite{Hoeher2005SAIC,RaheliPolydorosTzou1995PSP} follows both signals at once: it guesses the unknown channel, decodes, improves the guess, and repeats this from several starting points. This works well, but on the processor of a battery-powered device it takes time and energy for every packet.
+
+Neural networks can replace such a receiver \cite{Honkala2021DeepRx} or part of it \cite{Shlezinger2020ViterbiNet}. The question for a small device is a practical one: does a network that is small enough actually help, compared with a classical receiver that was tuned with the same care?
+
+\subsubsection*{Contribution} Our answer is to use both.
 \begin{itemize}
-\item a pair of receivers, network first and search on failure, that is more reliable than the search alone at a fraction of its clock cycles, measured in fixed point on a small RISC-V core;
-\item a comparison at three budgets of multiplications, with ten independent trainings at the smallest, where the network wins;
-\item the limits of this advantage in budget, SNR, saturation and channel type, including the tests it fails; and
-\item a scheme that detects a change of channel, trains a copy in the background on known packets and switches to it, compared with a classical receiver fitted to the same packets.
+\item We let a tiny network decode every packet and call the classical search only when the packet check fails. The two together are more reliable than the search alone and far cheaper on average.
+\item We measure the cost in clock cycles, with integer code, on the hardware description of a small processor, and not only in multiplications.
+\item We compare against classical receivers tuned for each condition, and we report the conditions in which the network does not help.
 \end{itemize}
 
-\section{Link and Receivers}
-\subsection{Link}
-A frame has 13 known symbols, 64 payload symbols and 5 tail symbols, all binary, $s_n=\pm1$. Its samples are
+\section{The Link}
+A packet has 13 known symbols, 64 data symbols and 5 closing symbols, all $\pm1$. The receiver sees
 \begin{equation}
-y_n=e^{j\phi}f\big((h*s)_n\big)+10^{-\mathrm{SIR}/20}e^{j\theta}(g*b)_n+w_n ,\label{eq:link}
+y_n=e^{j\phi}f\big((h*s)_n\big)+10^{-\mathrm{SIR}/20}e^{j\theta}(g*b)_n+w_n .\label{eq:link}
 \end{equation}
-with $f(u)=u/\sqrt{1+(u/A)^2}$ \cite{Rapp1991} and $A=1.2$. The taps $h=[1,h_1,h_2]$, with $h_1\sim U(0.3,0.7)$ and $h_2\sim U(0.2,0.5)$, are scaled to unit energy; $g$ is drawn from the same law, and the interfering symbols $b_n$ are random and unknown. Phases, taps and symbols are new in every frame. The noise $w_n$ is complex Gaussian with variance $1/\gamma$, $\gamma=10^{\mathrm{SNR}/10}$. Only the desired link saturates, and the two links are symbol-synchronous. Every receiver first removes the common phase, resolves its sign on the known symbols, and decodes the payload differentially.
+The first term is the wanted packet $s$ after three channel taps $h$ and the saturating amplifier $f(u)=u/\sqrt{1+(u/A)^2}$ \cite{Rapp1991} with $A=1.2$. The second is the interfering packet $b$ through its own channel $g$, weaker by the signal-to-interference ratio (SIR). The third is noise, with variance $1/\gamma$, where $10\log_{10}\gamma$ is the signal-to-noise ratio (SNR) in dB. The taps are $[1,h_1,h_2]$, with $h_1$ between 0.3 and 0.7 and $h_2$ between 0.2 and 0.5, scaled to unit energy. Taps, phases and data are new in every packet, and nothing about the interferer is known. The two packets are aligned in time.
 
-\subsection{Learned Receiver}
-The network is a bidirectional gated recurrent unit \cite{Cho2014GRU} over the whole frame. Its inputs per symbol are the two components of the rotated sample and the known symbol (zero in the payload); one linear output gives the soft bit. With $H$ units per direction it needs $6H(H+3)+8H$ real multiplications per symbol: 860, 4080 and 6976 for $H=10$, 24 and 32. The smallest has 921 parameters. It also evaluates 60 $\tanh$ or sigmoid values per symbol, which we do not count.
-
-Training takes 60\,000 steps of 1024 simulated frames, about six minutes on one graphics processor. SNR is drawn mainly from 14 to 26~dB and SIR from 2 to 22~dB. The loss is the bit cross-entropy, replaced for the last 40\% of the steps mainly by a smooth packet error rate. One set of weights then serves all SNRs and SIRs.
-
-\subsection{Classical Receiver}
-The desired signal is described by eight complex cell values, one for each combination of three symbols, which include the saturation; the interferer by its three taps. A trellis with 16 states detects both symbols jointly at 128 multiplications per symbol and pass. Detection and least-squares re-estimation alternate. A search has $P$ random starts with $K$ passes over the known symbols; the best $S$ then get $R$ passes over the frame. Cell values are regularized towards those of the average channel. For each budget and SIR, up to 60 searches that use 80 to 100\% of the budget, with two regularization weights for the ten best, are tuned on separate frames, separately for each error measure. The classical receiver is thus tuned to each SIR, whereas the network is not. In the tests at other SNRs and channels we also admit a linear decision-feedback equalizer, a trellis without the interferer and a joint trellis with one start, at their own cost, and take whichever tunes best.
-
-\section{Equal Arithmetic}
-\begin{table}[t]
-\caption{Smallest budget (860 multiplications per symbol), SNR 20 dB: mean of ten trainings against the tuned joint trellis}\label{tab:main}
-\centering\setlength{\tabcolsep}{4.2pt}
-\begin{tabular}{@{}rccccc@{}}
-\toprule
-SIR & \multicolumn{2}{c}{BER (\%)} & Fewer errors & \multicolumn{2}{c}{Error-free packets (\%)}\\
-(dB) & Network & Trellis & (\%) [95\% int.] & Network & Trellis\\
-\midrule
-\vMainRows
-\bottomrule
-\end{tabular}
-
-\vspace{2pt}\raggedright\footnotesize $^*$Difference not resolved at the 95\% level.
-\end{table}
+\section{The Solution}
 \begin{figure}[t]
-\centering\includegraphics{fig_ber.pdf}
-\caption{Bit error rate at SNR 20 dB for the smallest budget (filled, mean of ten trainings; band: best to worst) and the largest (open, three trainings).}\label{fig:ber}
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,b/.style={draw,rounded corners=1.5pt,align=center,minimum height=8mm,inner sep=3pt}]
+\node[b] (n) {Small network\\every packet};
+\node[b,right=6mm of n] (c) {Packet check};
+\node[b,right=13mm of c] (o) {Deliver};
+\node[b,below=6mm of c] (s) {Classical search\\\vRepMin{} to \vRepMax\% of packets};
+\draw[->] ([xshift=-5mm]n.west) -- (n);
+\draw[->] (n) -- (c);
+\draw[->] (c) -- node[above]{correct} (o);
+\draw[->] (c) -- node[right]{failed} (s);
+\draw[->] (s) -| (o);
+\end{tikzpicture}
+\caption{The proposed receiver. The search uses the samples already received, so nothing is sent again.}\label{fig:idea}
 \end{figure}
-Each test uses 5000 new frames per point, the same for both receivers. We compare bit error rate (BER), error-free packets and packets with at most three errors. The 95\% intervals resample frames and trainings; a comparison is \emph{won} if its interval excludes zero.
+Fig.~\ref{fig:idea} shows the idea. Most packets are easy, and a small network is enough for them. The few hard ones are worth the full search. The packet check that decides between the two is already part of most industrial protocols.
 
-At the smallest budget (Table~\ref{tab:main}) the network wins \vMainWins{} of \vMainCells{} comparisons and loses none. A first set of three trainings gave this result; seven more, tested alone, confirmed it with the same count. A likely reason is that the trellis affords only about six passes here, too few for its search, whereas the network was trained in advance and needs no search.
+\subsubsection*{The network} It is a recurrent network \cite{Cho2014GRU} with ten units that reads the packet forwards and ten that read it backwards. For each symbol it needs 860 multiplications. We trained it once, for about six minutes on a graphics processor, on simulated packets with many SNRs and SIRs. After that the weights stay fixed.
 
-This does not extend to larger budgets (Fig.~\ref{fig:ber}). At 4080 and at 6976 multiplications the trellis wins \vLossM{} of 15 comparisons and the network one. From 4 to 10~dB SIR the larger networks make \vBigLo{} to \vBigHi{} times as many bit errors. Long training also matters: with 2 instead of 61 million frames, the smallest network wins only \vWinsSCpu{} comparisons and loses \vLossSCpu.
+\subsubsection*{The search} The classical receiver describes the wanted signal by eight stored values, one for each combination of three symbols, which also capture the saturation. It describes the interferer by three taps. It decodes both signals together on a trellis with 16 states, updates the eight values and the taps, and repeats. It starts from several random guesses and keeps the best. We chose the number of guesses and repetitions separately for every SIR, on packets not used in the tests. The full search needs up to 6976 multiplications per symbol. We also use a short version limited to 860, the same as the network.
 
-\section{Network First, Search on Failure}\label{sec:pair}
+\section{Results}
 \begin{table}[t]
-\caption{Network first, 6976 search on failure: error-free packets and mean clock cycles per packet on a RISC-V core without floating-point unit, SNR 20 dB}\label{tab:pair}
-\centering\setlength{\tabcolsep}{3.4pt}
+\caption{Correct packets and mean clock cycles per packet at SNR 20 dB}\label{tab:pair}
+\centering\setlength{\tabcolsep}{2.1pt}
 \begin{tabular}{@{}rccccccc@{}}
 \toprule
-SIR & \multicolumn{4}{c}{Error-free packets (\%)} & \multicolumn{3}{c}{Clock cycles (millions)}\\
-(dB) & Network & Search & Cl.\ pair & \textbf{Pair} & Search & Cl.\ pair & \textbf{Pair}\\
+SIR & \multicolumn{4}{c}{Correct packets (\%)} & \multicolumn{3}{c}{Clock cycles (millions)}\\
+(dB) & Network & Search & Classical$^\dagger$ & \textbf{Proposed} & Search & Classical$^\dagger$ & \textbf{Proposed}\\
 \midrule
 \vPairRows
 \bottomrule
 \end{tabular}
 
-\vspace{2pt}\raggedright\footnotesize Cl.\ pair: the 860 search first, then the 6976 search.
+\vspace{2pt}\raggedright\footnotesize $^\dagger$The same arrangement with the short classical search in place of the network.
 \end{table}
-The two receivers suit one device. The network decodes every packet; if the packet check fails, the 6976 search decodes the stored samples again. The samples are stored after the common phase is removed; that step is the same for all receivers and not counted. We assume an ideal check: 16 check bits miss about one failed packet in 65\,000. We test the pair on 5000 new frames per SIR with all ten networks, against the search on every packet and against a classical pair, in which the 860 search takes the place of the network.
+We tested on 5000 new packets for each SIR and repeated the training ten times; the tables show averages. When we say that one receiver is better, the 95\% interval of the difference, over packets and trainings, excludes zero. The packet check is assumed to find every error; a 16-bit check misses about one in 65\,000.
 
-The pair delivers more error-free packets than the search alone at all five SIRs (Table~\ref{tab:pair}), because the two receivers often fail on different packets. The search runs for \vRepMin{} to \vRepMax\% of the packets only, so the pair needs \vMulMin{} to \vMulMax\% fewer multiplications. Against the classical pair it delivers more packets at \vPairWinsCl{} SIRs; the other two are not resolved.
+\subsubsection*{More packets, less work} The proposed receiver delivers more correct packets than the full search at every SIR (Table~\ref{tab:pair}). This may look surprising, since the search is the stronger receiver. The reason is that the two often fail on different packets, so the second attempt rescues some that the search alone would lose. The search runs for only \vRepMin{} to \vRepMax\% of the packets.
 
-Multiplications ignore the additions, comparisons and memory accesses of a trellis, and many IoT chips have no floating-point unit. We therefore wrote both receivers in fixed-point C, with 16-bit samples and weights, and compiled them for size. On the 25\,000 test packets the error-free packets change by at most \vFixDiff{} points against floating point. Table~\ref{tab:pair} is measured with this code. The search uses precomputed branch values and a reduced least-squares system, and its random starts are free.
+\subsubsection*{Cost on a small processor} Many low-cost chips have no floating-point unit, so we wrote both receivers with integers only and compiled them for small size. This changes the share of correct packets by at most \vFixDiff{} points. We then ran them on a clock-by-clock simulation of the CV32E40P \cite{cv32e40p}, an open 32-bit RISC-V processor. The network takes \vCycNet{} million cycles per packet and the full search \vCycBigMin{} to \vCycBigMax{} million. On average the proposed receiver saves \vCycMin{} to \vCycMax\% of the cycles. At 64~MHz and 4~dB SIR this means \vMsPair~ms instead of \vMsBig~ms per packet. Faster code, slower memory, and an Arm Cortex-M4, for which we counted instructions, all give savings between \vAllMin{} and \vAllMax\%. Both receivers together fit in about \vFlash~kB of program memory and \vRam~kB of data memory.
 
-Clock cycles come from a simulation of the hardware description of the CV32E40P \cite{cv32e40p}, an open 32-bit RISC-V core (RV32IMC), with memory that needs no wait states. The network takes \vCycNet{} million cycles per packet and the 6976 search \vCycBigMin{} to \vCycBigMax{} million. The pair saves \vCycMin{} to \vCycMax\% of the cycles of the search alone and \vCycClMin{} to \vCycClMax\% of those of the classical pair. The first figure is robust: compiled for speed, with one wait state per instruction fetch, or as instructions of an Arm Cortex-M4 without floating-point unit, the saving is \vAllMin{} to \vAllMax\%. Both receivers together need about \vFlash~kB of program memory, besides the compiler's library, and \vRam~kB of data memory. At 64~MHz and 4~dB SIR, the search takes \vMsBig~ms per packet and the pair \vMsPair~ms on average.
+\subsubsection*{How much is due to the network?} Part of the saving comes simply from trying something cheap first. To separate the two effects, we replaced the network by the short classical search. The network version then still saves \vCycClMin{} to \vCycClMax\% of the cycles and delivers more correct packets at \vPairWinsCl{} of the five SIRs, with no clear difference at the other two.
 
-The saving is an average: a packet that fails needs \vFailOver\% more cycles than the search alone, and its delay. If no check is available, the network's own confidence can select the packets, but the pair then delivers up to 0.5 points fewer error-free packets than the search at 6 to 12~dB SIR.
-
-\section{Limits of the Learned Receiver}
-This section tests the network alone at the smallest budget, with the first three networks, unchanged. The pair was tested at 20~dB SNR and moderate echoes only.
-
-\begin{table}[t]
-\caption{Other SNRs, smallest budget: bit errors of the network relative to the best classical receiver, and comparisons won, lost and not resolved}\label{tab:snr}
-\centering
-\begin{tabular}{@{}rcccc@{}}
-\toprule
-SNR & \multicolumn{3}{c}{Difference in BER (\%) at SIR} & Won/lost/\\
-(dB) & 4 dB & 8 dB & 12 dB & not resolved\\
-\midrule
-\vSnrRows
-\bottomrule
-\end{tabular}
-
-\vspace{2pt}\raggedright\footnotesize $^*$Not resolved at the 95\% level.
-\end{table}
-\subsubsection{SNR} Table~\ref{tab:snr} shows that the network needs a high SNR. At 8~dB the classical receivers are better, and at 12~dB the result is mixed. At 16~dB the network has fewer bit errors throughout but delivers fewer error-free packets at 8~dB SIR (\vSixteenNet{} against \vSixteenCl\%). Under our rule, most comparisons won and none lost, we claim an advantage at 20 and 24~dB only.
-
-\subsubsection{Saturation} We vary $A$ from 0.6 to 1.6 and remove the saturation, at 4 and 8~dB SIR and with the amplifier output scaled to the same power. The cell values of the classical receiver are fitted to 256 known packets of each condition; the network keeps its weights from $A=1.2$. It has \vSatMin{} to \vSatMax\% fewer bit errors at all ten points and wins \vSatWins{} of 30 comparisons. It loses \vSatLoss, all in error-free packets at 8~dB SIR, for $A=0.6$, $A=0.8$ and no saturation. The advantage remains without saturation, so it comes from handling the interferer and not from the nonlinearity.
-
-\subsubsection{Channel type} At 8~dB SIR, with weak echoes ($h_1<0.3$, $h_2<0.2$) the fitted trellis delivers \vMildCl\% error-free packets and the network \vMildNet\%. With two interferers of the same total power the network leads, \vTwoNet{} against \vTwoCl\%. With strong echoes ($h_1>0.7$, $h_2>0.5$) it fails (Section~\ref{sec:online}). Training for that channel is not enough: three networks trained offline for strong echoes only reach \vSiteEight{} and \vSiteTwelve\% at 8 and 12~dB SIR, the fitted classical receiver \vSiteClEight{} and \vSiteClTwelve\%. The advantage is therefore established for moderate echoes only.
-
-\section{Sharing the Link}
+\subsubsection*{The network alone} Fig.~\ref{fig:ber} explains both why the network is a good first stage and why it should not be the only one. With 860 multiplications per symbol it makes \vGainMin{} to \vGainMax\% fewer bit errors than the short search. With eight times as many, a larger network improves only a little, while the search overtakes it at every SIR below 12~dB. The network has learned a good shortcut. The search needs computation, but it uses it well.
 \begin{figure}[t]
-\centering\includegraphics{fig_share.pdf}
-\caption{Two links in the same slot, SNR 20 dB, 860 multiplications per symbol. Bands: 95\% intervals. Taking turns gives one packet per slot.}\label{fig:share}
+\centering\includegraphics{fig_ber.pdf}
+\caption{Bit errors at SNR 20 dB with 860 (filled) and 6976 (open) multiplications per symbol. Band: best and worst of ten trainings.}\label{fig:ber}
 \end{figure}
-Two links that take turns deliver at most one packet per slot. If both transmit in every slot and see the same SIR, they deliver twice the probability of an error-free packet. This counts packets and is not an information-theoretic capacity.
 
-At 0~dB SIR sharing does not pay with either receiver (Fig.~\ref{fig:share}). At 2~dB the network delivers \vShareNetTwo{} packets per slot and the classical receiver \vShareClTwo, no more than taking turns. At 4~dB they deliver \vShareNetFour{} and \vShareClFour; from 6~dB they are within a few percent of each other, and most of the gain comes from sharing itself. The learned receiver thus extends sharing to interferers about 2~dB stronger.
+\subsubsection*{What sharing brings} Two devices that take turns deliver one packet per time slot. If both send in every slot, the network alone already delivers \vShareNetTwo{} correct packets per slot when the interferer is only 2~dB weaker, and \vShareNetFour{} at 4~dB. The best classical receiver with the same number of multiplications delivers \vShareClTwo{} and \vShareClFour. From 6~dB on both are similar. At equal strength, sharing does not pay.
 
-\section{Online Training on Known Packets}\label{sec:online}
-\begin{table}[t]
-\caption{Error-free packets (\%) on a new channel with strong echoes after fitting to known packets, SNR 20 dB}\label{tab:online}
-\centering\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}rcccccc@{}}
-\toprule
-Known & \multicolumn{3}{c}{SIR 8 dB} & \multicolumn{3}{c}{SIR 12 dB}\\
-packets & Network & Random$^\dagger$ & Classical & Network & Random$^\dagger$ & Classical\\
-\midrule
-0 & \vBeforeEight & 0.0 & \vClBeforeEight & \vBeforeTwelve & 0.0 & \vClBeforeTwelve\\
-64 & \vOnAEight & \vScrAEight & \vOnClAEight & \vOnATwelve & \vScrATwelve & \vOnClATwelve\\
-256 & \vOnBEight & \vScrBEight & \vOnClBEight & \vOnBTwelve & \vScrBTwelve & \vOnClBTwelve\\
-1024 & \vOnCEight & \vScrCEight & \vOnClCEight & \vOnCTwelve & \vScrCTwelve & \vOnClCTwelve\\
-\bottomrule
-\end{tabular}
+%ROBOT%
+\section{Limits}
+The results above hold for the kind of channel the network was trained on. We looked for the points where this ends.
 
-\vspace{2pt}\raggedright\footnotesize $^\dagger$Network trained online from random weights, without offline training.
-\end{table}
-A receiver that is moved can meet a channel it was not trained for. We let the transmitter send packets known to the receiver, and train a copy of the network on them with Adam \cite{KingmaBa2015Adam}; one packet in five is held out and selects the training step. The classical receiver fits its cell values to the same packets and is tuned again. The number of training steps grows with the number of packets (600, 1000 and 2000), so the two effects are not separated.
+\subsubsection*{Noise} The network needs a good SNR. With 860 multiplications, the classical receivers are better at 8~dB, the comparison is mixed at 12~dB, and the network is clearly better only at 20 and 24~dB.
 
-Table~\ref{tab:online} shows the result on strong echoes. Online training multiplies the error-free packets of the network by four to seven, and offline training remains useful as its starting point. Still, the classical receiver wins 17 of 18 comparisons and the last is not resolved. It has only eight cell values to fit, and 64 packets are enough for it.
+\subsubsection*{Saturation} The network was trained at one saturation level. At stronger and weaker levels, and without saturation, it still makes \vSatMin{} to \vSatMax\% fewer bit errors than the classical receiver, which was refitted each time. In correct packets it falls behind in \vSatLoss{} of ten cases.
 
-\begin{figure}[t]
-\centering\includegraphics{fig_switch.pdf}
-\caption{Switching between sets of weights as the channel changes (shaded: strong echoes), SIR 8 dB, mean of 90 runs. Known packets are not counted as data.}\label{fig:switch}
-\end{figure}
-For operation (Fig.~\ref{fig:switch}) we keep the present weights in use while a copy is trained. The receiver compares the error-free packets among the last 200 with the level first measured for the weights in use, and a drop of 12 points triggers a request for known packets, one in four. After 64 of them it tests all stored sets of weights and reuses one that performs near its own level; otherwise it collects 256, trains, and switches if the copy is better on the held-out packets. We simulated 90 runs at 8~dB SIR, assuming that training lasts 500 packets. A change of channel is detected after \vSwDet{} packets (median) and the new weights are in use after \vSwNew. When the first channel returns, its stored weights are back after \vSwBack{} packets (median); three runs did not switch back within 1500. At the second change to the strong echoes the stored weights are found without training. Over all runs, 12 false alarms cost 64 known packets each. A fixed threshold of 70\% failed: the new weights never reach it on the harder channel, and the receiver kept asking for known packets.
+\subsubsection*{Other echoes} With weaker or stronger echoes than in training, the refitted classical receiver is better. For strong echoes this remains true even if the network is trained for them. Known packets sent by the gateway can repair the network after a move: with 256 of them, its correct packets rise from \vBeforeEight{} to \vOnBEight\% on strong echoes at 8~dB SIR. The classical receiver, fitted to the same packets, reaches \vOnClBEight\%. The training costs as much as receiving 190\,000 packets, so it belongs in the gateway.
 
-One such training costs as many multiplications as the reception of about 190\,000 packets. It belongs in a gateway, which can send the 921 new parameters to the device.
+\subsubsection*{Averages} The saving is an average. A packet that fails the check costs \vFailOver\% more than the search alone and arrives later. A system with strict deadlines must plan for that case.
 
 \section{Conclusion}
-For IoT devices that share a link, a small learned receiver and a classical search work better together than either does alone. The network decodes most packets in \vCycNet{} million clock cycles, the search repairs the rest, and the pair saves \vCycMin{} to \vCycMax\% of the cycles of the search while it delivers more error-free packets. The network is no general replacement: at larger budgets, low SNR, and weak or strong echoes the classical receiver is the better choice, also when both are fitted to the same known packets.
-
-The results rest on simulated channels, binary symbols without an outer code, synchronous links and a simulated processor. A measured industrial channel and the energy of a real device, radio included, are the next tests.
+Two devices can share a link if their receivers can afford to separate the signals. A tiny network makes this cheap for most packets, and a classical search takes care of the rest. Together they deliver more correct packets than the search alone, with \vCycMin{} to \vCycMax\% fewer clock cycles. We see the network as a fast first try, not as a replacement for the classical receiver. The next step is to measure energy on a real device with its radio.
 
 \bibliographystyle{IEEEtran}
 \bibliography{letter,../ieee/refs}
