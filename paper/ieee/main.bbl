@@ -43,6 +43,11 @@ B.~Rankov and A.~Wittneben, ``Spectral efficient protocols for half-duplex
   fading relay channels,'' \emph{IEEE Journal on Selected Areas in
   Communications}, vol.~25, no.~2, pp. 379--389, 2007.
 
+\bibitem{Zukerman2026Thesis}
+G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
+  comparative study of classical and neural network relay strategies,'' M.Sc.
+  thesis, Tel Aviv University, Tel Aviv, Israel, 2026.
+
 \bibitem{Falconer1978NonlinearQAM}
 D.~D. Falconer, ``Adaptive equalization of channel nonlinearities in {QAM} data
   transmission systems,'' \emph{Bell System Technical Journal}, vol.~57, no.~7,
@@ -271,13 +276,8 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
   {LoS} day 1,'' DaRUS, V1, file dichasus-ca02.tfrecords, 2022, doi:
   10.18419/DARUS-2507.
 
-\bibitem{Zukerman2026Thesis}
-G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
-  comparative study of classical and neural network relay strategies,'' M.Sc.
-  thesis, Tel Aviv University, Tel Aviv, Israel, 2026.
-
 \bibitem{ZukermanDFE2026}
-------, ``Decision-feedback equalization versus a learned relay on two-hop
+G.~Zukerman, ``Decision-feedback equalization versus a learned relay on two-hop
   links with channel memory,'' 2026, manuscript, Tel Aviv University.
 
 \bibitem{relaynet2paperrepo}
