@@ -130,3 +130,10 @@ Receiver and selector as published in the final NB-IoT test, 2,000 blocks per ca
 - Each cell as strong as the single one: EPA 2 cells 49/55/55, told 62/79; 3 cells 41/45/45; 4 cells 31/33/33.
 - The selector still saves 31 to 46% of the cycles and loses at most 0.3 points, without new training.
 - A joint attempt for two unknown cells (64 states, floating point, 8 starts, two attempts, 500 blocks): EPA 60 -> 70% (receiver for one cell in the same prototype 67%), ETU 65%, two cells of full strength 48 -> 61%; told all channels 77 to 84%. 24 starts instead of 8: 71 against 69% on 250 blocks. At least four times the states and larger equations for 2 to 6 points; not followed further. What is missing is knowledge of the channels: 8 known symbols for three unknown channels.
+
+### One HARQ retransmission for RedCap (`3gpp/redcap/harq.py`, `harq_test.py explore`)
+Threshold packets, 10,000 per channel and case (TDL-A30, TDL-C300, first half of the route; second channel static or new):
+- Delivered after both transmissions, simple / full: static 75 to 80 / 87 to 90%, new channel 83 to 87 / 92 to 95%.
+- **First try, reliabilities only**: the network saves 52 to 63% of the cycles of both transmissions but loses 0.7 to 1.1 points, more than the linear rule (0.4 to 0.8). A selector on the first transmission only loses the same: a skipped joint attempt leaves poorer reliabilities for the second transmission.
+- **Second try, samples kept** (*late*): a skipped joint attempt is made up when the second transmission needs one. Network 50 to 60% saved, 0.03 to 0.34 points lost; linear rule 47 to 54%, 0.03 to 0.27 points.
+- Simple stage alone on the first transmission and everything on the second (*wait*): 4 to 6 points fewer packets than full and hardly less work (6 to 12%).
