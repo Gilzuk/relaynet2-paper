@@ -60,5 +60,6 @@ The training range was then widened to SNR 0 to 26 dB; seed 900 is not used furt
 
 ## Online training (`online.py`)
 Site with strong echoes, SNR 20 dB, SIR 8 dB, one network per start, 3000 validation frames, packets without error; best of two learning rates:
-before 0.078; after 64 known packets 0.406 from the trained network, 0.485 from the widely trained one (0.402 before), 0.177 from random weights (0 before). With 256 packets only part of the
-grid finished (time limit of the exploration): 0.373 from the trained network at the smaller rate. A smoke test of 40 frames showed that the classical receiver also gains much from the same packets.
+before 0.078; after 64 known packets 0.406 from the trained network, 0.485 from the widely trained one (0.402 before), 0.177 from random weights (0 before). With 256 and 1024 packets, 600 steps each
+(these runs ended after the protocol was committed): 0.469 and 0.451 from the trained network, 0.562 and 0.562 from the widely trained one, 0.210 and 0.205 from random weights; the rate 5e-3 was
+better than 1e-3 throughout. 4096 packets were not reached (time limit). A smoke test of 40 frames showed that the classical receiver also gains much from the same packets.
