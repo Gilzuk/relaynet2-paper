@@ -70,3 +70,16 @@ three prior weights, the linear DFE, the plain trellis and the one-start joint t
 admitted whatever their cost. The networks are the three trained ones, unchanged and with one setting for all SNRs.
 **Test.** 5000 new frames per point, same frames for both; BER, packets without error, packets with at most three errors; 95% intervals; all 36 cells reported.
 **Expected.** An advantage at 16 and 24 dB; none, or the opposite, at 8 dB. The letter may claim an advantage only at the SNRs where the network wins most cells and loses none.
+
+# Saturation, capacity and other channels (`fair_more.py`)
+
+Requested by the author; committed before the run (a smoke test of 8 frames only checked that the code runs). Smallest budget (860), SNR 20 dB, the three 10-unit T4 networks unchanged.
+Classical side as in the previous part: the receiver and setting that tune best on 1000 separate frames *of each point*, so it is tuned to every changed channel; the networks are not.
+5000 new frames per point, same frames for both, same three measures, 95% intervals, every point reported.
+**1. Amplifier saturation**: level A = 0.6, 0.8, 1.0, 1.6 and no saturation, SIR 4 and 8 dB. The networks were trained at A = 1.2 only. The amplifier output is scaled to
+the same average power for every A, so SNR and SIR keep their meaning. *Robust* at a level if the network wins most of its 6 cells and loses none.
+**2. Interference and capacity**: A = 1.2, SIR 0, 2, 4, 6, 8, 10, 12, 16, 20 dB and no interferer (SIR 99). Correct packets per slot when two links share, 2 x P(correct), assuming
+both receivers see the same SIR, divided by the same for taking turns: one packet per slot without an interferer, with the better of the two receivers. *Sharing pays* where the interval is above 1.
+This counts packets; it is not the information-theoretic capacity.
+**3. Other channels**, SIR 8 dB: weak echoes (taps 1, U(0,.3), U(0,.2)), strong echoes (1, U(.7,1), U(.5,.9)), and two interferers with the same total power.
+**Expected.** The network keeps its advantage near A = 1.2 and loses some or all of it at A = 0.6 and without saturation; sharing pays for both receivers from about SIR 2 dB; no expectation for part 3.
