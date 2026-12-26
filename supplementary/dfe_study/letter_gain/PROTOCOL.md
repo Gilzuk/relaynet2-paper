@@ -83,3 +83,12 @@ both receivers see the same SIR, divided by the same for taking turns: one packe
 This counts packets; it is not the information-theoretic capacity.
 **3. Other channels**, SIR 8 dB: weak echoes (taps 1, U(0,.3), U(0,.2)), strong echoes (1, U(.7,1), U(.5,.9)), and two interferers with the same total power.
 **Expected.** The network keeps its advantage near A = 1.2 and loses some or all of it at A = 0.6 and without saturation; sharing pays for both receivers from about SIR 2 dB; no expectation for part 3.
+
+# Wide training (`gru_wide.py`)
+
+Committed before the results of the previous part were computed and before these networks were trained.
+Three 10-unit networks, same recipe and budget (860), seeds 11 to 13, trained on a T4 over a range of channels: saturation level 0.5 to 4 or none,
+second tap U(0,1), third U(0,.9), one or two interferers. Trained once; no choice among versions.
+**Test.** The frames and classical results of `fair_more.py` (all three parts), which these networks have not seen, by the same rules. Reported next to the networks trained at A = 1.2.
+**Question.** Does wide training keep an advantage where the first networks lose it, and what does it cost at A = 1.2? The conditions of parts 1 and 3 lie inside this training range,
+so this shows what one network can cover, not generalization to unknown channels.

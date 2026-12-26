@@ -1,0 +1,4 @@
+{"files": ["gru.py", "gru_wide.py"], "steps": [
+ {"run": ["gru_wide.py", "10", "60000", "1024", "11"], "out": ["gru_wide/h10_s11.pt"]},
+ {"run": ["gru_wide.py", "10", "60000", "1024", "12"], "out": ["gru_wide/h10_s12.pt"]},
+ {"run": ["gru_wide.py", "10", "60000", "1024", "13"], "out": ["gru_wide/h10_s13.pt"]}]}
