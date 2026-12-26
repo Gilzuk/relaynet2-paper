@@ -18,7 +18,7 @@ try:
     from github_sync import Sync
     hub = Sync(userdata.get("GITHUB_TOKEN"))
     print("GitHub is ready: results are saved to the branch colab-results")
-except (Exception, SystemExit) as e:
+except Exception as e:
     hub = None; print("GitHub is not available, results go to a zip file at the end. Reason:", type(e).__name__, e)
 unsaved = []
 def save(f):
@@ -68,3 +68,4 @@ if hub is None or unsaved:
     files.download(shutil.make_archive("gru_t4_fair", "zip", "out"))
 else: print("all finished networks are on GitHub")''')]
 (H / 'gru_colab_fair.ipynb').write_text(json.dumps(dict(cells=cells, metadata=dict(accelerator='GPU', colab=dict(gpuType='T4'), kernelspec=dict(name='python3', display_name='Python 3')), nbformat=4, nbformat_minor=5)))
+(H / 'save_cell.py').write_text((H / 'github_sync.py').read_text() + (H / 'save_cell_tail.txt').read_text())      # one cell for a session that already runs

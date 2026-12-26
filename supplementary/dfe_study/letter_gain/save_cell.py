@@ -1,24 +1,70 @@
-import glob, os, shutil, subprocess
-def to_github():
-    from google.colab import userdata
-    env = dict(os.environ, GITHUB_TOKEN=userdata.get("GITHUB_TOKEN"), GIT_TERMINAL_PROMPT="0")
-    auth = '!f() { echo username=x-access-token; echo "password=$GITHUB_TOKEN"; }; f'
-    def git(*a, cwd=None):
-        r = subprocess.run(["git", "-c", "credential.helper=" + auth, *a], cwd=cwd, env=env, capture_output=True, text=True)
-        if r.returncode: raise RuntimeError(r.stderr.strip())
-    shutil.rmtree("hub", ignore_errors=True)
-    git("clone", "-q", "--depth", "1", "-b", "colab-results", "https://github.com/Gilzuk/relaynet2-paper.git", "hub")
-    d = "hub/supplementary/dfe_study/letter_gain"; os.makedirs(d + "/gru", exist_ok=True); os.makedirs(d + "/logs", exist_ok=True)
-    nets = sorted(glob.glob("gru/h*_s[123].pt"))
-    for f in nets: shutil.copy(f, d + "/gru/")
-    if len(nets) == 9: open(d + "/logs/gru_t4_done.txt", "w").write("\n".join(nets) + "\n")
-    git("add", "-f", "supplementary/dfe_study/letter_gain", cwd="hub")
-    git("-c", "user.name=colab", "-c", "user.email=colab@users.noreply.github.com", "commit", "-q", "--allow-empty", "-m", "Colab results", cwd="hub")
-    git("push", "-q", "origin", "colab-results", cwd="hub")
-    print("saved to GitHub:", len(nets), "networks")
-try:
-    to_github()
-except Exception as e:
-    print("GitHub is not available, downloading a zip instead. Reason:", type(e).__name__, e)
+"""Saves result files to, and restores networks from, the branch colab-results through the GitHub API; used in Colab.
+No git command and no password prompt. The token is only sent as a header; it is never printed or stored."""
+import base64, hashlib, json, re, time, urllib.error, urllib.request
+from pathlib import Path
+API = 'https://api.github.com/repos/Gilzuk/relaynet2-paper'; BRANCH = 'colab-results'; BASE = 'claude/letter-linearity'; DIR = 'supplementary/dfe_study/letter_gain'
+HELP = 'Make a fine-grained token with access to Gilzuk/relaynet2-paper and Contents: Read and write, and save it in Colab Secrets as GITHUB_TOKEN.'
+blob = lambda b: hashlib.sha1(b'blob %d\0' % len(b) + b).hexdigest()          # the name git gives to this content
+class Sync:
+    def __init__(self, token):
+        self.token = (token or '').strip()
+        if self.token and not re.fullmatch(r'[A-Za-z0-9_]+', self.token): raise RuntimeError('The secret GITHUB_TOKEN is not a plain token (spaces, quotes or other text in it). ' + HELP)
+        self.branch()
+    def call(self, method, path, body=None):
+        h = {'Accept': 'application/vnd.github+json', 'User-Agent': 'colab-results', 'Content-Type': 'application/json'}
+        if self.token: h['Authorization'] = 'Bearer ' + self.token
+        for k in range(4):
+            try:
+                with urllib.request.urlopen(urllib.request.Request(API + path, method=method, headers=h, data=json.dumps(body).encode() if body else None), timeout=60) as r: return json.load(r)
+            except urllib.error.HTTPError as e:
+                if e.code == 401: raise RuntimeError('GitHub does not accept the token (wrong, expired or deleted). ' + HELP) from None
+                if e.code == 403 and method != 'GET': raise RuntimeError('The token may not write to the repository. ' + HELP) from None
+                if e.code < 500 or k == 3: raise
+            except urllib.error.URLError:
+                if k == 3: raise
+            time.sleep(2 ** k)
+    def find(self, path):
+        try: return self.call('GET', path)
+        except urllib.error.HTTPError as e:
+            if e.code == 404: return None
+            raise
+    def branch(self):
+        if self.find('') is None: raise RuntimeError('The token cannot see the repository. ' + HELP)
+        if self.find(f'/git/ref/heads/{BRANCH}') is None: self.call('POST', '/git/refs', {'ref': f'refs/heads/{BRANCH}', 'sha': self.call('GET', f'/git/ref/heads/{BASE}')['object']['sha']})
+    def push(self, f):
+        """creates or updates one file; does nothing if GitHub already has the same content; tries again if the branch moved meanwhile"""
+        data = Path(f).read_bytes()
+        for k in range(4):
+            old = self.find(f'/contents/{DIR}/{f}?ref={BRANCH}')
+            if old and old['sha'] == blob(data): print('already on GitHub:', f, flush=True); return
+            body = {'message': f'Colab result: {f}', 'branch': BRANCH, 'content': base64.b64encode(data).decode()}
+            if old: body['sha'] = old['sha']
+            try: self.call('PUT', f'/contents/{DIR}/{f}', body); print('saved to GitHub:', f, flush=True); return
+            except urllib.error.HTTPError as e:
+                if e.code != 409 or k == 3: raise
+                time.sleep(2 ** k)
+    def pull(self, folder):
+        """restores the networks on the branch that are missing here, and checks each download"""
+        Path(folder).mkdir(exist_ok=True)
+        for x in self.find(f'/contents/{DIR}/{folder}?ref={BRANCH}') or []:
+            p = Path(folder) / x['name']
+            if x['type'] != 'file' or not re.fullmatch(r'h\d+_s\d\.pt', x['name']) or p.exists(): continue
+            b = base64.b64decode(self.call('GET', f"/git/blobs/{x['sha']}")['content'])
+            if blob(b) != x['sha']: raise RuntimeError(f"download of {x['name']} is damaged")
+            p.write_bytes(b); print('restored from GitHub:', x['name'], flush=True)
+
+# restore what is missing here, save what is missing on GitHub; a zip if GitHub does not work
+import glob, os, shutil
+def zip_download():
     from google.colab import files
     files.download(shutil.make_archive("gru_t4_fair", "zip", ".", "gru"))
+try:
+    from google.colab import userdata
+    hub = Sync(userdata.get("GITHUB_TOKEN"))
+    hub.pull("gru")
+    nets = sorted(glob.glob("gru/h*_s[123].pt")) + sorted(glob.glob("logs/gru_t4_h*.txt"))
+    for f in nets: hub.push(f)
+    print("done:", sum(f.endswith(".pt") for f in nets), "networks are here and on GitHub")
+except Exception as e:
+    print("GitHub did not work, downloading a zip instead. Reason:", type(e).__name__, e)
+    zip_download()
