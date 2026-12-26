@@ -105,3 +105,18 @@ Three networks of 32 units, the two tests of the CPU set.
   arithmetic is better than these networks, so this is not evidence of an advantage at equal cost.
 - Test 2 (BER, SIR 8 dB): at 20 dB 76% fewer errors than the old network and 83% fewer than the best earlier classical receiver other than the 65-pass
   trellis, which still has fewer errors from 14 dB up.
+
+## Smallest budget at other SNRs (`fair_snr.py`, `fair_snr.csv`)
+Protocol in `PROTOCOL.md`: the three 10-unit T4 networks against the classical receiver that tunes best at each point; 5000 new frames per point; SIR 4, 8, 12 dB.
+
+| SNR (dB) | Network better | Classical better | Not resolved | BER, network against classical, SIR 4 / 8 / 12 dB |
+|---|---|---|---|---|
+| 8 | 1 | 6 | 2 | -18% / not resolved / +25% |
+| 12 | 4 | 4 | 1 | -25% / -14% / +5% |
+| 16 | 8 | 1 | 0 | -29% / -24% / -32% |
+| 24 | 8 | 0 | 1 | -46% / -66% / -91% |
+
+- By the rule fixed before the run (most cells won, none lost) an advantage may be claimed at 24 dB, and at 20 dB from the earlier test, but **not at 16 dB**:
+  there the network has fewer bit errors at all three SIRs but delivers fewer error-free packets at SIR 8 dB (0.747 against 0.767).
+- At 8 dB the classical receivers are better; at 12 dB the result is mixed, with the network ahead at SIR 4 dB only on all three measures.
+- At SNR 24 dB, SIR 12 dB, both error rates are very small (below 0.03%), so the relative figure is of little practical weight.
