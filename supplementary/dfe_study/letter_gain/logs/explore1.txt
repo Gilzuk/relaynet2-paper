@@ -1,0 +1,40 @@
+fits 26.437031030654907
+pilots                                                       64        256       4096
+channel                 receiver                                                     
+3 taps                  linear DFE                       0.013611  0.012300  0.011322
+                        trellis 4 states, tail 0, AR 0   0.006064  0.005141  0.004812
+                        trellis 4 states, tail 0, AR 4   0.007151  0.005462  0.004886
+                        trellis 16 states, tail 0, AR 0  0.007106  0.006079  0.004951
+                        trellis 16 states, tail 0, AR 4  0.008663  0.006642  0.004965
+                        network 12                       0.008700  0.008327  0.007582
+                        network 24                       0.008706  0.008152  0.007578
+7 taps                  linear DFE                       0.027023  0.024272  0.022124
+                        trellis 4 states, tail 0, AR 0   0.063711  0.061553  0.059668
+                        trellis 4 states, tail 0, AR 4   0.059774  0.053353  0.049846
+                        trellis 16 states, tail 0, AR 0  0.021768  0.019715  0.017061
+                        trellis 16 states, tail 0, AR 4  0.024222  0.020223  0.017016
+                        network 12                       0.019557  0.019090  0.017509
+                        network 24                       0.019743  0.019057  0.017621
+                        trellis 4 states, tail 4, AR 0   0.018174  0.015722  0.014628
+                        trellis 4 states, tail 4, AR 4   0.021415  0.016509  0.014605
+                        trellis 16 states, tail 2, AR 0  0.016401  0.013802  0.011585
+                        trellis 16 states, tail 2, AR 4  0.018982  0.014462  0.011621
+11 taps                 linear DFE                       0.028117  0.025447  0.022882
+                        trellis 4 states, tail 0, AR 0   0.067294  0.065535  0.063883
+                        trellis 4 states, tail 0, AR 4   0.060697  0.054492  0.051338
+                        trellis 16 states, tail 0, AR 0  0.026675  0.024563  0.021974
+                        trellis 16 states, tail 0, AR 4  0.028338  0.024360  0.020571
+                        network 12                       0.020674  0.020412  0.019054
+                        network 24                       0.020773  0.020168  0.018727
+                        trellis 4 states, tail 8, AR 0   0.019671  0.017412  0.015406
+                        trellis 4 states, tail 8, AR 4   0.022521  0.018532  0.015514
+                        trellis 16 states, tail 6, AR 0  0.017467  0.015166  0.012080
+                        trellis 16 states, tail 6, AR 4  0.020055  0.016149  0.012194
+3 taps, interferer 6 dB linear DFE                       0.178112  0.172047  0.164010
+                        trellis 4 states, tail 0, AR 0   0.205120  0.201273  0.199467
+                        trellis 4 states, tail 0, AR 4   0.180855  0.165495  0.158444
+                        trellis 16 states, tail 0, AR 0  0.207079  0.205323  0.200172
+                        trellis 16 states, tail 0, AR 4  0.184005  0.172293  0.159870
+                        network 12                       0.168587  0.165130  0.160297
+                        network 24                       0.167885  0.164423  0.159123
+77.80977582931519
