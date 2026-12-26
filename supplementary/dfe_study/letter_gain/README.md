@@ -35,3 +35,12 @@ Limits: simulation; one static channel family; the network and the classical pri
 the network's range of SIR and SNR covers the test points; relay BER, not destination; no channel code; arithmetic counts
 multiplications of the detectors and leaves out the least-squares steps of the classical receivers and the network's tanh.
 Shorter frames favor the network because classical receivers have little to estimate from.
+
+## SNR sweep, 0 to 20 dB (`sweep.py`, `sweep.csv`, `sweep.png`)
+SIR 8 dB, 13 known and 64 payload symbols. Network and priors trained on SNR -2 to 24 dB, classical settings tuned per SNR on separate
+frames, 3000 fresh frames, five networks. Best classical receiver other than the 65-pass joint trellis:
+- 0 to 8 dB: the trellis with I/Q cancellation has 2 to 5% fewer errors than the network, a small but resolved loss;
+- 10 and 12 dB: the network leads by 4% [2, 5] and 4% [0.3, 8]; 14 dB: 5% [-0.2, 11], not resolved;
+- 16, 18, 20 dB: it leads by 15% [8, 21], 20% [11, 27] and 29% [20, 37].
+- The 65-pass joint trellis wins from 8 dB up. At 6 dB and below it loses to the network.
+At 20 dB the lead is smaller than in the confirmation (38%), where the network was trained for 14 to 26 dB only.

@@ -467,6 +467,8 @@ REGISTRY = {
     "Letter: gain search, attempt 5": ("supplementary/dfe_study/letter_gain/explore5.py", ["supplementary/dfe_study/letter_gain/explore5.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
     "Letter: gain with an interferer, confirmation": (
         "supplementary/dfe_study/letter_gain/explore6.py", ["supplementary/dfe_study/letter_gain/gain_dev.csv", "supplementary/dfe_study/letter_gain/gain_confirm.csv", "supplementary/dfe_study/letter_gain/gain_confirm_differences.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: gain with an interferer, SNR sweep": (
+        "supplementary/dfe_study/letter_gain/sweep.py", ["supplementary/dfe_study/letter_gain/sweep.csv", "supplementary/dfe_study/letter_gain/sweep_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
