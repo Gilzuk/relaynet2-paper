@@ -7,3 +7,4 @@
 4080 60 searches
 4 209 {'width': 24, 'budget': 4080, 'sir': 4, 'search': '(16, 3, 6, 3)', 'prior': 3.0, 'cost': 3929, 'ber': np.float64(0.014703125), 'packets0': np.float64(0.88), 'packets3': np.float64(0.922)}
 6 336 {'width': 24, 'budget': 4080, 'sir': 6, 'search': '(24, 3, 4, 3)', 'prior': 3.0, 'cost': 3825, 'ber': np.float64(0.00653125), 'packets0': np.float64(0.926), 'packets3': np.float64(0.962)}
+8 439 {'width': 24, 'budget': 4080, 'sir': 8, 'search': '(8, 3, 8, 3)', 'prior': 3.0, 'cost': 4034, 'ber': np.float64(0.00146875), 'packets0': np.float64(0.978), 'packets3': np.float64(0.99)}
