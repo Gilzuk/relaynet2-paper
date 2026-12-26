@@ -131,3 +131,36 @@ Predictions, each reported as confirmed or not:
 - P4 no rule started from scratch is nonlinear with 4096 or 65,536 pilots.
 - P5 the offline network adapted on 4096 pilots is nonlinear and has a lower BER than least squares on the same pilots,
   with the 95% interval of the difference below zero.
+
+# Part F: tuned retest on both channel types (`retest.py`)
+
+Written after part E was known, committed before any run of part F. It repeats the comparison with the two weaknesses of
+part E removed, and runs the same script on both channel types ("first": saturated, parts A to D; "second": part E).
+All training runs, tuning blocks and test blocks are new. 12 units, 10 dB.
+
+- Offline network: Adam, tanh output, 30 passes over the family data, batch {64, 256, 1024} and step {.0003, .001, .003, .01} tuned.
+- Online rules of part D from the random start; step grid {.001, .003, .01, .03, .1, .3, 1}, for `adam` as in part D.
+- F1, family data: 30 passes. Training runs 6101-6140, tuning on runs 6141-6145 and 40 blocks, test on 200 blocks.
+- F2, own channel: 4096, 65,536 and 1,048,576 pilots. Tuning on 40 channels, test on 200. The offline network (run 6101 +
+  b mod 40) is used frozen and adapted on 4096 pilots with rule {`linear` after rescaling, `tanh`, `logistic`} and step
+  {.0003, .001, .003, .01, .03, .1, .3} tuned; the pair with the lowest tuning BER is the one tested.
+- New control: a linear DFE with the same head start, fitted by least squares to the family data and adapted on the same
+  4096 pilots by NLMS, step tuned on the same grid. It separates a gain of the nonlinearity from a gain of the head start.
+
+**Criterion, relative.** The absolute 0.2% of decisions is replaced by the gain. A network is *nonlinear* if the whole 95%
+interval of (BER of network - BER of closest linear rule) / BER of closest linear rule lies below -5%. The known results were
+used to set it: on the first channel it gives the same verdicts as the old criterion in part D, except that `tanh`
+with 1,048,576 pilots passes; on the second
+channel these results of part E would pass: the frozen and the adapted offline network, and `tanh`, `logistic` and `adam`
+with 30 passes on family data.
+Part F is thus a confirmation on new data, not a blind first look.
+
+Predictions, for each channel type:
+- Q1 (control) the frozen offline network is nonlinear in F1; Q2 `linear` is never nonlinear;
+- Q3 `tanh` or `logistic` is nonlinear in F1; Q4 nothing from scratch is nonlinear in F2 up to 65,536 pilots;
+- Q5 the adapted offline network is nonlinear and beats least squares on the same 4096 pilots;
+- Q6 it also beats the adapted linear DFE. (Q5, Q6: 95% interval of the BER difference below zero.)
+
+Consequence for the letter, fixed now: Q1 to Q4 on both channels: the linearity claim covers both types. Q5 and Q6 on
+both: "train offline, then adapt" may be called a general remedy; on the first only: it is stated for saturated
+channels only. No further tuning on the second channel after this part.
