@@ -519,6 +519,12 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/cortex_m4/embench_m4.py", ["supplementary/dfe_study/letter_gain/cortex_m4/embench_m4.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: robot channels in the bandwidth of IoT standards": (
         "supplementary/dfe_study/letter_gain/bandwidth.py", ["supplementary/dfe_study/letter_gain/bandwidth.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: robot route": (
+        "supplementary/dfe_study/letter_gain/robot_test.py", ["supplementary/dfe_study/letter_gain/robot.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: one OFDM resource block": (
+        "supplementary/dfe_study/letter_gain/3gpp/ofdm.py", ["supplementary/dfe_study/letter_gain/3gpp/ofdm.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter: NB-IoT downlink": (
+        "supplementary/dfe_study/letter_gain/3gpp/nb_test.py", ["supplementary/dfe_study/letter_gain/3gpp/nb_10.csv", "supplementary/dfe_study/letter_gain/3gpp/nb_20.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

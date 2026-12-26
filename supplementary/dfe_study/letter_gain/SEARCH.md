@@ -73,3 +73,14 @@ Requested by the author. The 10-unit network (860) decodes every packet; the 6,9
 Echoes there are weak (main tap 93% of the energy in the median; relative size of the next two 0.17 and 0.12) with arbitrary phases. Error-free packets at SIR 4/8/12 dB, SNR 20 dB: networks as published 0.24/0.49/0.72 and 0.23/0.46/0.70;
 after 1500 further steps of 256 packets 0.57/0.80/0.91 (both); from random weights 0.16/0.73/0.87. Classical, cell values fitted and search tuned on the same points: 860 search 0.72 at SIR 4 dB, 0.89 at 8 dB; 6,976 search 0.83 at 4 dB
 (0.39, 0.43 and 0.69 with the old cell values). So the fitted 860 search is ahead of the briefly trained network.
+
+# 3GPP standards (exploration, `3gpp/`)
+- **One resource block, uncoded** (`ofdm.py`, `ofdm.csv`): both signals have one factor each. A classical joint receiver with 118 multiplications per element is within 1 point of one that knows both channels (4 dB SIR: 68.7 against 69.5% blocks without error). Nothing for a network to save.
+- **EC-GSM-IoT** (`gsm.py`, `classic.py`, `net.py`; dropped at the author's request): GMSK bursts, typical urban, 20 dB SNR, 0 dB SIR: bit errors ignoring the interferer 21.6%, linear canceller 12.3%, joint trellis of 64 states with known training sequences 0.45%, two more passes 0.21%,
+  told the channel 0.08%. Networks after short training (10 units, 400 steps of 512; 24 units, 600 of 128): 20.9%, as if the interferer were ignored. Longer training was not tried.
+- **NB-IoT with code, CRC and fading** (`nb.py`, `nb_explore.py`), 20 dB SNR, SIR 0/5/10 dB, correct blocks: simple 0.484/0.703/0.886; networks of 10 and 24 units (900 and 450 steps) 0.487/0.707/0.888 and 0.487/0.706/0.886; joint with 2 starts 0.931/0.940/0.955, 4 starts 0.948/0.950/0.961, 8 starts 0.960/0.962/0.967.
+
+# Trellis with table metrics (`cortex_m4/rx_q.c`, `-DTABLE`; targets `*_table`)
+|z-u-v|^2 needs 22 instead of 128 real multiplications per sample and pass; the other operations are additions. **The comparisons "at equal multiplications" in this folder therefore charge the classical receiver about five times too much in multiplications.**
+Clock cycles on the CV32E40P hardly change, because additions, memory and comparisons dominate: 6,976 search 5.72/5.51/4.73/4.73/5.31 million (`-O3`, before 6.04/5.80/5.03/5.03/5.55), with `-Os` 7.25/6.93/6.09/6.09/... million (before 6.96/6.66/5.84/5.84/...), so slightly more.
+Decisions agree with the first version on the packets tested (one of 40 differs for the small search at 4 dB). At `-O3` the network (0.50 million) and the small search (0.56 to 0.69) cost about the same number of cycles.

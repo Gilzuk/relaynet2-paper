@@ -260,3 +260,8 @@ Same C code, 40 packets per SIR, QEMU `virt`, instructions from the instruction 
 
 ### Bandwidth of IoT standards (`bandwidth.py`)
 Strongest minus weakest tone of the measured robot channels, median: 0.4 dB in 180 kHz (NB-IoT), 1.8 in 1.08 MHz (LTE-M), 6.0 in 5 MHz (eRedCap), 10.2 in 10 MHz, 16.9 in 20 MHz (RedCap). In NB-IoT there is practically no echo, so the letter claims nothing for it.
+
+### Robot route (`robot.py`, `robot_test.py`, `robot.csv`, `logs/robot_test.txt`)
+200 measured points of CA02; fitted on points 0 to 99, tested on 100 to 199 (5,000 packets per SIR). Error-free packets at SIR 4/8/12 dB: networks as published 0.183/0.433/0.657, after short training 0.557/0.827/0.918; 860 search 0.704/0.910/0.965; 6,976 search 0.811/0.955/0.972;
+pair with short training 0.824/0.958/0.975; **classical pair 0.825/0.962/0.980 with fewer multiplications**. By the rules of `PROTOCOL.md` the pair is useful against the search alone, but the network does not earn its place: the classical pair is better at 8 and 12 dB and not resolved at 4 dB.
+The long training (Colab task 040), which decides by the rules, is still missing.

@@ -19,6 +19,27 @@ void network(const int16_t*z,const int16_t*s,int16_t*t){int32_t l[T];for(int i=0
 typedef struct{int32_t w[8][2],q[3][2];int64_t score;}par;                    /* cell values and interferer taps Q20 */
 static unsigned char bp[T][16];static unsigned char ds[T],in[T];
 static inline uint32_t sq(int32_t r,int32_t t){return (uint32_t)(r*r+t*t)>>2;}
+#ifdef TABLE
+/* The same trellis with |z-m|^2 - |z|^2 = |m|^2 - 2 z.u - 2 z.v for m = u + v: 22 multiplications per sample instead of 128, the rest are additions */
+static void detect(int n,const int16_t*z,const int16_t*s,const par*p){
+ int32_t u[8][2],v[8][2],E[4][4][4],c[16]={0},d[16];int end=0;
+ for(int a=0;a<8;a++)for(int f=0;f<2;f++){u[a][f]=(p->w[a][f]+512)>>10;v[a][f]=(((a&1)?p->q[0][f]:-p->q[0][f])+((a&2)?p->q[1][f]:-p->q[1][f])+((a&4)?p->q[2][f]:-p->q[2][f])+512)>>10;
+  u[a][f]=u[a][f]>12287?12287:u[a][f]<-12287?-12287:u[a][f];v[a][f]=v[a][f]>8191?8191:v[a][f]<-8191?-8191:v[a][f];}
+ for(int b=0;b<4;b++)for(int a=0;a<4;a++)for(int m=0;m<4;m++){int x=a+4*(m>>1),y=b+4*(m&1);int32_t r=u[x][0]+v[y][0],i=u[x][1]+v[y][1];E[b][a][m]=(r*r+i*i)>>2;}
+ for(int k=0;k<n;k++){int32_t z0=z[2*k]>>2,z1=z[2*k+1]>>2,A[8],B[8],g[2][8],lo=0x7FFFFFFF;int st=0,sp=1;if(k<K){st=s[k]>0;sp=2;}
+  for(int x=0;x<8;x++){A[x]=-((z0*u[x][0]+z1*u[x][1])>>1);}
+  int32_t q0=(z0*(v[1][0]-v[0][0])+z1*(v[1][1]-v[0][1]))>>1,q1=(z0*(v[2][0]-v[0][0])+z1*(v[2][1]-v[0][1]))>>1,q2=(z0*(v[4][0]-v[0][0])+z1*(v[4][1]-v[0][1]))>>1,o=0;
+  B[0]=o;B[1]=o-q0;B[2]=o-q1;B[3]=B[1]-q1;for(int y=0;y<4;y++)B[y+4]=B[y]-q2;
+  for(int h=0;h<2;h++){const int32_t*c0=c+4*h,*c1=c+4*h+8;                      /* previous interferer state h or h + 2 */
+   for(int a=st;a<4;a+=sp){g[0][a]=c0[a>>1]+A[a];g[0][a+4]=c0[(a>>1)+2]+A[a+4];g[1][a]=c1[a>>1]+A[a];g[1][a+4]=c1[(a>>1)+2]+A[a+4];}
+   for(int b=2*h;b<2*h+2;b++){int32_t b0=B[b],b1=B[b+4];
+    for(int a=st;a<4;a+=sp){const int32_t*e=E[b][a];int32_t w=g[0][a]+e[0]+b0,C=g[1][a]+e[1]+b1;int q=(a>>1)+4*h;if(C<w){w=C;q+=8;}
+     int32_t w2=g[0][a+4]+e[2]+b0;C=g[1][a+4]+e[3]+b1;int q2_=(a>>1)+2+4*h;if(C<w2){w2=C;q2_+=8;}if(w2<w){w=w2;q=q2_;}
+     int ns=a+4*b;d[ns]=w;bp[k][ns]=q;if(w<lo){lo=w;end=ns;}}}}
+  if(sp==2)for(int i=1-st;i<16;i+=2)d[i]=lo+(1<<28);
+  for(int i=0;i<16;i++){int32_t r=d[i]-lo;c[i]=r>(1<<28)?1<<28:r;}}
+ for(int k=n-1;k>=0;k--){ds[k]=end&1;in[k]=(end>>2)&1;end=bp[k][end];}}
+#else
 static void detect(int n,const int16_t*z,const int16_t*s,const par*p){
  static int32_t mu[16][4][2];static unsigned char pr[16][4];uint32_t c[16]={0},d[16];int32_t qv[8][2];int end=0;
  for(int a=0;a<8;a++)for(int f=0;f<2;f++)qv[a][f]=((a&1)?p->q[0][f]:-p->q[0][f])+((a&2)?p->q[1][f]:-p->q[1][f])+((a&4)?p->q[2][f]:-p->q[2][f]);
@@ -33,6 +54,7 @@ static void detect(int n,const int16_t*z,const int16_t*s,const par*p){
    d[ns]=b;bp[k][ns]=e;if(b<lo){lo=b;end=ns;}}
   for(int i=0;i<16;i++){uint32_t v=d[i]-lo;c[i]=v>(1u<<30)?1u<<30:v;}}
  for(int k=n-1;k>=0;k--){ds[k]=end&1;in[k]=(end>>2)&1;end=bp[k][end];}}
+#endif
 #define M(a,b) ((int32_t)(((int64_t)(a)*(b))>>20))
 static inline int32_t dv(int32_t a,int32_t b){int64_t q=((int64_t)a<<20)/b;return q>1<<30?1<<30:q<-(1<<30)?-(1<<30):(int32_t)q;}
 static void fit(int n,const int16_t*z,par*p,int score){                        /* Q20; the 8 cells are eliminated, 3 x 3 remains */

@@ -153,3 +153,10 @@ Requested by the author; written after the exploration in `SEARCH.md`, which use
 - **Pair useful on the route** if it delivers at least as many error-free packets as the 6,976 search alone (won or not resolved at all three SIRs, at least one won) with less than half its multiplications.
 - **The network earns its place** if the pair beats the classical pair in error-free packets at most SIRs, loses none, and needs no more multiplications. Judged separately for short and long; the long training decides, the short one is reported.
 - **Expected**: the networks as published fail; the pair is useful; the classical pair is as good or better, because the 860 search needs only the eight fitted cell values. All points come from one route and are not independent sites.
+
+# 3GPP: NB-IoT downlink (`3gpp/nb_test.py`)
+Requested by the author: only NB-IoT and RedCap. Written after the exploration in `SEARCH.md` and committed before the run; fresh seeds.
+- **Link**: one NPDSCH subframe, 120 data bits + CRC 24, tail-biting code, one receive antenna, one interfering cell with unknown data and channel, both Rayleigh and constant in the block. SNR 10 and 20 dB, SIR 0, 5, 10 dB, 10,000 blocks each.
+- **Receivers**: simple (interferer as noise); joint with 8 starts for every block; simple first, joint (4 starts) once on failure; the same with up to 4 new attempts until the CRC passes; joint told both channels (bound). No network: it was no better than the simple receiver in the exploration.
+- **Useful** if the version with repeated attempts delivers at least as many blocks as the joint receiver at all six points (95% interval not below zero) with fewer multiplications on average. The number of channel decodings is reported as well, since each attempt needs one.
+- Not claimed: anything for wide RedCap allocations, LDPC codes, 16QAM, cells that are not synchronised, or several interferers.
