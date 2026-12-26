@@ -257,3 +257,6 @@ Same C code, 40 packets per SIR, QEMU `virt`, instructions from the instruction 
 - **Cortex-M4 cycles are an estimate**: published Embench-IoT times of an STM32F4 (16 MHz, FPU off) divided by instructions counted in QEMU give 1.1 to 1.7 cycles per instruction for 16 of 19 programs, 1.67 for the two multiply-heavy ones
   (`edn`, `matmult-int`) (`embench_m4.csv`; compiler versions differ). No cycle-accurate model of that core was available.
 - Not covered: power, flash waits other than the one tested, a DSP version (dual 16-bit multiply-accumulate, `smlad`), the removal of the common phase, which all receivers share.
+
+### Bandwidth of IoT standards (`bandwidth.py`)
+Strongest minus weakest tone of the measured robot channels, median: 0.4 dB in 180 kHz (NB-IoT), 1.8 in 1.08 MHz (LTE-M), 6.0 in 5 MHz (eRedCap), 10.2 in 10 MHz, 16.9 in 20 MHz (RedCap). In NB-IoT there is practically no echo, so the letter claims nothing for it.

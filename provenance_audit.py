@@ -517,6 +517,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/cortex_m4/sizes.py", ["supplementary/dfe_study/letter_gain/cortex_m4/sizes.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: cycles per instruction of a Cortex-M4": (
         "supplementary/dfe_study/letter_gain/cortex_m4/embench_m4.py", ["supplementary/dfe_study/letter_gain/cortex_m4/embench_m4.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: robot channels in the bandwidth of IoT standards": (
+        "supplementary/dfe_study/letter_gain/bandwidth.py", ["supplementary/dfe_study/letter_gain/bandwidth.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

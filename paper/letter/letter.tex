@@ -23,7 +23,7 @@ Co-channel interference, industrial Internet of Things, low-complexity receivers
 \section{The Problem}
 \IEEEPARstart{A}{} sensor on a machine typically sends short packets \cite{Durisi2016Short} to a gateway over a link with echoes \cite{curtinfactory}, using a cheap amplifier that is often driven into saturation. When many such devices share a band, they usually take turns. If two of them could send at the same time, the link would carry up to twice as many packets.
 
-The price is interference. Each receiver now hears a second packet, sent by a similar device, through a channel it does not know. With several antennas the receiver could suppress the unwanted signal by its direction. Many small devices have only one. A classical single-antenna receiver \cite{Hoeher2005SAIC,RaheliPolydorosTzou1995PSP} follows both signals at once: it guesses the unknown channel, decodes, improves the guess, and repeats this from several starting points. This works well, but on the processor of a battery-powered device it takes time and energy for every packet.
+The price is interference. Each receiver now hears a second packet, sent by a similar device, through a channel it does not know. With several antennas the receiver could suppress the unwanted signal by its direction. Many small devices have only one. We study this on a simple single-carrier link; Section~\ref{sec:std} relates it to NB-IoT and 5G. A classical single-antenna receiver \cite{Hoeher2005SAIC,RaheliPolydorosTzou1995PSP} follows both signals at once: it guesses the unknown channel, decodes, improves the guess, and repeats this from several starting points. This works well, but on the processor of a battery-powered device it takes time and energy for every packet.
 
 Neural networks can replace such a receiver \cite{Honkala2021DeepRx} or part of it \cite{Shlezinger2020ViterbiNet}. The question for a small device is a practical one: does a network that is small enough actually help, compared with a classical receiver that was tuned with the same care?
 
@@ -65,7 +65,7 @@ Fig.~\ref{fig:idea} shows the idea. Most packets are easy, and a small network i
 
 \section{Results}
 \begin{table}[t]
-\caption{Correct packets and mean clock cycles per packet at SNR 20 dB}\label{tab:pair}
+\caption{Correct packets and mean clock cycles per packet, 20 dB SNR}\label{tab:pair}
 \centering\setlength{\tabcolsep}{2.1pt}
 \begin{tabular}{@{}rccccccc@{}}
 \toprule
@@ -95,6 +95,17 @@ We tested on 5000 new packets for each SIR and repeated the training ten times; 
 \subsubsection*{What sharing brings} Two devices that take turns deliver one packet per time slot. If both send in every slot, the network alone already delivers \vShareNetTwo{} correct packets per slot when the interferer is only 2~dB weaker, and \vShareNetFour{} at 4~dB. The best classical receiver with the same number of multiplications delivers \vShareClTwo{} and \vShareClFour. From 6~dB on both are similar. At equal strength, sharing does not pay.
 
 %ROBOT%
+\section{Relation to Cellular IoT Standards}\label{sec:std}
+Our link is a generic single-carrier link, as in private industrial radios. It is not an implementation of a cellular standard, and the difference matters.
+
+\subsubsection*{NB-IoT} It uses only 180~kHz, with OFDM towards the device and single-carrier frequency-division access towards the network \cite{Wang2017NBIoT,GSMA2016LPWA}. In so narrow a band there are almost no echoes to undo: across 180~kHz, channels measured in a research factory \cite{CA02} vary by only \vFlatNb~dB (median), against \vFlatTen~dB across 10~MHz. Each signal then has a single tap, a joint receiver is already cheap, and we expect little gain from our network. Letting NB-IoT devices share a carrier has been studied with successive interference cancellation \cite{Mostafa2019NOMA}.
+
+\subsubsection*{RedCap and 5G-Advanced} Reduced-capability devices use up to 20~MHz, and Release~18 limits their data channels to 5~MHz \cite{Docomo2024R18}. Echoes are strong there (\vFlatRed~dB across 5~MHz), but OFDM with a cyclic prefix turns them into one factor per subcarrier. The interferer remains, so the problem is similar while the receiver must be different.
+
+\subsubsection*{Closest standards} EC-GSM-IoT keeps the single-carrier bursts of GSM \cite{GSMA2016LPWA}, for which single-antenna interference cancellation was developed \cite{Hoeher2005SAIC}. Ambient IoT, new in Release~19, lets very simple devices answer with on-off keying or binary phase modulation \cite{TS38291}, but there the reader, not the device, has to separate the signals.
+
+What carries over is the principle: try a cheap receiver, check the packet, and search only on failure. It needs only stored samples and an error check. The savings reported here do not carry over without a new design and test for each standard.
+
 \section{Limits}
 The results above hold for the kind of channel the network was trained on. We looked for the points where this ends.
 
@@ -107,7 +118,7 @@ The results above hold for the kind of channel the network was trained on. We lo
 \subsubsection*{Averages} The saving is an average. A packet that fails the check costs \vFailOver\% more than the search alone and arrives later. A system with strict deadlines must plan for that case.
 
 \section{Conclusion}
-Two devices can share a link if their receivers can afford to separate the signals. A tiny network makes this cheap for most packets, and a classical search takes care of the rest. Together they deliver more correct packets than the search alone, with \vCycMin{} to \vCycMax\% fewer clock cycles. We see the network as a fast first try, not as a replacement for the classical receiver. The next step is to measure energy on a real device with its radio.
+Two devices can share a link if their receivers can afford to separate the signals. A tiny network makes this cheap for most packets, and a classical search takes care of the rest. Together they deliver more correct packets than the search alone, with \vCycMin{} to \vCycMax\% fewer clock cycles. We see the network as a fast first try, not as a replacement for the classical receiver. The next steps are a version for an OFDM-based standard such as RedCap, and energy measurements on a real device with its radio.
 
 \bibliographystyle{IEEEtran}
 \bibliography{letter,../ieee/refs}

@@ -75,4 +75,31 @@ K.~Cho, B.~van Merri{\"e}nboer, C.~Gulcehre, D.~Bahdanau, F.~Bougares,
   description,'' \url{https://github.com/openhwgroup/cv32e40p}, commit b353438,
   2026.
 
+\bibitem{Wang2017NBIoT}
+Y.-P.~E. Wang, X.~Lin, A.~Adhikary, A.~Gr{\"o}vlen, Y.~Sui, Y.~Blankenship,
+  J.~Bergman, and H.~S. Razaghi, ``A primer on {3GPP} narrowband {Internet of
+  Things},'' \emph{IEEE Communications Magazine}, vol.~55, no.~3, pp. 117--123,
+  2017.
+
+\bibitem{GSMA2016LPWA}
+{GSMA}, ``{3GPP} low power wide area technologies,'' GSMA, White Paper, 2016.
+
+\bibitem{CA02}
+F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
+  {LoS} day 1,'' DaRUS, V1, file dichasus-ca02.tfrecords, 2022, doi:
+  10.18419/DARUS-2507.
+
+\bibitem{Mostafa2019NOMA}
+A.~E. Mostafa, Y.~Zhou, and V.~W.~S. Wong, ``Connection density maximization of
+  narrowband {IoT} systems with {NOMA},'' \emph{IEEE Transactions on Wireless
+  Communications}, 2019.
+
+\bibitem{Docomo2024R18}
+{NTT DOCOMO}, ``Special articles on {3GPP} {Release 18} standardization
+  activities (1),'' NTT DOCOMO Technical Journal, vol. 26, no. 2, 2024.
+
+\bibitem{TS38291}
+{3GPP}, ``{NR}; ambient {IoT} physical layer ({Release 19}),'' 3rd Generation
+  Partnership Project, TS 38.291, 2025.
+
 \end{thebibliography}
