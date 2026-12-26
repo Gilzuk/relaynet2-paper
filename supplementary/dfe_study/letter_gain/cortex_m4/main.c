@@ -1,7 +1,8 @@
 /* Bare-metal harness. RISC-V: QEMU virt, RV32IMAFC, instruction counter (instret). Arm: QEMU mps2-an386 (Cortex-M4F) with -icount shift=0, where SysTick (25 MHz) advances by one tick per 40 instructions. */
 #include <stdio.h>
 #include <stdint.h>
-#ifdef FIXED
+#ifdef OWN_MAIN                                          /* harness only: used by ../3gpp/chip/cost.c */
+#elif defined(FIXED)
 #include "data_q.h"
 typedef int16_t num;
 #define init_table()
@@ -10,7 +11,9 @@ typedef int16_t num;
 typedef float num;
 void init_table(void);
 #endif
+#ifndef OWN_MAIN
 void network(const num*,const num*,num*);void search(const num*,const num*,const num*,int,int,int,int,num*);int errors(const num*,const num*);
+#endif
 extern uint32_t _sidata,_sdata,_edata,_sbss,_ebss;int main(void);
 #ifdef __riscv
 #ifdef __riscv_flen
@@ -37,6 +40,7 @@ static void fault(void){sh(4,"FAULT\n");sh(0x18,(void*)0x20023);for(;;);}
 __attribute__((section(".vec"),used))const void*vec[16]={(void*)0x20400000,(void*)reset,(void*)fault,(void*)fault,(void*)fault,(void*)fault,(void*)fault};
 static uint32_t t0,cy;static void tic(void){ST[1]=0xFFFFFF;ST[2]=0;ST[0]=5;t0=ST[2];}static uint32_t toc(void){return ((t0-ST[2])&0xFFFFFF)*40;}
 #endif
+#ifndef OWN_MAIN
 int main(void){char b[120];num t[82];init_table();
 #ifdef RTL
  __asm__ volatile("csrw 0x320,x0");                      /* start the counters */
@@ -44,3 +48,5 @@ int main(void){char b[120];num t[82];init_table();
 
  for(int f=0;f<NF;f++){tic();network(Z[f],S[f],t);uint32_t a=toc(),ka=cy;int ea=errors(t,S[f]);tic();search(Z[f],S[f],ST0[f],C0,t);uint32_t c=toc(),kc=cy;int ec=errors(t,S[f]);tic();search(Z[f],S[f],ST1[f],C1,t);uint32_t d=toc(),kd=cy;int ed=errors(t,S[f]);
   snprintf(b,sizeof b,"%d %lu %d %lu %d %lu %d %lu %lu %lu\n",f,(unsigned long)a,ea,(unsigned long)c,ec,(unsigned long)d,ed,(unsigned long)ka,(unsigned long)kc,(unsigned long)kd);sh(4,b);}return 0;}
+
+#endif

@@ -94,3 +94,7 @@ joint, 4 starts 0.88/0.92/0.94, 0.72/0.83/0.89, 0.87/0.92/0.95; told both channe
 # Peeks (exploration, `3gpp/peek_data.py`, `peek.py`, `logs/peek_*.txt`; idea of the author)
 36,000 blocks for training, 12,000 for the check (EPA, ETU, robot first half). Two more classifiers: after the short searches of a joint attempt, and after the first of three rounds of the channel decoder. The second one is almost certain (AUC 0.998); the first adds nearly nothing.
 Work in units of a joint attempt, a decoding costing D; correct blocks at most 0.3 points below no selector. The numbers are in the logs. Not confirmed on new blocks yet.
+
+# Network as quick decoder (exploration, `3gpp/quick.py`)
+One look at the block gives both channels, then 1 or 2 refinement steps. 2,500 steps of 255 blocks. Mean share of correct blocks over EPA, ETU, robot (first half) and SIR 0, 5, 10 dB at 20 dB SNR, multiplications per block in thousands: networks 0.793 (117), 0.799 (239), 0.807 (254); simple 0.668;
+search with 1, 2, 4 starts 0.762 (41), 0.856 (59), 0.873 (82). **The search is better with a quarter of the work.** Joint search with hard instead of soft decisions (cheaper on a chip): 1 to 4 points worse at the same number of starts.

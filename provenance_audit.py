@@ -529,6 +529,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/selector_test.py", ["supplementary/dfe_study/letter_gain/3gpp/selector.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: neural selector with a peek into the decoder": (
         "supplementary/dfe_study/letter_gain/3gpp/peek_test.py", ["supplementary/dfe_study/letter_gain/3gpp/peek.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the selector and the NB-IoT decoder": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/cost_Os.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/cost_O3.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

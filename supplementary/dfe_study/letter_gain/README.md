@@ -292,3 +292,7 @@ Four networks of 16 hidden units (708 parameters together) decide whether to dec
 
 By the rules of `PROTOCOL.md` the network earns its place at all nine points (every 95% interval of the work below the linear rule; correct blocks within 0.1 points of it and 0.16 to 0.27 points below no selector).
 Not included yet: the work of the features and of the networks, real cycle counts of a joint attempt and a decoding, RedCap with its own code. Work saved on blocks that are given up assumes that the network repeats them, as it also does after a failed CRC.
+
+### Clock cycles of the selector and the channel decoder (`3gpp/chip/`)
+CV32E40P (RV32IMC, no floating-point unit, memory without wait states), thousand cycles per block, `-O3` / `-Os`: simple receiver 11.6 / 12.6; features before decoding 9.4 / 9.7; one network of 16 units 0.92 / 1.65; first decoder round 132 / 157; peek features 8.4 / 10.7; rounds two and three 264 / 314; traceback 6.3 / 7.7.
+A complete decoding is 402 / 478. The integer receiver decoded the three test blocks without error. The networks have random weights here: their cost is measured, not their decisions. The joint attempt is not measured yet.
