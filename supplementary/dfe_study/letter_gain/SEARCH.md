@@ -110,3 +110,16 @@ LDPC table (base graph 2, set 4) and TDL tables from the published Sionna packag
 SNR 0 to 20, SIR -3 to 15 dB, correct after 0, 1, 2, 3, 4 joint attempts: 0.638, 0.779, 0.783, 0.785, 0.786 (TDL-A30), million cycles 5.4, 10.6, 14.5, 18.3, 22.1: attempts after the first are not worth it, so the reference has one.
 Development packets (30,000), work relative to no selector: linear rule 0.458 at 0.12 points lost, networks 0.403 at 0.10 to 0.11. Without a selector but with fewer iterations: 0.84 at 1.0 points (14), 0.73 at 2.5 (10).
 Complete receiver on the chip, 12 packets, four builds: decisions and results identical, cycles within 2.3% of the sum of the parts.
+
+### Deadline of NB-IoT, 12 ms (threshold blocks, `3gpp/chip/deadline.py`)
+Correct blocks (million cycles used), mean of EPA, ETU and half 0 of the route; thresholds for the clock chosen on one half of the blocks, read on the other:
+| clock | simple stage first | joint attempt at once | network, old thresholds | linear, thresholds for the clock | network, thresholds for the clock |
+|---|---|---|---|---|---|
+| 100 MHz | 63.9% (0.41) | none in time | 63.9% (0.33) | 64.1% (0.35) | 64.1% (0.34) |
+| 125 MHz | 63.9% (0.41) | 78.6% (1.44) | 71.7% (0.50) | 78.9% (0.87) | 78.9% (0.84) |
+| 140 MHz | 63.9% (0.41) | 78.6% (1.44) | 75.4% (0.63) | 79.2% (0.80) | 79.3% (0.77) |
+| 160 MHz | 79.9% (0.92) | 78.6% (1.44) | 79.8% (0.74) | 80.1% (0.79) | 80.1% (0.73) |
+| 240 MHz | 79.9% (0.92) | 79.9% (1.74) | 80.3% (0.78) | 80.6% (0.82) | 80.7% (0.78) |
+| 400 MHz | 81.6% (1.48) | 80.7% (2.03) | 81.5% (0.95) | 81.7% (0.97) | 81.7% (0.91) |
+
+The average time says little about a deadline: a joint attempt with its decoding takes 1.43 million cycles and needs about 120 MHz on its own.
