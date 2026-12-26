@@ -218,3 +218,9 @@ Error-free packets, and mean multiplications per symbol (6,976 for the search al
 - **Against the classical pair**: 3 of 5 SIRs won in error-free packets, none lost, with 4 to 25% fewer multiplications. By the rule the network earns its place in the pair.
 - **Without a packet check** the pair still needs only 14 to 37% of the multiplications, but delivers fewer error-free packets than the search alone at 6 to 12 dB (by up to 0.005).
 - Limits: mean over packets; a packet that fails costs 7,836, 12% more than the search alone, and takes longer. Multiplications, not measured energy. The search is tuned for each SIR. One SNR and one type of channel.
+
+### Energy estimate (`pair_energy.py`, `pair_energy.csv`)
+Estimated, not measured: multiplications, additions and activations at 45 nm energies per 16-bit operation (values quoted from memory of Horowitz, ISSCC 2014; **to be checked against the paper before publication**).
+Arithmetic per packet at SIR 4/6/8/10/12 dB: pair 0.38/0.35/0.28/0.20/0.17 uJ, search alone 1.16 uJ: 67 to 86% less, 3.1 to 6.9 times as many error-free packets per joule. Classical pair 0.50/0.36/0.27/0.22/0.17 uJ:
+the network's saving over it is 23% at 4 dB and 10% at 10 dB, but only 2% at 6 and 12 dB and none at 8 dB. The saving over the search alone is not sensitive to the energy values: 60 to 79% without counting
+additions, 73 to 91% if every operation costs the same. Radio, memory traffic of the search, control and leakage are not included.

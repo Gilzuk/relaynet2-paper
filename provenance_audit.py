@@ -501,6 +501,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/fair_fit.py", ["supplementary/dfe_study/letter_gain/fair_fit.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: two receivers in one device": (
         "supplementary/dfe_study/letter_gain/pair.py", ["supplementary/dfe_study/letter_gain/pair.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: energy estimate of the pair": (
+        "supplementary/dfe_study/letter_gain/pair_energy.py", ["supplementary/dfe_study/letter_gain/pair_energy.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
