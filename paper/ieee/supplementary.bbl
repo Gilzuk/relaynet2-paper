@@ -30,10 +30,6 @@ G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
 ------, ``Decision-feedback equalization versus a learned relay on two-hop
   links with channel memory,'' 2026, manuscript, Tel Aviv University.
 
-\bibitem{relaynet2repo}
-------, ``{relaynet2}: Simulation code, data and thesis sources,''
-  \url{https://github.com/Gilzuk/relaynet2}, 2026.
-
 \bibitem{He2015DelvingRectifiers}
 K.~He, X.~Zhang, S.~Ren, and J.~Sun, ``Delving deep into rectifiers: Surpassing
   human-level performance on {ImageNet} classification,'' in \emph{Proceedings
@@ -111,9 +107,5 @@ T.~Raviv, S.~Park, N.~Shlezinger, O.~Simeone, Y.~C. Eldar, and J.~Kang,
 A.~A.~M. Saleh, ``Frequency-independent and frequency-dependent nonlinear
   models of {TWT} amplifiers,'' \emph{IEEE Transactions on Communications},
   vol.~29, no.~11, pp. 1715--1720, 1981.
-
-\bibitem{relaynet2paperrepo}
-G.~Zukerman, ``{relaynet2-paper}: Code, data and sources of the article,''
-  \url{https://github.com/Gilzuk/relaynet2-paper}, 2026.
 
 \end{thebibliography}
