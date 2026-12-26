@@ -1,0 +1,7 @@
+860 9 searches
+4 21 {'width': 10, 'budget': 860, 'sir': 4, 'search': '(4, 3, 2, 1)', 'prior': 3.0, 'cost': 744, 'ber': np.float64(0.054890625), 'packets0': np.float64(0.702), 'packets3': np.float64(0.764)}
+6 40 {'width': 10, 'budget': 860, 'sir': 6, 'search': '(4, 3, 2, 1)', 'prior': 30.0, 'cost': 744, 'ber': np.float64(0.026765625), 'packets0': np.float64(0.791), 'packets3': np.float64(0.851)}
+8 54 {'width': 10, 'budget': 860, 'sir': 8, 'search': '(4, 3, 2, 1)', 'prior': 30.0, 'cost': 744, 'ber': np.float64(0.01228125), 'packets0': np.float64(0.869), 'packets3': np.float64(0.917)}
+10 70 {'width': 10, 'budget': 860, 'sir': 10, 'search': '(2, 3, 2, 2)', 'prior': 3.0, 'cost': 837, 'ber': np.float64(0.00440625), 'packets0': np.float64(0.93), 'packets3': np.float64(0.965)}
+12 85 {'width': 10, 'budget': 860, 'sir': 12, 'search': '(2, 3, 2, 2)', 'prior': 3.0, 'cost': 837, 'ber': np.float64(0.00115625), 'packets0': np.float64(0.972), 'packets3': np.float64(0.992)}
+4080 60 searches
