@@ -1,0 +1,17 @@
+data 7
+0 1.9958 7
+25 2.2576 12
+50 2.4291 16
+75 2.5377 21
+100 2.6014 25
+bad frames %; rows Doppler, columns steps (0.0125, 0.025, 0.05, 0.1, 0.2, 0.4) agent, | best fixed step per trial (oracle)
+2 Hz [0.25  0.171 0.197 0.276 0.855 4.447 0.447] | 0.158   mean step of agent 0.047  symbol errors [ 33.3  33.1  33.9  37.5  47.2 238.4  38.1]
+5 Hz [0.237 0.197 0.224 0.316 0.829 3.895 0.461] | 0.145   mean step of agent 0.047  symbol errors [ 33.6  33.2  33.9  37.6  47.3 172.4  38. ]
+10 Hz [0.368 0.303 0.276 0.368 0.763 3.961 0.434] | 0.197   mean step of agent 0.047  symbol errors [ 35.1  34.4  35.   38.   48.4 233.7  39.1]
+20 Hz [0.776 0.658 0.605 0.579 1.303 4.145 0.711] | 0.461   mean step of agent 0.047  symbol errors [ 42.2  40.7  39.3  42.3  54.4 240.5  43.2]
+40 Hz [2.211 1.553 1.066 0.987 1.618 4.645 0.934] | 0.895   mean step of agent 0.047  symbol errors [ 71.3  59.4  48.8  47.1  75.8 323.7  47.2]
+70 Hz [4.145 2.882 2.026 1.75  2.408 5.171 1.855] | 1.553   mean step of agent 0.047  symbol errors [147.  111.9  92.9  64.8 111.5 344.3  92.5]
+all [1.331 0.961 0.732 0.713 1.296 4.377 0.807]
+agent minus best single step 0.094 +- 0.076
+agent minus step tuned for each Doppler 0.147 +- 0.093
+32 s
