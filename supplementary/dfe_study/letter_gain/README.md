@@ -439,4 +439,64 @@ The second copy carries the same coded bits (no redundancy version in the downli
 
 - The network's advantage over the linear rule is small here: 2 to 4% fewer cycles with 0.02 to 0.17 points more blocks.
 - At most 0.25 more transmissions per 100 blocks. The added steps cost 31,000 cycles for the first decoding of the second copy; one joint attempt costs 1.02 million.
-- Cycles from measured parts, no complete run on the simulated chip. The added steps give the same results on the chip as on this computer (six blocks). Not simulated: NB-IoT repetitions, ACK/NACK errors, delay between the copies, a third transmission, the 12 ms deadline together with a retransmission.
+- Cycles from measured parts, no complete run on the simulated chip. The added steps give the same results on the chip as on this computer (six blocks). Not simulated: ACK/NACK errors, delay between the copies, a third transmission, the 12 ms deadline together with a retransmission.
+
+### Repetitions, 1 to 2048 copies (`3gpp/chip/rep.py`, `rep.h`, `rep_test.py`, `rep_test.csv`)
+Three channels together (EPA and ETU at 1 Hz, route with a device that stands still), 60,000 blocks per case, fewer above 64 copies (2,343 at 2048). *same*: the other cell repeats too, *random*: its symbols change in every copy; *weak*: SNR per copy 5 to 25 dB minus 10 log10 of the copies, *strong*: 5 to 25 dB per copy. The rules of `PROTOCOL.md` are met in all 48 cases.
+| case | copies | correct: simple / full / network | cycles saved: linear / network | points lost | cost, network against linear |
+|---|---|---|---|---|---|
+| same, weak | 1 | 63.7 / 82.2 / 81.9% | 38 / 41% | 0.22 | 0.994 [0.993, 0.996] |
+| same, weak | 2 | 65.3 / 82.2 / 82.2% | 31 / 34% | 0.07 | 0.994 [0.992, 0.996] |
+| same, weak | 4 | 66.2 / 81.9 / 81.8% | 27 / 29% | 0.03 | 0.996 [0.995, 0.997] |
+| same, weak | 8 | 75.0 / 84.7 / 84.7% | 15 / 21% | 0.03 | 0.997 [0.996, 0.998] |
+| same, weak | 16 | 81.5 / 86.6 / 86.6% | 28 / 32% | 0.03 | 0.997 [0.996, 0.998] |
+| same, weak | 32 | 84.6 / 87.0 / 87.0% | 41 / 44% | 0.03 | 0.998 [0.997, 0.999] |
+| same, weak | 64 | 86.2 / 87.2 / 87.2% | 52 / 54% | 0.02 | 0.999 [0.998, 1.000] |
+| same, weak | 128 | 86.8 / 87.1 / 87.1% | 62 / 62% | 0.01 | 0.999 [0.999, 1.000] |
+| same, weak | 256 | 86.4 / 86.6 / 86.6% | 66 / 68% | 0.01 | 1.000 [0.999, 1.000] |
+| same, weak | 512 | 91.5 / 91.5 / 91.5% | 63 / 63% | 0.00 | 1.000 [1.000, 1.000] |
+| same, weak | 1024 | 91.1 / 91.1 / 91.1% | 65 / 65% | 0.00 | 1.000 [1.000, 1.000] |
+| same, weak | 2048 | 87.7 / 87.7 / 87.7% | 71 / 71% | 0.00 | 1.000 [1.000, 1.001] |
+| same, strong | 1 | 63.7 / 82.1 / 81.9% | 38 / 41% | 0.21 | 0.994 [0.993, 0.996] |
+| same, strong | 2 | 68.4 / 87.7 / 87.6% | 20 / 23% | 0.05 | 0.995 [0.993, 0.997] |
+| same, strong | 4 | 71.1 / 91.5 / 91.5% | 10 / 13% | 0.03 | 0.996 [0.994, 0.998] |
+| same, strong | 8 | 81.1 / 95.8 / 95.8% | 1 / 2% | 0.01 | 0.997 [0.995, 0.999] |
+| same, strong | 16 | 88.6 / 97.8 / 97.8% | 0 / 1% | 0.00 | 0.997 [0.994, 1.000] |
+| same, strong | 32 | 93.4 / 98.8 / 98.8% | -0 / -0% | 0.00 | 0.996 [0.991, 1.000] |
+| same, strong | 64 | 96.7 / 99.4 / 99.4% | -1 / -0% | 0.00 | 0.993 [0.984, 1.000] |
+| same, strong | 128 | 98.5 / 99.8 / 99.8% | -1 / -1% | 0.00 | 1.000 [1.000, 1.000] |
+| same, strong | 256 | 99.5 / 100.0 / 100.0% | -0 / -0% | 0.00 | 1.000 [1.000, 1.000] |
+| same, strong | 512 | 99.8 / 99.9 / 99.9% | -0 / -0% | 0.00 | 1.000 [0.998, 1.000] |
+| same, strong | 1024 | 100.0 / 100.0 / 100.0% | -0 / -0% | 0.00 | 1.000 [1.000, 1.000] |
+| same, strong | 2048 | 100.0 / 100.0 / 100.0% | -0 / -0% | 0.00 | 1.000 [1.000, 1.000] |
+| random, weak | 1 | 63.5 / 82.4 / 82.2% | 38 / 41% | 0.20 | 0.994 [0.993, 0.996] |
+| random, weak | 2 | 72.9 / 73.9 / 73.8% | 38 / 43% | 0.14 | 0.994 [0.992, 0.996] |
+| random, weak | 4 | 80.0 / 80.4 / 80.3% | 42 / 47% | 0.09 | 0.993 [0.989, 0.998] |
+| random, weak | 8 | 84.7 / 85.0 / 84.9% | 34 / 39% | 0.04 | 0.998 [0.997, 0.999] |
+| random, weak | 16 | 87.8 / 87.9 / 87.9% | 44 / 44% | 0.03 | 0.998 [0.997, 0.999] |
+| random, weak | 32 | 88.6 / 88.7 / 88.7% | 53 / 52% | 0.03 | 0.999 [0.999, 1.000] |
+| random, weak | 64 | 88.1 / 88.2 / 88.2% | 61 / 59% | 0.01 | 0.999 [0.998, 1.000] |
+| random, weak | 128 | 87.4 / 87.4 / 87.4% | 67 / 66% | 0.01 | 1.000 [1.000, 1.001] |
+| random, weak | 256 | 87.0 / 87.1 / 87.1% | 69 / 68% | 0.01 | 1.000 [0.999, 1.001] |
+| random, weak | 512 | 91.8 / 91.8 / 91.8% | 63 / 63% | 0.00 | 1.000 [1.000, 1.000] |
+| random, weak | 1024 | 91.0 / 91.0 / 91.0% | 66 / 66% | 0.00 | 1.000 [1.000, 1.000] |
+| random, weak | 2048 | 88.7 / 88.7 / 88.7% | 70 / 70% | 0.00 | 1.000 [1.000, 1.000] |
+| random, strong | 1 | 63.4 / 82.4 / 82.2% | 38 / 41% | 0.21 | 0.994 [0.993, 0.996] |
+| random, strong | 2 | 76.4 / 77.2 / 77.1% | 28 / 33% | 0.07 | 0.995 [0.992, 0.997] |
+| random, strong | 4 | 85.4 / 85.6 / 85.6% | 22 / 30% | 0.06 | 0.990 [0.983, 0.997] |
+| random, strong | 8 | 91.8 / 91.8 / 91.8% | 20 / 29% | 0.00 | 0.994 [0.993, 0.994] |
+| random, strong | 16 | 95.7 / 95.7 / 95.7% | 19 / 25% | 0.00 | 0.995 [0.994, 0.996] |
+| random, strong | 32 | 97.7 / 97.7 / 97.7% | 15 / 21% | 0.00 | 0.995 [0.995, 0.996] |
+| random, strong | 64 | 98.9 / 98.9 / 98.9% | 9 / 14% | 0.00 | 0.994 [0.991, 0.995] |
+| random, strong | 128 | 99.5 / 99.5 / 99.5% | 5 / 8% | 0.00 | 0.990 [0.979, 0.995] |
+| random, strong | 256 | 99.8 / 99.9 / 99.8% | 1 / 3% | 0.00 | 1.002 [0.994, 1.037] |
+| random, strong | 512 | 99.9 / 99.9 / 99.9% | 1 / 1% | 0.00 | 0.999 [0.997, 1.001] |
+| random, strong | 1024 | 100.0 / 100.0 / 100.0% | 0 / 0% | 0.00 | 1.000 [0.998, 1.002] |
+| random, strong | 2048 | 100.0 / 100.0 / 100.0% | 0 / -0% | 0.00 | 1.000 [1.000, 1.000] |
+
+- If the other cell repeats too, the simple stage needs about 16 copies (weak) or more than 8 (strong) to deliver what one copy delivers with the network (82%).
+- The joint attempt adds 18 points at one copy, 2.4 at 32, 0.35 at 128 and nothing from 1024 on (weak, same). With changing interference it adds 1 point at two copies and at most 0.4 from four on.
+- Up to four copies the selector is the one of the letter, not trained again. From about 128 copies on the network has no advantage over the linear rule. For strong signals nearly every block is right at the first decoding, and nothing is saved (-0.7 to 2% from 8 copies on when the other cell repeats).
+- More cycles than *full* by up to 0.7% in eight strong cases: the features cost more than they save there.
+- The jump between 256 and 512 copies comes from the longer averaging of the channel estimate (64 instead of 16 ms).
+- Cycles from measured parts; the new steps give the same sums on the chip as on this computer. Not simulated: gaps for synchronisation signals, moving devices, misaligned repetitions of the other cell, decoding before all copies have arrived.

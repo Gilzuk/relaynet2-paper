@@ -559,6 +559,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/chip/harq_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/harq_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: cycles of the added steps of the second NB-IoT copy": (
         "supplementary/dfe_study/letter_gain/3gpp/chip/harq_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/harq_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT with 1 to 2048 copies": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/rep_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/rep_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the steps for repetitions": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/rep_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/rep_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
