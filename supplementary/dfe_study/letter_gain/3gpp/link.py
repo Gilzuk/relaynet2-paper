@@ -2,7 +2,7 @@
 Channels: EPA, ETU (3GPP TS 36.101/36.104 annex B; static within the block, as at 1 and 5 Hz); robot: DICHASUS CA02, half 0 (points 0 to 99) or 1 (100 to 199), a random 180 kHz slice of the measured 50 MHz, interpolated to 15 kHz,
 common scaling, so that fading along the route and over frequency stays as measured; the two cells use different points and slices. Receivers model each channel as a constant, a slope and a curvature over frequency, the last two with a ridge."""
 import sys; from nb import *; from pathlib import Path
-PDP = dict(EPA=([0, 30, 70, 90, 110, 190, 410], [0, -1, -2, -3, -8, -17.2, -20.8]), ETU=([0, 50, 120, 200, 230, 500, 1600, 2300, 5000], [-1, -1, -1, 0, 0, 0, -3, -5, -7]))
+PDP = dict(EPA=([0, 30, 70, 90, 110, 190, 410], [0, -1, -2, -3, -8, -17.2, -20.8]), ETU=([0, 50, 120, 200, 230, 500, 1600, 2300, 5000], [-1, -1, -1, 0, 0, 0, -3, -5, -7]), EVA=([0, 30, 150, 310, 370, 710, 1090, 1730, 2510], [0, -1.5, -1.4, -3.6, -.6, -9.1, -7, -12, -16.9]))
 _n = [(5, 0), (5, 6), (6, 3), (6, 9), (12, 0), (12, 6), (13, 3), (13, 9)]; _d = [(l, k) for l in range(14) for k in range(12) if (l, k) not in _n]; _p = np.random.default_rng(0).permutation(160)
 SC = torch.tensor([k for _, k in _n] + [_d[i][1] for i in _p]); KA = (SC - 5.5) / 5.5; BA = torch.stack([torch.ones(NR), KA, 1.5 * KA ** 2 - .6], 1).to(torch.complex64); D_ = 3; LAM = torch.tensor([.1, 5., 20.])      # data elements in a fixed random order: any part of them covers the band
 def robot():

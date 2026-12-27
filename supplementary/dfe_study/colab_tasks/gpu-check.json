@@ -1,0 +1,2 @@
+{"files": ["letter_gain/3gpp/gpu/gpu.py", "letter_gain/3gpp/nb.py", "letter_gain/3gpp/link.py", "letter_gain/3gpp/chip/rx.py", "letter_gain/3gpp/chip/rx.h", "letter_gain/3gpp/chip/joint.h", "letter_gain/3gpp/chip/joint_check.py", "letter_gain/3gpp/redcap/rc.py", "letter_gain/3gpp/redcap/rc.h", "letter_gain/3gpp/redcap/bg2_set4.csv", "letter_gain/3gpp/redcap/tdl.json", "transfer200/ca02_subset.npz"],
+ "steps": [{"run": ["letter_gain/3gpp/gpu/gpu.py"], "out": ["letter_gain/3gpp/gpu/build/nb.cu"]}], "minutes": 15}

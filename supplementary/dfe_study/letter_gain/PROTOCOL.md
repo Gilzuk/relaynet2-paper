@@ -234,3 +234,12 @@ Requested by the author as the last experiment. Written after the exploration (`
 - **Useful**: over the three channels together, in all 48 cases at most 0.5 points fewer blocks than *full*; for weak signals fewer cycles than *full* (95% interval) for every R; for strong signals never more than 1% more cycles.
 - **The network against the linear rule** (cycles + price x lost blocks, 95% interval): reported per case. No advantage is expected from about 128 copies on, where hardly anything is left to decide.
 - **Reported without a rule**: how many copies the simple stage needs to deliver as many blocks as one copy with the network.
+
+# Eight million packets on a GPU (`3gpp/gpu/big.py`)
+Requested by the author, to be more certain of the results. Written before any of these packets existed.
+- **What is new**: 25 to 50 times more packets than the final tests; a channel model of the standard that was used nowhere before (EVA, TS 36.101, table B.2.1-3); selectors trained again from zero on new packets. What is *not* new: the receivers (the same C code, converted for the GPU; every run first checks that it gives the same integers as on the CPU), the ranges of SNR and SIR, and the 100 points of the second half of the measured route: more packets there do not add places.
+- **Test 1, selectors of the final tests, unchanged**: 1,000,000 packets per channel; NB-IoT on EPA, ETU, EVA, second half of the route (seeds 950000000 and up), RedCap on TDL-A30, TDL-B100, TDL-C300, second half of the route (960000000 and up); -O3 cycles; three networks averaged; price as before (60 and 400 million cycles).
+- **Test 2, ten complete repetitions per receiver**: new training packets (NB-IoT 300,000 + 60,000 for the thresholds, RedCap 135,000 + 45,000), one network and one linear rule from zero, 100,000 new test packets on each of the four channels (seeds 970000000 and 975000000 and up). Thresholds for the main price only.
+- **Confirmed (test 1)** if on every channel (95% interval) at most 0.5 points fewer packets are delivered than by the full search, cycles + price x lost packets is below the linear rule, and on the channels of the final tests the saving is within 2 points of the value reported there.
+- **Confirmed (test 2)** if in all ten repetitions the mean loss over the four channels is at most 0.5 points and in at least nine of ten the network is below the linear rule in cycles + price x lost packets (mean over the channels).
+- All results are reported, also per SNR and SIR range, whatever they are.
