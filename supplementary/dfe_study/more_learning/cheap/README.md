@@ -37,3 +37,15 @@ Wrong frames at the destination in %, same kind of receiver at both nodes:
 - BER in the halls falls by 16-17%, wrong frames by 26%: the frames that are saved had few wrong bits.
 
 **Noise length.** The script first copied the noise of `../../transfer200/factory_link.py`, 5 samples shorter than the signal, so the last 5 received samples of the second hop were read past the end of the array. They lie 547 symbols after the last payload symbol. The noise is now padded in the halls; all 12,000 hall trials were rerun and are identical. Echo64 has the same tail and was not rerun.
+
+## Sweep over SNR, both hops (`sweep.py`, `sweep.csv`, `sweep_plot.py`; descriptive, no predictions)
+0 to 20 dB per hop, the same trials (600000+) at every SNR: halls 4 speeds x 300, Echo64 300. Everything frozen; steps were tuned at 14 dB (halls) and 11 dB (Echo64) only. 11 of the 25 points were also computed on Colab (`colab_sweep.py`): equal in every count.
+
+| SNR needed for | Paper | First look | Cheap 3+12 | Cheap 12+64 | Network 24 |
+|---|---|---|---|---|---|
+| halls, 2% wrong frames | 0 | -0.48 dB | -0.68 dB | -0.71 dB | -0.83 dB |
+| Echo64, 1% wrong frames | 0 | -0.18 dB | -0.39 dB | -0.51 dB | -1.17 dB |
+
+(relative to the paper's receiver, interpolated between points)
+- Below about 4 dB (halls) and 6 dB (Echo64) nearly every frame is lost with every receiver. From 16 dB on Echo64 no receiver lost a frame in 11,400.
+- The products of the cheap version depend on the SNR, because more frames are doubtful: 12+64 in the halls 1.04x at 20 dB, 1.37x at 14 dB, 3.0x at 10 dB, 21.7x at 4 dB; on Echo64 1.0x from 14 dB, 1.9x at 11 dB, 4.2x at 10 dB, 9.5x at 8 dB, more than the network (8.3x). It is cheap only where most frames are decoded; a limit on the number of repeated frames is not tested.
