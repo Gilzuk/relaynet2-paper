@@ -54,7 +54,7 @@ def figure(m):
     if n == 1: body = FLOW
     else:
         svg = subprocess.run(['pdftocairo', '-svg', str(H / 'fig_sir.pdf'), '-'], capture_output=True, text=True, check=True).stdout
-        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="Correct packets against the signal-to-interference ratio for NB-IoT and RedCap. The simple receiver falls to about a third under strong interference; the full search and the network stay together above 70 percent."', svg, count=1)
+        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="Correct packets against the signal-to-interference ratio for NB-IoT and RedCap. The simple receiver falls to about a third under strong interference; the full search and the network stay together above 70 percent. A second chart shows the clock cycles saved by the network and by the linear rule."', svg, count=1)
         body = f'<div class="frame">{svg.strip()}</div>'
     return f'\n\n@@<figure id="fig-{cap[2]}">{body}<figcaption><b>Fig. {n}.</b> {inline(cap[1])}</figcaption></figure>\n\n'
 def table(m):

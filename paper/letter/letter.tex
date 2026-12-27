@@ -115,7 +115,7 @@ Channel & Simple & Full & \textbf{Network} & Simple & Full & Rule$^\dagger$ & \t
 
 \begin{figure}[t]
 \centering\includegraphics{fig_sir.pdf}
-\caption{Correct packets against the strength of the interference, mean of four channels. Interference is strongest on the left.}\label{fig:sir}
+\caption{Correct packets (left) and clock cycles saved against the full search (right), mean of four channels. Interference is strongest at the left of each chart.}\label{fig:sir}
 \end{figure}
 
 \subsubsection*{Stronger interference, larger gain} On another eight million packets we sorted the results by SIR (Fig.~\ref{fig:sir}). From $-3$ to $-1$~dB the simple stage delivers \vSiSimLow\% of the NB-IoT and \vSiRcSimLow\% of the RedCap packets; with the network it is \vSiNetLow{} and \vSiRcNetLow\%. From 13 to 15~dB the search adds only about \vSiGainHigh{} points. The network saves \vSiSavLow{} (strongest interference) to \vSiSavHigh\% (weakest) of the cycles for NB-IoT and \vSiRcSavHigh{} to \vSiRcSavLow\% for RedCap. In each of nine SIR ranges and on every channel it loses at most \vSiLost{} points and beats the linear rule at our price: by \vSiLeadLow{} and \vSiRcLeadLow\% at the strongest interference, but only by \vSiLeadHigh{} and \vSiRcLeadHigh\% at the weakest.
