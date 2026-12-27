@@ -12,7 +12,7 @@ for m in re.finditer(r'\\newcommand\{\\(\w+)\}\{', (H / 'values.tex').read_text(
         d += {'{': 1, '}': -1}.get(src[i], 0); i += 1
     macros[m.group(1)] = src[m.end():i - 1]
 tex = re.sub(r'\\(v[A-Z]\w*)(\{\})?', lambda m: macros[m.group(1)], tex)
-TIKZ = '500c1a55f099d6b0'
+TIKZ = '7d650448b2af3b44'
 tikz = re.search(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', tex, re.S).group(0)
 if hashlib.sha256(tikz.encode()).hexdigest()[:16] != TIKZ:
     raise SystemExit('the TikZ diagram changed: update FLOW and TIKZ in build_html.py (new value %s)' % hashlib.sha256(tikz.encode()).hexdigest()[:16])
@@ -55,18 +55,18 @@ def box(x, y, a, b=''):
     t = f'<text x="{x + 75}" y="{y + (32 if not b else 24)}">{a}</text>' + (f'<text x="{x + 75}" y="{y + 42}">{b}</text>' if b else '')
     return f'<rect class="b" x="{x}" y="{y}" width="150" height="54" rx="8"/>' + t
 def q(x, y, n): return f'<circle class="q" cx="{x}" cy="{y}" r="13"/><text class="n" x="{x}" y="{y + 5}">{n}</text>'
-FLOW = ('<svg class="flow" viewBox="0 0 640 236" role="img" aria-label="Flow of the receiver. Simple stage, question 1, decoder round 1, question 2, rounds 2 and 3 and checksum. If the checksum fails, question 3 leads to a joint attempt, question 4, decoder round 1, question 5, rounds 2 and 3 and checksum. If that fails, question 6 leads back to a new joint attempt.">'
+FLOW = ('<svg class="flow" viewBox="0 0 640 236" role="img" aria-label="Flow of the receiver. Simple stage, question 1, first part of the decoder, question 2, rest of the decoder and checksum. If the checksum fails, question 3 leads to a joint attempt, question 4, first part of the decoder, question 5, rest of the decoder and checksum. If that fails, in NB-IoT only, question 6 leads back to a new joint attempt.">'
   '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0L10 5L0 10z"/></marker></defs>'
-  + ''.join(f'<path class="l" d="{d}" marker-end="url(#ar)"/>' for d in ('M155 32H244', 'M395 32H484', 'M155 142H244', 'M395 142H484', 'M560 59V87H80V114', 'M560 169V215H80V170'))
-  + box(5, 5, 'Simple stage') + box(245, 5, 'Decoder', 'round 1') + box(485, 5, 'Rounds 2, 3', 'and checksum')
-  + box(5, 115, 'Joint attempt') + box(245, 115, 'Decoder', 'round 1') + box(485, 115, 'Rounds 2, 3', 'and checksum')
+  + ''.join(f'<path class="l" d="{d}" marker-end="url(#ar)"{" stroke-dasharray=" + chr(34) + "6 5" + chr(34) if d.startswith("M560 169") else ""}/>' for d in ('M155 32H244', 'M395 32H484', 'M155 142H244', 'M395 142H484', 'M560 59V87H80V114', 'M560 169V215H80V170'))
+  + box(5, 5, 'Simple stage') + box(245, 5, 'Decoder,', 'first part') + box(485, 5, 'Decoder, rest,', 'and checksum')
+  + box(5, 115, 'Joint attempt') + box(245, 115, 'Decoder,', 'first part') + box(485, 115, 'Decoder, rest,', 'and checksum')
   + q(198, 32, 1) + q(438, 32, 2) + q(320, 87, 3) + q(198, 142, 4) + q(438, 142, 5) + q(320, 215, 6) + '</svg>')
 def figure(m):
     s = m.group(0); cap = re.search(r'\\caption\{(.*)\}\\label\{fig:(\w+)\}', s, re.S); n = ['idea', 'real'].index(cap[2]) + 1
     if n == 1: body = FLOW
     else:
         svg = subprocess.run(['pdftocairo', '-svg', str(H / 'fig_real.pdf'), '-'], capture_output=True, text=True, check=True).stdout
-        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="Two charts of the correct packets in percent for NB-IoT and RedCap. Left: against the signal-to-interference ratio. The simple receiver falls to about a third under strong interference; full receiver and network stay together above 70 percent. Right: against the time offset of the other cell. Without the correction the full receiver loses most of its gain by 2 microseconds; with it the curve stays flat up to the cyclic prefix."', svg, count=1)
+        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="Two charts of the correct packets in percent for RedCap and NB-IoT. Left: against the signal-to-interference ratio. The simple receiver falls to about a third under strong interference; full receiver and network stay together above 70 percent. Right: against the time offset of the other cell. Without the correction the full receiver loses most of its gain by 2 microseconds; with it the curve stays flat up to the cyclic prefix."', svg, count=1)
         body = f'<div class="frame">{svg.strip()}</div>'
     return f'\n\n@@<figure id="fig-{cap[2]}">{body}<figcaption><b>Fig. {n}.</b> {inline(cap[1])}</figcaption></figure>\n\n'
 def table(m):

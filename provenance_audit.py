@@ -607,6 +607,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/real/sweep.py", ["supplementary/dfe_study/letter_gain/3gpp/real/sweep.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: receivers with offset correction on the simulated processor": (
         "supplementary/dfe_study/letter_gain/3gpp/real/chip.py", ["supplementary/dfe_study/letter_gain/3gpp/real/parts_nb.csv", "supplementary/dfe_study/letter_gain/3gpp/real/parts_rc.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_nb_0.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_nb_1.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_nb_2.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_rc_0.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_rc_1.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: offsets measured by the device on the synchronization signals": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/confirm_sync.py", ["supplementary/dfe_study/letter_gain/3gpp/real/confirm_sync.csv", "supplementary/dfe_study/letter_gain/3gpp/real/sir_sync.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

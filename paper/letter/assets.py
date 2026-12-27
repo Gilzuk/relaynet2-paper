@@ -44,19 +44,21 @@ for w, k in (('nb', 'Si'), ('rc', 'SiRc')):
     lo, hi = sm.loc[(w, -3)], sm.loc[(w, 13)]; V[k + 'SimLow'], V[k + 'FullLow'], V[k + 'NetLow'], V[k + 'SavLow'], V[k + 'SavHigh'] = (f'{100 * x:.0f}' for x in (lo.correct_simple, lo.correct_full, lo.correct_network, lo.saved, hi.saved)); V[k + 'LeadLow'], V[k + 'LeadHigh'] = (f'{100 * (1 - x.cost_vs_linear):.0f}' for x in (lo, hi))
 ga = sorted(100 * (sm.loc[(w, 13)].correct_full - sm.loc[(w, 13)].correct_simple) for w in ('nb', 'rc')); V['SiGainHigh'] = f'{ga[1]:.0f}'; assert f'{ga[0]:.0f}' == V['SiGainHigh']; V['SiLost'] = f'{np.ceil(1000 * si.lost.max()) / 10:.1f}'
 # --- cells that are not aligned (3gpp/real): the main table and figure
-E = D.parent / 'real'; co = pd.read_csv(E / 'confirm.csv'); assert len(co) == 8 and co[['H1', 'H2', 'H3', 'H4']].all().all(); nm = {'EPA': 'EPA', 'ETU': 'ETU', 'EVA': 'EVA$^\\ddagger$', 'robot1': 'Factory route', 'TDL-A30': 'TDL-A', 'TDL-C300': 'TDL-C', 'TDL-B100': 'TDL-B$^\\ddagger$'}
+E = D.parent / 'real'; ol = pd.read_csv(E / 'confirm.csv'); assert len(ol) == 8 and ol[['H1', 'H2', 'H3', 'H4']].all().all(); co = pd.read_csv(E / 'confirm_sync.csv'); assert len(co) == 8 and co[['S1', 'S2', 'S3', 'S4']].all().all()          # ol: assumed errors of the offsets, only for the receiver without correction; co: offsets measured by the device
+assert (co[co.receiver == 'rc'].M_full / co[co.receiver == 'rc'].M_simple).between(1.75, 2).all() and (co.against_one_lo > 0).all() and (co.against_linear_lo > 0).all(); nm = {'EPA': 'EPA', 'ETU': 'ETU', 'EVA': 'EVA$^\\ddagger$', 'robot1': 'Factory route', 'TDL-A30': 'TDL-A', 'TDL-C300': 'TDL-C', 'TDL-B100': 'TDL-B$^\\ddagger$'}
 eq = lambda r, k: r.M_network / (1 - r['against_' + k]); P0 = {w: pd.read_csv(E / f'parts_{w}.csv').set_index('part') for w in ('nb', 'rc')}
 def row(r, n): return f"{nm[r.channel]} & {f(r.simple)} & {f(r.full)} & \\textbf{{{f(r.network)}}} & {r.M_simple:.{n}f} & {r.M_full:.{n}f} & {eq(r, 'decoder'):.{n}f} & {eq(r, 'one'):.{n}f} & {eq(r, 'linear'):.{n}f} & \\textbf{{{r.M_network:.{n}f}}} & {r.M_perfect:.{n}f} & {f(r.saved)} [{f(r.saved_lo)}, {f(r.saved_hi)}] \\\\"
 A, B_ = (co[co.receiver == w] for w in ('nb', 'rc')); V['Rows'], V['RcRows'] = ('\n'.join(row(r, n) for _, r in x.iterrows()) for x, n in ((A, 2), (B_, 1))); V['N'], V['RcN'] = (str(x.n.iloc[0] // 1000) for x in (A, B_)); assert (B_.M_simple > B_.M_network).all()
 def two(k, x, n=0): V[k + 'Min'], V[k + 'Max'] = rg(100 * x, n)
-two('Gain', co.full - co.simple); V['LostMax'] = f'{100 * co.lost.max():.1f}'; two('Cost', co.M_full / co.M_simple / 100, 1)
+V['LostMax'] = f'{100 * co.lost.max():.1f}'; V['RcLostMax'] = f'{100 * B_.lost.max():.1f}'
 for p_, x in (('', A), ('Rc', B_)):
-    for k, c_ in (('Save', x.saved), ('Perf', x.of_perfect), ('Dec', x.saved_decoder), ('NetOne', x.against_one), ('NetLin', x.against_linear), ('One', 1 / (1 - x.against_one) - 1)): two(p_ + k, c_)
-two('Waste', pd.read_csv(E / 'wasted.csv').cycles_into_lost); two('Keep', co.gain_kept_uncorrected); V['Behind'] = f'{100 * max(co.behind_aligned.max(), 0):.1f}'; V['LinTop'] = f'{100 * co.against_linear.max():.0f}'; n0 = P0['nb'].network; V['Joint'] = f"{n0['joint attempt'] / 1e6:.2f}"; V['Judge'] = f"{n0['one judgement']:.0f}"
-V['Chance'] = f"{100 * (n0['joint attempt'] + n0['features 2'] + n0['round 1'] + n0['peek'] + n0['rounds 2 and 3']) / 60e6:.0f}"
+    for k, c_ in (('Gain', x.full - x.simple), ('Save', x.saved), ('Perf', x.of_perfect), ('Dec', x.saved_decoder), ('NetOne', x.against_one), ('NetLin', x.against_linear), ('One', 1 / (1 - x.against_one) - 1)): two(p_ + k, c_)
+two('Waste', co.into_lost); two('Keep', ol.gain_kept_uncorrected); V['Behind'] = f'{np.ceil(1000 * co.behind_true.max()) / 10:.1f}'; two('Id', co.identity, 1); V['EtRc'], V['EnRc'] = f'{np.ceil(100 * B_.etau_median.max()) / 100:.2f}', f'{np.ceil(B_.enu_median.max()):.0f}'; V['LinTop'] = f'{100 * co.against_linear.max():.0f}'; n0 = P0['nb'].network; V['Joint'] = f"{n0['joint attempt'] / 1e6:.2f}"; V['Judge'] = f"{n0['one judgement']:.0f}"
+r0 = P0['rc'].cycles; V['RcJoint'] = f"{r0['joint attempt'] / 1e6:.1f}"; V['RcJudge'] = f'{np.ceil((5 * 1180 + 2 * 20000) / 1000):.0f}\\,000'; V['RcParams'] = str(sum(16 * (n + 1) + 17 for n in (6, 10, 6, 7, 11)))          # judgements and features of RedCap: real/costs.py
+V['Chance'] = f"{100 * (r0['joint attempt'] + r0['scaling'] + 2 * 1180 + 20000 + r0['decoder start'] + 20 * r0['decoder iteration']) / 400e6:.1f}"
 sw = pd.read_csv(E / 'sweep.csv').set_index(['receiver', 'what', 'unit', 'value']).sort_index(); fu = lambda w, k, u, v: sw.loc[(w, k, u, v)]; zero = {w: fu(w, 'offset, corrected', 'us', 0).full for w in ('nb', 'rc')}; dr = lambda k, u, v, W_=('nb', 'rc'): f'{100 * max(zero[w] - fu(w, k, u, v).full for w in W_):.1f}'
-V['OffOne'] = dr('offset, not corrected', 'us', 1, ('nb',)); me = 'measured with error'; V['ErrHalf'], V['ErrOne'] = (max(dr(me, 'us', u), dr(me, 'Hz', h), key=float) for u, h in ((.5, 50), (1, 100))); two('Async', pd.Series([(lambda q: q.full - q.simple)(fu(w, 'cells not aligned at all', 'us', 71)) for w in ('nb', 'rc')]))
-sb = pd.read_csv(E / 'sir.csv').groupby(['receiver', 'sir_from'])[['simple', 'full', 'network', 'M_full', 'M_network']].mean(); sb['saved'] = 1 - sb.M_network / sb.M_full
+V['OffOne'] = dr('offset, not corrected', 'us', 1, ('rc',)); me = 'measured with error'; V['ErrHalf'], V['ErrOne'] = (max(dr(me, 'us', u), dr(me, 'Hz', h), key=float) for u, h in ((.5, 50), (1, 100))); two('Async', pd.Series([(lambda q: q.full - q.simple)(fu(w, 'cells not aligned at all', 'us', 71)) for w in ('nb', 'rc')]))
+sb = pd.read_csv(E / 'sir_sync.csv').groupby(['receiver', 'sir_from'])[['simple', 'full', 'network', 'M_full', 'M_network']].mean(); sb['saved'] = 1 - sb.M_network / sb.M_full
 for w, k in (('nb', 'Si'), ('rc', 'SiRc')): g = sb.loc[w]; V[k + 'Sim'], V[k + 'Net'] = (f'{100 * x:.0f}' for x in (g.simple[-3], g.network[-3])); two(k + 'Sav', g.saved)
 two('Hi', pd.Series([(sb.loc[(w, 13)].full - sb.loc[(w, 13)].simple) for w in ('nb', 'rc')]))
 fc = pd.concat([pd.read_csv(x) for x in sorted(E.glob('full_*.csv'))]); V['ChipN'] = str(len(fc)); V['ChipDiff'] = f'{100 * max(abs(1 - x.cycles.sum() / x.cycles_from_parts.sum()) for x in (pd.concat([pd.read_csv(y) for y in E.glob(f"full_{w}_*.csv")]) for w in ("nb", "rc"))):.0f}'
@@ -67,14 +69,14 @@ def chart(out, size, k=1, **o):
     """left: correct packets against SIR; right: full receiver against the time offset; colour = standard, line = method"""
     from matplotlib.lines import Line2D
     fg, ax = plt.subplots(1, 2, figsize=size, sharey=True); st = dict(net=dict(ls='-', marker='o', ms=2.6 * k, lw=1.3 * k), full=dict(ls='', marker='o', ms=5.4 * k, mfc='none', mew=.8 * k), simple=dict(ls='--', marker='s', ms=2.8 * k, lw=1.1 * k), off=dict(ls=':', marker='^', ms=3 * k, lw=1.3 * k), on=dict(ls='-', marker='D', ms=2.6 * k, lw=1.3 * k))
-    for w, c in (('nb', N), ('rc', C)):
+    for w, c in (('rc', C), ('nb', N)):
         g = sb.loc[w]
         for m, col in (('full', 'full'), ('net', 'network'), ('simple', 'simple')): ax[0].plot(g.index + 1, 100 * g[col], color=c, **st[m])
         for m, what in (('on', 'offset, corrected'), ('off', 'offset, not corrected')): g = sw.loc[(w, what, 'us')].full; g = pd.concat([pd.Series({0.: zero[w]}), g[g.index > 0]]); ax[1].plot(g.index, 100 * g, color=c, **st[m])
     for a, x, l, tk in zip(ax, ('SIR (dB)', 'Time offset (\u00b5s)'), ((-3, 15), (-.2, 6.2)), ([-2, 2, 6, 10, 14], [0, 2, 4, 6])): a.set_xlabel(x, fontsize=8 * k); a.set_xlim(*l); a.set_xticks(tk); a.set_ylim(0, 100); a.tick_params(labelsize=7.5 * k); a.grid(color='#e7e7e7', lw=.5); a.set_axisbelow(True); [a.spines[q].set_visible(False) for q in ('top', 'right')]
     ax[0].set_ylabel('Correct packets (%)', fontsize=8 * k); L = lambda m, l, c='#444444': Line2D([], [], color=c, label=l, **st[m]); kw = dict(frameon=False, fontsize=6.8 * k, handlelength=2, labelspacing=.25, borderaxespad=.2)
     ax[0].legend(handles=[L('full', 'Full'), L('net', 'Network'), L('simple', 'Simple')], loc='lower right', **kw); ax[1].legend(handles=[L('on', 'Corrected'), L('off', 'Not corrected')], loc='lower left', **kw)
-    fg.legend(handles=[Line2D([], [], color=c, lw=3 * k, label=l) for c, l in ((N, 'NB-IoT'), (C, 'RedCap'))], loc='upper center', ncol=2, frameon=False, fontsize=8 * k, handlelength=1.2, borderaxespad=0); fg.tight_layout(pad=.3, rect=(0, 0, 1, .93)); fg.savefig(out, **o)
+    fg.legend(handles=[Line2D([], [], color=c, lw=3 * k, label=l) for c, l in ((C, 'RedCap'), (N, 'NB-IoT'))], loc='upper center', ncol=2, frameon=False, fontsize=8 * k, handlelength=1.2, borderaxespad=0); fg.tight_layout(pad=.3, rect=(0, 0, 1, .93)); fg.savefig(out, **o)
 if __name__ == '__main__':
     chart(H / 'fig_real.pdf', (3.45, 1.9))
     import sys
