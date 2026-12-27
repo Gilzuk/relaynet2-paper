@@ -35,6 +35,9 @@ static void emstep(const int16_t(*y)[2],const uint8_t*k,i32 th[6][2],i32 v,i32 n
 /* RN: random numbers of the starts, Q12 normal/sqrt 2, 4 x 2 */
 void joint_attempt(const int16_t(*y)[2],const uint8_t*k,i32 n0,const int16_t(*rn)[2]){
  i32 h[3][2],bt[6][2],bs=0x7FFFFFFF;{i32 r[NPI][2];for(int i=0;i<NPI;i++){int a=y[i][0],b=y[i][1],s0=k[i]<2,s1=!(k[i]&1),p=s0?a:-a,q=s0?b:-b,u=s1?b:-b,v=s1?-a:a;r[i][0]=p+u;r[i][1]=q+v;}for(int j=0;j<3;j++)for(int f=0;f<2;f++){i32 s=0;for(int i=0;i<NPI;i++)s+=PIN[j][i]*r[i][f];h[j][f]=s>>8;}}
+#ifdef H_INIT                                                                    /* repetitions (rep.h): first channel estimate over several groups of copies */
+ if(H_INIT)for(int j=0;j<3;j++)for(int f=0;f<2;f++)h[j][f]=H_INIT[j][f];
+#endif
  i32 one=1<<16,n6=n0>>4,x0=h[0][0]>>4,x1=h[0][1]>>4,p0=one-((x0*x0+x1*x1)>>8)-n6;if(p0<1311)p0=1311;i32 s0=isq((uint32_t)p0<<8)>>0;           /* Q12 */
  for(int p=0;p<4;p++){i32 th[6][2];int a=x0,b=x1;if(p>=2){a+=((s0*rn[p][0])>>12)*430>>10;b+=((s0*rn[p][1])>>12)*430>>10;}
   i32 q=(a*a+b*b)>>8,w=one-q-n6;if(w<1311)w=1311;i32 am=isq((uint32_t)w<<8),mg=isq((uint32_t)(a*a+b*b));if(mg<1)mg=1;i32 c=a*4096/mg,s=b*4096/mg,gr=(c*PH[p][0]-s*PH[p][1])>>12,gi=(c*PH[p][1]+s*PH[p][0])>>12;

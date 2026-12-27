@@ -144,3 +144,9 @@ Threshold packets, 10,000 per channel and case (TDL-A30, TDL-C300, first half of
 - Network: reliabilities only 38 to 49% saved, 0.0 to 0.6 points lost; *late* 37 to 47% saved, -0.02 to 0.26 points. Linear rule, late: 35 to 45%, 0.12 to 0.35 points.
 - Cycles + price x lost blocks against the linear rule (late): 0.982 to 0.996; one upper bound above 1 (route, new channel: 1.008). Nothing was changed because of it.
 - Simple stage alone on the first copy, everything on the second (*wait*): 34 to 52% saved, but 2 to 3 points fewer blocks and 15 to 20 more transmissions per 100.
+
+### Repetitions (`3gpp/chip/rep.py`, `rep_test.py explore`)
+- First version averaged the known elements as well: the search fell from 85 to 75% correct blocks at 2 and 4 copies (EPA, weak, other cell repeats), because the other cell's symbols there differ from copy to copy. With the first copy alone on these eight elements: 86 and 83%. Kept.
+- One copy: output identical to the receiver of the letter, number by number (500 blocks).
+- 12,000 threshold blocks per case (fewer above 64 copies). *Weak, same*: simple / full 74.6 / 84.5% at 8 copies, 84.6 / 86.9% at 32, 86.8 / 87.1% at 128, equal from 512 on. *Random*: the search adds 1 point at 2 copies, 0.1 to 0.3 from 4 on. *Strong*: simple 100% from 1024 copies on.
+- Selectors: at most 0.1 points lost from 8 copies on; saved 21 to 72% (weak), -0.2 to 29% (strong). Letter's selectors on 2 and 4 copies without training: 12 to 48% saved, up to 0.15 points lost. Network against linear: better up to about 64 copies, equal beyond.
