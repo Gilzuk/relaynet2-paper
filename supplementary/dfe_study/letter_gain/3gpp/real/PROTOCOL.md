@@ -16,3 +16,19 @@ On every channel, 95% intervals over packets and trainings:
 - **H3, known rules:** the same against the decoder rule and against the one-number rule (`decide.py`).
 - **H4, correction:** the full receiver with correction delivers at most 1.5 points less than the same receiver on aligned packets with known noise (separate packets); without the correction it loses at least half of its gain over the simple stage.
 A failure is reported as such. Descriptive, without predictions: the distance to the perfect decision, results by SIR, sweeps over the size of the offsets and of the measurement errors, cells that are not aligned at all, complete runs on the simulated processor.
+
+# Second part: the device measures the offsets itself
+Written after exploration on development packets (seeds 1.40e9 to 1.411e9) and before any test packet (seeds 1.42e9 and up) was made. The first part assumed the errors of the measured offsets; here they come out of a simulated measurement (`sync.py`).
+
+**Measurement.** 16 bursts, one every 20 ms (0.32 s): the SS/PBCH block for RedCap, the NSSS for NB-IoT. Both cells send theirs at the same time. The device searches the identity of the other cell among all others (1007 or 503), then its delay and frequency. The device stands still: every burst sees the channel of the packet, in another part of the band. NB-IoT: the frame number is the same in both cells.
+**Packets.** As in the first part, but the other cell is up to 400 Hz off: two base stations at the limit of 0.1 ppm each at 2 GHz. Time offset -4 to 4 us, own oscillator up to 30 Hz, noise level told with an error up to 3 dB.
+**Receiver and selectors.** Those of the first part, unchanged; nothing is trained again.
+**Main case.** RedCap in TDD: the 3 us rule holds there, and the TDD bands n34, n38, n39 and n41 have SS/PBCH blocks with 15 kHz (TS 38.101-1, Table 5.4.3.3-1). NB-IoT is the second case.
+**Exploration.** First version of the measurement: frequency error with a floor of 25 to 85 Hz (median), because symbols on different tones were compared; then only symbols on the same tones, and all strong echoes. Bursts 8, 16, 32: 16 chosen. More than three passes brought nothing.
+
+**Test:** 40,000 new RedCap packets (TDL-A30, TDL-B100, TDL-C300, robot1) and 60,000 new NB-IoT blocks (EPA, ETU, EVA, robot1) per channel. On every channel, 95% intervals as in the first part:
+- **S1:** the network saves at least 30% of the cycles of the full receiver (lower end) and loses at most 0.5 points (upper end).
+- **S2:** it needs fewer cycles than the linear rule at the same share of correct packets (interval above zero).
+- **S3:** the same against the one-number rule and against the decoder rule.
+- **S4:** the full receiver delivers at most 1 point less with the measured offsets than with the true ones on the same packets (upper end), and the identity is found in at least 95% of the packets.
+Descriptive: errors of the measurement, results by SIR, number of bursts, new fading in every burst.

@@ -41,7 +41,7 @@ def nb(kind, n, seed, tau=0, nu=0, mu=0, noise='known', win=True, snr=None, sir=
     S = np.zeros((n, 16, 12), np.complex64); S[:, _nre[:, 0] + 1, _nre[:, 1]] = Q[x]; z = through(Q[r.integers(0, 4, (n, 16, 12))], q, ta, nu + mu, ea) * 10 ** (-sir[:, None, None] / 20)
     y = through(S, h, np.zeros(n), mu, ea) + z; y = y[:, _nre[:, 0], _nre[:, 1]] + 10 ** (-snr[:, None] / 20) * (r.normal(size=(n, 168)) + 1j * r.normal(size=(n, 168))) / 2 ** .5
     n0 = 10 ** (-snr / 10); p = (abs(y) ** 2).mean(1); Y, _ = rx.quant(torch.tensor(y), torch.tensor(n0)); N = np.maximum(np.round(told(n0 / p, noise, r) * 2 ** 20), 200).astype(np.int32)
-    return dict(tau=ta * 1e6, nu=nu, Y=Y, K=x[:, :8].astype(np.uint8), N=N, R=np.round(r.normal(size=(n, 4, 4, 2)) / 2 ** .5 * 4096).astype(np.int16), C=c.numpy().astype(np.uint8).copy()), snr, sir
+    return dict(tau=ta * 1e6, nu=nu, mu=mu, chan=(h, q), Y=Y, K=x[:, :8].astype(np.uint8), N=N, R=np.round(r.normal(size=(n, 4, 4, 2)) / 2 ** .5 * 4096).astype(np.int16), C=c.numpy().astype(np.uint8).copy()), snr, sir
 _dl = np.array([l for l in rc._sym for _ in range(72)]); NBL = np.stack([np.r_[[2] * 6, [11] * 6, _dl[rc.REI[b]]] for b in range(6)]); NBK = np.stack([12 * b + rc.SCI for b in range(6)])
 assert all((rc._re[rc.REI[b], 1] == NBK[b, 12:]).all() and (rc._re[rc.REI[b], 0] == NBL[b, 12:]).all() for b in range(6))
 def red(kind, n, seed, tau=0, nu=0, mu=0, noise='known', win=True, snr=None, sir=None):
@@ -50,5 +50,5 @@ def red(kind, n, seed, tau=0, nu=0, mu=0, noise='known', win=True, snr=None, sir
     S = np.zeros((n, 16, 72), np.complex64); S[:, NBL + 1, NBK] = Q[x]; z = np.concatenate([through(Q[r.integers(0, 4, (len(i), 16, 72))], at(u, i), ta[i], (nu + mu)[i], ea[i]) for i in np.array_split(np.arange(n), max(1, n // 50))]) * 10 ** (-sir[:, None, None] / 20)
     s = np.concatenate([through(S[i], at(h, i), np.zeros(len(i)), mu[i], ea[i]) for i in np.array_split(np.arange(n), max(1, n // 50))])
     y = (s + z)[:, NBL, NBK]; y = y + 10 ** (-snr[:, None, None] / 20) * (r.normal(size=y.shape) + 1j * r.normal(size=y.shape)) / 2 ** .5; p = (abs(y) ** 2).mean(2, keepdims=True); v = np.stack([(y / p ** .5).real, (y / p ** .5).imag], -1).clip(-7.9, 7.9)
-    return dict(tau=ta * 1e6, nu=nu, Y=np.round(v * 4096).astype(np.int16), K=x[:, :, :12].astype(np.uint8), N=np.maximum(np.round(told(10 ** (-snr[:, None] / 10) / p[:, :, 0], noise, r) * 2 ** 20), 200).astype(np.int32), R=np.round(r.normal(size=(n, 1, 6, 4, 2)) / 2 ** .5 * 4096).astype(np.int16), C=c.astype(np.uint8)), snr, sir
+    return dict(tau=ta * 1e6, nu=nu, mu=mu, chan=(h, u), Y=np.round(v * 4096).astype(np.int16), K=x[:, :, :12].astype(np.uint8), N=np.maximum(np.round(told(10 ** (-snr[:, None] / 10) / p[:, :, 0], noise, r) * 2 ** 20), 200).astype(np.int32), R=np.round(r.normal(size=(n, 1, 6, 4, 2)) / 2 ** .5 * 4096).astype(np.int16), C=c.astype(np.uint8)), snr, sir
 make = dict(nb=nb, rc=red)
