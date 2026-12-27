@@ -137,3 +137,10 @@ Threshold packets, 10,000 per channel and case (TDL-A30, TDL-C300, first half of
 - **First try, reliabilities only**: the network saves 52 to 63% of the cycles of both transmissions but loses 0.7 to 1.1 points, more than the linear rule (0.4 to 0.8). A selector on the first transmission only loses the same: a skipped joint attempt leaves poorer reliabilities for the second transmission.
 - **Second try, samples kept** (*late*): a skipped joint attempt is made up when the second transmission needs one. Network 50 to 60% saved, 0.03 to 0.34 points lost; linear rule 47 to 54%, 0.03 to 0.27 points.
 - Simple stage alone on the first transmission and everything on the second (*wait*): 4 to 6 points fewer packets than full and hardly less work (6 to 12%).
+
+### One HARQ retransmission for NB-IoT (`3gpp/chip/harq.py`, `harq_test.py explore`)
+- Weighting of the two copies, 2,000 blocks in four cases: none, noise from the known elements, from the data, from both. Differences up to one point, no consistent winner; the known elements were taken, as for RedCap.
+- Threshold blocks, 20,000 per channel and case. Delivered after both copies, simple / full: static 72 to 74 / 86 to 92%, new channel 84 to 86 / 95 to 97%.
+- Network: reliabilities only 38 to 49% saved, 0.0 to 0.6 points lost; *late* 37 to 47% saved, -0.02 to 0.26 points. Linear rule, late: 35 to 45%, 0.12 to 0.35 points.
+- Cycles + price x lost blocks against the linear rule (late): 0.982 to 0.996; one upper bound above 1 (route, new channel: 1.008). Nothing was changed because of it.
+- Simple stage alone on the first copy, everything on the second (*wait*): 34 to 52% saved, but 2 to 3 points fewer blocks and 15 to 20 more transmissions per 100.
