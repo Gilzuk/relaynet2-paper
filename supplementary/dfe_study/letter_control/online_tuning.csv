@@ -1,0 +1,201 @@
+receiver,start,pilot_step,decision_step,ber
+linear DFE,zero,0.01,0,0.0129977
+linear DFE,zero,0.01,0.003,0.0112768
+linear DFE,zero,0.01,0.01,0.0107648
+linear DFE,zero,0.01,0.03,0.0110246
+linear DFE,zero,0.01,0.1,0.0134373
+linear DFE,zero,0.03,0,0.0106916
+linear DFE,zero,0.03,0.003,0.0101874
+linear DFE,zero,0.03,0.01,0.0102598
+linear DFE,zero,0.03,0.03,0.0107812
+linear DFE,zero,0.03,0.1,0.0133518
+linear DFE,zero,0.1,0,0.0127049
+linear DFE,zero,0.1,0.003,0.0104069
+linear DFE,zero,0.1,0.01,0.0103396
+linear DFE,zero,0.1,0.03,0.0108321
+linear DFE,zero,0.1,0.1,0.0133103
+linear DFE,zero,0.3,0,0.0211932
+linear DFE,zero,0.3,0.003,0.0118234
+linear DFE,zero,0.3,0.01,0.0109372
+linear DFE,zero,0.3,0.03,0.0110611
+linear DFE,zero,0.3,0.1,0.0133417
+linear DFE,zero,0.5,0,0.033253
+linear DFE,zero,0.5,0.003,0.0139135
+linear DFE,zero,0.5,0.01,0.0117699
+linear DFE,zero,0.5,0.03,0.0113598
+linear DFE,zero,0.5,0.1,0.0134637
+linear DFE,LS,0.01,0,0.0101843
+linear DFE,LS,0.01,0.003,0.010061
+linear DFE,LS,0.01,0.01,0.0102164
+linear DFE,LS,0.01,0.03,0.0107655
+linear DFE,LS,0.01,0.1,0.0132977
+linear DFE,LS,0.03,0,0.0107589
+linear DFE,LS,0.03,0.003,0.0101226
+linear DFE,LS,0.03,0.01,0.010251
+linear DFE,LS,0.03,0.03,0.0107686
+linear DFE,LS,0.03,0.1,0.0132989
+linear DFE,LS,0.1,0,0.0128546
+linear DFE,LS,0.1,0.003,0.0104856
+linear DFE,LS,0.1,0.01,0.010378
+linear DFE,LS,0.1,0.03,0.0108755
+linear DFE,LS,0.1,0.1,0.0133103
+linear DFE,LS,0.3,0,0.0211976
+linear DFE,LS,0.3,0.003,0.0118234
+linear DFE,LS,0.3,0.01,0.0109384
+linear DFE,LS,0.3,0.03,0.0110604
+linear DFE,LS,0.3,0.1,0.0133411
+linear DFE,LS,0.5,0,0.0332537
+linear DFE,LS,0.5,0.003,0.0139135
+linear DFE,LS,0.5,0.01,0.0117706
+linear DFE,LS,0.5,0.03,0.0113598
+linear DFE,LS,0.5,0.1,0.0134637
+12 tanh,archive,0.01,0,0.0115982
+12 tanh,archive,0.01,0.003,0.0106453
+12 tanh,archive,0.01,0.01,0.0104944
+12 tanh,archive,0.01,0.03,0.0108793
+12 tanh,archive,0.01,0.1,0.0137134
+12 tanh,archive,0.03,0,0.0106714
+12 tanh,archive,0.03,0.003,0.0101598
+12 tanh,archive,0.03,0.01,0.0102459
+12 tanh,archive,0.03,0.03,0.0107334
+12 tanh,archive,0.03,0.1,0.01708
+12 tanh,archive,0.1,0,0.0122942
+12 tanh,archive,0.1,0.003,0.0103214
+12 tanh,archive,0.1,0.01,0.0102629
+12 tanh,archive,0.1,0.03,0.0109617
+12 tanh,archive,0.1,0.1,0.0132345
+12 tanh,archive,0.3,0,0.0115551
+12 tanh,archive,0.3,0.003,0.0107916
+12 tanh,archive,0.3,0.01,0.0105013
+12 tanh,archive,0.3,0.03,0.0104195
+12 tanh,archive,0.3,0.1,0.0106749
+12 tanh,archive,0.5,0,0.012603
+12 tanh,archive,0.5,0.003,0.0117187
+12 tanh,archive,0.5,0.01,0.0110909
+12 tanh,archive,0.5,0.03,0.010639
+12 tanh,archive,0.5,0.1,0.0107604
+12 tanh,random,0.01,0,0.0153434
+12 tanh,random,0.01,0.003,0.0134093
+12 tanh,random,0.01,0.01,0.012414
+12 tanh,random,0.01,0.03,0.0121649
+12 tanh,random,0.01,0.1,0.0146553
+12 tanh,random,0.03,0,0.0116526
+12 tanh,random,0.03,0.003,0.0111828
+12 tanh,random,0.03,0.01,0.011129
+12 tanh,random,0.03,0.03,0.0117731
+12 tanh,random,0.03,0.1,0.0140465
+12 tanh,random,0.1,0,0.0122583
+12 tanh,random,0.1,0.003,0.0110045
+12 tanh,random,0.1,0.01,0.0112749
+12 tanh,random,0.1,0.03,0.0126791
+12 tanh,random,0.1,0.1,0.0138719
+12 tanh,random,0.3,0,0.0117533
+12 tanh,random,0.3,0.003,0.0110488
+12 tanh,random,0.3,0.01,0.0107283
+12 tanh,random,0.3,0.03,0.0105698
+12 tanh,random,0.3,0.1,0.0108202
+12 tanh,random,0.5,0,0.0125036
+12 tanh,random,0.5,0.003,0.0116797
+12 tanh,random,0.5,0.01,0.0110343
+12 tanh,random,0.5,0.03,0.0106699
+12 tanh,random,0.5,0.1,0.0107384
+12 tanh,offline,0.01,0,0.00837631
+12 tanh,offline,0.01,0.003,0.00841468
+12 tanh,offline,0.01,0.01,0.00857601
+12 tanh,offline,0.01,0.03,0.00923832
+12 tanh,offline,0.01,0.1,0.0114957
+12 tanh,offline,0.03,0,0.00855746
+12 tanh,offline,0.03,0.003,0.00846185
+12 tanh,offline,0.03,0.01,0.00867539
+12 tanh,offline,0.03,0.03,0.00944902
+12 tanh,offline,0.03,0.1,0.0115523
+12 tanh,offline,0.1,0,0.00986949
+12 tanh,offline,0.1,0.003,0.00934587
+12 tanh,offline,0.1,0.01,0.0095528
+12 tanh,offline,0.1,0.03,0.0104101
+12 tanh,offline,0.1,0.1,0.0116718
+12 tanh,offline,0.3,0,0.0121093
+12 tanh,offline,0.3,0.003,0.0112309
+12 tanh,offline,0.3,0.01,0.010968
+12 tanh,offline,0.3,0.03,0.0109812
+12 tanh,offline,0.3,0.1,0.0111869
+12 tanh,offline,0.5,0,0.0125697
+12 tanh,offline,0.5,0.003,0.0117099
+12 tanh,offline,0.5,0.01,0.0110887
+12 tanh,offline,0.5,0.03,0.010785
+12 tanh,offline,0.5,0.1,0.0108447
+12 without tanh,archive,0.01,0,0.0115026
+12 without tanh,archive,0.01,0.003,0.0105881
+12 without tanh,archive,0.01,0.01,0.0104768
+12 without tanh,archive,0.01,0.03,0.0108774
+12 without tanh,archive,0.01,0.1,0.0130971
+12 without tanh,archive,0.03,0,0.010689
+12 without tanh,archive,0.03,0.003,0.0101635
+12 without tanh,archive,0.03,0.01,0.0102447
+12 without tanh,archive,0.03,0.03,0.0107441
+12 without tanh,archive,0.03,0.1,0.0130499
+12 without tanh,archive,0.1,0,0.0125036
+12 without tanh,archive,0.1,0.003,0.010351
+12 without tanh,archive,0.1,0.01,0.0103032
+12 without tanh,archive,0.1,0.03,0.0107711
+12 without tanh,archive,0.1,0.1,0.0128373
+12 without tanh,archive,0.3,0,0.0164341
+12 without tanh,archive,0.3,0.003,0.0114416
+12 without tanh,archive,0.3,0.01,0.0106944
+12 without tanh,archive,0.3,0.03,0.0107095
+12 without tanh,archive,0.3,0.1,0.0120127
+12 without tanh,archive,0.5,0,0.0193556
+12 without tanh,archive,0.5,0.003,0.0130014
+12 without tanh,archive,0.5,0.01,0.0113825
+12 without tanh,archive,0.5,0.03,0.0109082
+12 without tanh,archive,0.5,0.1,0.0132505
+12 without tanh,random,0.01,0,0.014883
+12 without tanh,random,0.01,0.003,0.012865
+12 without tanh,random,0.01,0.01,0.0118813
+12 without tanh,random,0.01,0.03,0.0115385
+12 without tanh,random,0.01,0.1,0.0133876
+12 without tanh,random,0.03,0,0.0113834
+12 without tanh,random,0.03,0.003,0.0107717
+12 without tanh,random,0.03,0.01,0.0106818
+12 without tanh,random,0.03,0.03,0.0110535
+12 without tanh,random,0.03,0.1,0.0131933
+12 without tanh,random,0.1,0,0.0124954
+12 without tanh,random,0.1,0.003,0.0103667
+12 without tanh,random,0.1,0.01,0.0103063
+12 without tanh,random,0.1,0.03,0.0107806
+12 without tanh,random,0.1,0.1,0.0130518
+12 without tanh,random,0.3,0,0.0174288
+12 without tanh,random,0.3,0.003,0.0113938
+12 without tanh,random,0.3,0.01,0.0106573
+12 without tanh,random,0.3,0.03,0.0107529
+12 without tanh,random,0.3,0.1,0.0123077
+12 without tanh,random,0.5,0,0.0201588
+12 without tanh,random,0.5,0.003,0.0128675
+12 without tanh,random,0.5,0.01,0.0111579
+12 without tanh,random,0.5,0.03,0.0108479
+12 without tanh,random,0.5,0.1,0.0180458
+12 without tanh,offline,0.01,0,0.0108463
+12 without tanh,offline,0.01,0.003,0.0107334
+12 without tanh,offline,0.01,0.01,0.0108831
+12 without tanh,offline,0.01,0.03,0.0114252
+12 without tanh,offline,0.01,0.1,0.0158117
+12 without tanh,offline,0.03,0,0.011157
+12 without tanh,offline,0.03,0.003,0.0107774
+12 without tanh,offline,0.03,0.01,0.0108988
+12 without tanh,offline,0.03,0.03,0.0114227
+12 without tanh,offline,0.03,0.1,0.017519
+12 without tanh,offline,0.1,0,0.0125715
+12 without tanh,offline,0.1,0.003,0.0110334
+12 without tanh,offline,0.1,0.01,0.0110435
+12 without tanh,offline,0.1,0.03,0.0114988
+12 without tanh,offline,0.1,0.1,0.0158346
+12 without tanh,offline,0.3,0,0.0174951
+12 without tanh,offline,0.3,0.003,0.0119718
+12 without tanh,offline,0.3,0.01,0.0113907
+12 without tanh,offline,0.3,0.03,0.0116422
+12 without tanh,offline,0.3,0.1,0.0210312
+12 without tanh,offline,0.5,0,0.0219844
+12 without tanh,offline,0.5,0.003,0.0129329
+12 without tanh,offline,0.5,0.01,0.0114498
+12 without tanh,offline,0.5,0.03,0.0112384
+12 without tanh,offline,0.5,0.1,0.01258

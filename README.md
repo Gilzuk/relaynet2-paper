@@ -27,6 +27,7 @@ are in the study repository [Gilzuk/relaynet2](https://github.com/Gilzuk/relayne
 | `supplementary/dfe_study/streaming/` | Streaming trials with counted operations (Section X-B), with `VERIFY.md` as their record. |
 | `supplementary/dfe_study/strong_relays/` | Stronger relays on the saturated channel: ViterbiNet, a Volterra DFE, a trellis with averaged branch values and relays that decode, and the test on unfamiliar channels with few pilots (`m3_unfamiliar/`) (Section VI-E). |
 | `supplementary/dfe_study/width_check/` | Checks of hidden width, step size and training diversity (Supplementary Section S30), with their protocol. |
+| `supplementary/dfe_study/letter_control/` | Why the online networks stay linear: output layer and amount of training (Supplementary Section S30), with their protocol. |
 | `docs/` | The generated web page, its figures and copies of the two PDFs. |
 
 Each experiment folder has a README with its requirements, commands and trial ranges.
