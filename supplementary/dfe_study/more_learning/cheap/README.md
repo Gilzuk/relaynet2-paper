@@ -18,3 +18,22 @@ WORKDIR as in `../README.md`. `explore3.py gen` writes training frames to a scra
 - 8-unit network minus fixed weights: +0.004 [-0.003, 0.011] in the halls, +0.018 [-0.007, 0.042] on Echo64: the network adds nothing here.
 
 **Limits.** Products are counted, not measured, and are averages: one doubtful hall frame costs about 22 times a normal one (looks 12+64) and arrives later. Received samples and one set of filter weights per frame must be stored. Relay only, simulated channels, one SNR per channel type, step tuned per speed.
+
+## Both hops (`hops.py`, `PROTOCOL_HOPS.md` committed in 3bbdaf6, `hops.csv`, 12,900 new trials): H1-H3 confirmed
+Wrong frames at the destination in %, same kind of receiver at both nodes:
+
+| | Paper (product rule) | First look, min rule | Cheap 3+12 | Cheap 12+64 | Network 24 (expensive) |
+|---|---|---|---|---|---|
+| Hall 5 Hz | 1.283 | 1.037 | 0.940 | 0.939 | 0.859 |
+| Hall 20 Hz | 1.515 | 1.246 | 1.114 | 1.099 | 1.026 |
+| Hall 40 Hz | 1.807 | 1.525 | 1.337 | 1.301 | 1.254 |
+| Hall 70 Hz | 2.222 | 1.867 | 1.679 | 1.682 | 1.704 |
+| Halls pooled | 1.707 | 1.419 | 1.268 | 1.255 | 1.211 |
+| Echo64 | 1.819 | 1.357 | 0.971 | 0.801 | 0.225 |
+
+- Minus the paper's rule: halls -0.439 [-0.484, -0.394] (3+12) and -0.452 [-0.499, -0.405] (12+64); Echo64 -0.848 [-0.995, -0.701] and -1.018 [-1.179, -0.856].
+- Share of the gain of network 24: halls 89% and 91%, Echo64 53% and 64%.
+- In the halls the second hop added no wrong frame in any trial at 14 dB, so the table equals the relay's. That hop is static, line of sight and equally strong; the test says little about a weak second hop.
+- BER in the halls falls by 16-17%, wrong frames by 26%: the frames that are saved had few wrong bits.
+
+**Noise length.** The script first copied the noise of `../../transfer200/factory_link.py`, 5 samples shorter than the signal, so the last 5 received samples of the second hop were read past the end of the array. They lie 547 symbols after the last payload symbol. The noise is now padded in the halls; all 12,000 hall trials were rerun and are identical. Echo64 has the same tail and was not rerun.
