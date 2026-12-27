@@ -593,6 +593,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/chip/starts_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/starts_cost.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "More learning: network over four linear looks, confirmation": (
         "supplementary/dfe_study/more_learning/confirm.py", ["supplementary/dfe_study/more_learning/confirm.csv"], ["not in the article; supplementary/dfe_study/more_learning/README.md"]),
+    "More learning: cheaper version, extra looks on doubtful frames": (
+        "supplementary/dfe_study/more_learning/cheap/confirm.py", ["supplementary/dfe_study/more_learning/cheap/confirm.csv"], ["not in the article; supplementary/dfe_study/more_learning/cheap/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
