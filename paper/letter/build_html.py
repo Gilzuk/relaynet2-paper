@@ -1,4 +1,4 @@
-"""letter.html, one self-contained web page, from letter.tex, values.tex, letter.bbl and fig_work.pdf.
+"""letter.html, one self-contained web page, from letter.tex, values.tex, letter.bbl and fig_sir.pdf.
 Run by build.sh. The page is generated: edit letter.tex, not letter.html. `--check` tells whether it is current.
 The flow diagram is redrawn below as SVG; if its TikZ source changes, the build stops until the SVG is updated."""
 import hashlib, html, re, subprocess, sys
@@ -30,7 +30,7 @@ def inline(s):
     s = html.escape(s, quote=False).replace('&amp;', '&')
     for a, b in ((r'\%', '%'), (r'\,', '\u202f'), ('~', '\u00a0'), (r'{\"o}', 'ö'), ('---', '—'), ('--', '–'), ('``', '“'), ("''", '”'), ("'", '’'), (r'\noindent', ''), (r'\newblock', '')): s = s.replace(a, b)
     s = re.sub(r'\\cite\{([^}]*)\}', cite, s)
-    s = re.sub(r'Fig\.\u00a0\\ref\{fig:(\w+)\}', lambda m: f'<a href="#fig-{m[1]}">Fig.\u00a0{["idea", "work"].index(m[1]) + 1}</a>', s)
+    s = re.sub(r'Fig\.\u00a0\\ref\{fig:(\w+)\}', lambda m: f'<a href="#fig-{m[1]}">Fig.\u00a0{["idea", "sir"].index(m[1]) + 1}</a>', s)
     s = s.replace('Table\u00a0\\ref{tab:main}', '<a href="#tab-main">Table\u00a0I</a>')
     s = re.sub(r'\$([^$]+)\$', math, s)
     s = re.sub(r'\\(?:emph|textit)\{([^{}]*)\}', r'<em>\1</em>', s); s = re.sub(r'\\textbf\{([^{}]*)\}', r'<strong>\1</strong>', s)
@@ -50,11 +50,11 @@ FLOW = ('<svg class="flow" viewBox="0 0 640 236" role="img" aria-label="Flow of 
   + box(5, 115, 'Joint attempt') + box(245, 115, 'Decoder', 'round 1') + box(485, 115, 'Rounds 2, 3', 'and checksum')
   + q(198, 32, 1) + q(438, 32, 2) + q(320, 87, 3) + q(198, 142, 4) + q(438, 142, 5) + q(320, 215, 6) + '</svg>')
 def figure(m):
-    s = m.group(0); cap = re.search(r'\\caption\{(.*)\}\\label\{fig:(\w+)\}', s, re.S); n = ['idea', 'work'].index(cap[2]) + 1
+    s = m.group(0); cap = re.search(r'\\caption\{(.*)\}\\label\{fig:(\w+)\}', s, re.S); n = ['idea', 'sir'].index(cap[2]) + 1
     if n == 1: body = FLOW
     else:
-        svg = subprocess.run(['pdftocairo', '-svg', str(H / 'fig_work.pdf'), '-'], capture_output=True, text=True, check=True).stdout
-        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="Clock cycles against correct blocks lost, for the network and for the linear rule. The network needs fewer cycles at every setting."', svg, count=1)
+        svg = subprocess.run(['pdftocairo', '-svg', str(H / 'fig_sir.pdf'), '-'], capture_output=True, text=True, check=True).stdout
+        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="Correct packets against the signal-to-interference ratio for NB-IoT and RedCap. The simple receiver falls to about a third under strong interference; the full search and the network stay together above 70 percent."', svg, count=1)
         body = f'<div class="frame">{svg.strip()}</div>'
     return f'\n\n@@<figure id="fig-{cap[2]}">{body}<figcaption><b>Fig. {n}.</b> {inline(cap[1])}</figcaption></figure>\n\n'
 def table(m):
