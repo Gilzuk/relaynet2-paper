@@ -415,4 +415,28 @@ A packet that fails is sent once more with redundancy version 2; the receiver ad
 
 - **Giving up has a hidden cost**: a joint attempt that was skipped on the first copy leaves poorer reliabilities for the second. The receiver therefore also keeps the samples of the first copy (936 complex samples) and makes up the skipped attempt when the second copy needs one.
 - At most 0.12 more transmissions per 100 packets. Cycles + price x lost packets of the network are 1 to 2% below the linear rule (95% intervals below 1 in all cases); its cycles alone are 6 to 13% lower, with up to 0.09 points fewer packets.
-- Cycles from measured parts, no complete run on the simulated chip. ACK/NACK errors, delay between the copies and a third transmission are not simulated. NB-IoT repetitions and retransmissions were not tested.
+- Cycles from measured parts, no complete run on the simulated chip. ACK/NACK errors, delay between the copies and a third transmission are not simulated.
+
+### NB-IoT with one HARQ retransmission (`3gpp/chip/harq.py`, `harq.h`, `harq_test.py`, `harq_test.csv`)
+The second copy carries the same coded bits (no redundancy version in the downlink). 40,000 new blocks per channel and case. Both rules of `PROTOCOL.md` are met in all six cases.
+| case | delivered after both: simple / full / linear / network | cycles of both saved: linear / network | points lost by the network | lost if only reliabilities are kept |
+|---|---|---|---|---|
+| static, EPA | 74.5 / 91.8 / 91.6 / 91.6% | 45 / 46% | 0.23 (up to 0.29) | 0.52 |
+| static, ETU | 72.6 / 86.0 / 85.8 / 86.0% | 40 / 42% | 0.02 (up to 0.10) | 0.06 |
+| static, robot1 | 73.6 / 91.6 / 91.3 / 91.3% | 44 / 46% | 0.22 (up to 0.29) | 0.52 |
+| new, EPA | 86.3 / 97.2 / 97.0 / 97.0% | 38 / 40% | 0.13 (up to 0.18) | 0.20 |
+| new, ETU | 84.5 / 94.4 / 94.3 / 94.4% | 36 / 38% | -0.00 (up to 0.05) | 0.01 |
+| new, robot1 | 85.3 / 96.7 / 96.5 / 96.6% | 40 / 42% | 0.11 (up to 0.15) | 0.27 |
+
+| case | cycles + price x lost blocks, network against linear |
+|---|---|
+| static, EPA | 0.989 [0.984, 0.994] |
+| static, ETU | 0.987 [0.982, 0.991] |
+| static, robot1 | 0.987 [0.982, 0.992] |
+| new, EPA | 0.981 [0.973, 0.989] |
+| new, ETU | 0.980 [0.970, 0.990] |
+| new, robot1 | 0.983 [0.974, 0.992] |
+
+- The network's advantage over the linear rule is small here: 2 to 4% fewer cycles with 0.02 to 0.17 points more blocks.
+- At most 0.25 more transmissions per 100 blocks. The added steps cost 31,000 cycles for the first decoding of the second copy; one joint attempt costs 1.02 million.
+- Cycles from measured parts, no complete run on the simulated chip. The added steps give the same results on the chip as on this computer (six blocks). Not simulated: NB-IoT repetitions, ACK/NACK errors, delay between the copies, a third transmission, the 12 ms deadline together with a retransmission.

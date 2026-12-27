@@ -555,6 +555,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/redcap/harq_test.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/harq_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: cycles of the longer RedCap decoder": (
         "supplementary/dfe_study/letter_gain/3gpp/redcap/harq_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/harq_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT with one HARQ retransmission": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/harq_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/harq_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the added steps of the second NB-IoT copy": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/harq_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/harq_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
