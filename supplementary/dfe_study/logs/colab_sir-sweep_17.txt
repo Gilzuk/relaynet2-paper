@@ -1,0 +1,6 @@
+nb GPU gives the same integers as the CPU code on 1200 blocks
+nb ETU 10000 2 s
+nb ETU 60000 13 s
+nb ETU 110000 25 s
+nb ETU 160000 33 s
+nb ETU 210000 43 s

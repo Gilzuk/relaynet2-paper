@@ -578,3 +578,15 @@ Test 1 of the same part: the selectors of the letter, unchanged, on 1,000,000 ne
 | RedCap | robot1 | 60.5 [60.4, 60.6] | 60.4 | 0.07 [0.07, 0.08] | 0.893 [0.888, 0.897] |
 
 By range of SNR and SIR (`big_bins.csv`): the saving comes mostly from weak signals. NB-IoT, mean of the channels: 59 to 69% at 5 to 10 dB, 10 to 14% at 20 to 25 dB. The limit of 0.5 points holds for the average over the range, not everywhere: at 5 to 10 dB the loss is 0.41 to 0.52 points on average and up to 0.61 (EPA, SIR below 3 dB). RedCap: 71 to 76% at 0 to 5 dB, 23 to 45% at 15 to 20 dB, loss at most 0.24 points.
+
+## Sweep over SIR (`3gpp/gpu/sir.py`, `sir.csv`, `sir_mean.csv`, `sir_plot.py`; descriptive, no predictions)
+Eight million new packets on Colab (seeds 985000000 and 990000000 and up), SIR -3 to 15 dB in 2 dB bins, SNR uniform as in the letter, receivers and selectors unchanged. Means over four channels, about 444,000 packets per bin:
+
+| SIR bin | NB-IoT simple / full / network, % correct | saved, network (linear) | RedCap simple / full / network, % correct | saved, network (linear) |
+|---|---|---|---|---|
+| -3 to -1 dB | 30.0 / 77.4 / 77.2 | 32.9% (28.3%) | 35.6 / 74.5 / 74.4 | 59.3% (56.1%) |
+| 5 to 7 dB | 68.3 / 82.2 / 82.0 | 44.3% (41.8%) | 69.4 / 78.4 / 78.3 | 58.4% (53.7%) |
+| 13 to 15 dB | 86.7 / 88.9 / 88.7 | 48.5% (48.3%) | 82.4 / 84.2 / 84.1 | 56.4% (53.6%) |
+
+- The network loses at most 0.28 points against the full search in every bin of every channel (upper end of the 95% interval).
+- Cycles + price x lost packets is below the linear rule in all 72 cells (95% intervals, not corrected for 72 comparisons); the lead is largest under strong interference (6.6% NB-IoT, 13.0% RedCap in the lowest bin) and shrinks to 2.9% and 4.1% in the highest.
