@@ -500,3 +500,11 @@ Three channels together (EPA and ETU at 1 Hz, route with a device that stands st
 - More cycles than *full* by up to 0.7% in eight strong cases: the features cost more than they save there.
 - The jump between 256 and 512 copies comes from the longer averaging of the channel estimate (64 instead of 16 ms).
 - Cycles from measured parts; the new steps give the same sums on the chip as on this computer. Not simulated: gaps for synchronisation signals, moving devices, misaligned repetitions of the other cell, decoding before all copies have arrived.
+
+## What the training costs (`3gpp/chip/learn.py`, `learn_parts.py`, `learn_cost.py`, `learn_plots.py`)
+NB-IoT, one copy; three trainings per point, measured on 60,000 new blocks. Descriptive; nothing in the receiver was changed because of it. Charts in `3gpp/chip/plots/`.
+- **Steps** (360,000 blocks): the network saves 41% after 300 steps and 43% after 10,000; the linear rule 32% and 41%. Losses 0.2 to 0.25 points throughout.
+- **Blocks** (10,000 steps): with 360 blocks both lose about 4 points, with 3,600 about 0.8, from 12,000 on 0.2 to 0.4.
+- **Everything on the chip** (labelling the training blocks, training in software floating point, thresholds, receiving; `learn_cost.csv`): up to 100,000 received blocks training costs more than it saves, for both. At 1 million blocks 31% is saved with the linear rule and 26% with the network, at 100 million 40% with both, at 1 billion 41% and 42%. In cycles + price x lost blocks the network is ahead only beyond about 10 million blocks. The amount of training is chosen per case on the blocks it is measured on.
+- One training sample through all six classifiers costs 0.86 million cycles for the network and 0.04 million for the linear rule. A chip with a floating-point unit or training in integers would be cheaper; not measured.
+- **Trained once before delivery**, as in the letter, the device pays none of this.

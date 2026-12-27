@@ -563,6 +563,12 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/chip/rep_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/rep_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: cycles of the steps for repetitions": (
         "supplementary/dfe_study/letter_gain/3gpp/chip/rep_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/rep_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter, 3GPP: saving of the selector against training steps and blocks": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/learn.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/learn.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter, 3GPP: cycles of the training on the CV32E40P": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/learn_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/learn_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter, 3GPP: saving after paying for the training": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/learn_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/learn_cost.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/learn_ledger.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
