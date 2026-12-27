@@ -560,4 +560,20 @@ Delivered after a number of attempts, full search:
 - RedCap: the search found nothing better, no test. Not tested with the new starts: retransmission, repetitions, deadline, more interferers.
 
 ## Ten retrainings on a GPU (`3gpp/gpu/big_repeat.csv`)
-Test 2 of the part "Eight million packets" of `PROTOCOL.md`: ten times new training packets, training from zero, 100,000 new test packets on each of four channels. **Confirmed.** Means over the channels: NB-IoT 0.20 to 0.28 points lost, 40.8 to 43.5% saved, cycles + price x lost packets 0.94 to 0.96 of the linear rule; RedCap 0.08 to 0.12 points lost, 58.2 to 59.6% saved, 0.89 to 0.91. The network was ahead in ten of ten for both. Test 1 (eight million packets) is still running.
+Test 2 of the part "Eight million packets" of `PROTOCOL.md`: ten times new training packets, training from zero, 100,000 new test packets on each of four channels. **Confirmed.** Means over the channels: NB-IoT 0.20 to 0.28 points lost, 40.8 to 43.5% saved, cycles + price x lost packets 0.94 to 0.96 of the linear rule; RedCap 0.08 to 0.12 points lost, 58.2 to 59.6% saved, 0.89 to 0.91. The network was ahead in ten of ten for both.
+
+## Eight million packets on a GPU (`3gpp/gpu/big_test.csv`, `big_bins.csv`)
+Test 1 of the same part: the selectors of the letter, unchanged, on 1,000,000 new packets per channel. **Confirmed on all eight channels.** In brackets 95% intervals over the packets, for the mean of the three trainings.
+
+| receiver | channel | cycles saved, % | in the letter | lost, points | cycles + price x lost, against the linear rule |
+|---|---|---|---|---|---|
+| NB-IoT | EPA | 41.8 [41.7, 42.0] | 41.5 | 0.22 [0.21, 0.23] | 0.939 [0.935, 0.943] |
+| NB-IoT | ETU | 39.4 [39.2, 39.5] | 39.5 | 0.20 [0.19, 0.21] | 0.957 [0.954, 0.961] |
+| NB-IoT | EVA | 41.3 [41.2, 41.4] | new | 0.20 [0.19, 0.21] | 0.945 [0.941, 0.949] |
+| NB-IoT | robot1 | 42.6 [42.4, 42.7] | 42.6 | 0.23 [0.22, 0.24] | 0.938 [0.934, 0.942] |
+| RedCap | TDL-A30 | 59.3 [59.2, 59.4] | 59.3 | 0.07 [0.07, 0.08] | 0.896 [0.891, 0.900] |
+| RedCap | TDL-B100 | 58.0 [57.9, 58.1] | 57.7 | 0.09 [0.08, 0.09] | 0.903 [0.898, 0.908] |
+| RedCap | TDL-C300 | 55.9 [55.8, 56.0] | 56.2 | 0.12 [0.12, 0.13] | 0.915 [0.910, 0.920] |
+| RedCap | robot1 | 60.5 [60.4, 60.6] | 60.4 | 0.07 [0.07, 0.08] | 0.893 [0.888, 0.897] |
+
+By range of SNR and SIR (`big_bins.csv`): the saving comes mostly from weak signals. NB-IoT, mean of the channels: 59 to 69% at 5 to 10 dB, 10 to 14% at 20 to 25 dB. The limit of 0.5 points holds for the average over the range, not everywhere: at 5 to 10 dB the loss is 0.41 to 0.52 points on average and up to 0.61 (EPA, SIR below 3 dB). RedCap: 71 to 76% at 0 to 5 dB, 23 to 45% at 15 to 20 dB, loss at most 0.24 points.
