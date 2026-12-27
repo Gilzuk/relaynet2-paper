@@ -1,0 +1,11 @@
+"""Verdict of PROTOCOL.md: python confirm.py nb|rc CHANNEL FOLDER -> FOLDER/res_*.csv; python confirm.py collect FOLDER -> confirm.csv, sir.csv"""
+import sys; A = sys.argv[1:]; from test import *
+if A[0] != 'collect':
+    w, ch, F = A; o, snr, sir = load(sorted(glob.glob(f'{F}/te*_{w}_{ch}.npz'))); d = data(w, o); X = everyone(w, d, F); r = dict(receiver=w, channel=ch) | summary(w, X, 1000); full = lambda c: (lambda e: out(w, e, [np.zeros_like(v) for v in best_path(w, e)], [LO] * NQ[w], 0)[0])(data(w, load([f'{F}/{c}_{w}_{ch}.npz'])[0]))
+    a, u = full('al'), full('un'); r |= dict(full_aligned=a.mean(), full_uncorrected=u.mean()); se = lambda v: v.std() / len(v) ** .5; f = X['full'][:, 0, 0]; z = r['full_aligned'] - r['full']; e = 1.96 * (se(a) ** 2 + se(f) ** 2) ** .5; r |= dict(behind_aligned=z, behind_aligned_lo=z - e, behind_aligned_hi=z + e)
+    s = X['simple'][:, 0, 0]; r['gain_kept_uncorrected'] = (u.mean() - s.mean()) / (f.mean() - s.mean()); n = X['network'].mean(1); l = X['linear']; pd.DataFrame([r]).to_csv(f'{F}/res_{w}_{ch}.csv', index=False)
+    b = np.minimum((sir + 3) // 2, 8).astype(int); q = pickle.load(open(f'{F}/sel_{w}_0_0.pkl', 'rb'))['main']; pd.DataFrame([dict(receiver=w, channel=ch, sir_from=-3 + 2 * j, n=(b == j).sum(), simple=s[b == j].mean(), full=f[b == j].mean(), network=n[b == j, 0].mean(), M_full=X['full'][b == j, 0, 1].mean() / 1e6, M_network=n[b == j, 1].mean() / 1e6, M_perfect=X['perfect'][b == j, 0, 1].mean() / 1e6, M_linear=l[b == j, q, 1].mean() / 1e6, linear=l[b == j, q, 0].mean()) for j in range(9)]).to_csv(f'{F}/bysir_{w}_{ch}.csv', index=False); print(w, ch, 'done', flush=True)
+else:
+    F = A[1]; D = pd.concat([pd.read_csv(f'{F}/res_{w}_{c}.csv') for w, C in (('nb', ('EPA', 'ETU', 'EVA', 'robot1')), ('rc', ('TDL-A30', 'TDL-B100', 'TDL-C300', 'robot1'))) for c in C])
+    D['H1'] = (D.saved_lo >= .3) & (D.lost_hi <= .005); D['H2'] = D.against_linear_lo > 0; D['H3'] = (D.against_one_lo > 0) & (D.against_decoder_lo > 0); D['H4'] = (D.behind_aligned_hi <= .015) & (D.gain_kept_uncorrected <= .5); D.to_csv(HM / 'confirm.csv', index=False, float_format='%.5g'); print(D.set_index(['receiver', 'channel']).T.to_string())
+    pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{F}/bysir_*.csv'))]).to_csv(HM / 'sir.csv', index=False, float_format='%.5g')

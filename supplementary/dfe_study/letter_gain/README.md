@@ -590,3 +590,27 @@ Eight million new packets on Colab (seeds 985000000 and 990000000 and up), SIR -
 
 - The network loses at most 0.28 points against the full search in every bin of every channel (upper end of the 95% interval).
 - Cycles + price x lost packets is below the linear rule in all 72 cells (95% intervals, not corrected for 72 comparisons); the lead is largest under strong interference (6.6% NB-IoT, 13.0% RedCap in the lowest bin) and shrinks to 2.9% and 4.1% in the highest.
+
+## Cells that are not aligned, estimated noise, stronger rivals, perfect decision (`3gpp/real/`; rules in `3gpp/real/PROTOCOL.md`, written before the test packets)
+Three questions a reviewer would ask. (1) Do the results survive when the other cell arrives earlier or later (up to 4 us) with another carrier frequency (up to 200 Hz), when the device measures these offsets with errors, its own oscillator is off, and its noise estimate is wrong by up to 3 dB? (2) How far are the networks from a perfect decision? (3) Are they better than known stopping rules?
+
+**All four predictions held on all eight channels** (`confirm.csv`; 100,000 new NB-IoT blocks and 40,000 new RedCap packets per channel, three trainings):
+
+| receiver | channel | simple / full / network, % correct | saved, % [95%] | share of the perfect saving, % | fewer cycles than linear / one number / decoder rule at the same share of correct packets, % |
+|---|---|---|---|---|---|
+| NB-IoT | EPA | 64.9 / 85.1 / 84.8 | 48.1 [47.1, 49.0] | 67.2 | 9.3 / 15.7 / 41.9 |
+| NB-IoT | ETU | 62.4 / 77.9 / 77.7 | 46.3 [45.1, 47.2] | 57.8 | 7.1 / 15.1 / 40.8 |
+| NB-IoT | EVA | 64.4 / 83.8 / 83.6 | 47.6 [46.6, 48.4] | 64.9 | 8.3 / 15.5 / 41.5 |
+| NB-IoT | robot1 | 63.5 / 84.2 / 83.9 | 48.9 [47.9, 49.7] | 67.5 | 10.1 / 16.6 / 42.6 |
+| RedCap | TDL-A30 | 65.1 / 78.7 / 78.6 | 56.9 [56.4, 57.4] | 80.8 | 10.0 / 20.5 / 28.6 |
+| RedCap | TDL-B100 | 65.4 / 79.2 / 79.0 | 56.1 [55.6, 56.6] | 80.6 | 9.7 / 19.0 / 26.5 |
+| RedCap | TDL-C300 | 66.4 / 79.4 / 79.2 | 54.3 [53.7, 54.8] | 78.9 | 10.7 / 17.4 / 24.5 |
+| RedCap | robot1 | 63.0 / 76.8 / 76.7 | 59.0 [58.5, 59.5] | 81.7 | 14.1 / 26.1 / 33.4 |
+
+- **The receiver of the earlier letter breaks without a change.** With these offsets and no correction the full receiver keeps only 35 to 45% of its gain over the simple stage. The correction turns each resource element by the measured offset; an attempt then takes 2% (NB-IoT) or 1% (RedCap) more cycles. Afterwards the difference from aligned cells with known noise is at most 1.4 points (upper end), estimates -0.6 to 0.4.
+- **Cells that are not aligned at all** (offset over a whole symbol): almost no gain is left (`sweep.csv`). The method needs a network with aligned cells.
+- All NB-IoT receivers now end a decoding after round one if the best path is closed (wrap-around Viterbi, a known rule). It takes 1.64 to 1.44 million cycles off the full receiver without losing packets, so the savings here are not directly comparable with those of the parts above.
+- Not predicted correctly on the way (development packets): the rule "lead of the best over the second path" for stopping the NB-IoT decoder saved nothing; the normalized path score replaced it before the test.
+- The selectors printed in the earlier letter lose up to 1.1 points with a wrong noise level; the ones here were trained with it.
+- Not simulated: how the device measures the offsets of the other cell. One part of the test packets (`te3_nb_EPA`) had to be started again, with its planned seed, because two processes compiled the receiver at the same moment; nothing was dropped.
+- `sweep.csv`: one quantity at a time, mean of four channels (20,000 NB-IoT, 10,000 RedCap packets per point). `sir.csv`: the test packets by SIR. `full_*.csv`: complete receivers on the simulated CV32E40P.
