@@ -460,6 +460,14 @@ REGISTRY = {
         "supplementary/dfe_study/letter_control/second.py", ["supplementary/dfe_study/letter_control/second_family.csv", "supplementary/dfe_study/letter_control/second_family_tuning.csv", "supplementary/dfe_study/letter_control/second_own.csv", "supplementary/dfe_study/letter_control/second_own_tuning.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
     "Letter: tuned retest on both channel types": (
         "supplementary/dfe_study/letter_control/retest.py", ["supplementary/dfe_study/letter_control/retest_first_family.csv", "supplementary/dfe_study/letter_control/retest_first_family_tuning.csv", "supplementary/dfe_study/letter_control/retest_first_own.csv", "supplementary/dfe_study/letter_control/retest_first_own_tuning.csv", "supplementary/dfe_study/letter_control/retest_second_family.csv", "supplementary/dfe_study/letter_control/retest_second_family_tuning.csv", "supplementary/dfe_study/letter_control/retest_second_own.csv", "supplementary/dfe_study/letter_control/retest_second_own_tuning.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
+    "More learning: network over four linear looks, confirmation": (
+        "supplementary/dfe_study/more_learning/confirm.py", ["supplementary/dfe_study/more_learning/confirm.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/README.md"]),
+    "More learning: cheaper version, extra looks on doubtful frames": (
+        "supplementary/dfe_study/more_learning/cheap/confirm.py", ["supplementary/dfe_study/more_learning/cheap/confirm.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/cheap/README.md"]),
+    "More learning: cheaper version over both hops": (
+        "supplementary/dfe_study/more_learning/cheap/hops.py", ["supplementary/dfe_study/more_learning/cheap/hops.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/cheap/README.md"]),
+    "More learning: cheaper version, SNR sweep over both hops": (
+        "supplementary/dfe_study/more_learning/cheap/sweep.py", ["supplementary/dfe_study/more_learning/cheap/sweep.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/cheap/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

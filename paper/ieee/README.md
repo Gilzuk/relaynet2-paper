@@ -2,7 +2,7 @@
 
 **Current IEEE manuscript** · [R3, IEEE TMLCN format](main.pdf) · 17 pages · 25 December 2026
 
-[Supplement R3](supplementary.pdf) · 38 pages. Run `bash build.sh` in this directory with the supplied bibliographies.
+[Supplement R3](supplementary.pdf) · 40 pages. Run `bash build.sh` in this directory with the supplied bibliographies.
 
 The R1 and R2 snapshots (IEEE Open Journals format) are in relaynet2 at `6986d1b2`, under `paper/ieee/`. See the [experiment history](EXPERIMENTS.md) and [replication guide](REPRODUCE.md). This article is maintained separately from the thesis.
 

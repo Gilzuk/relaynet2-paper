@@ -1,0 +1,39 @@
+7368960 bits 23 s
+trained 46 s
+5    paper (product)    bad frames 1.588%   minus linear fusion +0.211 +- 0.169
+5    look 1             bad frames 1.456%   minus linear fusion +0.079 +- 0.095
+5    look 2, 3 later    bad frames 1.404%   minus linear fusion +0.026 +- 0.051
+5    look 2, 12 later   bad frames 1.421%   minus linear fusion +0.044 +- 0.057
+5    look 2, 64 later   bad frames 1.439%   minus linear fusion +0.061 +- 0.086
+5    smallest error     bad frames 1.412%   minus linear fusion +0.035 +- 0.054
+5    linear fusion      bad frames 1.377%   minus linear fusion +0.000 +- 0.000
+5    network 8          bad frames 1.342%   minus linear fusion -0.035 +- 0.064
+5    network 24         bad frames 1.377%   minus linear fusion -0.000 +- 0.064
+20   paper (product)    bad frames 1.684%   minus linear fusion +0.325 +- 0.256
+20   look 1             bad frames 1.544%   minus linear fusion +0.184 +- 0.183
+20   look 2, 3 later    bad frames 1.395%   minus linear fusion +0.035 +- 0.081
+20   look 2, 12 later   bad frames 1.439%   minus linear fusion +0.079 +- 0.092
+20   look 2, 64 later   bad frames 1.430%   minus linear fusion +0.070 +- 0.080
+20   smallest error     bad frames 1.430%   minus linear fusion +0.070 +- 0.114
+20   linear fusion      bad frames 1.360%   minus linear fusion +0.000 +- 0.000
+20   network 8          bad frames 1.342%   minus linear fusion -0.018 +- 0.042
+20   network 24         bad frames 1.342%   minus linear fusion -0.018 +- 0.054
+70   paper (product)    bad frames 2.544%   minus linear fusion -0.018 +- 0.415
+70   look 1             bad frames 2.246%   minus linear fusion -0.316 +- 0.436
+70   look 2, 3 later    bad frames 2.140%   minus linear fusion -0.421 +- 0.477
+70   look 2, 12 later   bad frames 2.579%   minus linear fusion +0.018 +- 0.250
+70   look 2, 64 later   bad frames 3.754%   minus linear fusion +1.193 +- 0.685
+70   smallest error     bad frames 2.254%   minus linear fusion -0.307 +- 0.426
+70   linear fusion      bad frames 2.561%   minus linear fusion +0.000 +- 0.000
+70   network 8          bad frames 2.316%   minus linear fusion -0.246 +- 0.276
+70   network 24         bad frames 2.316%   minus linear fusion -0.246 +- 0.243
+echo paper (product)    bad frames 1.272%   minus linear fusion +1.162 +- 0.616
+echo look 1             bad frames 1.053%   minus linear fusion +0.943 +- 0.589
+echo look 2, 3 later    bad frames 0.548%   minus linear fusion +0.439 +- 0.300
+echo look 2, 12 later   bad frames 0.526%   minus linear fusion +0.417 +- 0.360
+echo look 2, 64 later   bad frames 0.219%   minus linear fusion +0.110 +- 0.112
+echo smallest error     bad frames 0.219%   minus linear fusion +0.110 +- 0.112
+echo linear fusion      bad frames 0.110%   minus linear fusion +0.000 +- 0.000
+echo network 8          bad frames 0.088%   minus linear fusion -0.022 +- 0.043
+echo network 24         bad frames 0.197%   minus linear fusion +0.088 +- 0.085
+54 s

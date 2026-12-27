@@ -5,7 +5,7 @@ Author manuscript R3 (December 2026), formatted for IEEE Transactions on Machine
 Communications and Networking (TMLCN) with the IEEEtran journal class.
 
 - **Paper:** [`paper/ieee/main.pdf`](paper/ieee/main.pdf), 17 pages
-- **Supplement:** [`paper/ieee/supplementary.pdf`](paper/ieee/supplementary.pdf), 38 pages
+- **Supplement:** [`paper/ieee/supplementary.pdf`](paper/ieee/supplementary.pdf), 40 pages
 - **Web page:** [`docs/index.html`](docs/index.html), for GitHub Pages (Settings → Pages → Deploy from a
   branch → `main`, folder `/docs`)
 
