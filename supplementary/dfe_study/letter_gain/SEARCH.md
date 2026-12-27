@@ -164,3 +164,10 @@ Suggested by the author ("momentum"). Exploration, NB-IoT, sequences of 40 block
 - Development blocks (60,000): full 80.7% delivered, full + memory 82.0%; network without memory 80.4% and 43 to 44% saved, with memory 81.6% and 45%; linear with memory 81.7% and 38%.
 - The control in `warm.py` had suggested that the memory itself is worth more (1.2 of 1.7 points); there the own phase was kept from block to block and a third of the cases had 10 ms between blocks, which the timing of NB-IoT does not allow. See `mem_control.py` for the final conditions.
 - The cost of a judgement was first measured with random weights (200 cycles, they saturate); measured again with trained ones (909) and thresholds tuned again before the test. The thresholds did not change.
+
+## Better starts (`3gpp/chip/starts.py`, `3gpp/redcap/starts_rc.py`)
+- Only the shape of the other cell stored, own channel as in the letter: 82.7 -> 83.1 to 83.3% delivered after four attempts. Random realistic shapes that are not selected: no gain (82.7).
+- Ceiling: one attempt from the true channels of both cells delivers 86.7 (EPA), 83.9 (ETU), 85.9 (route) against 84.4, 77.6, 83.9.
+- Also stored: how far the own channel is moved from the estimate on the known elements. Four independent searches: 84.1 to 84.3%. The gain is in the later attempts (one attempt: 80.2 -> 80.7), which now look elsewhere instead of repeating the first. A first version of this comparison showed 2.6 points; a wrong shift had made the reference worse (81.5). `starts.py check` now compares the reference with the letter's receiver bit by bit.
+- The cycles of one attempt depend on the block: 1.02 to 1.11 million between sets of 24 blocks. A first comparison on different sets made the new starts look 9% more expensive; on the same blocks it is 0.2 to 0.5%.
+- **RedCap: nothing found.** Four searches, about 50 candidates each: 78.6% for all of them and for the letter's starts. It makes a single attempt, and the first attempt gained little for NB-IoT too.

@@ -3,7 +3,7 @@ import sys; from joint_check import *
 HOST = '''
 void go(int n,const int16_t*y,const uint8_t*k,const int32_t*n0,const int16_t*rn,const uint8_t*c,int32_t*o){for(int b=0;b<n;b++,y+=336,k+=8,rn+=32,c+=144,o+=68){
  int32_t m;uint32_t S=simple((void*)y,k,&m);feat1((void*)y,S,m,n0[b],o);int32_t*p=first_round();peek(p,o+8);finish(p);int e=0;for(int i=0;i<144;i++)e+=bits[i]!=c[i];o[13]=!e;
- for(int t=0;t<4;t++){int32_t*q=o+14+12*t;joint_attempt((void*)y,k,n0[b],(void*)(rn+8*t));load(LL,&m);feat2(m,q);p=first_round();peek(p,q+6);finish(p);e=0;for(int i=0;i<144;i++)e+=bits[i]!=c[i];q[11]=!e;}}}
+ for(int t=0;t<4;t++){int32_t*q=o+14+12*t;START(t)joint_attempt((void*)y,k,n0[b],(void*)(rn+8*t));load(LL,&m);feat2(m,q);p=first_round();peek(p,q+6);finish(p);e=0;for(int i=0;i<144;i++)e+=bits[i]!=c[i];q[11]=!e;}}}
 '''
 CBT = [int(''.join('1' if bin((2 * j) & gg).count('1') % 2 else '0' for gg in G3), 2) for j in range(32)]
 def tables2(): return tables() + arr('RMI', 'uint16_t', RM) + arr('CB', 'uint8_t', CBT)

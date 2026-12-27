@@ -5,6 +5,12 @@
 #define E1 32
 #endif
 typedef int32_t i32;typedef int64_t i64;
+#ifdef STARTS                                                                    /* stored starts, table ZT (starts.py) */
+#include "starts.h"
+#define START(t) ATT=t;
+#else
+#define START(t)
+#endif
 static i32 HT[12][2],GT[12][2],E2[12][16],LL[2*(NEL-NPI)],RES;
 static const int8_t SR[4]={1,1,-1,-1},SI[4]={1,-1,1,-1};
 static uint32_t isq(uint32_t x){uint32_t r=0,b=1u<<30;while(b>x)b>>=2;while(b){if(x>=r+b){x-=r+b;r=(r>>1)+b;}else r>>=1;b>>=2;}return r;}

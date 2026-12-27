@@ -254,3 +254,14 @@ Suggested by the author. Written after the exploration (`SEARCH.md`) and before 
 - **The network earns its place** if (c) is below (d) in cycles + price x lost blocks over all cases.
 - **Not covered**: the measured route (its 200 stored points are about 9 s apart), RedCap, a neighbour that is silent in some blocks, repetitions.
 - **Expected** from the exploration: 1 point more delivered than (a), 45% fewer cycles.
+
+# Better starts, NB-IoT (`3gpp/chip/starts.h`, `starts.py`, `starts_rx.py`, `starts_test.py`)
+Follows from the control of the memory test. Written after the exploration (`SEARCH.md`) and before the test blocks existed.
+- **Receiver**: the letter's receiver with one change: the four attempts with four starts each begin from 16 stored sets of 12 numbers (384 bytes, `starts_nb.json`) instead of a flat other cell. Found by random search on simulated training blocks (EPA, ETU, first half of the route), attempt after attempt, on the blocks the earlier attempts missed. No memory.
+- **Compared**, all on the same blocks: *full* search, network and linear rule, each with the letter's starts and with the new ones. All selectors trained again with one recipe on the same 480,000 blocks (EPA, ETU, first half of the route), thresholds on 60,000, price 60 million cycles per lost block; networks of 16 units, three trainings averaged. Cycles of both versions measured on the same 72 blocks, -O3.
+- **Test**: 40,000 new blocks each (seeds 95930000 and up) on EPA, ETU, EVA (used neither for the starts nor for the selectors) and the second half of the route (used in earlier tests, never for training).
+- **The new starts are a gain** if on every channel (95% interval) the full search delivers more blocks than with the letter's starts, and cycles + price x lost blocks of the network is lower than with the letter's starts.
+- **The selector is still useful** if on every channel the network loses at most 0.5 points against the full search *with the new starts* and needs fewer cycles (95% interval).
+- **The network earns its place** if its cycles + price x lost blocks is below that of the linear rule with the new starts on every channel (95% interval).
+- **Expected** from the exploration: 1.5 points more delivered; about 40% instead of 43% saved, because more searches are now worth making; a smaller lead of the network over the linear rule than before (0.75% of the total).
+- **RedCap**: no test. The search found no start that delivers more (`SEARCH.md`).

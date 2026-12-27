@@ -39,7 +39,7 @@ static int decode(int n,const i32*f,int nf,const uint8_t*c,int*path){i32 g[13]={
 static int receive(const int16_t(*y)[2],const uint8_t*k,i32 n0,const int16_t(*rn)[4][2],const uint8_t*c,int*path){
  i32 f[13]={0},g[13],m;int a0,a1;TICK(0)uint32_t S=simple(y,k,&m);TOCK(0)TICK(1)feat1(y,S,m,n0,f);TOCK(1)TICK(2)a0=judge(0,f)>=TH[0];TOCK(2)if(a0&&decode(4,f,8,c,path))return 1;
  TICK(2)a1=judge(1,f)>=TH[1];TOCK(2)if(!a1)return 0;
- for(int t=0;t<4;t++){TICK(6)joint_attempt(y,k,n0,rn[t]);TOCK(6)path[2]++;TICK(7)load(LL,&m);feat2(m,g);TOCK(7)for(int i=6;i<13;i++)g[i]=0;TICK(2)a0=judge(2,g)>=TH[2];TOCK(2)if(a0&&decode(5,g,6,c,path))return 1;
+ for(int t=0;t<4;t++){START(t)TICK(6)joint_attempt(y,k,n0,rn[t]);TOCK(6)path[2]++;TICK(7)load(LL,&m);feat2(m,g);TOCK(7)for(int i=6;i<13;i++)g[i]=0;TICK(2)a0=judge(2,g)>=TH[2];TOCK(2)if(a0&&decode(5,g,6,c,path))return 1;
   if(t<3){i32 u[13];for(int i=0;i<7;i++)u[i]=f[i];for(int i=0;i<6;i++)u[7+i]=g[i];TICK(2)a1=judge(3,u)>=TH[3];TOCK(2)if(!a1)return 0;}}
  return 0;}
 #endif
