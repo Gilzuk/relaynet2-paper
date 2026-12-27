@@ -592,13 +592,13 @@ REGISTRY = {
     "Letter: savings with an attempt measured on other blocks": (
         "supplementary/dfe_study/letter_gain/3gpp/chip/starts_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/starts_cost.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "More learning: network over four linear looks, confirmation": (
-        "supplementary/dfe_study/more_learning/confirm.py", ["supplementary/dfe_study/more_learning/confirm.csv"], ["not in the article; supplementary/dfe_study/more_learning/README.md"]),
+        "supplementary/dfe_study/more_learning/confirm.py", ["supplementary/dfe_study/more_learning/confirm.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/README.md"]),
     "More learning: cheaper version, extra looks on doubtful frames": (
-        "supplementary/dfe_study/more_learning/cheap/confirm.py", ["supplementary/dfe_study/more_learning/cheap/confirm.csv"], ["not in the article; supplementary/dfe_study/more_learning/cheap/README.md"]),
+        "supplementary/dfe_study/more_learning/cheap/confirm.py", ["supplementary/dfe_study/more_learning/cheap/confirm.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/cheap/README.md"]),
     "More learning: cheaper version over both hops": (
-        "supplementary/dfe_study/more_learning/cheap/hops.py", ["supplementary/dfe_study/more_learning/cheap/hops.csv"], ["not in the article; supplementary/dfe_study/more_learning/cheap/README.md"]),
+        "supplementary/dfe_study/more_learning/cheap/hops.py", ["supplementary/dfe_study/more_learning/cheap/hops.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/cheap/README.md"]),
     "More learning: cheaper version, SNR sweep over both hops": (
-        "supplementary/dfe_study/more_learning/cheap/sweep.py", ["supplementary/dfe_study/more_learning/cheap/sweep.csv"], ["not in the article; supplementary/dfe_study/more_learning/cheap/README.md"]),
+        "supplementary/dfe_study/more_learning/cheap/sweep.py", ["supplementary/dfe_study/more_learning/cheap/sweep.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/cheap/README.md"]),
     "Letter: sweep over SIR, eight million packets": (
         "supplementary/dfe_study/letter_gain/3gpp/gpu/sir.py", ["supplementary/dfe_study/letter_gain/3gpp/gpu/sir.csv", "supplementary/dfe_study/letter_gain/3gpp/gpu/sir_mean.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
