@@ -569,6 +569,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/chip/learn_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/learn_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter, 3GPP: saving after paying for the training": (
         "supplementary/dfe_study/letter_gain/3gpp/chip/learn_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/learn_cost.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/learn_ledger.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter, exploration: selector with a memory of earlier outcomes": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/history.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/history.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter, exploration: search started from the last channels": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/warm.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/warm.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

@@ -150,3 +150,12 @@ Threshold packets, 10,000 per channel and case (TDL-A30, TDL-C300, first half of
 - One copy: output identical to the receiver of the letter, number by number (500 blocks).
 - 12,000 threshold blocks per case (fewer above 64 copies). *Weak, same*: simple / full 74.6 / 84.5% at 8 copies, 84.6 / 86.9% at 32, 86.8 / 87.1% at 128, equal from 512 on. *Random*: the search adds 1 point at 2 copies, 0.1 to 0.3 from 4 on. *Strong*: simple 100% from 1024 copies on.
 - Selectors: at most 0.1 points lost from 8 copies on; saved 21 to 72% (weak), -0.2 to 29% (strong). Letter's selectors on 2 and 4 copies without training: 12 to 48% saved, up to 0.15 points lost. Network against linear: better up to about 64 copies, equal beyond.
+
+### Memory of earlier blocks (`3gpp/chip/history.py`, `warm.py`)
+Suggested by the author ("momentum"). Exploration, NB-IoT, sequences of 40 blocks per device, fixed SNR and SIR, EPA and ETU with 1 or 5 Hz Doppler, 10 to 160 ms between blocks (assumed). No protocol, not a final test.
+- **Outcomes remembered by the selector** (did the simple stage and the search deliver, last value and running average; three trainings, 57,600 blocks): no gain. All cases together the network saves 40.7% without and 39.8% with memory, 0.20 and 0.16 points lost; cycles + price x lost blocks equal (12.117 and 12.112 million). Failures do come in runs (EPA 1 Hz, 10 ms: 90% after a failure, 5% after a success), but the measurements of the present block already show it. Judgement with memory assumed 40% dearer.
+- Limit for any selector (knows all outcomes in advance): 68% saved.
+- **Search started from the channels found last** (`warm.py`, no selector, 134,400 blocks, 3,360 devices; phase of the other cell random in every block): first attempt right in 52 instead of 49%, 83.0 instead of 81.3% delivered, 0.90 instead of 0.96 attempts per block. Channel hardly changed (1 Hz, 10 ms): ETU 80.8 instead of 76.8% delivered and 14% fewer attempts, EPA 86.4 instead of 84.5% and 9% fewer. At 5 Hz and 160 ms the first attempt gets worse (46 instead of 52%, 30 instead of 39%).
+- Control with the memory of another device: +0.5 points delivered (another starting point helps a little by itself), but slightly more attempts. The memory itself is worth 1.2 +- 0.1 points over all cases, up to 3.8.
+- A first run with 19,200 blocks and without the control gave the same picture.
+- Not done: with the selector, cycles on the chip, RedCap, measured route, a rule for when the memory is too old.
