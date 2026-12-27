@@ -17,7 +17,7 @@ tikz = re.search(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', tex, re.S).gr
 if hashlib.sha256(tikz.encode()).hexdigest()[:16] != TIKZ:
     raise SystemExit('the TikZ diagram changed: update FLOW and TIKZ in build_html.py (new value %s)' % hashlib.sha256(tikz.encode()).hexdigest()[:16])
 keys = re.findall(r'\\bibitem\{(\w+)\}', bbl)
-MATH = {r'^\dagger': '<sup>†</sup>', r'^\ddagger': '<sup>‡</sup>', '-3': '−3'}
+MATH = {r'^\dagger': '<sup>†</sup>', r'^\ddagger': '<sup>‡</sup>', '-3': '−3', '-1': '−1'}
 def math(m):
     s = m.group(1)
     if s in MATH: return MATH[s]

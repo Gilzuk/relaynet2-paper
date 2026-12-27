@@ -600,7 +600,7 @@ REGISTRY = {
     "More learning: cheaper version, SNR sweep over both hops": (
         "supplementary/dfe_study/more_learning/cheap/sweep.py", ["supplementary/dfe_study/more_learning/cheap/sweep.csv"], ["not in the article; supplementary/dfe_study/more_learning/cheap/README.md"]),
     "Letter: sweep over SIR, eight million packets": (
-        "supplementary/dfe_study/letter_gain/3gpp/gpu/sir.py", ["supplementary/dfe_study/letter_gain/3gpp/gpu/sir.csv", "supplementary/dfe_study/letter_gain/3gpp/gpu/sir_mean.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+        "supplementary/dfe_study/letter_gain/3gpp/gpu/sir.py", ["supplementary/dfe_study/letter_gain/3gpp/gpu/sir.csv", "supplementary/dfe_study/letter_gain/3gpp/gpu/sir_mean.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
