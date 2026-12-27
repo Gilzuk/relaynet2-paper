@@ -1,0 +1,28 @@
+5: first look 0.500%  wrong frames caught when checking the most doubtful 1%: 93% 2%: 95% 5%: 99% 10%: 100% 20%: 100%
+   relook G3 x1: all frames 0.461%; top 2%: 0.447 (keep the less doubtful 0.461) top 5%: 0.461 (keep the less doubtful 0.467) top 10%: 0.461 (keep the less doubtful 0.467)
+   relook G3 x2: all frames 0.474%; top 2%: 0.474 (keep the less doubtful 0.474) top 5%: 0.474 (keep the less doubtful 0.474) top 10%: 0.474 (keep the less doubtful 0.474)
+   relook G12 x1: all frames 0.480%; top 2%: 0.467 (keep the less doubtful 0.474) top 5%: 0.480 (keep the less doubtful 0.487) top 10%: 0.480 (keep the less doubtful 0.487)
+   relook G12 x2: all frames 0.474%; top 2%: 0.474 (keep the less doubtful 0.480) top 5%: 0.474 (keep the less doubtful 0.487) top 10%: 0.474 (keep the less doubtful 0.487)
+   relook G64 x1: all frames 0.487%; top 2%: 0.480 (keep the less doubtful 0.474) top 5%: 0.487 (keep the less doubtful 0.480) top 10%: 0.487 (keep the less doubtful 0.480)
+   relook G64 x2: all frames 0.480%; top 2%: 0.480 (keep the less doubtful 0.480) top 5%: 0.480 (keep the less doubtful 0.480) top 10%: 0.480 (keep the less doubtful 0.480)
+20: first look 0.480%  wrong frames caught when checking the most doubtful 1%: 93% 2%: 96% 5%: 99% 10%: 100% 20%: 100%
+   relook G3 x1: all frames 0.421%; top 2%: 0.428 (keep the less doubtful 0.441) top 5%: 0.421 (keep the less doubtful 0.441) top 10%: 0.421 (keep the less doubtful 0.441)
+   relook G3 x2: all frames 0.401%; top 2%: 0.408 (keep the less doubtful 0.441) top 5%: 0.401 (keep the less doubtful 0.441) top 10%: 0.401 (keep the less doubtful 0.441)
+   relook G12 x1: all frames 0.428%; top 2%: 0.428 (keep the less doubtful 0.441) top 5%: 0.428 (keep the less doubtful 0.441) top 10%: 0.428 (keep the less doubtful 0.441)
+   relook G12 x2: all frames 0.414%; top 2%: 0.428 (keep the less doubtful 0.447) top 5%: 0.421 (keep the less doubtful 0.441) top 10%: 0.414 (keep the less doubtful 0.434)
+   relook G64 x1: all frames 0.408%; top 2%: 0.408 (keep the less doubtful 0.434) top 5%: 0.408 (keep the less doubtful 0.434) top 10%: 0.408 (keep the less doubtful 0.434)
+   relook G64 x2: all frames 0.388%; top 2%: 0.401 (keep the less doubtful 0.428) top 5%: 0.388 (keep the less doubtful 0.421) top 10%: 0.388 (keep the less doubtful 0.421)
+70: first look 1.171%  wrong frames caught when checking the most doubtful 1%: 71% 2%: 94% 5%: 99% 10%: 100% 20%: 100%
+   relook G3 x1: all frames 1.053%; top 2%: 1.046 (keep the less doubtful 1.039) top 5%: 1.059 (keep the less doubtful 1.053) top 10%: 1.053 (keep the less doubtful 1.046)
+   relook G3 x2: all frames 1.059%; top 2%: 1.039 (keep the less doubtful 1.026) top 5%: 1.066 (keep the less doubtful 1.046) top 10%: 1.059 (keep the less doubtful 1.039)
+   relook G12 x1: all frames 1.105%; top 2%: 1.079 (keep the less doubtful 1.046) top 5%: 1.112 (keep the less doubtful 1.053) top 10%: 1.105 (keep the less doubtful 1.046)
+   relook G12 x2: all frames 1.033%; top 2%: 1.026 (keep the less doubtful 1.007) top 5%: 1.039 (keep the less doubtful 1.013) top 10%: 1.033 (keep the less doubtful 1.007)
+   relook G64 x1: all frames 1.263%; top 2%: 1.211 (keep the less doubtful 1.125) top 5%: 1.270 (keep the less doubtful 1.138) top 10%: 1.263 (keep the less doubtful 1.132)
+   relook G64 x2: all frames 1.158%; top 2%: 1.125 (keep the less doubtful 1.046) top 5%: 1.164 (keep the less doubtful 1.039) top 10%: 1.158 (keep the less doubtful 1.033)
+echo: first look 0.342%  wrong frames caught when checking the most doubtful 1%: 38% 2%: 62% 5%: 69% 10%: 85% 20%: 100%
+   relook G3 x1: all frames 0.211%; top 2%: 0.237 (keep the less doubtful 0.237) top 5%: 0.237 (keep the less doubtful 0.237) top 10%: 0.211 (keep the less doubtful 0.211)
+   relook G3 x2: all frames 0.211%; top 2%: 0.237 (keep the less doubtful 0.237) top 5%: 0.263 (keep the less doubtful 0.263) top 10%: 0.237 (keep the less doubtful 0.237)
+   relook G12 x1: all frames 0.237%; top 2%: 0.289 (keep the less doubtful 0.289) top 5%: 0.289 (keep the less doubtful 0.289) top 10%: 0.263 (keep the less doubtful 0.263)
+   relook G12 x2: all frames 0.158%; top 2%: 0.158 (keep the less doubtful 0.158) top 5%: 0.184 (keep the less doubtful 0.158) top 10%: 0.158 (keep the less doubtful 0.132)
+   relook G64 x1: all frames 0.158%; top 2%: 0.237 (keep the less doubtful 0.263) top 5%: 0.211 (keep the less doubtful 0.237) top 10%: 0.184 (keep the less doubtful 0.211)
+   relook G64 x2: all frames 0.026%; top 2%: 0.158 (keep the less doubtful 0.158) top 5%: 0.132 (keep the less doubtful 0.132) top 10%: 0.079 (keep the less doubtful 0.105)

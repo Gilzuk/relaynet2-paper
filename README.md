@@ -6,7 +6,7 @@ This repository holds the article, its supplementary material, and the code and 
 of every experiment the two documents report.
 
 - **Article:** [`paper/ieee/main.pdf`](paper/ieee/main.pdf), 17 pages, IEEEtran journal format
-- **Supplementary material:** [`paper/ieee/supplementary.pdf`](paper/ieee/supplementary.pdf), 38 pages
+- **Supplementary material:** [`paper/ieee/supplementary.pdf`](paper/ieee/supplementary.pdf), 40 pages
 - **Web page:** [`docs/index.html`](docs/index.html), served by GitHub Pages from `/docs`
 
 The article extends the author's M.Sc. thesis, *Deep Learning Architectures for Two-Hop Relay
@@ -28,6 +28,7 @@ are in the study repository [Gilzuk/relaynet2](https://github.com/Gilzuk/relayne
 | `supplementary/dfe_study/strong_relays/` | Stronger relays on the saturated channel: ViterbiNet, a Volterra DFE, a trellis with averaged branch values and relays that decode, and the test on unfamiliar channels with few pilots (`m3_unfamiliar/`) (Section VI-E). |
 | `supplementary/dfe_study/width_check/` | Checks of hidden width, step size and training diversity (Supplementary Section S30), with their protocol. |
 | `supplementary/dfe_study/letter_control/` | Why the online networks stay linear: output layer and amount of training (Supplementary Section S30), with their protocol. |
+| `supplementary/dfe_study/more_learning/` | Second passes over doubtful frames, network over four passes, SNR sweep (Section X, Supplementary Section S31), with their protocols. |
 | `docs/` | The generated web page, its figures and copies of the two PDFs. |
 
 Each experiment folder has a README with its requirements, commands and trial ranges.

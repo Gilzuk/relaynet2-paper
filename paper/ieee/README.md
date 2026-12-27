@@ -2,7 +2,7 @@
 
 `main.tex` is the article, written for IEEE Transactions on Machine Learning in Communications and
 Networking with the IEEEtran journal class. `supplementary.tex` is its supplementary material.
-`main.pdf` (17 pages) and `supplementary.pdf` (38 pages) are the compiled documents.
+`main.pdf` (17 pages) and `supplementary.pdf` (40 pages) are the compiled documents.
 
 ## Build
 

@@ -1400,6 +1400,62 @@ Blocks & LS-DFE & Learned & Difference & Wins\\\midrule
 192 & 0.03624 & 0.03272 & $-3.52$ $[-4.11,-2.94]$ & 39\\
 \bottomrule\end{tabular}\end{table}
 
+\section{Second passes over doubtful frames}\label{sec:second}
+These tests followed all other results. They ask whether more learning or more classical processing improves the coded linear DFE of the long channels. The explorations used development trials only. Each confirmation protocol was committed before its trials were run. The link is that of Section~\ref{sec:longonline} with soft Viterbi at both nodes: the $120\times60$~m hall with 22 inputs at 14~dB and Echo64 with 358 inputs at 11~dB, maximum Doppler 5, 20, 40 and 70~Hz on the first hop of the hall and 70~Hz on both hops of Echo64. The decision-directed steps are 0.025, 0.05, 0.1 and 0.1 on the first hop of the hall, 0.025 on its static second hop and 0.2 on Echo64. All receivers use the same steps.
+
+\begin{figure*}[!t]\centering
+\includegraphics[width=.86\textwidth]{../../supplementary/dfe_study/more_learning/cheap/sweep.pdf}
+\caption{Destination frame error rate against the SNR of each hop, 300 trials per point and Doppler value, the same trials at every SNR. Zero errors are omitted. The second passes shown use 12 and 64 later symbols.}\label{fig:second}
+\end{figure*}
+
+\paragraph*{Receiver}
+Let $q_t$ be the DFE score of symbol $t$. For each coded bit the first pass gives the decoder
+\[
+ z_t=\sgn(q_tq_{t-1})\min(|q_t|,|q_{t-1}|)
+\]
+in place of $q_tq_{t-1}$. The minimum follows the weaker of the two symbols, as in min-sum decoding. After decoding, the frame is encoded again. The \emph{doubt} of the frame is the share of $\sum_t|z_t|$ whose signs contradict the re-encoded bits. Frames with a doubt of at least 0.009 are processed again. A second pass is another normalized least-mean-square filter with the received window and the same number of past symbols, and with $G$ later symbols as additional inputs. Pilots enter as known values. The other symbols enter as soft decisions of the pass before, $\tanh(q_t/v_t)$, where $v_t$ is the mean of $(\sgn q-q)^2$ over the last 256 symbols. The filter starts from the DFE weights stored one frame earlier, with zero weights for the later symbols, adapts over that frame and continues through the doubtful one. Two passes with $G=12$ and two with $G=64$, each fed by the scores of the pass before, are combined with those of the first pass by fixed weights on $z_t$ and on $z_t$ divided by the error level $v_t$. The weights were fitted once with the logistic loss on separate trials and are the same for all channels. The lighter variant uses one pass with $G=3$ and two with $G=12$. For comparison, a network with 24 tanh units weighs the first pass and three second passes ($G=3$, 12 and 64) that run over every frame, from its error levels and score sizes. It was trained offline on 480 trials per condition at 5, 20 and 70~Hz and on Echo64.
+
+\paragraph*{Both hops}
+Every node decodes, encodes again and forwards all frames, correct or not. Both nodes use the same receiver. Table~\ref{tab:second} gives the destination frame error rate on new trials. The protocol predicted that both variants beat the product rule in all five conditions and the minimum rule in the pooled hall conditions and on Echo64, and that they keep at least 75\% of the gain of the network in the hall. All three predictions held. Against the product rule the differences in the pooled hall conditions are $-0.439$ $[-0.484,-0.394]$ for passes 3 and 12 and $-0.452$ $[-0.499,-0.405]$ for passes 12 and 64, in percentage points. On Echo64 they are $-0.848$ $[-0.995,-0.701]$ and $-1.018$ $[-1.179,-0.856]$. In the hall, BER falls by 16--17\% and thus less than the frame error rate, because the recovered frames had few wrong bits. The static second hop of the hall added no frame error in any trial, so these results say little about a weak second hop.
+
+\begin{table*}[!t]\centering
+\caption{Destination frame error rate in percent with the same receiver at both nodes, hall at 14~dB (3000 trials per Doppler value) and Echo64 at 11~dB (900 trials), 38 frames per trial. Cost: filter multiplications per symbol relative to the linear DFE, mean of both nodes, without decoding.}\label{tab:second}
+\footnotesize\begin{tabular}{@{}lrrrrrrrr@{}}\toprule
+&\multicolumn{5}{c}{Hall}&&\multicolumn{2}{c}{Cost}\\\cmidrule(lr){2-6}\cmidrule(l){8-9}
+Receiver & 5~Hz & 20~Hz & 40~Hz & 70~Hz & Mean & Echo64 & Hall & Echo64\\\midrule
+Linear DFE, product rule & 1.283 & 1.515 & 1.807 & 2.222 & 1.707 & 1.819 & 1.0 & 1.0\\
+Linear DFE, minimum rule & 1.037 & 1.246 & 1.525 & 1.867 & 1.419 & 1.357 & 1.0 & 1.0\\
+Passes 3, 12 on doubtful frames & 0.940 & 1.114 & 1.337 & 1.679 & 1.268 & 0.971 & 1.1 & 1.6\\
+Passes 12, 64 on doubtful frames & 0.939 & 1.099 & 1.301 & 1.682 & 1.255 & 0.801 & 1.4 & 1.9\\
+Network over four full passes & 0.859 & 1.026 & 1.254 & 1.704 & 1.211 & 0.225 & 27.8 & 8.3\\
+\bottomrule\end{tabular}\end{table*}
+
+\paragraph*{SNR and cost}
+Figure~\ref{fig:second} and Table~\ref{tab:secondsnr} vary the SNR of both hops with everything else unchanged, including the steps and weights chosen near 14 and 11~dB. This sweep is descriptive. Interpolated between the tested points, passes 12 and 64 reach a frame error rate of 2\% in the hall with 0.71~dB less than the product rule, and 1\% on Echo64 with 0.51~dB less. The minimum rule alone saves 0.48 and 0.18~dB, the network 0.83 and 1.17~dB. The receiver is cheap only where most frames are decoded. As the SNR falls, more frames are doubtful, and at 8~dB on Echo64 it needs more multiplications than the network and loses more frames. A limit on the number of repeated frames was not tested. The multiplications are counted and not measured. A doubtful frame also arrives later, and the received samples and one set of weights per frame must be stored.
+
+\begin{table}[!t]\centering
+\caption{Destination frame error rate in percent of the DFE with the product rule, of passes 12 and 64 on doubtful frames, and of the network, with the cost of these passes relative to the DFE. A dash marks an SNR that was not run.}\label{tab:secondsnr}
+\footnotesize\setlength{\tabcolsep}{3pt}\begin{tabular}{@{}rrrrrrrrr@{}}\toprule
+&\multicolumn{4}{c}{Hall}&\multicolumn{4}{c}{Echo64}\\\cmidrule(lr){2-5}\cmidrule(l){6-9}
+dB & DFE & Passes & Net. & Cost & DFE & Passes & Net. & Cost\\\midrule
+6 & 54.40 & 48.75 & 47.47 & 14.5 & 99.97 & 99.92 & 99.64 & 9.8\\
+8 & 23.27 & 19.55 & 18.53 & 6.5 & 78.25 & 65.16 & 46.50 & 9.5\\
+9 & -- & -- & -- & -- & 37.85 & 24.28 & 12.77 & 7.7\\
+10 & 9.47 & 7.79 & 7.40 & 3.0 & 10.64 & 5.44 & 1.97 & 4.2\\
+11 & -- & -- & -- & -- & 2.06 & 1.02 & 0.28 & 1.9\\
+12 & 4.12 & 3.23 & 3.08 & 1.8 & 0.51 & 0.23 & 0.05 & 1.2\\
+13 & -- & -- & -- & -- & 0.08 & 0.05 & 0.00 & 1.0\\
+14 & 1.87 & 1.37 & 1.29 & 1.4 & 0.02 & 0.01 & 0.00 & 1.0\\
+16 & 0.84 & 0.68 & 0.66 & 1.1 & 0.00 & 0.00 & 0.00 & 1.0\\
+18 & 0.45 & 0.37 & 0.38 & 1.1 & 0.00 & 0.00 & 0.00 & 1.0\\
+20 & 0.31 & 0.26 & 0.26 & 1.0 & 0.00 & 0.00 & 0.00 & 1.0\\
+\bottomrule\end{tabular}\end{table}
+
+\paragraph*{What learning adds}
+The relay alone was tested on two further sets of 12,900 trials with separate protocols. In the first, the network over four full passes lost fewer frames than a linear combination of the same passes in the pooled hall conditions (0.939\% against 0.972\%, difference $-0.033$ $[-0.044,-0.023]$) and than choosing the pass with the smallest error level (1.003\%), but the product rule alone lost 1.312\%. Most of the gain is therefore classical. On Echo64 the full passes with $G=64$ alone reach 0.099\%, and the network, with 0.096\%, does not improve on them measurably ($-0.003$ $[-0.022,0.016]$). In the second, an eight-unit network that sets the weights of the passes on doubtful frames changed the relay frame errors by $0.004$ $[-0.003,0.011]$ points in the hall and by $0.018$ $[-0.007,0.042]$ on Echo64 against the fixed weights.
+
+Two other ways to learn more gave no resolved gain on development trials. A tanh or logistic output, extra passes over the pilots and replay of past symbols did not improve the online receivers. A policy trained by reinforcement learning to set the adaptation step without knowing the Doppler value reached 0.702\% frame errors against 0.713\% for the best single step ($-0.011\pm0.036$), and did not beat a step tuned per Doppler value ($+0.042\pm0.047$). The code and all explorations are in \path{supplementary/dfe_study/more_learning}.
+
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 
