@@ -1,4 +1,4 @@
-"""letter.html, one self-contained web page, from letter.tex, values.tex, letter.bbl and fig_sir.pdf.
+"""letter.html, one self-contained web page, from letter.tex, values.tex, letter.bbl and fig_real.pdf.
 Run by build.sh. The page is generated: edit letter.tex, not letter.html. `--check` tells whether it is current.
 The flow diagram is redrawn below as SVG; if its TikZ source changes, the build stops until the SVG is updated."""
 import hashlib, html, re, subprocess, sys
@@ -17,28 +17,40 @@ tikz = re.search(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', tex, re.S).gr
 if hashlib.sha256(tikz.encode()).hexdigest()[:16] != TIKZ:
     raise SystemExit('the TikZ diagram changed: update FLOW and TIKZ in build_html.py (new value %s)' % hashlib.sha256(tikz.encode()).hexdigest()[:16])
 keys = re.findall(r'\\bibitem\{(\w+)\}', bbl)
-MATH = {r'^\dagger': '<sup>†</sup>', r'^\ddagger': '<sup>‡</sup>', '-3': '−3', '-1': '−1'}
+MATH = {r'\nu': '<i>ν</i>', r'\tau': '<i>τ</i>', r'\lambda': '<i>λ</i>', r'\Delta f': 'Δ<i>f</i>', r'p(\mathbf{x})': '<i>p</i>(<b>x</b>)', r'\mathbf{x}_k': '<b>x</b><sub><i>k</i></sub>', 'r_{l,k}': '<i>r</i><sub><i>l</i>,<i>k</i></sub>', r'^\dagger': '<sup>†</sup>', r'^\ddagger': '<sup>‡</sup>', '-3': '−3', '-1': '−1'}
+# formula in letter.tex -> MathML; the build stops if the source changes
+EQS = {
+  'link': ('y_{l,k}=h_k s_{l,k}+10^{-\\mathrm{SIR}/20}g_k r_{l,k} b_{l,k}+w_{l,k} ,',
+    '<msub><mi>y</mi><mrow><mi>l</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msub><mi>h</mi><mrow><mi>k</mi></mrow></msub><msub><mi>s</mi><mrow><mi>l</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mi mathvariant="normal">SIR</mi><mo>/</mo><mn>20</mn></mrow></msup><msub><mi>g</mi><mrow><mi>k</mi></mrow></msub><msub><mi>r</mi><mrow><mi>l</mi><mo>,</mo><mi>k</mi></mrow></msub><msub><mi>b</mi><mrow><mi>l</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>+</mo><msub><mi>w</mi><mrow><mi>l</mi><mo>,</mo><mi>k</mi></mrow></msub>'),
+  'rot': ('r_{l,k}=e^{\\,j2\\pi(\\nu t_l-k\\Delta f\\tau)} ,',
+    '<msub><mi>r</mi><mrow><mi>l</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>π</mi><mo>(</mo><mi>ν</mi><msub><mi>t</mi><mrow><mi>l</mi></mrow></msub><mo>−</mo><mi>k</mi><mi mathvariant="normal">Δ</mi><mi>f</mi><mi>τ</mi><mo>)</mo></mrow></msup>'),
+  'cost': ('J=\\mathrm{E}[C]+\\lambda\\,\\mathrm{E}[L] ,',
+    '<mi>J</mi><mo>=</mo><mi mathvariant="normal">E</mi><mo>[</mo><mi>C</mi><mo>]</mo><mo>+</mo><mi>λ</mi><mi mathvariant="normal">E</mi><mo>[</mo><mi>L</mi><mo>]</mo>'),
+  'stop': ('p(\\mathbf{x})>c/\\lambda .',
+    '<mi>p</mi><mo>(</mo><mi mathvariant="bold">x</mi><mo>)</mo><mo>&gt;</mo><mi>c</mi><mo>/</mo><mi>λ</mi>'),
+  'net': ('\\mathbf{v}_k^{\\mathsf T}\\tanh(\\mathbf{W}_k\\mathbf{x}_k+\\mathbf{b}_k)+c_k>t_k ,',
+    '<msubsup><mi mathvariant="bold">v</mi><mi>k</mi><mi mathvariant="normal">T</mi></msubsup><mi>tanh</mi><mo>(</mo><msub><mi mathvariant="bold">W</mi><mi>k</mi></msub><msub><mi mathvariant="bold">x</mi><mi>k</mi></msub><mo>+</mo><msub><mi mathvariant="bold">b</mi><mi>k</mi></msub><mo>)</mo><mo>+</mo><msub><mi>c</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>t</mi><mi>k</mi></msub>'),
+}
 def math(m):
     s = m.group(1)
     if s in MATH: return MATH[s]
-    q = re.fullmatch(r'([a-z])(?:_([a-z]))?', s)
+    q = re.fullmatch(r'([A-Za-z])(?:_([a-z]))?', s)
     if not q: raise SystemExit('unknown formula: ' + s)
     return f'<i>{q[1]}</i>' + (f'<sub><i>{q[2]}</i></sub>' if q[2] else '')
 def cite(m):
     return ', '.join(f'<a class="cite" href="#ref-{k}">[{keys.index(k) + 1}]</a>' for k in m.group(1).split(','))
 def inline(s):
     s = html.escape(s, quote=False).replace('&amp;', '&')
-    for a, b in ((r'\%', '%'), (r'\,', '\u202f'), ('~', '\u00a0'), (r'{\"o}', 'ö'), ('---', '—'), ('--', '–'), ('``', '“'), ("''", '”'), ("'", '’'), (r'\noindent', ''), (r'\newblock', '')): s = s.replace(a, b)
+    for a, b in ((r'\%', '%'), (r'\,', '\u202f'), ('~', '\u00a0'), (r'{\"o}', 'ö'), (r'{\c{s}}', 'ş'), ('---', '—'), ('--', '–'), ('``', '“'), ("''", '”'), ("'", '’'), (r'\noindent', ''), (r'\newblock', ''), (r'\textmu s', 'µs'), (r'\textmu', 'µ')): s = s.replace(a, b)
     s = re.sub(r'\\cite\{([^}]*)\}', cite, s)
-    s = re.sub(r'Fig\.\u00a0\\ref\{fig:(\w+)\}', lambda m: f'<a href="#fig-{m[1]}">Fig.\u00a0{["idea", "sir"].index(m[1]) + 1}</a>', s)
+    s = re.sub(r'Fig\.\u00a0\\ref\{fig:(\w+)\}', lambda m: f'<a href="#fig-{m[1]}">Fig.\u00a0{["idea", "real"].index(m[1]) + 1}</a>', s)
+    s = re.sub(r'\(\\ref\{eq:(\w+)\}\)', lambda m: f'<a href="#eq-{m[1]}">({[*EQS].index(m[1]) + 1})</a>', s)
     s = s.replace('Table\u00a0\\ref{tab:main}', '<a href="#tab-main">Table\u00a0I</a>')
     s = re.sub(r'\$([^$]+)\$', math, s)
     s = re.sub(r'\\(?:emph|textit)\{([^{}]*)\}', r'<em>\1</em>', s); s = re.sub(r'\\textbf\{([^{}]*)\}', r'<strong>\1</strong>', s)
     s = re.sub(r'\\url\{([^}]*)\}|(?<!["=])(https://[^\s,<]+[^\s,<.])', lambda m: '<a href="{0}">{0}</a>'.format(m[1] or m[2]), s)
     s = re.sub(r'(\d+)\u202f(\d{3})', '<span class="num">\\1\u202f\\2</span>', s)      # never split 40 000 over two lines
     return re.sub(r'[ \n\t]+', ' ', re.sub(r'\{([^{}\\]*)\}', r'\1', s)).strip()
-EQ = '''<div class="eq" id="eq-link"><math display="block"><msub><mi>y</mi><mi>n</mi></msub><mo>=</mo><msub><mi>h</mi><mi>n</mi></msub><msub><mi>s</mi><mi>n</mi></msub><mo>+</mo><msup><mn>10</mn><mrow><mo>−</mo><mi mathvariant="normal">SIR</mi><mo>/</mo><mn>20</mn></mrow></msup><msub><mi>g</mi><mi>n</mi></msub><msub><mi>b</mi><mi>n</mi></msub><mo>+</mo><msub><mi>w</mi><mi>n</mi></msub></math><span>(1)</span></div>'''
-EQTEX = r'y_n=h_n s_n+10^{-\mathrm{SIR}/20}g_n b_n+w_n .\label{eq:link}'
 def box(x, y, a, b=''):
     t = f'<text x="{x + 75}" y="{y + (32 if not b else 24)}">{a}</text>' + (f'<text x="{x + 75}" y="{y + 42}">{b}</text>' if b else '')
     return f'<rect class="b" x="{x}" y="{y}" width="150" height="54" rx="8"/>' + t
@@ -50,11 +62,11 @@ FLOW = ('<svg class="flow" viewBox="0 0 640 236" role="img" aria-label="Flow of 
   + box(5, 115, 'Joint attempt') + box(245, 115, 'Decoder', 'round 1') + box(485, 115, 'Rounds 2, 3', 'and checksum')
   + q(198, 32, 1) + q(438, 32, 2) + q(320, 87, 3) + q(198, 142, 4) + q(438, 142, 5) + q(320, 215, 6) + '</svg>')
 def figure(m):
-    s = m.group(0); cap = re.search(r'\\caption\{(.*)\}\\label\{fig:(\w+)\}', s, re.S); n = ['idea', 'sir'].index(cap[2]) + 1
+    s = m.group(0); cap = re.search(r'\\caption\{(.*)\}\\label\{fig:(\w+)\}', s, re.S); n = ['idea', 'real'].index(cap[2]) + 1
     if n == 1: body = FLOW
     else:
-        svg = subprocess.run(['pdftocairo', '-svg', str(H / 'fig_sir.pdf'), '-'], capture_output=True, text=True, check=True).stdout
-        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="Correct packets against the signal-to-interference ratio for NB-IoT and RedCap. The simple receiver falls to about a third under strong interference; the full search and the network stay together above 70 percent. A second chart shows the clock cycles saved by the network and by the linear rule."', svg, count=1)
+        svg = subprocess.run(['pdftocairo', '-svg', str(H / 'fig_real.pdf'), '-'], capture_output=True, text=True, check=True).stdout
+        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="Two charts of the correct packets in percent for NB-IoT and RedCap. Left: against the signal-to-interference ratio. The simple receiver falls to about a third under strong interference; full receiver and network stay together above 70 percent. Right: against the time offset of the other cell. Without the correction the full receiver loses most of its gain by 2 microseconds; with it the curve stays flat up to the cyclic prefix."', svg, count=1)
         body = f'<div class="frame">{svg.strip()}</div>'
     return f'\n\n@@<figure id="fig-{cap[2]}">{body}<figcaption><b>Fig. {n}.</b> {inline(cap[1])}</figcaption></figure>\n\n'
 def table(m):
@@ -62,17 +74,17 @@ def table(m):
     for r in re.split(r'\\\\', body):
         r = r.replace(r'\midrule', '').strip()
         if not r: continue
-        g = re.match(r'\\multicolumn\{8\}\{@\{\}l\}\{\\emph\{(.*?)\}\}', r)
-        if g: rows.append(f'<tr class="group"><th colspan="8" scope="colgroup">{g[1]}</th></tr>'); continue
-        c = [inline(x) for x in r.split('&')]; assert len(c) == 8, r
-        rows.append(f'<tr><th scope="row">{c[0]}</th>' + ''.join(f'<td{" class=net" if i in (2, 6) else ""}>{x}</td>' for i, x in enumerate(c[1:])) + '</tr>')
-    note = inline(re.search(r'\\footnotesize (.*?)\n\\end\{table\}', s, re.S)[1]); cap = inline(re.search(r'\\caption\{(.*?)\}\\label', s)[1])
-    return ('\n\n@@<div id="tab-main"><p class="cap"><b>Table I.</b> ' + cap + '</p><div class="scroll" tabindex="0"><table><thead><tr><th rowspan="2" scope="col">Channel</th><th colspan="3" scope="colgroup">Correct packets (%)</th><th colspan="4" scope="colgroup">Clock cycles (millions)</th></tr><tr>'
-      + ''.join(f'<th scope="col">{x}</th>' for x in ('Simple', 'Full', 'Network', 'Simple', 'Full', 'Rule<sup>†</sup>', 'Network')) + '</tr></thead><tbody>' + ''.join(rows) + f'</tbody></table></div><p class="note">{note}</p></div>\n\n')
-body = tex[tex.index(r'\section{The Problem}'):tex.index(r'\bibliographystyle')]
-assert EQTEX in body and body.count(r'\begin{equation}') == 1
-body = re.sub(r'\\begin\{figure\}.*?\\end\{figure\}', figure, body, flags=re.S); body = re.sub(r'\\begin\{table\}.*?\\end\{table\}', table, body, flags=re.S)
-body = re.sub(r'\\begin\{equation\}.*?\\end\{equation\}', lambda m: '\n\n@@' + EQ + '\n\n', body, flags=re.S)
+        g = re.match(r'\\multicolumn\{12\}\{@\{\}l\}\{\\emph\{(.*?)\}\}', r)
+        if g: rows.append(f'<tr class="group"><th colspan="12" scope="colgroup">{g[1]}</th></tr>'); continue
+        c = [inline(x) for x in r.split('&')]; assert len(c) == 12, r
+        rows.append(f'<tr><th scope="row">{c[0]}</th>' + ''.join(f'<td{" class=net" if i in (2, 8) else ""}>{x}</td>' for i, x in enumerate(c[1:])) + '</tr>')
+    note = inline(re.search(r'\\footnotesize (.*?)\n\\end\{table\*\}', s, re.S)[1]); cap = inline(re.search(r'\\caption\{(.*?)\}\\label', s)[1])
+    return ('\n\n@@<div id="tab-main"><p class="cap"><b>Table I.</b> ' + cap + '</p><div class="scroll" tabindex="0"><table><thead><tr><th rowspan="2" scope="col">Channel</th><th colspan="3" scope="colgroup">Correct packets (%)</th><th colspan="7" scope="colgroup">Clock cycles (millions)</th><th rowspan="2" scope="col">Saved by network (%)</th></tr><tr>'
+      + ''.join(f'<th scope="col">{x}</th>' for x in ('Simple', 'Full', 'Network', 'Simple', 'Full', 'Decoder<sup>†</sup>', 'One number<sup>†</sup>', 'Linear<sup>†</sup>', 'Network', 'Perfect')) + '</tr></thead><tbody>' + ''.join(rows) + f'</tbody></table></div><p class="note">{note}</p></div>\n\n')
+body = tex[tex.index(r'\section{Introduction}'):tex.index(r'\bibliographystyle')]
+assert re.findall(r'\\begin\{equation\}\n(.*?)\\label\{eq:(\w+)\}', body, re.S) == [(v[0], k) for k, v in EQS.items()]
+body = re.sub(r'\\begin\{figure\}.*?\\end\{figure\}', figure, body, flags=re.S); body = re.sub(r'\\begin\{table\*\}.*?\\end\{table\*\}', table, body, flags=re.S)
+body = re.sub(r'\\begin\{equation\}.*?\\label\{eq:(\w+)\}\s*\\end\{equation\}', lambda m: f'\n\n@@<div class="eq" id="eq-{m[1]}"><math display="block">{EQS[m[1]][1]}</math><span>({[*EQS].index(m[1]) + 1})</span></div>\n\n', body, flags=re.S)
 body = re.sub(r'\\begin\{itemize\}(.*?)\\end\{itemize\}', lambda m: '\n\n@@<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in m[1].split(r'\item')[1:]) + '</ul>\n\n', body, flags=re.S)
 body = re.sub(r'\\IEEEPARstart\{(\w)\}\{(.*?)\}', r'\1\2', body); body = re.sub(r'(\\section\*?\{[^}]*\})', r'\n\n\1\n\n', body)
 out, toc = [], []
@@ -88,7 +100,7 @@ for p in re.split(r'\n\s*\n', body):
     m = re.match(r'\\subsubsection\*\{(.*?)\}\s*', p)
     if m: out.append(f'<h3>{inline(m[1])}</h3>'); p = p[m.end():]
     if p: out.append(f'<p>{inline(p)}</p>')
-title = re.sub(r'\\\\', ' ', re.search(r'\\title\{(.*?)\}\n', tex)[1])
+title = re.sub(r'\\\\\n?', ' ', re.search(r'\\title\{(.*?)\}\n', tex)[1])
 abstract = inline(re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', tex, re.S)[1]); words = inline(re.search(r'\\begin\{IEEEkeywords\}(.*?)\\end\{IEEEkeywords\}', tex, re.S)[1])
 thanks = inline(re.search(r'\\thanks\{(.*)\}\}', tex)[1]); thanks = re.sub(r'([\w.]+@[\w.]+\w)', r'<a href="mailto:\1">\1</a>', thanks)
 status = inline(re.search(r'\\markboth\{(.*?)\}', tex)[1])
@@ -115,11 +127,12 @@ p{margin:0 0 1rem}li{margin:.35rem 0}.cite{text-decoration:none}
 figure{margin:1.8rem 0}figcaption,.note{color:var(--muted);font-size:.88rem;line-height:1.55;margin-top:.7rem}figcaption b,.cap b{color:var(--ink)}
 .frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem}.frame svg{display:block;width:100%;max-width:34rem;height:auto;margin:0 auto}
 .flow{display:block;width:100%;height:auto}.flow .b{fill:var(--panel);stroke:var(--muted)}.flow .l{fill:none;stroke:var(--ink);stroke-width:1.4}.flow marker path{fill:var(--ink)}.flow text{font:15px var(--sans);fill:var(--ink);text-anchor:middle}.flow .q{fill:var(--teal)}.flow .n{font-weight:700;fill:var(--bg)}
-.cap{margin:1.8rem 0 .5rem}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:.93rem;font-variant-numeric:tabular-nums}
-th,td{padding:.5rem .8rem;text-align:right;border-bottom:1px solid var(--line)}thead th{background:var(--panel);color:var(--muted);font-weight:600;font-size:.84rem}thead tr:first-child th[colspan]{text-align:center}tbody th,thead th[rowspan]{text-align:left;font-weight:500}.group th{font-weight:700}tbody tr:last-child>*{border-bottom:0}.net strong{color:var(--teal)}
+.cap{margin:1.8rem 0 .5rem}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:.86rem;font-variant-numeric:tabular-nums}
+th,td{padding:.5rem .42rem;text-align:right;border-bottom:1px solid var(--line)}thead th{background:var(--panel);color:var(--muted);font-weight:600;font-size:.84rem}thead tr:first-child th[colspan]{text-align:center}tbody th,thead th[rowspan]{text-align:left;font-weight:500}.group th{font-weight:700}tbody tr:last-child>*{border-bottom:0}.net strong{color:var(--teal)}
 .refs{padding-left:2.2rem;font-size:.92rem}.refs li:target{background:var(--soft)}footer{padding-block:2rem 3rem;color:var(--muted);font-size:.88rem}
 .num{white-space:nowrap}
 @media (max-width:640px){.flow text{font-size:20px}main,header{padding-inline:1.1rem}table{min-width:455px;font-size:.84rem}th,td{padding:.45rem .5rem}thead th{font-size:.76rem}}
+@media (min-width:1000px){#tab-main{margin-inline:-3.6rem}}td:last-child{white-space:nowrap}
 @media print{body{font-size:11pt}nav{display:none}}'''
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">

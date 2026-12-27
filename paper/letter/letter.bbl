@@ -32,10 +32,20 @@ S.~Yoshioka, M.~Okano, T.~Min, M.~Okamura, and K.~Shima, ``Advanced
   technologies for industry creation and solution co-creation in {3GPP}
   {Release 18},'' \emph{NTT DOCOMO Technical Journal}, vol.~26, no.~2, 2024.
 
+\bibitem{Ding2025ICI}
+D.~Ding, Y.~Pi, and C.~Chen, ``A first look at inter-cell interference in the
+  wild,'' arXiv:2508.20060, 2025.
+
 \bibitem{Hoeher2005SAIC}
 P.~A. Hoeher, S.~Badri-Hoeher, W.~Xu, and C.~Krakowski, ``Single-antenna
   co-channel interference cancellation for {TDMA} cellular radio systems,''
   \emph{IEEE Wireless Communications}, vol.~12, no.~2, pp. 30--37, 2005.
+
+\bibitem{Zhou2009SAIC}
+Z.~Zhou and T.~Sato, ``A blind single antenna interference cancellation
+  algorithm for asynchronous {OFDM} communication systems,'' in \emph{Proc.
+  IEEE International Symposium on Personal, Indoor and Mobile Radio
+  Communications (PIMRC)}, 2009, pp. 1226--1230.
 
 \bibitem{Kienle2005Stop}
 F.~Kienle and N.~Wehn, ``Low complexity stopping criterion for {LDPC} code
@@ -53,10 +63,10 @@ N.~Strodthoff, B.~G{\"o}ktepe, T.~Schierl, C.~Hellge, and W.~Samek, ``Enhanced
   \emph{IEEE Journal on Selected Areas in Communications}, vol.~37, no.~11, pp.
   2573--2587, 2019.
 
-\bibitem{Mostafa2019NOMA}
-A.~E. Mostafa, Y.~Zhou, and V.~W.~S. Wong, ``Connection density maximization of
-  narrowband {IoT} systems with {NOMA},'' \emph{IEEE Transactions on Wireless
-  Communications}, vol.~18, no.~10, pp. 4708--4722, 2019.
+\bibitem{Coskun2026IR}
+M.~C. Co{\c{s}}kun, A.~Elkelesh, A.~Mandal, and H.~Esfahanizadeh, ``Enhanced
+  feedback mechanisms for resource-efficient incremental redundancy,''
+  arXiv:2607.14247, 2026.
 
 \bibitem{Zukerman2026Thesis}
 G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
@@ -71,23 +81,36 @@ G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
 {3GPP}, ``{E-UTRA}; multiplexing and channel coding,'' 3rd Generation
   Partnership Project, TS 36.212.
 
+\bibitem{TS38212}
+------, ``{NR}; multiplexing and channel coding,'' 3rd Generation Partnership
+  Project, TS 38.212.
+
+\bibitem{Shao2003Tail}
+R.~Y. Shao, S.~Lin, and M.~P.~C. Fossorier, ``Two decoding algorithms for
+  tailbiting codes,'' \emph{IEEE Transactions on Communications}, vol.~51,
+  no.~10, pp. 1658--1665, 2003.
+
 \bibitem{TS36101}
-------, ``{E-UTRA}; user equipment ({UE}) radio transmission and reception,
+{3GPP}, ``{E-UTRA}; user equipment ({UE}) radio transmission and reception,
   {Annex~B},'' 3rd Generation Partnership Project, TS 36.101.
+
+\bibitem{TS38101}
+------, ``{NR}; user equipment ({UE}) radio transmission and reception; {Part
+  4}: Performance requirements,'' 3rd Generation Partnership Project, TS
+  38.101-4.
 
 \bibitem{CA02}
 F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
   {LoS} day 1,'' DaRUS, V1, file dichasus-ca02.tfrecords, 2022, doi:
   10.18419/DARUS-2507.
 
-\bibitem{TS38212}
-{3GPP}, ``{NR}; multiplexing and channel coding,'' 3rd Generation Partnership
-  Project, TS 38.212.
+\bibitem{TS38133}
+{3GPP}, ``{NR}; requirements for support of radio resource management,
+  {Section} 7.4,'' 3rd Generation Partnership Project, TS 38.133.
 
-\bibitem{TS38101}
-------, ``{NR}; user equipment ({UE}) radio transmission and reception; {Part
-  4}: Performance requirements,'' 3rd Generation Partnership Project, TS
-  38.101-4.
+\bibitem{TS38104}
+------, ``{NR}; base station ({BS}) radio transmission and reception, {Section}
+  6.5.1,'' 3rd Generation Partnership Project, TS 38.104.
 
 \bibitem{cv32e40p}
 {OpenHW Group}, ``{CV32E40P}: 4-stage in-order {RISC-V} core, hardware
@@ -97,10 +120,6 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
 \bibitem{TS36213}
 {3GPP}, ``{E-UTRA}; physical layer procedures, {Section} 16.4.2,'' 3rd
   Generation Partnership Project, TS 36.213.
-
-\bibitem{TS36211}
-------, ``{E-UTRA}; physical channels and modulation,'' 3rd Generation
-  Partnership Project, TS 36.211.
 
 \bibitem{TS38214}
 ------, ``{NR}; physical layer procedures for data, {Section} 5.3,'' 3rd
