@@ -598,10 +598,10 @@ Three questions a reviewer would ask. (1) Do the results survive when the other 
 
 | receiver | channel | simple / full / network, % correct | saved, % [95%] | share of the perfect saving, % | fewer cycles than linear / one number / decoder rule at the same share of correct packets, % |
 |---|---|---|---|---|---|
-| NB-IoT | EPA | 64.9 / 85.1 / 84.8 | 48.1 [47.1, 49.0] | 67.2 | 9.3 / 15.7 / 41.9 |
-| NB-IoT | ETU | 62.4 / 77.9 / 77.7 | 46.3 [45.1, 47.2] | 57.8 | 7.1 / 15.1 / 40.8 |
-| NB-IoT | EVA | 64.4 / 83.8 / 83.6 | 47.6 [46.6, 48.4] | 64.9 | 8.3 / 15.5 / 41.5 |
-| NB-IoT | robot1 | 63.5 / 84.2 / 83.9 | 48.9 [47.9, 49.7] | 67.5 | 10.1 / 16.6 / 42.6 |
+| NB-IoT | EPA | 64.9 / 85.1 / 84.8 | 48.1 [47.0, 48.9] | 67.1 | 9.2 / 15.6 / 41.8 |
+| NB-IoT | ETU | 62.4 / 77.9 / 77.7 | 46.2 [45.0, 47.1] | 57.6 | 6.9 / 14.9 / 40.7 |
+| NB-IoT | EVA | 64.4 / 83.8 / 83.6 | 47.5 [46.5, 48.3] | 64.8 | 8.2 / 15.3 / 41.5 |
+| NB-IoT | robot1 | 63.5 / 84.2 / 83.9 | 48.8 [47.8, 49.6] | 67.4 | 10.0 / 16.5 / 42.5 |
 | RedCap | TDL-A30 | 65.1 / 78.7 / 78.6 | 56.9 [56.4, 57.4] | 80.8 | 10.0 / 20.5 / 28.6 |
 | RedCap | TDL-B100 | 65.4 / 79.2 / 79.0 | 56.1 [55.6, 56.6] | 80.6 | 9.7 / 19.0 / 26.5 |
 | RedCap | TDL-C300 | 66.4 / 79.4 / 79.2 | 54.3 [53.7, 54.8] | 78.9 | 10.7 / 17.4 / 24.5 |
@@ -615,3 +615,4 @@ Three questions a reviewer would ask. (1) Do the results survive when the other 
 - Not simulated: how the device measures the offsets of the other cell. One part of the test packets (`te3_nb_EPA`) had to be started again, with its planned seed, because two processes compiled the receiver at the same moment; nothing was dropped.
 - `sweep.csv`: one quantity at a time, mean of four channels (20,000 NB-IoT, 10,000 RedCap packets per point). `sir.csv`: the test packets by SIR. `wasted.csv`: 56 to 76% of the cycles of the full receiver go into packets that are lost anyway. `full_*.csv`: complete receivers on the simulated CV32E40P, 72 NB-IoT blocks and 24 RedCap packets, all decisions as on the computer, mean cycles within 2% of the sum of the parts.
 - Sweeps: errors of 0.5 us or 50 Hz in the measured offsets cost at most 0.3 points, 1 us or 100 Hz up to 3.5, 2 us or 200 Hz nearly the whole gain. With cells not aligned at all the full receiver gains 4 (NB-IoT) and 3 points (RedCap).
+- The NB-IoT cycle table (`parts_nb.csv`) had been measured just before the rule for closed paths went into the program. It was measured again after the test (joint attempt +0.03%, later decoder rounds +5% for the network), and all NB-IoT results were recomputed on the same packets with the same networks and thresholds; no saving moved by more than about 0.1 points.

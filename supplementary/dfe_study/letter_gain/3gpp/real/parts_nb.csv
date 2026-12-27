@@ -1,9 +1,9 @@
 part,network,linear
-simple,14043.8,13971
-features 1,9393.44,9345.44
-one judgement,868.35,43.9402
-round 1,133384,133384
-peek,8854.33,8855.33
-rounds 2 and 3,260943,260941
-joint attempt,1.0427e+06,1.0427e+06
+simple,13891.7,13816.6
+features 1,9233.44,9186.44
+one judgement,855.933,41.6827
+round 1,131545,133383
+peek,9289.33,9290.33
+rounds 2 and 3,274247,260935
+joint attempt,1.043e+06,1.04198e+06
 features 2,12738.2,12720.6
