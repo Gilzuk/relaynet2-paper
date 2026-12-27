@@ -448,6 +448,18 @@ REGISTRY = {
         "supplementary/dfe_study/transfer200/experiments_pack.py",
         ["supplementary/dfe_study/transfer200/experiments_training.zip", "supplementary/dfe_study/transfer200/experiments_urban.zip", "supplementary/dfe_study/transfer200/experiments_teaching.zip"],
         ["count archives read by operating.py, coded_margin.py, svc_report.py and small_report.py"]),
+    "Letter: linearity test, offline networks": (
+        "supplementary/dfe_study/letter_control/offline.py", ["supplementary/dfe_study/letter_control/offline.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
+    "Letter: linearity test, online training on the reference channel": (
+        "supplementary/dfe_study/letter_control/online.py", ["supplementary/dfe_study/letter_control/online.csv", "supplementary/dfe_study/letter_control/online_tuning.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
+    "Letter: update rule or amount of training": (
+        "supplementary/dfe_study/letter_control/amount.py", ["supplementary/dfe_study/letter_control/amount_family.csv", "supplementary/dfe_study/letter_control/amount_family_tuning.csv", "supplementary/dfe_study/letter_control/amount_own.csv", "supplementary/dfe_study/letter_control/amount_own_tuning.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
+    "Letter: tanh output in the online rule": (
+        "supplementary/dfe_study/letter_control/output.py", ["supplementary/dfe_study/letter_control/output_family.csv", "supplementary/dfe_study/letter_control/output_family_tuning.csv", "supplementary/dfe_study/letter_control/output_own.csv", "supplementary/dfe_study/letter_control/output_own_tuning.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
+    "Letter: second channel type": (
+        "supplementary/dfe_study/letter_control/second.py", ["supplementary/dfe_study/letter_control/second_family.csv", "supplementary/dfe_study/letter_control/second_family_tuning.csv", "supplementary/dfe_study/letter_control/second_own.csv", "supplementary/dfe_study/letter_control/second_own_tuning.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
+    "Letter: tuned retest on both channel types": (
+        "supplementary/dfe_study/letter_control/retest.py", ["supplementary/dfe_study/letter_control/retest_first_family.csv", "supplementary/dfe_study/letter_control/retest_first_family_tuning.csv", "supplementary/dfe_study/letter_control/retest_first_own.csv", "supplementary/dfe_study/letter_control/retest_first_own_tuning.csv", "supplementary/dfe_study/letter_control/retest_second_family.csv", "supplementary/dfe_study/letter_control/retest_second_family_tuning.csv", "supplementary/dfe_study/letter_control/retest_second_own.csv", "supplementary/dfe_study/letter_control/retest_second_own_tuning.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
