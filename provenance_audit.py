@@ -597,6 +597,8 @@ REGISTRY = {
         "supplementary/dfe_study/more_learning/cheap/confirm.py", ["supplementary/dfe_study/more_learning/cheap/confirm.csv"], ["not in the article; supplementary/dfe_study/more_learning/cheap/README.md"]),
     "More learning: cheaper version over both hops": (
         "supplementary/dfe_study/more_learning/cheap/hops.py", ["supplementary/dfe_study/more_learning/cheap/hops.csv"], ["not in the article; supplementary/dfe_study/more_learning/cheap/README.md"]),
+    "More learning: cheaper version, SNR sweep over both hops": (
+        "supplementary/dfe_study/more_learning/cheap/sweep.py", ["supplementary/dfe_study/more_learning/cheap/sweep.csv"], ["not in the article; supplementary/dfe_study/more_learning/cheap/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
