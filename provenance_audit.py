@@ -573,6 +573,14 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/chip/history.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/history.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
     "Letter, exploration: search started from the last channels": (
         "supplementary/dfe_study/letter_gain/3gpp/chip/warm.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/warm.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter: NB-IoT receiver with a memory of the channels": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/mem_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: control, memory of another moment or device": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/mem_control.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_control.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the receiver with memory": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/mem_full.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-O3_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-O3_network.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-Os_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-Os_network.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: complete chip runs with memory": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/mem_chip.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_chip_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_chip_network.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

@@ -508,3 +508,26 @@ NB-IoT, one copy; three trainings per point, measured on 60,000 new blocks. Desc
 - **Everything on the chip** (labelling the training blocks, training in software floating point, thresholds, receiving; `learn_cost.csv`): up to 100,000 received blocks training costs more than it saves, for both. At 1 million blocks 31% is saved with the linear rule and 26% with the network, at 100 million 40% with both, at 1 billion 41% and 42%. In cycles + price x lost blocks the network is ahead only beyond about 10 million blocks. The amount of training is chosen per case on the blocks it is measured on.
 - One training sample through all six classifiers costs 0.86 million cycles for the network and 0.04 million for the linear rule. A chip with a floating-point unit or training in integers would be cheaper; not measured.
 - **Trained once before delivery**, as in the letter, the device pays none of this.
+
+## Memory of the channels, NB-IoT (`3gpp/chip/mem.h`, `mem_test.py`, `mem_control.py`)
+Suggested by the author. After a successful search the receiver keeps the channels of both cells (14 words) and starts the next search from them. Nine cases, 180,000 new blocks of 4,500 devices, closed loop, rules in `PROTOCOL.md`. Delivered of 100 / cycles saved against the full search without memory; last column: network with memory against the full search, points, 95% interval over devices.
+
+| case | full search | network | network + memory | linear + memory | more delivered |
+|---|---|---|---|---|---|
+| EPA5, 30 ms | 85.5 | 85.2 / 42.2% | 86.3 / 44.6% | 86.4 / 38.8% | +0.8 [0.6, 1.0] |
+| EPA5, 120 ms | 84.8 | 84.5 / 44.4% | 85.4 / 46.3% | 85.5 / 39.8% | +0.6 [0.4, 0.8] |
+| EPA5, 480 ms | 84.3 | 84.0 / 43.4% | 85.1 / 45.5% | 85.2 / 39.1% | +0.9 [0.6, 1.1] |
+| ETU1, 30 ms | 77.9 | 77.6 / 41.5% | 80.3 / 47.3% | 80.4 / 40.2% | +2.5 [2.0, 2.9] |
+| ETU1, 120 ms | 78.1 | 77.9 / 40.5% | 79.6 / 43.3% | 79.6 / 36.0% | +1.4 [1.1, 1.7] |
+| ETU1, 480 ms | 76.7 | 76.4 / 42.0% | 77.7 / 43.2% | 77.8 / 35.5% | +1.0 [0.8, 1.3] |
+| EVA5, 30 ms | 84.2 | 83.9 / 41.9% | 85.2 / 44.5% | 85.3 / 37.7% | +1.1 [0.9, 1.3] |
+| EVA5, 120 ms | 83.1 | 82.8 / 43.6% | 83.7 / 45.4% | 83.9 / 38.6% | +0.7 [0.4, 0.9] |
+| EVA5, 480 ms | 83.3 | 83.1 / 43.4% | 84.1 / 44.8% | 84.2 / 38.4% | +0.8 [0.6, 1.1] |
+| all | 82.0 | 81.7 / 42.5% | 83.1 / 45.0% | 83.1 / 38.2% | +1.1 [1.0, 1.2] |
+
+- **Both rules are met.** Over all cases the network with memory delivers 1.1 points more than the full search (0.6 to 2.5 per case) with 45% fewer cycles. In cycles + price x lost blocks it is below the network without memory and below the linear rule with memory (all cases together 0.925 [upper limit 0.937]; EVA5 at 120 ms alone reaches 1.013).
+- **The expectation that the gain fades at 480 ms was wrong**, so a control was added after the test (`mem_control.csv`, full search, same blocks): delivered without memory 82.0, own memory 83.4, memory of the same device from a random other moment 83.2, memory of *another device* 83.0. **About three quarters of the gain is not memory**: any realistic pair of channels is a better first start than the flat guess of the letter's receiver. The memory itself matters for the slow channel: ETU1 at 30 ms 80.6 against 79.0 with another device's channels, at 120 ms 79.7 against 79.0; for EPA5 and EVA5 at most 0.15 points.
+- This also means that the *full* search of the letter is not the best possible search with four attempts.
+- Cost of the memory step: 1,416 cycles per block (0.1% of a joint attempt). Complete runs on the simulated chip: same decisions, cycles 0.99 to 1.01 of the sum of the parts.
+- A seventh decision, "is the memory too old?", was tried and dropped: it always said yes to using it.
+- Not covered: measured route, RedCap, a neighbour that changes or pauses, repetitions.

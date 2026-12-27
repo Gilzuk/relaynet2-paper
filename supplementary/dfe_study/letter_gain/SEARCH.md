@@ -159,3 +159,8 @@ Suggested by the author ("momentum"). Exploration, NB-IoT, sequences of 40 block
 - Control with the memory of another device: +0.5 points delivered (another starting point helps a little by itself), but slightly more attempts. The memory itself is worth 1.2 +- 0.1 points over all cases, up to 3.8.
 - A first run with 19,200 blocks and without the control gave the same picture.
 - Not done: with the selector, cycles on the chip, RedCap, measured route, a rule for when the memory is too old.
+
+### Receiver with memory (`3gpp/chip/mem.py`, `mem_test.py explore`)
+- Development blocks (60,000): full 80.7% delivered, full + memory 82.0%; network without memory 80.4% and 43 to 44% saved, with memory 81.6% and 45%; linear with memory 81.7% and 38%.
+- The control in `warm.py` had suggested that the memory itself is worth more (1.2 of 1.7 points); there the own phase was kept from block to block and a third of the cases had 10 ms between blocks, which the timing of NB-IoT does not allow. See `mem_control.py` for the final conditions.
+- The cost of a judgement was first measured with random weights (200 cycles, they saturate); measured again with trained ones (909) and thresholds tuned again before the test. The thresholds did not change.
