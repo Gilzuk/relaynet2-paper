@@ -581,6 +581,12 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/chip/mem_full.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-O3_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-O3_network.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-Os_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-Os_network.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: complete chip runs with memory": (
         "supplementary/dfe_study/letter_gain/3gpp/chip/mem_chip.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_chip_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_chip_network.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT with stored better starts": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/starts_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/starts_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles and complete chip runs with stored starts": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/starts_rx.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/starts_parts-O3_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/starts_parts-O3_network.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/starts_chip_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/starts_chip_network.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: ten retrainings on a GPU": (
+        "supplementary/dfe_study/letter_gain/3gpp/gpu/big.py", ["supplementary/dfe_study/letter_gain/3gpp/gpu/big_repeat.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

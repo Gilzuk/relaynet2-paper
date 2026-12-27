@@ -531,3 +531,33 @@ Suggested by the author. After a successful search the receiver keeps the channe
 - Cost of the memory step: 1,416 cycles per block (0.1% of a joint attempt). Complete runs on the simulated chip: same decisions, cycles 0.99 to 1.01 of the sum of the parts.
 - A seventh decision, "is the memory too old?", was tried and dropped: it always said yes to using it.
 - Not covered: measured route, RedCap, a neighbour that changes or pauses, repetitions.
+
+## Better starts, NB-IoT (`3gpp/chip/starts.h`, `starts_test.py`)
+The control of the memory test showed that the search of the letter starts badly. Here its 16 starts are replaced by stored ones (384 bytes, no memory); the rest of the receiver is the same. 160,000 new blocks, rules in `PROTOCOL.md`. Delivered of 100 / cycles saved against the full search with the letter's starts; last columns: cycles + price x lost blocks of the network with the new starts, against the network with the letter's starts and against the linear rule with the new starts [95% interval].
+
+| channel | full, letter | full, new | network, letter | network, new | linear, new | against letter's starts | against linear |
+|---|---|---|---|---|---|---|---|
+| EPA | 85.1 | 86.3 | 84.8 / 43.2% | 86.1 / 40.5% | 86.0 / 39.2% | 0.927 [0.920, 0.934] | 0.991 [0.988, 0.994] |
+| ETU | 77.4 | 79.8 | 77.2 / 41.5% | 79.6 / 37.9% | 79.5 / 36.7% | 0.909 [0.902, 0.916] | 0.996 [0.994, 0.998] |
+| EVA | 84.0 | 85.6 | 83.7 / 42.7% | 85.3 / 40.2% | 85.3 / 38.3% | 0.912 [0.905, 0.920] | 0.996 [0.994, 0.998] |
+| route, second half | 84.3 | 85.6 | 84.0 / 44.4% | 85.3 / 41.8% | 85.2 / 40.1% | 0.929 [0.922, 0.937] | 0.992 [0.989, 0.995] |
+| all | 82.7 | 84.3 | 82.4 / 42.9% | 84.1 / 40.0% | 84.0 / 38.5% | 0.918 [0.914, 0.922] | 0.994 [0.993, 0.995] |
+
+Delivered after a number of attempts, full search:
+
+| channel | letter, 1 | letter, 4 | new, 1 | new, 2 | new, 4 |
+|---|---|---|---|---|---|
+| EPA | 83.0 | 85.1 | 83.6 | 85.0 | 86.3 |
+| ETU | 74.6 | 77.4 | 74.7 | 77.4 | 79.8 |
+| EVA | 81.5 | 84.0 | 81.9 | 84.0 | 85.6 |
+| route, second half | 82.4 | 84.3 | 83.0 | 84.3 | 85.6 |
+
+- **All three rules are met**, also on EVA, which neither the starts nor the selectors had seen.
+- **Two attempts with the new starts deliver as much as four with the letter's.** The first attempt gains little; the later ones no longer repeat it.
+- The share of saved cycles falls from 43 to 40%, because more searches are now worth making. The lead of the network over the linear rule in the total shrinks to 0.6% (0.4% on ETU and EVA). It is still outside the interval, but small.
+- An attempt costs 0.2 to 0.5% more (same 72 blocks for both versions). The complete receiver on the simulated chip makes the same decisions (36 blocks, 11 and 13 attempts; cycles 0.97 and 0.98 of the sum of the parts).
+- The selectors with the letter's starts were trained again here, so both versions had the same data; they are not the selectors printed in the letter.
+- RedCap: the search found nothing better, no test. Not tested with the new starts: retransmission, repetitions, deadline, more interferers.
+
+## Ten retrainings on a GPU (`3gpp/gpu/big_repeat.csv`)
+Test 2 of the part "Eight million packets" of `PROTOCOL.md`: ten times new training packets, training from zero, 100,000 new test packets on each of four channels. **Confirmed.** Means over the channels: NB-IoT 0.20 to 0.28 points lost, 40.8 to 43.5% saved, cycles + price x lost packets 0.94 to 0.96 of the linear rule; RedCap 0.08 to 0.12 points lost, 58.2 to 59.6% saved, 0.89 to 0.91. The network was ahead in ten of ten for both. Test 1 (eight million packets) is still running.

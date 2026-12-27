@@ -44,12 +44,12 @@ def collect():
     import pandas as pd; T, B, Z = [], [], []
     for w in CH:
         for ch in CH[w]:
-            F = [np.load(f) for f in sorted(O.glob(f'test_{w}_{ch}_*.npz'))]
+            F = [np.load(f) for f in sorted(O.glob(f'test_{w}_{ch}_*.npz')) if not f.stem.endswith('_99')]                 # part and repeat 99: rehearsals
             if F:
                 n, s, p = (sum(f[k] for f in F) for k in 'nsp'); T.append(row(measures(w, n.sum(), s.sum(0), p.sum(0), 3), receiver=w, channel=ch))
                 for q in range(12): B.append(row(measures(w, n[q], s[q], p[q], 3), receiver=w, channel=ch, snr_from=(5 if w == 'nb' else 0) + 5 * (q // 3), sir_from=-3 + 6 * (q % 3)))
-        for f in sorted(O.glob(f'repeat_{w}_*.json'), key=lambda f: int(f.stem.split('_')[2])): j = json.load(open(f)); Z += [row(measures(w, x['n'], np.array(x['s']), np.array(x['p']), 1), receiver=w, repeat=j['repeat'], channel=x['channel']) for x in j['res']]
-    for r, f in ((T, 'big_test'), (B, 'big_bins'), (Z, 'big_repeat')): pd.DataFrame(r).to_csv(HG / f'{f}.csv', index=False, float_format='%.6g')
+        for f in sorted((f for f in O.glob(f'repeat_{w}_*.json') if not f.stem.endswith('_99')), key=lambda f: int(f.stem.split('_')[2])): j = json.load(open(f)); Z += [row(measures(w, x['n'], np.array(x['s']), np.array(x['p']), 1), receiver=w, repeat=j['repeat'], channel=x['channel']) for x in j['res']]
+    for r, f in ((T, 'big_test'), (B, 'big_bins'), (Z, 'big_repeat')): r and pd.DataFrame(r).to_csv(HG / f'{f}.csv', index=False, float_format='%.6g')
     pd.set_option('display.width', 250); pd.set_option('display.max_columns', 40); k = ['receiver', 'channel', 'n', 'correct_full', 'correct_network', 'saved', 'saved_lo', 'saved_hi', 'lost', 'lost_lo', 'lost_hi', 'cost_vs_linear', 'cost_vs_linear_lo', 'cost_vs_linear_hi']; print(pd.DataFrame(T)[k].round(4).to_string()) if T else 0; print(pd.DataFrame(Z)[['repeat'] + k].round(4).to_string()) if Z else 0
 if A_ and A_[0] == 'test': test(A_[1], A_[2], int(A_[3]), int(A_[4]))
 if A_ and A_[0] == 'repeat': repeat(A_[1], int(A_[2]), *map(int, A_[3:]))
