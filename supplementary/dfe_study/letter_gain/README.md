@@ -612,7 +612,28 @@ Three questions a reviewer would ask. (1) Do the results survive when the other 
 - All NB-IoT receivers now end a decoding after round one if the best path is closed (wrap-around Viterbi, a known rule). It takes 1.64 to 1.44 million cycles off the full receiver without losing packets, so the savings here are not directly comparable with those of the parts above.
 - Not predicted correctly on the way (development packets): the rule "lead of the best over the second path" for stopping the NB-IoT decoder saved nothing; the normalized path score replaced it before the test.
 - The selectors printed in the earlier letter lose up to 1.1 points with a wrong noise level; the ones here were trained with it.
-- Not simulated: how the device measures the offsets of the other cell. One part of the test packets (`te3_nb_EPA`) had to be started again, with its planned seed, because two processes compiled the receiver at the same moment; nothing was dropped.
+- Not simulated in this part: how the device measures the offsets of the other cell; see the next part. One part of the test packets (`te3_nb_EPA`) had to be started again, with its planned seed, because two processes compiled the receiver at the same moment; nothing was dropped.
 - `sweep.csv`: one quantity at a time, mean of four channels (20,000 NB-IoT, 10,000 RedCap packets per point). `sir.csv`: the test packets by SIR. `wasted.csv`: 56 to 76% of the cycles of the full receiver go into packets that are lost anyway. `full_*.csv`: complete receivers on the simulated CV32E40P, 72 NB-IoT blocks and 24 RedCap packets, all decisions as on the computer, mean cycles within 2% of the sum of the parts.
 - Sweeps: errors of 0.5 us or 50 Hz in the measured offsets cost at most 0.3 points, 1 us or 100 Hz up to 3.5, 2 us or 200 Hz nearly the whole gain. With cells not aligned at all the full receiver gains 4 (NB-IoT) and 3 points (RedCap).
 - The NB-IoT cycle table (`parts_nb.csv`) had been measured just before the rule for closed paths went into the program. It was measured again after the test (joint attempt +0.03%, later decoder rounds +5% for the network), and all NB-IoT results were recomputed on the same packets with the same networks and thresholds; no saving moved by more than about 0.1 points.
+
+## The device measures the offsets itself; RedCap in TDD as the main case (`3gpp/real/sync.py`; second part of `3gpp/real/PROTOCOL.md`, committed in 87b40cd before the test packets)
+Same receivers, networks and thresholds as above. The device now searches the identity of the other cell and measures its delay and frequency on 16 bursts of the 3GPP synchronization signals (SS/PBCH block or NSSS), under the interference of its own cell. The other cell is up to 4 us and 400 Hz off. 40,000 new RedCap packets and 60,000 new NB-IoT blocks per channel (`confirm_sync.csv`, by SIR `sir_sync.csv`):
+
+| receiver | channel | simple / full / network, % correct | saved, % [95%] | share of the perfect saving, % | fewer cycles than linear / one number / decoder rule, % | identity found, % | full receiver behind true offsets, points [95%] |
+|---|---|---|---|---|---|---|---|
+| RedCap | TDL-A30 | 64.9 / 78.2 / 78.1 | 56.8 [56.4, 57.3] | 80.2 | 8.2 / 19.3 / 27.3 | 98.6 | 0.43 [0.34, 0.52] |
+| RedCap | TDL-B100 | 64.7 / 78.5 / 78.4 | 56.5 [56.0, 57.0] | 80.4 | 11.3 / 19.8 / 27.4 | 99.2 | 0.27 [0.19, 0.36] |
+| RedCap | TDL-C300 | 66.5 / 79.3 / 79.1 | 54.5 [53.9, 55.0] | 79.0 | 12.6 / 20.2 / 26.2 | 99.4 | 0.20 [0.11, 0.28] |
+| RedCap | robot1 | 62.9 / 76.5 / 76.5 | 58.6 [58.1, 59.0] | 80.9 | 12.4 / 21.9 / 29.6 | 98.2 | 0.60 [0.50, 0.69] |
+| NB-IoT | EPA | 64.7 / 85.4 / 85.1 | 49.0 [47.9, 49.9] | 68.9 | 10.4 / 16.1 / 42.6 | 99.5 | 0.12 [0.06, 0.18] |
+| NB-IoT | ETU | 62.6 / 77.6 / 77.3 | 46.8 [45.6, 47.8] | 57.9 | 5.4 / 14.1 / 41.4 | 99.9 | 1.14 [0.99, 1.28] |
+| NB-IoT | EVA | 64.4 / 83.7 / 83.5 | 48.0 [47.0, 48.9] | 65.1 | 8.8 / 15.1 / 41.9 | 99.6 | 0.68 [0.57, 0.78] |
+| NB-IoT | robot1 | 63.3 / 84.6 / 84.3 | 49.2 [48.1, 50.2] | 68.6 | 10.2 / 16.3 / 42.9 | 99.6 | 0.15 [0.10, 0.21] |
+
+- **S1, S2 and S3 held on all eight channels. S4 failed on one:** on ETU (NB-IoT) the measured offsets cost 1.14 points [0.99, 1.28], more than the limit of 1. The median timing error there is 0.54 us: the echoes of ETU reach 5 us, and 180 kHz resolve them poorly. Nothing was tuned after the test.
+- Assumptions: both cells send their synchronization signals at the same moment and, for NB-IoT, count the frames alike; the device does not move; its cycles for the measurement are not counted; the PBCH data of the other cell are unknown to the device.
+- Check: SSS of all 1008 identities, PSS, and the sequence and places of the PBCH pilots agree with the independent library py3gpp. The NSSS follows TS 36.211, 10.2.7.2, and was not compared with a second implementation.
+- On the way (development packets): the first frequency estimate had a floor of 25 to 85 Hz because symbols on different tones were compared. It now compares only symbols on the same tones and uses all strong echoes.
+- The evaluation of robot1 (NB-IoT) started before the last of its four files was written, because two lines of a warning were counted as finished files. It was repeated with all 60,000 blocks; no saving, loss or verdict changed by more than 0.1 points.
+- `sync_sweep.csv` (4,000 packets per channel, descriptive): 8, 16 and 32 bursts, and new fading in every burst.

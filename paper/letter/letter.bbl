@@ -21,16 +21,16 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem{Docomo2024R18}
+S.~Yoshioka, M.~Okano, T.~Min, M.~Okamura, and K.~Shima, ``Advanced
+  technologies for industry creation and solution co-creation in {3GPP}
+  {Release 18},'' \emph{NTT DOCOMO Technical Journal}, vol.~26, no.~2, 2024.
+
 \bibitem{Wang2017NBIoT}
 Y.-P.~E. Wang, X.~Lin, A.~Adhikary, A.~Gr{\"o}vlen, Y.~Sui, Y.~Blankenship,
   J.~Bergman, and H.~S. Razaghi, ``A primer on {3GPP} narrowband {Internet of
   Things},'' \emph{IEEE Communications Magazine}, vol.~55, no.~3, pp. 117--123,
   2017.
-
-\bibitem{Docomo2024R18}
-S.~Yoshioka, M.~Okano, T.~Min, M.~Okamura, and K.~Shima, ``Advanced
-  technologies for industry creation and solution co-creation in {3GPP}
-  {Release 18},'' \emph{NTT DOCOMO Technical Journal}, vol.~26, no.~2, 2024.
 
 \bibitem{Ding2025ICI}
 D.~Ding, Y.~Pi, and C.~Chen, ``A first look at inter-cell interference in the
@@ -77,27 +77,35 @@ G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
 ------, ``Compact neural equalization and decoding in nonlinear two-hop
   links,'' 2026, manuscript, https://gilzuk.github.io/relaynet2-paper/.
 
-\bibitem{TS36212}
-{3GPP}, ``{E-UTRA}; multiplexing and channel coding,'' 3rd Generation
-  Partnership Project, TS 36.212.
-
 \bibitem{TS38212}
-------, ``{NR}; multiplexing and channel coding,'' 3rd Generation Partnership
+{3GPP}, ``{NR}; multiplexing and channel coding,'' 3rd Generation Partnership
   Project, TS 38.212.
+
+\bibitem{TS36212}
+------, ``{E-UTRA}; multiplexing and channel coding,'' 3rd Generation
+  Partnership Project, TS 36.212.
 
 \bibitem{Shao2003Tail}
 R.~Y. Shao, S.~Lin, and M.~P.~C. Fossorier, ``Two decoding algorithms for
   tailbiting codes,'' \emph{IEEE Transactions on Communications}, vol.~51,
   no.~10, pp. 1658--1665, 2003.
 
-\bibitem{TS36101}
-{3GPP}, ``{E-UTRA}; user equipment ({UE}) radio transmission and reception,
-  {Annex~B},'' 3rd Generation Partnership Project, TS 36.101.
+\bibitem{TS38211}
+{3GPP}, ``{NR}; physical channels and modulation,'' 3rd Generation Partnership
+  Project, TS 38.211.
+
+\bibitem{TS36211}
+------, ``{E-UTRA}; physical channels and modulation,'' 3rd Generation
+  Partnership Project, TS 36.211.
 
 \bibitem{TS38101}
 ------, ``{NR}; user equipment ({UE}) radio transmission and reception; {Part
   4}: Performance requirements,'' 3rd Generation Partnership Project, TS
   38.101-4.
+
+\bibitem{TS36101}
+------, ``{E-UTRA}; user equipment ({UE}) radio transmission and reception,
+  {Annex~B},'' 3rd Generation Partnership Project, TS 36.101.
 
 \bibitem{CA02}
 F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
@@ -111,6 +119,10 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
 \bibitem{TS38104}
 ------, ``{NR}; base station ({BS}) radio transmission and reception, {Section}
   6.5.1,'' 3rd Generation Partnership Project, TS 38.104.
+
+\bibitem{TS381011}
+------, ``{NR}; user equipment ({UE}) radio transmission and reception; {Part
+  1}, {Table} 5.4.3.3-1,'' 3rd Generation Partnership Project, TS 38.101-1.
 
 \bibitem{cv32e40p}
 {OpenHW Group}, ``{CV32E40P}: 4-stage in-order {RISC-V} core, hardware
