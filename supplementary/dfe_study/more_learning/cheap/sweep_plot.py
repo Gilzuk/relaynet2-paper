@@ -1,8 +1,8 @@
-"""python sweep_plot.py OUT.png: wrong frames at the destination against SNR, from sweep.csv"""
-import sys; from pathlib import Path; import pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-r = pd.read_csv(Path(__file__).with_name('sweep.csv')); r = r[r.dest_bad_pct > 0]; fig, ax = plt.subplots(1, 2, figsize=(11, 5), sharey=True); plt.rcParams['font.size'] = 11
-for a, (k, t) in zip(ax, (('hall', 'Factory halls (5 to 70 Hz)'), ('echo', 'Echo64 (70 Hz)'))):
-    for n, l, c, m in (('paper (product)', "Paper's linear receiver", '#257de0', 'o'), ('first look', 'Better score formula only', '#f47230', 's'), ('cheap 12+64', 'Cheap receiver, larger version', '#00b894', '^'), ('network 24 (expensive)', 'Expensive network', '#8a4fd0', 'D')):
+"""python sweep_plot.py OUT.png: wrong frames at the destination against SNR, from sweep.csv; sweep.pdf is the figure of the supplement"""
+import sys; from pathlib import Path; import pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; plt.rcParams['pdf.fonttype'] = 42
+r = pd.read_csv(Path(__file__).with_name('sweep.csv')); r = r[r.dest_bad_pct > 0]; fig, ax = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True); plt.rcParams['font.size'] = 11
+for a, (k, t) in zip(ax, (('hall', '(a) Hall, mean of 5, 20, 40 and 70 Hz'), ('echo', '(b) Echo64, 70 Hz'))):
+    for n, l, c, m in (('paper (product)', "DFE, product rule", '#257de0', 'o'), ('first look', 'DFE, minimum rule', '#f47230', 's'), ('cheap 12+64', 'Second passes on doubtful frames', '#00b894', '^'), ('network 24 (expensive)', 'Network over four passes', '#8a4fd0', 'D')):
         g = r[(r.channel == k) & (r.receiver == n)].sort_values('snr'); a.plot(g.snr, g.dest_bad_pct, color=c, lw=2, marker=m, ms=7, mec='white', mew=1, label=l)
     a.set_yscale('log'); a.set_ylim(.008, 130); a.set_xlim(-.5, 20.5); a.set_xticks(range(0, 21, 4)); a.set_yticks([.01, .1, 1, 10, 100], ['0.01%', '0.1%', '1%', '10%', '100%']); a.set_title(t, loc='left', fontsize=12, fontweight='bold', color='#191919'); a.set_xlabel('Signal-to-noise ratio of each hop (dB)', color='#666666'); a.grid(color='#e8e8e8', lw=.8); a.set_axisbelow(True); a.tick_params(colors='#666666', which='both', length=0); [s.set_visible(False) for s in a.spines.values()]
-ax[0].set_ylabel('Frames lost at the destination', color='#666666'); ax[0].legend(frameon=False, loc='lower left'); ax[1].text(14.4, .02, 'no lost frame in 300 trials\n(11,400 frames) from 16 dB', color='#666666', fontsize=10); fig.tight_layout(); fig.savefig(sys.argv[1], dpi=170)
+ax[0].set_ylabel('Destination frame error rate', color='#666666'); ax[0].legend(frameon=False, loc='lower left'); ax[1].text(14.4, .02, 'no error in 300 trials\n(11,400 frames) from 16 dB', color='#666666', fontsize=10); fig.tight_layout(); fig.savefig(sys.argv[1], dpi=170)

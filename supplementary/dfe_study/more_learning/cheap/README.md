@@ -36,7 +36,7 @@ Wrong frames at the destination in %, same kind of receiver at both nodes:
 - In the halls the second hop added no wrong frame in any trial at 14 dB, so the table equals the relay's. That hop is static, line of sight and equally strong; the test says little about a weak second hop.
 - BER in the halls falls by 16-17%, wrong frames by 26%: the frames that are saved had few wrong bits.
 
-**Noise length.** The script first copied the noise of `../../transfer200/factory_link.py`, 5 samples shorter than the signal, so the last 5 received samples of the second hop were read past the end of the array. They lie 547 symbols after the last payload symbol. The noise is now padded in the halls; all 12,000 hall trials were rerun and are identical. Echo64 has the same tail and was not rerun.
+**Noise length.** The script first copied the noise of `../../transfer200/factory_link.py`, 5 samples shorter than the signal, so the last 5 received samples of the second hop were read past the end of the array. They lie 547 symbols after the last payload symbol. The noise is now padded in the halls; all 12,000 hall trials were rerun and are identical. Echo64 had the same tail; now padded too, its 900 trials and the 11 dB point of the sweep were rerun and are identical.
 
 ## Sweep over SNR, both hops (`sweep.py`, `sweep.csv`, `sweep_plot.py`; descriptive, no predictions)
 0 to 20 dB per hop, the same trials (600000+) at every SNR: halls 4 speeds x 300, Echo64 300. Everything frozen; steps were tuned at 14 dB (halls) and 11 dB (Echo64) only. 11 of the 25 points were also computed on Colab (`colab_sweep.py`): equal in every count.

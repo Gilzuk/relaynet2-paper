@@ -7,7 +7,7 @@ N24 = Q4.Net(24); N24.load_state_dict(torch.load(ME / 'explore6.pt')['network 24
 cur = {}; put = lambda *a: cur['v']; pipe.sim = put; Q4._m.sim = put; pipe.MU['hop2'] = Q4._m.MU['hop2'] = MU2
 def link(w, b, snr):
     a = 10 ** (-snr / 20); info = np.random.default_rng([77010, b]).choice([-1., 1.], (F, 200))
-    if w == 'echo': x, H, N = c.inputs('Echo64', 10, 70, b); D = 358
+    if w == 'echo': x, H, N = c.inputs('Echo64', 10, 70, b); N = [np.r_[k, np.zeros(20000 - len(k))] for k in N]; D = 358
     else: g = np.random.default_rng([732414, b]); x = g.choice([-1., 1.], 20000); N = [(g.normal(size=m) + 1j * g.normal(size=m)) / np.sqrt(2) for m in (20000, 19995)]; N[1] = np.r_[N[1], np.zeros(5)]; H = pair(b, 120, 60, w); D = 22
     def hop(bits, k): t = c.source(bits, x[:P], x[P + 404 * F:]); y = c.forward(t, H[k], N[k] * a); t = t[:len(y)]; return bits, t, np.r_[t[:P], np.zeros(len(t) - P)], y, D
     return info, hop
