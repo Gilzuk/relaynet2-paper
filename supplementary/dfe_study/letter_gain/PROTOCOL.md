@@ -243,3 +243,14 @@ Requested by the author, to be more certain of the results. Written before any o
 - **Confirmed (test 1)** if on every channel (95% interval) at most 0.5 points fewer packets are delivered than by the full search, cycles + price x lost packets is below the linear rule, and on the channels of the final tests the saving is within 2 points of the value reported there.
 - **Confirmed (test 2)** if in all ten repetitions the mean loss over the four channels is at most 0.5 points and in at least nine of ten the network is below the linear rule in cycles + price x lost packets (mean over the channels).
 - All results are reported, also per SNR and SIR range, whatever they are.
+
+# Memory of the channels, NB-IoT (`3gpp/chip/mem.h`, `mem_test.py`)
+Suggested by the author. Written after the exploration (`SEARCH.md`) and before the test blocks existed.
+- **Receiver**: as in the letter, but after a block that a search delivered it keeps the six channel values, the gain and the age (14 words). If there is a memory, the first of at most four attempts starts from it; the others start as before. The first two decisions of the selector also see the memory (there or not, age, misfit of the own channel on the known elements, strength of the other cell). Same C code on this computer and on the chip.
+- **Link**: sequences of 40 blocks of one device, SNR and SIR fixed per device (ranges as before), Jakes fading of both cells, phases of both cells random in every block. The other cell is the same one and is active in every block. The first block starts without a memory.
+- **Test**: EPA5 and ETU1 (the channels of the NB-IoT tests of TS 36.101) and EVA5 (never seen in training), 30, 120 and 480 ms between blocks: nine cases, 500 devices = 20,000 blocks each (seeds 957000001 to 957000009). The receiver runs in a closed loop: its memory comes from its own decisions. The timing of the standard allows about one block per 25 to 30 ms at most.
+- **Compared**: (a) *full* search without memory; (b) *full + memory*; (c) the network and (d) the linear rule with memory; (e) the network without memory, trained on the same blocks with the same recipe. Networks of 16 units, three trainings averaged; 350,000 training blocks (EPA, ETU; 0.5 to 7 Hz, 20 to 1000 ms), 60,000 for the thresholds, price 60 million cycles per lost block, -O3 cycles.
+- **The memory is a gain** if over all nine cases (95% interval over devices) (c) delivers more blocks than (a) with fewer cycles, and cycles + price x lost blocks of (c) is below (e). Reported per case as well; it is expected to fade at 480 ms.
+- **The network earns its place** if (c) is below (d) in cycles + price x lost blocks over all cases.
+- **Not covered**: the measured route (its 200 stored points are about 9 s apart), RedCap, a neighbour that is silent in some blocks, repetitions.
+- **Expected** from the exploration: 1 point more delivered than (a), 45% fewer cycles.

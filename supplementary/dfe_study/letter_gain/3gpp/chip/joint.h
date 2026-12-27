@@ -42,7 +42,13 @@ void joint_attempt(const int16_t(*y)[2],const uint8_t*k,i32 n0,const int16_t(*rn
  for(int p=0;p<4;p++){i32 th[6][2];int a=x0,b=x1;if(p>=2){a+=((s0*rn[p][0])>>12)*430>>10;b+=((s0*rn[p][1])>>12)*430>>10;}
   i32 q=(a*a+b*b)>>8,w=one-q-n6;if(w<1311)w=1311;i32 am=isq((uint32_t)w<<8),mg=isq((uint32_t)(a*a+b*b));if(mg<1)mg=1;i32 c=a*4096/mg,s=b*4096/mg,gr=(c*PH[p][0]-s*PH[p][1])>>12,gi=(c*PH[p][1]+s*PH[p][0])>>12;
   th[0][0]=a<<4;th[0][1]=b<<4;th[3][0]=am*gr>>8;th[3][1]=am*gi>>8;for(int j=1;j<3;j++)for(int f=0;f<2;f++){th[j][f]=h[j][f]>>1;th[j+3][f]=0;}
+#ifdef W_INIT                                                                    /* memory of an earlier block (mem.h): other starts */
+  if(W_INIT)warm_start(p,th);
+#endif
   i32 v=4*n0+104858;for(int i=0;i<4;i++){emstep(y,k,th,v,n0,E1);v/=3;if(v<n0)v=n0;}
   tables(th);i32 e=score(y,k);if(e<bs){bs=e;for(int i=0;i<6;i++)for(int f=0;f<2;f++)bt[i][f]=th[i][f];}}
  for(int i=0;i<2;i++)emstep(y,k,bt,n0,n0,NEL);
+#ifdef W_INIT
+ for(int i=0;i<6;i++)for(int f=0;f<2;f++)BT[i][f]=bt[i][f];
+#endif
  RES=0;tables(bt);for(int n=NPI;n<NEL;n++){i32 d[16],m[4];dist(y[n],SCI[n],d);for(int i=0;i<4;i++){i32*p=d+4*i,z=p[0];for(int j=1;j<4;j++)if(p[j]<z)z=p[j];m[i]=z;}i32 a=m[2]<m[3]?m[2]:m[3],b=m[0]<m[1]?m[0]:m[1];LL[2*(n-NPI)]=a-b;a=m[1]<m[3]?m[1]:m[3];b=m[0]<m[2]?m[0]:m[2];LL[2*(n-NPI)+1]=a-b;RES+=a<b?a:b;}}
