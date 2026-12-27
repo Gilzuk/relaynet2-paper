@@ -263,5 +263,5 @@ Follows from the control of the memory test. Written after the exploration (`SEA
 - **The new starts are a gain** if on every channel (95% interval) the full search delivers more blocks than with the letter's starts, and cycles + price x lost blocks of the network is lower than with the letter's starts.
 - **The selector is still useful** if on every channel the network loses at most 0.5 points against the full search *with the new starts* and needs fewer cycles (95% interval).
 - **The network earns its place** if its cycles + price x lost blocks is below that of the linear rule with the new starts on every channel (95% interval).
-- **Expected** from the exploration: 1.5 points more delivered; about 40% instead of 43% saved, because more searches are now worth making; a smaller lead of the network over the linear rule than before (0.75% of the total).
+- **Expected** from the exploration: 1.5 points more delivered; about 40% instead of 43% saved, because more searches are now worth making; a smaller lead of the network over the linear rule than before (0.75% of the total). [Note after the test: this expectation compared two different measures; see `README.md`.]
 - **RedCap**: no test. The search found no start that delivers more (`SEARCH.md`).

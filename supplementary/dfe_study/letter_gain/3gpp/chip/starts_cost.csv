@@ -1,0 +1,7 @@
+channel,measured_on,Mcycles_full,Mcycles_network,saved
+EPA,24 blocks (letter),1.5941,0.93188,0.41541
+EPA,72 blocks,1.6409,0.95747,0.41651
+ETU,24 blocks (letter),1.9821,1.2065,0.3913
+ETU,72 blocks,2.0443,1.2452,0.39088
+robot1,24 blocks (letter),1.6374,0.93825,0.42699
+robot1,72 blocks,1.686,0.9643,0.42805

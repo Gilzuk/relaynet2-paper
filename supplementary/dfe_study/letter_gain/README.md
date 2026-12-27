@@ -554,7 +554,8 @@ Delivered after a number of attempts, full search:
 
 - **All three rules are met**, also on EVA, which neither the starts nor the selectors had seen.
 - **Two attempts with the new starts deliver as much as four with the letter's.** The first attempt gains little; the later ones no longer repeat it.
-- The share of saved cycles falls from 43 to 40%, because more searches are now worth making. The lead of the network over the linear rule in the total shrinks to 0.6% (0.4% on ETU and EVA). It is still outside the interval, but small.
+- The share of saved cycles falls from 43 to 40%, because more searches are now worth making. The lead of the network over the linear rule stays. **Correction:** an earlier version of this text said that it shrinks to 0.6%. That number (last column) divides by cycles + price x *all* lost blocks, also those that no receiver saves; with the letter's starts it is the same 0.6%. Measured as in the letter, at the same share of correct blocks (`starts_linear.py`, added after the test), the network needs 9.3, 5.0, 3.5 and 9.1% fewer cycles on EPA, ETU, EVA and the route with the new starts, and 5.6, 5.1, 5.5 and 8.6% with the letter's; every 95% interval is below the linear rule.
+- The cycles of an attempt depend on the block: 1.02 million on the 24 blocks of the letter, 1.07 on these 72. With the second value the savings of the letter change by at most 0.2 points (`starts_cost.csv`).
 - An attempt costs 0.2 to 0.5% more (same 72 blocks for both versions). The complete receiver on the simulated chip makes the same decisions (36 blocks, 11 and 13 attempts; cycles 0.97 and 0.98 of the sum of the parts).
 - The selectors with the letter's starts were trained again here, so both versions had the same data; they are not the selectors printed in the letter.
 - RedCap: the search found nothing better, no test. Not tested with the new starts: retransmission, repetitions, deadline, more interferers.
