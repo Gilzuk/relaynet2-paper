@@ -276,8 +276,13 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
   {LoS} day 1,'' DaRUS, V1, file dichasus-ca02.tfrecords, 2022, doi:
   10.18419/DARUS-2507.
 
+\bibitem{Zukerman2026Letter}
+G.~Zukerman, ``Is this packet worth the effort? {Learned} stopping across an
+  interference-cancelling receiver for cellular {IoT},'' 2026, manuscript in
+  preparation.
+
 \bibitem{ZukermanDFE2026}
-G.~Zukerman, ``Decision-feedback equalization versus a learned relay on two-hop
+------, ``Decision-feedback equalization versus a learned relay on two-hop
   links with channel memory,'' 2026, manuscript, Tel Aviv University.
 
 \end{thebibliography}
