@@ -1,6 +1,6 @@
 # Replication guide
 
-Start at the repository root. Work in a second copy because simulations replace derived outputs. The main article is paper/ieee/main.pdf; Figure 6 is on page 13. The supplementary PDF uses the same bibliography and cross-references.
+Start at the repository root. Work in a second copy because simulations replace derived outputs. The main article is paper/ieee/main.pdf. The supplementary PDF uses the same bibliography and cross-references.
 
 ## Reproduce the industrial study offline
 
@@ -37,7 +37,7 @@ Paths below are relative to supplementary/dfe_study/transfer200. Follow each nam
 
 Some earlier simulations require AVX-512 and GNU libmvec. Historical results quoted from the thesis require the referenced source revision for full retraining. Saved counts let readers inspect results without retraining. Original large measurement files stay with their publishers.
 
-## Studies of Section X
+## Studies of Supplementary Section S38
 
 Under supplementary/dfe_study/transfer200 follow the local README in matched_relay for the fixed destination, streaming_nr for slot budgets, nr_side for OFDM and nr_side/early_stop for decoder replay. Use residual_pilot for the residual study and its sensitivity subdirectory for the lower learning rate. Follow step_control and step_control/adaptive_qos for step policies. For the final results run python pareto.py in step_control/adaptive_qos/pareto with the supplied CSV files. Run python qos_fig.py from paper/ieee to redraw Figure 7. The streaming trials of Section X-B are in supplementary/dfe_study/streaming; follow its README, with VERIFY.md as the record.
 

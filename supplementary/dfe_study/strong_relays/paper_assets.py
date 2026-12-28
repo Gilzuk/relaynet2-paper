@@ -26,7 +26,7 @@ S = pd.read_csv(RES / "summary.csv")
 C = pd.read_csv(RES / "contrasts.csv")
 F = pd.read_csv(RES / "per_family.csv")
 K = pd.read_csv(RES / "cost.csv")
-NAME = {"L": "Linear DFE", "V": "Volterra DFE", "N": "Learned DFE", "W": "ViterbiNet", "T": "Trellis, learned table"}
+NAME = {"L": "Linear DFE", "V": "Volterra DFE", "N": "Learned DFE", "W": "ViterbiNet", "T": "Averaged trellis"}
 mac = []
 
 
@@ -90,9 +90,9 @@ assert wins[5]["N", "V"] == wins[10]["N", "V"] == 12 and wins[15]["N", "V"] == 1
 assert (wins[5]["T", "W"], wins[10]["T", "W"], wins[15]["T", "W"]) == (12, 10, 6)
 
 # ------------------------------------------------------------- coded
-SYS = (("N_hard/T3", "Learned DFE", "forward symbols"), ("T_hard/T3", "Trellis, table", "forward symbols"),
-       ("N_dec/T3", "Learned DFE", "decode"), ("T_dec/T3", "Trellis, table", "decode"),
-       ("T3_dec/T3", "Trellis, table", "decode, iterate"), ("perfect/T3", "Error-free relay", "--"))
+SYS = (("N_hard/T3", "Learned DFE", "forward symbols"), ("T_hard/T3", "Averaged trellis", "forward symbols"),
+       ("N_dec/T3", "Learned DFE", "decode"), ("T_dec/T3", "Averaged trellis", "decode"),
+       ("T3_dec/T3", "Averaged trellis", "decode, iterate"), ("perfect/T3", "Error-free relay", "--"))
 
 
 def pct(x):
@@ -137,7 +137,7 @@ for s, p, r in ((10, "V", "N"), (10, "W", "N"), (10, "N", "L"), (5, "W", "T"), (
     q = con("uncoded", s, "dest_ber", p, r)
     star = "$^\\ast$" if q.status != "exploratory" else ""
     d = 3 if s == 15 else 2
-    rows.append(f"{NAME[p]} $-$ {NAME[r].replace('Trellis, learned table', 'trellis').replace('Learned', 'learned').replace('Linear', 'linear')}{star} & {s} & {num(1e3 * q.absolute, d)} & "
+    rows.append(f"{NAME[p]} $-$ {NAME[r].replace('Averaged trellis', 'trellis').replace('Learned', 'learned').replace('Linear', 'linear')}{star} & {s} & {num(1e3 * q.absolute, d)} & "
                 f"{iv(q, 'abs_lo', 'abs_hi', d, 1e3)} & {num(100 * q.relative, 1)}\\%\\\\")
 rows.append("\\midrule\\multicolumn{5}{@{}l}{Coded, information BER ($\\times10^{-3}$)}\\\\")
 q = con("coded", 5, "info_ber", "T_dec/T3", "N_hard/T3")
@@ -150,7 +150,7 @@ for p, r in (("N_dec/T3", "N_hard/T3"), ("T_dec/T3", "N_dec/T3"), ("W_dec/T3", "
 (OUT / "strong_contrasts.tex").write_text("\n".join(rows) + "\n")
 
 rows = []
-for nm, lab in (("linear DFE", "Linear DFE"), ("Volterra DFE", "Volterra DFE"), ("compact network", "Learned DFE"), ("trellis, learned table", "Trellis, learned table"),
+for nm, lab in (("linear DFE", "Linear DFE"), ("Volterra DFE", "Volterra DFE"), ("compact network", "Learned DFE"), ("trellis, learned table", "Averaged trellis"),
                 ("ViterbiNet, frozen", "ViterbiNet, frozen"), ("ViterbiNet, trained online", "ViterbiNet, trained online"),
                 ("relay decoding, one pass (equalizer BCJR + decoder)", "Relay decoding, one pass"), ("relay decoding, four passes", "Relay decoding, four passes")):
     q = K[K.name == nm].set_index("L")

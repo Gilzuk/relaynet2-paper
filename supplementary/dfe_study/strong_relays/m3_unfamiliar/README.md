@@ -29,3 +29,6 @@ BER at the destination, 10 dB per hop, same receiver at both nodes, 2,000 blocks
 
 ## Files
 `scripts/run_all.sh` repeats everything (about 35 minutes on 4 cores). `counts/`: errors per block; `results/`: `summary.csv`, `contrasts.csv`, `verdict.json`, `preparation_snr*.json` (chosen settings), `analysis.txt`, figure, and the last development run (`dev_*`); `manifests/run.json`: hashes and versions. Needs `../m1_pilot_selector` and `../m2_strong_relays`.
+
+## Second look (added later)
+[SECOND_LOOK.md](SECOND_LOOK.md) (`7f29fb2`, before the test), `scripts/second_look.py prior|tune|test SNR`, then `analyse`. Detect the frame, estimate the table again from all its decisions, detect again. This closes most of the room at 10 dB without a network: `results/second_contrasts.csv`. Article Section V-E, Supplementary Section S42.

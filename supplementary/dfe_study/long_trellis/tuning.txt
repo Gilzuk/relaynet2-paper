@@ -1,0 +1,65 @@
+5 14.0 states 1 step 0.025 bad relay frames 0.228% symbol errors 0.00140
+5 14.0 states 1 step 0.05 bad relay frames 0.307% symbol errors 0.00143
+5 14.0 states 1 step 0.1 bad relay frames 0.412% symbol errors 0.00160
+5 14.0 states 1 step 0.2 bad relay frames 0.886% symbol errors 0.00205
+5 14.0 states 4 step 0.025 bad relay frames 0.140% symbol errors 0.00111
+5 14.0 states 4 step 0.05 bad relay frames 0.132% symbol errors 0.00115
+5 14.0 states 4 step 0.1 bad relay frames 0.281% symbol errors 0.00129
+5 14.0 states 4 step 0.2 bad relay frames 0.535% symbol errors 0.00166
+5 14.0 states 16 step 0.025 bad relay frames 0.140% symbol errors 0.00099
+5 14.0 states 16 step 0.05 bad relay frames 0.096% symbol errors 0.00104
+5 14.0 states 16 step 0.1 bad relay frames 0.202% symbol errors 0.00114
+5 14.0 states 16 step 0.2 bad relay frames 0.509% symbol errors 0.00151
+12 s
+20 14.0 states 1 step 0.025 bad relay frames 0.605% symbol errors 0.00178
+20 14.0 states 1 step 0.05 bad relay frames 0.579% symbol errors 0.00181
+20 14.0 states 1 step 0.1 bad relay frames 0.632% symbol errors 0.00194
+20 14.0 states 1 step 0.2 bad relay frames 0.982% symbol errors 0.00288
+20 14.0 states 4 step 0.025 bad relay frames 0.465% symbol errors 0.00144
+20 14.0 states 4 step 0.05 bad relay frames 0.491% symbol errors 0.00145
+20 14.0 states 4 step 0.1 bad relay frames 0.500% symbol errors 0.00157
+20 14.0 states 4 step 0.2 bad relay frames 0.789% symbol errors 0.00201
+20 14.0 states 16 step 0.025 bad relay frames 0.465% symbol errors 0.00133
+20 14.0 states 16 step 0.05 bad relay frames 0.456% symbol errors 0.00131
+20 14.0 states 16 step 0.1 bad relay frames 0.482% symbol errors 0.00142
+20 14.0 states 16 step 0.2 bad relay frames 0.658% symbol errors 0.00184
+10 s
+40 14.0 states 1 step 0.025 bad relay frames 1.193% symbol errors 0.00346
+40 14.0 states 1 step 0.05 bad relay frames 1.132% symbol errors 0.00328
+40 14.0 states 1 step 0.1 bad relay frames 1.096% symbol errors 0.00326
+40 14.0 states 1 step 0.2 bad relay frames 1.430% symbol errors 0.00525
+40 14.0 states 4 step 0.025 bad relay frames 1.018% symbol errors 0.00307
+40 14.0 states 4 step 0.05 bad relay frames 0.956% symbol errors 0.00285
+40 14.0 states 4 step 0.1 bad relay frames 0.904% symbol errors 0.00278
+40 14.0 states 4 step 0.2 bad relay frames 1.079% symbol errors 0.00331
+40 14.0 states 16 step 0.025 bad relay frames 0.991% symbol errors 0.00286
+40 14.0 states 16 step 0.05 bad relay frames 0.921% symbol errors 0.00267
+40 14.0 states 16 step 0.1 bad relay frames 0.904% symbol errors 0.00261
+40 14.0 states 16 step 0.2 bad relay frames 1.044% symbol errors 0.00292
+10 s
+70 14.0 states 1 step 0.025 bad relay frames 2.544% symbol errors 0.00690
+70 14.0 states 1 step 0.05 bad relay frames 2.035% symbol errors 0.00560
+70 14.0 states 1 step 0.1 bad relay frames 1.772% symbol errors 0.00524
+70 14.0 states 1 step 0.2 bad relay frames 2.061% symbol errors 0.00667
+70 14.0 states 4 step 0.025 bad relay frames 2.395% symbol errors 0.00718
+70 14.0 states 4 step 0.05 bad relay frames 1.825% symbol errors 0.00565
+70 14.0 states 4 step 0.1 bad relay frames 1.623% symbol errors 0.00449
+70 14.0 states 4 step 0.2 bad relay frames 1.702% symbol errors 0.00491
+70 14.0 states 16 step 0.025 bad relay frames 2.456% symbol errors 0.00699
+70 14.0 states 16 step 0.05 bad relay frames 1.798% symbol errors 0.00492
+70 14.0 states 16 step 0.1 bad relay frames 1.526% symbol errors 0.00441
+70 14.0 states 16 step 0.2 bad relay frames 1.675% symbol errors 0.00467
+10 s
+echo 11.0 states 1 step 0.025 bad relay frames 4.070% symbol errors 0.01571
+echo 11.0 states 1 step 0.05 bad relay frames 2.000% symbol errors 0.01193
+echo 11.0 states 1 step 0.1 bad relay frames 1.070% symbol errors 0.01012
+echo 11.0 states 1 step 0.2 bad relay frames 0.737% symbol errors 0.01032
+echo 11.0 states 4 step 0.025 bad relay frames 4.105% symbol errors 0.01537
+echo 11.0 states 4 step 0.05 bad relay frames 1.860% symbol errors 0.01167
+echo 11.0 states 4 step 0.1 bad relay frames 1.000% symbol errors 0.00985
+echo 11.0 states 4 step 0.2 bad relay frames 0.825% symbol errors 0.01001
+echo 11.0 states 16 step 0.025 bad relay frames 3.877% symbol errors 0.01492
+echo 11.0 states 16 step 0.05 bad relay frames 1.877% symbol errors 0.01116
+echo 11.0 states 16 step 0.1 bad relay frames 0.789% symbol errors 0.00939
+echo 11.0 states 16 step 0.2 bad relay frames 0.754% symbol errors 0.00960
+16 s

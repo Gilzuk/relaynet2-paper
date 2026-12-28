@@ -8,7 +8,7 @@ The page is generated, never edited by hand. Its inputs are
   - paper/ieee/site/template.html          the page text and layout;
   - paper/ieee/main.tex                    abstract and keywords, copied verbatim;
   - paper/ieee/figures/stream_values.tex   streaming macros ({{st:Name}});
-  - paper/ieee/figures/stream_table.tex    rows of Table XIV;
+  - paper/ieee/figures/stream_table.tex    rows of Table IV;
   - paper/ieee/main.pdf, supplementary.pdf copied to docs/paper/, page counts;
   - the figure PDFs in FIGURES            rendered to docs/figures/*.png.
 
@@ -34,12 +34,8 @@ T200 = "supplementary/dfe_study/transfer200"
 
 FIGURES = {  # served name -> source PDF (repository-relative)
     "ber_bounds": f"{T200}/BER_bounds.pdf",
-    "gain": f"{T200}/gain_decomposition.pdf",
-    "mobile": f"{T200}/mobile.pdf",
     "coded": f"{T200}/coded.pdf",
     "robot_route": f"{T200}/robot_route.pdf",
-    "qos_front": "paper/ieee/figures/qos_front.pdf",
-    "stream_snr": "paper/ieee/figures/stream_snr.pdf",
 }
 PDFS = {"main.pdf": "paper/ieee/main.pdf", "supplementary.pdf": "paper/ieee/supplementary.pdf"}
 DPI = 220
@@ -50,7 +46,9 @@ REPO = "https://github.com/Gilzuk/relaynet2-paper"
 # Sources whose numbers the page text may quote.
 NUMBER_SOURCES = ["paper/ieee/main.tex", "paper/ieee/supplementary.tex",
                   "paper/ieee/figures/stream_values.tex", "paper/ieee/figures/stream_table.tex",
-                  "paper/ieee/figures/strong_values.tex", "paper/ieee/figures/unfamiliar_values.tex"]
+                  "paper/ieee/figures/strong_values.tex", "paper/ieee/figures/unfamiliar_values.tex",
+                  "paper/ieee/figures/long_values.tex", "paper/ieee/figures/verylong_values.tex",
+                  "paper/ieee/figures/second_values.tex", "paper/ieee/figures/fewlong_values.tex"]
 
 
 def sha(path):
