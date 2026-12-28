@@ -8,7 +8,7 @@ The tests use 3GPP channel models and measured factory channels, and the device 
 
 Related work by the author: the letter follows the author's M.Sc. thesis [10] and shares measured channels with a longer manuscript on two-hop relay links [11], which is posted at https://gilzuk.github.io/relaynet2-paper/. The problem, the receivers and the results of the letter are not in either of them. The letter has not been published and is not under review elsewhere.
 
-Use of AI: Anthropic Claude generated the code, ran the experiments and drafted the text at the author's direction. The Acknowledgment gives the details.
+Use of AI: the code, the experiments and the text were developed together with Anthropic Claude under the author's direction and contain AI-generated content. The Acknowledgment gives the details.
 
 Sincerely,
 Gil Zukerman
