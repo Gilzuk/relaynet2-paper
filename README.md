@@ -20,6 +20,7 @@ are in the study repository [Gilzuk/relaynet2](https://github.com/Gilzuk/relayne
 |---|---|
 | `paper/ieee/` | LaTeX sources (`main.tex`, `supplementary.tex`, `refs.bib`), the bibliographies (`.bbl`), `build.sh` and the compiled PDFs. `REPRODUCE.md` is the replication guide. |
 | `paper/ieee/figures/` | Figures and generated tables that live beside the paper. |
+| `paper/letter/` | A related four-page letter on cellular IoT receivers, as PDF and web page. Its sources and experiments are on the branch `main`. |
 | `paper/ieee/site/` | Generator and template of the web page. |
 | `supplementary/dfe_study/` | Decision-feedback study: simulation scripts, archived counts and the generated tables in `paper/` (Section V-A, Supplementary Sections S32, S34 and S35). |
 | `supplementary/dfe_study/transfer/` | 20 paired training runs with frozen transfer, memory-length and mobility grids, phase tracking and refits, with their protocols. |
