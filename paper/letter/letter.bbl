@@ -28,45 +28,55 @@ D.~Ding, Y.~Pi, and C.~Chen, ``A first look at inter-cell interference in the
 \bibitem{Docomo2024R18}
 S.~Yoshioka, M.~Okano, T.~Min, M.~Okamura, and K.~Shima, ``Advanced
   technologies for industry creation and solution co-creation in {3GPP}
-  {Release 18},'' \emph{NTT DOCOMO Technical Journal}, vol.~26, no.~2, 2024.
+  {Release 18},'' \emph{NTT DOCOMO Tech. J.}, vol.~26, no.~2, 2024.
 
 \bibitem{Wang2017NBIoT}
 Y.-P.~E. Wang, X.~Lin, A.~Adhikary, A.~Gr{\"o}vlen, Y.~Sui, Y.~Blankenship,
   J.~Bergman, and H.~S. Razaghi, ``A primer on {3GPP} narrowband {Internet of
-  Things},'' \emph{IEEE Communications Magazine}, vol.~55, no.~3, pp. 117--123,
-  2017.
+  Things},'' \emph{IEEE Commun. Mag.}, vol.~55, no.~3, pp. 117--123, 2017.
 
 \bibitem{Hoeher2005SAIC}
 P.~A. Hoeher, S.~Badri-Hoeher, W.~Xu, and C.~Krakowski, ``Single-antenna
   co-channel interference cancellation for {TDMA} cellular radio systems,''
-  \emph{IEEE Wireless Communications}, vol.~12, no.~2, pp. 30--37, 2005.
+  \emph{IEEE Wireless Commun.}, vol.~12, no.~2, pp. 30--37, 2005.
 
 \bibitem{Zhou2009SAIC}
 Z.~Zhou and T.~Sato, ``A blind single antenna interference cancellation
   algorithm for asynchronous {OFDM} communication systems,'' in \emph{Proc.
-  IEEE International Symposium on Personal, Indoor and Mobile Radio
-  Communications (PIMRC)}, 2009, pp. 1226--1230.
+  IEEE PIMRC}, 2009, pp. 1226--1230.
 
 \bibitem{Kienle2005Stop}
 F.~Kienle and N.~Wehn, ``Low complexity stopping criterion for {LDPC} code
-  decoders,'' in \emph{Proc. IEEE Vehicular Technology Conference (VTC
-  Spring)}, 2005, pp. 606--609.
+  decoders,'' in \emph{Proc. IEEE VTC Spring}, 2005, pp. 606--609.
 
 \bibitem{Gunturu2021Stop}
 A.~Gunturu, A.~Agrawal, A.~K.~R. Chavva, and S.~Pedamalli, ``Machine learning
   based early termination for turbo and {LDPC} decoders,'' in \emph{Proc. IEEE
-  Wireless Communications and Networking Conference (WCNC)}, 2021, pp. 1--7.
+  WCNC}, 2021, pp. 1--7.
+
+\bibitem{Strinati2009Lazy}
+E.~Calvanese~Strinati, ``Lazy decoding for block fading channels,'' in
+  \emph{Proc. IEEE VTC Spring}, 2009, pp. 1--5.
 
 \bibitem{Strodthoff2019EHARQ}
 N.~Strodthoff, B.~G{\"o}ktepe, T.~Schierl, C.~Hellge, and W.~Samek, ``Enhanced
   machine learning techniques for early {HARQ} feedback prediction in {5G},''
-  \emph{IEEE Journal on Selected Areas in Communications}, vol.~37, no.~11, pp.
-  2573--2587, 2019.
+  \emph{IEEE J. Sel. Areas Commun.}, vol.~37, no.~11, pp. 2573--2587, 2019.
 
 \bibitem{Coskun2026IR}
 M.~C. Co{\c{s}}kun, A.~Elkelesh, A.~Mandal, and H.~Esfahanizadeh, ``Enhanced
   feedback mechanisms for resource-efficient incremental redundancy,''
   arXiv:2607.14247, 2026.
+
+\bibitem{Lai2011JAER}
+I.-W. Lai, G.~Ascheid, H.~Meyr, and T.-D. Chiueh, ``Efficient channel-adaptive
+  {MIMO} detection using just-acceptable error rate,'' \emph{IEEE Trans.
+  Wireless Commun.}, vol.~10, no.~1, pp. 73--83, 2011.
+
+\bibitem{Chaudhari2020Select}
+S.~Chaudhari, H.~Kwon, and K.-B. Song, ``Reliable and low-complexity {MIMO}
+  detector selection using neural network,'' in \emph{Proc. ICNC}, 2020, pp.
+  608--613.
 
 \bibitem{Zukerman2026Thesis}
 G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
@@ -85,8 +95,8 @@ G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
 
 \bibitem{Shao2003Tail}
 R.~Y. Shao, S.~Lin, and M.~P.~C. Fossorier, ``Two decoding algorithms for
-  tailbiting codes,'' \emph{IEEE Transactions on Communications}, vol.~51,
-  no.~10, pp. 1658--1665, 2003.
+  tailbiting codes,'' \emph{IEEE Trans. Commun.}, vol.~51, no.~10, pp.
+  1658--1665, 2003.
 
 \bibitem{TS38211}
 {3GPP}, ``{NR}; physical channels and modulation,'' TS 38.211.
@@ -115,10 +125,6 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
 ------, ``{NR}; base station ({BS}) radio transmission and reception, {Section}
   6.5.1,'' TS 38.104.
 
-\bibitem{TS381011}
-------, ``{NR}; user equipment ({UE}) radio transmission and reception; {Part
-  1}, {Table} 5.4.3.3-1,'' TS 38.101-1.
-
 \bibitem{cv32e40p}
 {OpenHW Group}, ``{CV32E40P}: 4-stage in-order {RISC-V} core, hardware
   description,'' \url{https://github.com/openhwgroup/cv32e40p}, commit b353438,
@@ -127,13 +133,13 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
 \bibitem{Rossi2022Vega}
 D.~Rossi, F.~Conti, M.~Eggiman \emph{et~al.}, ``{Vega}: A ten-core {SoC} for
   {IoT} endnodes with {DNN} acceleration and cognitive wake-up from
-  {MRAM}-based state-retentive sleep mode,'' \emph{IEEE Journal of Solid-State
+  {MRAM}-based state-retentive sleep mode,'' \emph{IEEE J. Solid-State
   Circuits}, vol.~57, no.~1, pp. 127--139, 2022.
 
 \bibitem{Sorensen2022Power}
 A.~Sørensen, H.~Wang \emph{et~al.}, ``Modeling and experimental validation for
-  battery lifetime estimation in {NB-IoT} and {LTE-M},'' \emph{IEEE Internet of
-  Things Journal}, vol.~9, no.~12, pp. 9804--9819, 2022.
+  battery lifetime estimation in {NB-IoT} and {LTE-M},'' \emph{IEEE Internet
+  Things J.}, vol.~9, no.~12, pp. 9804--9819, 2022.
 
 \bibitem{TS38214}
 {3GPP}, ``{NR}; physical layer procedures for data, {Section} 5.3,'' TS 38.214.

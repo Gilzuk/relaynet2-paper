@@ -17,7 +17,7 @@ scene, tikz = re.findall(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', tex, 
 if hashlib.sha256(tikz.encode()).hexdigest()[:16] != TIKZ:
     raise SystemExit('the TikZ diagram changed: update FLOW and TIKZ in build_html.py (new value %s)' % hashlib.sha256(tikz.encode()).hexdigest()[:16])
 keys = re.findall(r'\\bibitem\{(\w+)\}', bbl)
-MATH = {r'\nu': '<i>ν</i>', r'\tau': '<i>τ</i>', r'\lambda': '<i>λ</i>', r'\Delta f': 'Δ<i>f</i>', r'p(\mathbf{x})': '<i>p</i>(<b>x</b>)', r'\mathbf{x}_k': '<b>x</b><sub><i>k</i></sub>', 'r_{l,k}': '<i>r</i><sub><i>l</i>,<i>k</i></sub>', r'^\dagger': '<sup>†</sup>', r'^\ddagger': '<sup>‡</sup>', '-3': '−3', '-1': '−1'}
+MATH = {r'\nu': '<i>ν</i>', r'\tau': '<i>τ</i>', r'\lambda': '<i>λ</i>', r'\Delta f': 'Δ<i>f</i>', r'p(\mathbf{x})': '<i>p</i>(<b>x</b>)', r'\mathbf{x}_k': '<b>x</b><sub><i>k</i></sub>', 'r_{l,k}': '<i>r</i><sub><i>l</i>,<i>k</i></sub>', r'^\dagger': '<sup>†</sup>', r'^\ddagger': '<sup>‡</sup>', '-3': '−3', '-1': '−1', r'V_{\mathrm{go}}': '<i>V</i><sub>go</sub>', r'V_{\mathrm{skip}}': '<i>V</i><sub>skip</sub>', 'V=0': '<i>V</i> = 0', r'V=\lambda': '<i>V</i> = <i>λ</i>', r'p(\mathbf{x})&gt;c/\lambda': '<i>p</i>(<b>x</b>) &gt; <i>c</i>/<i>λ</i>'}
 # formula in letter.tex -> MathML; the build stops if the source changes
 EQS = {
   'link': ('y_{l,k}=h_k s_{l,k}+10^{-\\mathrm{SIR}/20}g_k r_{l,k} b_{l,k}+w_{l,k} ,',
@@ -26,11 +26,12 @@ EQS = {
     '<msub><mi>r</mi><mrow><mi>l</mi><mo>,</mo><mi>k</mi></mrow></msub><mo>=</mo><msup><mi>e</mi><mrow><mi>j</mi><mn>2</mn><mi>π</mi><mo>(</mo><mi>ν</mi><msub><mi>t</mi><mrow><mi>l</mi></mrow></msub><mo>−</mo><mi>k</mi><mi mathvariant="normal">Δ</mi><mi>f</mi><mi>τ</mi><mo>)</mo></mrow></msup>'),
   'cost': ('J=\\mathrm{E}[C]+\\lambda\\,\\mathrm{E}[L] ,',
     '<mi>J</mi><mo>=</mo><mi mathvariant="normal">E</mi><mo>[</mo><mi>C</mi><mo>]</mo><mo>+</mo><mi>λ</mi><mi mathvariant="normal">E</mi><mo>[</mo><mi>L</mi><mo>]</mo>'),
-  'stop': ('p(\\mathbf{x})>c/\\lambda .',
-    '<mi>p</mi><mo>(</mo><mi mathvariant="bold">x</mi><mo>)</mo><mo>&gt;</mo><mi>c</mi><mo>/</mo><mi>λ</mi>'),
-  'net': ('\\mathbf{v}_k^{\\mathsf T}\\tanh(\\mathbf{W}_k\\mathbf{x}_k+\\mathbf{b}_k)+c_k>t_k ,',
-    '<msubsup><mi mathvariant="bold">v</mi><mi>k</mi><mi mathvariant="normal">T</mi></msubsup><mi>tanh</mi><mo>(</mo><msub><mi mathvariant="bold">W</mi><mi>k</mi></msub><msub><mi mathvariant="bold">x</mi><mi>k</mi></msub><mo>+</mo><msub><mi mathvariant="bold">b</mi><mi>k</mi></msub><mo>)</mo><mo>+</mo><msub><mi>c</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>t</mi><mi>k</mi></msub>'),
+  'bell': ('V_k(\\mathbf{x}_k)=\\min\\bigl\\{c_k+\\mathrm{E}[V_{\\mathrm{go}}\\,|\\,\\mathbf{x}_k],\\ \\mathrm{E}[V_{\\mathrm{skip}}\\,|\\,\\mathbf{x}_k]\\bigr\\} ,',
+    '<msub><mi>V</mi><mi>k</mi></msub><mo>(</mo><msub><mi mathvariant="bold">x</mi><mi>k</mi></msub><mo>)</mo><mo>=</mo><mi>min</mi><mo>&#123;</mo><msub><mi>c</mi><mi>k</mi></msub><mo>+</mo><mi mathvariant="normal">E</mi><mo>[</mo><msub><mi>V</mi><mi mathvariant="normal">go</mi></msub><mo>|</mo><msub><mi mathvariant="bold">x</mi><mi>k</mi></msub><mo>]</mo><mo>,</mo><mspace width="0.4em"/><mi mathvariant="normal">E</mi><mo>[</mo><msub><mi>V</mi><mi mathvariant="normal">skip</mi></msub><mo>|</mo><msub><mi mathvariant="bold">x</mi><mi>k</mi></msub><mo>]</mo><mo>&#125;</mo>'),
+  'net': ('\\mathbf{v}_k^{\\mathsf T}\\tanh(\\mathbf{W}_k\\mathbf{x}_k+\\mathbf{b}_k)+d_k>t_k ,',
+    '<msubsup><mi mathvariant="bold">v</mi><mi>k</mi><mi mathvariant="normal">T</mi></msubsup><mi>tanh</mi><mo>(</mo><msub><mi mathvariant="bold">W</mi><mi>k</mi></msub><msub><mi mathvariant="bold">x</mi><mi>k</mi></msub><mo>+</mo><msub><mi mathvariant="bold">b</mi><mi>k</mi></msub><mo>)</mo><mo>+</mo><msub><mi>d</mi><mi>k</mi></msub><mo>&gt;</mo><msub><mi>t</mi><mi>k</mi></msub>'),
 }
+for k_, (s_, h_) in EQS.items(): EQS[k_] = (s_, re.sub(r'<mi mathvariant="bold">(\w)</mi>', lambda m: f'<mi>{dict(x="𝐱", v="𝐯", W="𝐖", b="𝐛")[m[1]]}</mi>', h_))          # browsers ignore mathvariant=bold
 def math(m):
     s = m.group(1)
     if s in MATH: return MATH[s]
@@ -63,14 +64,14 @@ FLOW = ('<svg class="flow" viewBox="0 0 640 236" role="img" aria-label="Flow of 
   + q(198, 32, 1) + q(438, 32, 2) + q(320, 87, 3) + q(198, 142, 4) + q(438, 142, 5) + q(320, 215, 6) + '</svg>')
 FIGS = re.findall(r'\\label\{fig:(\w+)\}', tex)
 ALT = dict(real='Two charts of the correct packets in percent for RedCap and NB-IoT. Left: against the signal-to-interference ratio. The simple receiver falls to about a third under strong interference; full receiver and network stay together above 70 percent. Right: against the time offset of the other cell. Without the correction the full receiver loses most of its gain by 2 microseconds; with it the curve stays flat up to the cyclic prefix.',
-  saved='Three charts of the clock cycles for RedCap and NB-IoT. Left: cycles of each receiver in percent of the full receiver; they fall from the decoder rule over one number and the linear rule to the networks, and a perfect decision needs the fewest. Middle: cycles saved against the signal-to-interference ratio, flat between 54 and 58 percent for RedCap, rising from 37 to 61 percent for NB-IoT. Right: cycles saved against packets lost for RedCap; the networks lie above the linear, one-number and decoder rules.')
+  saved='Three charts of the clock cycles for RedCap and NB-IoT. Left: cycles in percent of the full receiver if the networks decide only inside the decoder, before decoding, at both, before the joint attempts, or everywhere; everywhere is best for both standards, around the decoder helps RedCap more, before the joint attempts helps NB-IoT more. Middle: cycles saved against the signal-to-interference ratio, flat between 54 and 58 percent for RedCap, rising from 37 to 61 percent for NB-IoT. Right: cycles saved against packets lost for RedCap; the networks lie above the linear, information and decoder rules.')
 # The web page shows this larger version of the scene in Fig. 1. Its numbers must match values.tex.
 setup = (H / 'setup.svg').read_text().strip()
 v = lambda k: macros['v' + k]
 plain = re.sub(r'<[^>]+>', '', setup)
 for want in (f"{v('RcGainMin')} to {v('RcGainMax')} more", f"{v('RcSaveMin')} to {v('RcSaveMax')}% less"):
     if want not in plain: raise SystemExit('setup.svg does not match values.tex: ' + want)
-if not float(v('RcLostMax')) <= .1 or not float(v('WasteMin')) > 50: raise SystemExit('setup.svg: check the lost packets and the wasted half')
+if not float(v('RcLostMax')) <= .2 or not float(v('WasteMin')) > 50: raise SystemExit('setup.svg: check the lost packets and the wasted half')
 def figure(m):
     s = m.group(0); cap = re.search(r'\\caption\{(.*)\}\\label\{fig:(\w+)\}', s, re.S); n = FIGS.index(cap[2]) + 1
     if n == 1: body = f'<div class="frame wide">{setup}</div>' + FLOW
@@ -85,13 +86,13 @@ def table(m):
     for r in re.split(r'\\\\', body):
         r = r.replace(r'\midrule', '').strip()
         if not r: continue
-        g = re.match(r'\\multicolumn\{12\}\{@\{\}l\}\{\\emph\{(.*?)\}\}', r)
-        if g: rows.append(f'<tr class="group"><th colspan="12" scope="colgroup">{g[1]}</th></tr>'); continue
-        c = [inline(x) for x in r.split('&')]; assert len(c) == 12, r
-        rows.append(f'<tr><th scope="row">{c[0]}</th>' + ''.join(f'<td{" class=net" if i in (2, 8) else ""}>{x}</td>' for i, x in enumerate(c[1:])) + '</tr>')
+        g = re.match(r'\\multicolumn\{13\}\{@\{\}l\}\{\\emph\{(.*?)\}\}', r)
+        if g: rows.append(f'<tr class="group"><th colspan="13" scope="colgroup">{g[1]}</th></tr>'); continue
+        c = [inline(x) for x in r.split('&')]; assert len(c) == 13, r
+        rows.append(f'<tr><th scope="row">{c[0]}</th>' + ''.join(f'<td{" class=net" if i in (2, 9) else ""}>{x}</td>' for i, x in enumerate(c[1:])) + '</tr>')
     note = inline(re.search(r'\\footnotesize (.*?)\n\\end\{table\*\}', s, re.S)[1]); cap = inline(re.search(r'\\caption\{(.*?)\}\\label', s)[1])
-    return ('\n\n@@<div id="tab-main"><p class="cap"><b>Table I.</b> ' + cap + '</p><div class="scroll" tabindex="0"><table><thead><tr><th rowspan="2" scope="col">Channel</th><th colspan="3" scope="colgroup">Correct packets (%)</th><th colspan="7" scope="colgroup">Clock cycles (millions)</th><th rowspan="2" scope="col">Saved by network (%)</th></tr><tr>'
-      + ''.join(f'<th scope="col">{x}</th>' for x in ('Simple', 'Full', 'Network', 'Simple', 'Full', 'Decoder<sup>†</sup>', 'One number<sup>†</sup>', 'Linear<sup>†</sup>', 'Network', 'Perfect')) + '</tr></thead><tbody>' + ''.join(rows) + f'</tbody></table></div><p class="note">{note}</p></div>\n\n')
+    return ('\n\n@@<div id="tab-main"><p class="cap"><b>Table I.</b> ' + cap + '</p><div class="scroll" tabindex="0"><table><thead><tr><th rowspan="2" scope="col">Channel</th><th colspan="3" scope="colgroup">Correct packets (%)</th><th colspan="8" scope="colgroup">Clock cycles (millions)</th><th rowspan="2" scope="col">Saved by network (%)</th></tr><tr>'
+      + ''.join(f'<th scope="col">{x}</th>' for x in ('Simple', 'Full', 'Network', 'Simple', 'Full', 'Decoder<sup>†</sup>', 'One number<sup>†</sup>', 'Information<sup>†</sup>', 'Linear<sup>†</sup>', 'Network', 'Perfect')) + '</tr></thead><tbody>' + ''.join(rows) + f'</tbody></table></div><p class="note">{note}</p></div>\n\n')
 body = tex[tex.index(r'\section{Introduction}'):tex.index(r'\bibliographystyle')]
 assert re.findall(r'\\begin\{equation\}\n(.*?)\\label\{eq:(\w+)\}', body, re.S) == [(v[0], k) for k, v in EQS.items()]
 body = re.sub(r'\\begin\{figure\*?\}.*?\\end\{figure\*?\}', figure, body, flags=re.S); body = re.sub(r'\\begin\{table\*\}.*?\\end\{table\*\}', table, body, flags=re.S)
@@ -139,11 +140,11 @@ figure{margin:1.8rem 0}figcaption,.note{color:var(--muted);font-size:.88rem;line
 .frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem}.frame svg{display:block;width:100%;max-width:34rem;height:auto;margin:0 auto}.frame.wide svg{max-width:none;min-width:36rem}.frame.wide{overflow-x:auto}
 .frame+.flow{margin-top:1.2rem}.flow{display:block;width:100%;height:auto}.flow .b{fill:var(--panel);stroke:var(--muted)}.flow .l{fill:none;stroke:var(--ink);stroke-width:1.4}.flow marker path{fill:var(--ink)}.flow text{font:15px var(--sans);fill:var(--ink);text-anchor:middle}.flow .q{fill:var(--teal)}.flow .n{font-weight:700;fill:var(--bg)}
 .cap{margin:1.8rem 0 .5rem}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:.86rem;font-variant-numeric:tabular-nums}
-th,td{padding:.5rem .42rem;text-align:right;border-bottom:1px solid var(--line)}thead th{background:var(--panel);color:var(--muted);font-weight:600;font-size:.84rem}thead tr:first-child th[colspan]{text-align:center}tbody th,thead th[rowspan]{text-align:left;font-weight:500}.group th{font-weight:700}tbody tr:last-child>*{border-bottom:0}.net strong{color:var(--teal)}
+th,td{padding:.5rem .36rem;text-align:right;border-bottom:1px solid var(--line)}thead th{background:var(--panel);color:var(--muted);font-weight:600;font-size:.84rem}thead tr:first-child th[colspan]{text-align:center}tbody th,thead th[rowspan]{text-align:left;font-weight:500}.group th{font-weight:700}tbody tr:last-child>*{border-bottom:0}.net strong{color:var(--teal)}
 .refs{padding-left:2.2rem;font-size:.92rem}.refs li:target{background:var(--soft)}footer{padding-block:2rem 3rem;color:var(--muted);font-size:.88rem}
 .num{white-space:nowrap}
 @media (max-width:640px){.flow text{font-size:20px}main,header{padding-inline:1.1rem}table{min-width:455px;font-size:.84rem}th,td{padding:.45rem .5rem}thead th{font-size:.76rem}}
-@media (min-width:1000px){#tab-main{margin-inline:-3.6rem}}td:last-child{white-space:nowrap}
+@media (min-width:1000px){#tab-main{margin-inline:-7rem}}td:last-child{white-space:nowrap}
 @media print{body{font-size:11pt}nav{display:none}}'''
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark">

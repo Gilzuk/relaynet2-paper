@@ -41,7 +41,7 @@
 <text x="447" y="668">It estimates both channels and</text><text x="447" y="693">detects both signals together.</text>
 <text x="447" y="738"><tspan font-weight="700" fill="#006c78">13 to 14 more</tspan> packets in 100</text><text x="447" y="768"><tspan font-weight="700" fill="#b04414">almost 2 ×</tspan> the computation,</text><text x="447" y="793">more than half of it for packets</text><text x="447" y="818">that are lost anyway</text>
 <text x="842" y="733"><tspan font-weight="700">Yes:</tspan> go on</text><text x="970" y="733"><tspan font-weight="700">No:</tspan> stop, save work</text>
-<text x="842" y="775"><tspan font-weight="700" fill="#006c78">55 to 59% less</tspan> computation,</text><text x="842" y="798">and at most about 1 more packet</text><text x="842" y="821">in 1000 is lost</text></g>
+<text x="842" y="775"><tspan font-weight="700" fill="#006c78">55 to 59% less</tspan> computation,</text><text x="842" y="798">and at most 1 to 2 more packets</text><text x="842" y="821">in 1000 are lost</text></g>
 <rect x="842" y="650" width="306" height="50" rx="25" fill="#006c78"/><text x="995" y="682" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">Still worth the effort?</text>
 <text x="600" y="876" font-size="16" fill="#55636d" text-anchor="middle">Illustration, not to scale. The numbers are simulation results for RedCap, a simple form of 5G.</text>
 </svg>
