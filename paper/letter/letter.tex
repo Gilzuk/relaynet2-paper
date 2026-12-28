@@ -21,11 +21,46 @@ Co-channel interference, early stopping, low-complexity receivers, NB-IoT, neura
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{A}{n} industrial sensor receives a packet from its own base station while a neighbouring one sends to other devices on the same frequency. The two signals overlap, and the packet may be lost. This is common: a measurement of 4G and 5G networks on a campus found at least one interfering cell for every device \cite{Ding2025ICI}. Several antennas can suppress the second signal, but a cheap device often has only one. Two standards serve such devices: RedCap, a simple 5G \cite{Docomo2024R18}, and NB-IoT with only 180~kHz \cite{Wang2017NBIoT}.
+\IEEEPARstart{A}{n} industrial sensor receives a packet from its own base station while a neighbouring one sends to other devices on the same frequency (Fig.~\ref{fig:idea}, top). The two signals overlap, and the packet may be lost. This is common: a measurement of 4G and 5G networks on a campus found at least one interfering cell for every device \cite{Ding2025ICI}. Several antennas can suppress the second signal, but a cheap device often has only one. Two standards serve such devices: RedCap, a simple 5G \cite{Docomo2024R18}, and NB-IoT with only 180~kHz \cite{Wang2017NBIoT}.
 
-One antenna can be enough if the device estimates both channels and detects both signals together \cite{Hoeher2005SAIC,Zhou2009SAIC}. This saves many packets, but costs computation. In RedCap, more than one packet in five is still lost, and the receiver does not know which. It searches from several starting points, decodes, and learns only from the checksum at the end that the work was useless. In our tests, \vWasteMin{} to \vWasteMax\% of all cycles go into lost packets.
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.99mm,y=1mm,font=\scriptsize,>=Stealth]
+\definecolor{own}{HTML}{1F66C1}\definecolor{nb}{HTML}{C9501C}\definecolor{shelf}{HTML}{55636D}
+\draw[gray] (0,0) -- (88,0);
+\draw[shelf,fill=black!4] (24,0) -- (24,12.5) -- (44,17.5) -- (64,12.5) -- (64,0) -- cycle;
+\foreach \x in {27,51}{\draw[shelf] (\x,0) -- +(0,6.5) (\x+10,0) -- +(0,6.5) (\x,3.2) -- +(10,0);
+  \foreach \d/\h in {1/0,4.2/0,2.2/3.2,5.8/3.2} \draw[shelf,fill=brown!45] (\x+\d,\h) rectangle +(2.2,2);}
+\foreach \x/\c in {8/own,80/nb}{\draw[\c,semithick] (\x-2.2,0) -- (\x,10) -- (\x+2.2,0) (\x-1.4,3.6) -- (\x+1.4,3.6) (\x-.8,6.6) -- (\x+.8,6.6) (\x-2.2,0) -- (\x+1.4,3.6);
+  \draw[\c,very thick] (\x,10) -- +(0,3) (\x-1.1,10.6) -- +(0,2) (\x+1.1,10.6) -- +(0,2);}
+\draw[shelf] (44,0) -- (44,4.4); \draw[fill=black!75] (42,4.4) rectangle (46,7.6); \draw (44,7.6) -- (44,10.4); \fill (44,10.6) circle (.5);
+\draw[->,own,thick] (10.4,12) -- node[above,pos=.68,inner sep=1pt]{packet} (43,10.7);
+\draw[->,nb,thick,dashed] (77.6,12) -- node[above,pos=.68,inner sep=1pt]{interference} (45,10.7);
+\draw[->,nb,dashed] (78,10) -- (71.5,4.4); \draw[fill=black!75] (69.6,.3) rectangle (71.6,3.9);
+\node[below,inner sep=1.5pt] at (8,0) {own base station}; \node[below,inner sep=1.5pt] at (44,0) {sensor in a warehouse}; \node[below,inner sep=1.5pt,anchor=north east] at (88,0) {neighbouring base station};
+\end{tikzpicture}
 
-\emph{When should the receiver give up on a packet?} If it stops too late, it wastes cycles. If it stops too early, it loses a packet that the next step would have saved. The rules we know of only stop the decoder on blocks that it cannot decode \cite{Kienle2005Stop,Gunturu2021Stop}, or predict that it will fail, to ask earlier for a retransmission \cite{Strodthoff2019EHARQ,Coskun2026IR}. But when two signals are separated, much of the work comes before the decoder.
+\vspace{1.5mm}
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,b/.style={draw,rounded corners=1.5pt,align=center,minimum height=8mm,inner sep=3pt,minimum width=22mm},q/.style={circle,draw,solid,fill=black!8,inner sep=1.2pt,font=\scriptsize}]
+\node[b] (s) {Simple stage};
+\node[b,right=14mm of s] (d1) {Decoder,\\first part};
+\node[b,right=8mm of d1] (d2) {Decoder, rest,\\and checksum};
+\node[b,below=9mm of s] (j) {Joint attempt};
+\node[b,below=9mm of d1] (e1) {Decoder,\\first part};
+\node[b,below=9mm of d2] (e2) {Decoder, rest,\\and checksum};
+\draw[->] (s) -- node[q]{1} (d1);
+\draw[->] (d1) -- node[q]{2} (d2);
+\draw[->] (j) -- node[q]{4} (e1);
+\draw[->] (e1) -- node[q]{5} (e2);
+\draw[->] (d2.south) -- ++(0,-3.2mm) -| node[q,pos=.25]{3} (j.north);
+\draw[->,dashed] (e2.south) -- ++(0,-4mm) -| node[q,pos=.25]{6} (j.south);
+\end{tikzpicture}
+\caption{Top: an example of the setup. Both base stations use the same frequency; the neighbouring one sends to another device. Bottom: the receiver and its decisions. If the checksum is correct, the packet is delivered. Decisions 1, 2, 4 and 5 can skip a decoding; 3 and 6 can give up the packet. The first part of the decoder has 4 rounds in RedCap and one in NB-IoT. Only NB-IoT has decision 6 and further attempts.}\label{fig:idea}
+\end{figure}
+
+One antenna can be enough if the device estimates both channels and detects both signals together \cite{Hoeher2005SAIC,Zhou2009SAIC}. This saves packets, but costs computation. In RedCap, more than one packet in five is still lost, and the receiver does not know which. It searches from several starting points, decodes, and learns only from the checksum at the end that the work was useless. In our tests, \vWasteMin{} to \vWasteMax\% of the cycles go into lost packets.
+
+\emph{When should the receiver give up on a packet?} If it stops too late, it wastes cycles. If it stops too early, it loses a packet that the next step would have saved. The rules we know of only stop the decoder on blocks that it cannot decode \cite{Kienle2005Stop,Gunturu2021Stop}, or predict that it will fail, to ask earlier for a retransmission \cite{Strodthoff2019EHARQ,Coskun2026IR}. But separating two signals takes much work before the decoder.
 
 \subsubsection*{Contribution}
 \begin{itemize}
@@ -46,30 +81,11 @@ r_{l,k}=e^{\,j2\pi(\nu t_l-k\Delta f\tau)} ,\label{eq:rot}
 \end{equation}
 where $t_l$ is the start of symbol $l$ and $\Delta f$ is 15~kHz. Our simulation does not use (\ref{eq:rot}) but adds up every echo with its true delay, so symbols and subcarriers also leak into each other.
 
-\subsubsection*{Packets} A RedCap packet covers 72 subcarriers and carries 528 data bits with the LDPC code of 5G \cite{TS38212}. An NB-IoT block fills 1~ms and 12 subcarriers and carries 120 data bits with a tail-biting convolutional code \cite{TS36212}. All data symbols are QPSK.
+\subsubsection*{Packets} A RedCap packet covers 72 subcarriers and carries 528 data bits with the LDPC code of 5G \cite{TS38212}. An NB-IoT block fills 1~ms and 12 subcarriers and carries 120 data bits with a tail-biting convolutional code \cite{TS36212}. All data are QPSK.
 
 \subsubsection*{Receiver} The \emph{simple} stage estimates $h$ from the known symbols and treats the other cell as noise. If the checksum fails, a \emph{joint attempt} follows. It describes each channel over 12 subcarriers by level, slope and curvature, improves four starting points by expectation maximization over the 16 possible symbol pairs on a part of the packet, refines the best one on the whole packet, and decodes. RedCap allows one attempt, NB-IoT four with new random starts. The LDPC decoder makes up to 20 rounds and ends when all parity checks hold. The NB-IoT decoder goes three times around the block and ends after the first round if the best path closes on itself, a known rule \cite{Shao2003Tail} that we give to every receiver here.
 
 \subsubsection*{Offsets} The delay $\tau$ rotates the other signal from subcarrier to subcarrier: 1~\textmu s gives about 60~degrees over 12 subcarriers, which level, slope and curvature cannot follow. We therefore calculate $r_{l,k}$ and give it to the joint attempt. The device measures $\tau$ and $\nu$ on the synchronization signals, which every base station repeats so that devices can find it: the SS/PBCH block of 5G \cite{TS38211} or the NSSS of NB-IoT \cite{TS36211}. We assume that aligned cells send them at the same moment. It subtracts the known signal of its own cell, tries all identities of the other cell, and correlates with the known symbols over a grid of delays and frequencies, added over 16 bursts in 0.32~s. The powers of all strong echoes give their mean delay. The result can be stored, as base stations do not move. If the other cell arrives first, the device's window starts with it.
-
-\begin{figure}[t]
-\centering
-\begin{tikzpicture}[font=\footnotesize,>=Stealth,b/.style={draw,rounded corners=1.5pt,align=center,minimum height=8mm,inner sep=3pt,minimum width=22mm},q/.style={circle,draw,solid,fill=black!8,inner sep=1.2pt,font=\scriptsize}]
-\node[b] (s) {Simple stage};
-\node[b,right=14mm of s] (d1) {Decoder,\\first part};
-\node[b,right=8mm of d1] (d2) {Decoder, rest,\\and checksum};
-\node[b,below=9mm of s] (j) {Joint attempt};
-\node[b,below=9mm of d1] (e1) {Decoder,\\first part};
-\node[b,below=9mm of d2] (e2) {Decoder, rest,\\and checksum};
-\draw[->] (s) -- node[q]{1} (d1);
-\draw[->] (d1) -- node[q]{2} (d2);
-\draw[->] (j) -- node[q]{4} (e1);
-\draw[->] (e1) -- node[q]{5} (e2);
-\draw[->] (d2.south) -- ++(0,-3.2mm) -| node[q,pos=.25]{3} (j.north);
-\draw[->,dashed] (e2.south) -- ++(0,-4mm) -| node[q,pos=.25]{6} (j.south);
-\end{tikzpicture}
-\caption{The receiver and its decisions. If the checksum is correct, the packet is delivered and nothing more is done. Decisions 1, 2, 4 and 5 can skip a decoding; 3 and 6 can give up the packet. The first part of the decoder has 4 rounds in RedCap and one in NB-IoT. Only NB-IoT has decision 6 and further attempts.}\label{fig:idea}
-\end{figure}
 
 \section{When to Stop}
 At decision $k$ (Fig.~\ref{fig:idea}) the receiver knows a few numbers $\mathbf{x}_k$. It can go on or skip the step. Let $C$ be the cycles spent on a packet and $L$ be 1 if a packet is lost and 0 otherwise. We look for the decisions with the lowest
