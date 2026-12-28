@@ -43,7 +43,7 @@ def inline(s):
     s = html.escape(s, quote=False).replace('&amp;', '&')
     for a, b in ((r'\%', '%'), (r'\,', '\u202f'), ('~', '\u00a0'), (r'{\"o}', 'ö'), (r'{\c{s}}', 'ş'), ('---', '—'), ('--', '–'), ('``', '“'), ("''", '”'), ("'", '’'), (r'\noindent', ''), (r'\newblock', ''), (r'\textmu s', 'µs'), (r'\textmu', 'µ')): s = s.replace(a, b)
     s = re.sub(r'\\cite\{([^}]*)\}', cite, s)
-    s = re.sub(r'Fig\.\u00a0\\ref\{fig:(\w+)\}', lambda m: f'<a href="#fig-{m[1]}">Fig.\u00a0{["idea", "real"].index(m[1]) + 1}</a>', s)
+    s = re.sub(r'Fig\.\u00a0\\ref\{fig:(\w+)\}', lambda m: f'<a href="#fig-{m[1]}">Fig.\u00a0{FIGS.index(m[1]) + 1}</a>', s)
     s = re.sub(r'\(\\ref\{eq:(\w+)\}\)', lambda m: f'<a href="#eq-{m[1]}">({[*EQS].index(m[1]) + 1})</a>', s)
     s = s.replace('Table\u00a0\\ref{tab:main}', '<a href="#tab-main">Table\u00a0I</a>')
     s = re.sub(r'\$([^$]+)\$', math, s)
@@ -61,13 +61,17 @@ FLOW = ('<svg class="flow" viewBox="0 0 640 236" role="img" aria-label="Flow of 
   + box(5, 5, 'Simple stage') + box(245, 5, 'Decoder,', 'first part') + box(485, 5, 'Decoder, rest,', 'and checksum')
   + box(5, 115, 'Joint attempt') + box(245, 115, 'Decoder,', 'first part') + box(485, 115, 'Decoder, rest,', 'and checksum')
   + q(198, 32, 1) + q(438, 32, 2) + q(320, 87, 3) + q(198, 142, 4) + q(438, 142, 5) + q(320, 215, 6) + '</svg>')
+FIGS = re.findall(r'\\label\{fig:(\w+)\}', tex)
+ALT = dict(real='Two charts of the correct packets in percent for RedCap and NB-IoT. Left: against the signal-to-interference ratio. The simple receiver falls to about a third under strong interference; full receiver and network stay together above 70 percent. Right: against the time offset of the other cell. Without the correction the full receiver loses most of its gain by 2 microseconds; with it the curve stays flat up to the cyclic prefix.',
+  saved='Three charts of the clock cycles for RedCap and NB-IoT. Left: cycles of each receiver in percent of the full receiver; they fall from the decoder rule over one number and the linear rule to the networks, and a perfect decision needs the fewest. Middle: cycles saved against the signal-to-interference ratio, flat between 54 and 58 percent for RedCap, rising from 37 to 61 percent for NB-IoT. Right: cycles saved against packets lost for RedCap; the networks lie above the linear, one-number and decoder rules.')
 def figure(m):
-    s = m.group(0); cap = re.search(r'\\caption\{(.*)\}\\label\{fig:(\w+)\}', s, re.S); n = ['idea', 'real'].index(cap[2]) + 1
+    s = m.group(0); cap = re.search(r'\\caption\{(.*)\}\\label\{fig:(\w+)\}', s, re.S); n = FIGS.index(cap[2]) + 1
     if n == 1: body = FLOW
     else:
-        svg = subprocess.run(['pdftocairo', '-svg', str(H / 'fig_real.pdf'), '-'], capture_output=True, text=True, check=True).stdout
-        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="Two charts of the correct packets in percent for RedCap and NB-IoT. Left: against the signal-to-interference ratio. The simple receiver falls to about a third under strong interference; full receiver and network stay together above 70 percent. Right: against the time offset of the other cell. Without the correction the full receiver loses most of its gain by 2 microseconds; with it the curve stays flat up to the cyclic prefix."', svg, count=1)
-        body = f'<div class="frame">{svg.strip()}</div>'
+        svg = subprocess.run(['pdftocairo', '-svg', str(H / f'fig_{cap[2]}.pdf'), '-'], capture_output=True, text=True, check=True).stdout
+        svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="' + ALT[cap[2]] + r'"', svg, count=1)
+        svg = re.sub(r'(id="|href="#|url\(#)', lambda q: q[1] + cap[2] + '-', svg)                                   # two charts on one page: keep their glyph names apart
+        body = f'<div class="frame{" wide" if cap[2] == "saved" else ""}">{svg.strip()}</div>'
     return f'\n\n@@<figure id="fig-{cap[2]}">{body}<figcaption><b>Fig. {n}.</b> {inline(cap[1])}</figcaption></figure>\n\n'
 def table(m):
     s = m.group(0); body = s[s.index(r'\midrule'):s.index(r'\bottomrule')]; rows = []
@@ -83,7 +87,7 @@ def table(m):
       + ''.join(f'<th scope="col">{x}</th>' for x in ('Simple', 'Full', 'Network', 'Simple', 'Full', 'Decoder<sup>†</sup>', 'One number<sup>†</sup>', 'Linear<sup>†</sup>', 'Network', 'Perfect')) + '</tr></thead><tbody>' + ''.join(rows) + f'</tbody></table></div><p class="note">{note}</p></div>\n\n')
 body = tex[tex.index(r'\section{Introduction}'):tex.index(r'\bibliographystyle')]
 assert re.findall(r'\\begin\{equation\}\n(.*?)\\label\{eq:(\w+)\}', body, re.S) == [(v[0], k) for k, v in EQS.items()]
-body = re.sub(r'\\begin\{figure\}.*?\\end\{figure\}', figure, body, flags=re.S); body = re.sub(r'\\begin\{table\*\}.*?\\end\{table\*\}', table, body, flags=re.S)
+body = re.sub(r'\\begin\{figure\*?\}.*?\\end\{figure\*?\}', figure, body, flags=re.S); body = re.sub(r'\\begin\{table\*\}.*?\\end\{table\*\}', table, body, flags=re.S)
 body = re.sub(r'\\begin\{equation\}.*?\\label\{eq:(\w+)\}\s*\\end\{equation\}', lambda m: f'\n\n@@<div class="eq" id="eq-{m[1]}"><math display="block">{EQS[m[1]][1]}</math><span>({[*EQS].index(m[1]) + 1})</span></div>\n\n', body, flags=re.S)
 body = re.sub(r'\\begin\{itemize\}(.*?)\\end\{itemize\}', lambda m: '\n\n@@<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in m[1].split(r'\item')[1:]) + '</ul>\n\n', body, flags=re.S)
 body = re.sub(r'\\IEEEPARstart\{(\w)\}\{(.*?)\}', r'\1\2', body); body = re.sub(r'(\\section\*?\{[^}]*\})', r'\n\n\1\n\n', body)
@@ -125,7 +129,7 @@ h2{font:600 1.65rem/1.25 var(--serif);margin:2.8rem 0 .9rem}h2 span{color:var(--
 p{margin:0 0 1rem}li{margin:.35rem 0}.cite{text-decoration:none}
 .eq{display:flex;align-items:center;background:var(--panel);border-radius:10px;padding:.7rem 1rem;margin:0 0 1rem;overflow-x:auto}.eq math{flex:1;font-size:1.15rem}
 figure{margin:1.8rem 0}figcaption,.note{color:var(--muted);font-size:.88rem;line-height:1.55;margin-top:.7rem}figcaption b,.cap b{color:var(--ink)}
-.frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem}.frame svg{display:block;width:100%;max-width:34rem;height:auto;margin:0 auto}
+.frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem}.frame svg{display:block;width:100%;max-width:34rem;height:auto;margin:0 auto}.frame.wide svg{max-width:none;min-width:36rem}.frame.wide{overflow-x:auto}
 .flow{display:block;width:100%;height:auto}.flow .b{fill:var(--panel);stroke:var(--muted)}.flow .l{fill:none;stroke:var(--ink);stroke-width:1.4}.flow marker path{fill:var(--ink)}.flow text{font:15px var(--sans);fill:var(--ink);text-anchor:middle}.flow .q{fill:var(--teal)}.flow .n{font-weight:700;fill:var(--bg)}
 .cap{margin:1.8rem 0 .5rem}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:.86rem;font-variant-numeric:tabular-nums}
 th,td{padding:.5rem .42rem;text-align:right;border-bottom:1px solid var(--line)}thead th{background:var(--panel);color:var(--muted);font-weight:600;font-size:.84rem}thead tr:first-child th[colspan]{text-align:center}tbody th,thead th[rowspan]{text-align:left;font-weight:500}.group th{font-weight:700}tbody tr:last-child>*{border-bottom:0}.net strong{color:var(--teal)}

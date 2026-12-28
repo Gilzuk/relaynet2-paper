@@ -613,6 +613,8 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/real/sync_sweep.py", ["supplementary/dfe_study/letter_gain/3gpp/real/sync_sweep.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: illustration of the energy from published power figures": (
         "supplementary/dfe_study/letter_gain/3gpp/real/energy.py", ["supplementary/dfe_study/letter_gain/3gpp/real/energy.csv", "supplementary/dfe_study/letter_gain/3gpp/real/budget.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: work against lost packets for all prices": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.py", ["supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

@@ -15,4 +15,4 @@ Rules marked * come from search results of the journal's page "Policies and Guid
 - [ ] Have the PDF of the thesis [10] ready, in case the editor asks for it.
 - [ ] Upload `letter.pdf` in the journal's Manuscript Central site.
 
-Done: two-column IEEEtran, 4 pages (no page charge up to 4*, at most 5*), abstract of at most 100 words (75 to 100 asked*), all fonts embedded, AI disclosure in the Acknowledgment.
+Done: two-column IEEEtran, 5 pages (the maximum*; the fifth costs an overlength charge of US$220*, up to 4 pages are free*), abstract of at most 100 words (75 to 100 asked*), all fonts embedded, AI disclosure in the Acknowledgment.

@@ -650,3 +650,5 @@ Clock cycles of `confirm_sync.csv` times published power figures; sources in the
 Whole device (`budget.csv`): one report per hour with one received packet, less than 0.02% (the budget is a lower bound: sleep and synchronization, about 1.3 J for LTE-M and 0.2 J for NB-IoT; sending left out). Connected RedCap device that receives a packet and answers with 1 ms at 23 dBm: 7% every 20 ms, 4% every 100 ms, 0.6% every second. All with an interfering cell and the signal strengths of the test.
 
 `sweep.csv`: the time-offset curve without correction ended at 4 us and the one with correction at 6 us only because the other points had not been simulated. Added on the same packets: 0.25 and 0.5 us with correction, 3 and 6 us without.
+
+`tradeoff.csv` (`3gpp/real/tradeoff.py`, descriptive, Fig. 3 right of the letter): cycles and lost packets of the networks and of the three rules for all prices of a lost packet, on the test packets of `confirm_sync.py`, mean of the four channels.

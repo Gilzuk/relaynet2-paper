@@ -78,12 +78,10 @@ G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
   links,'' 2026, manuscript, https://gilzuk.github.io/relaynet2-paper/.
 
 \bibitem{TS38212}
-{3GPP}, ``{NR}; multiplexing and channel coding,'' 3rd Generation Partnership
-  Project, TS 38.212.
+{3GPP}, ``{NR}; multiplexing and channel coding,'' TS 38.212.
 
 \bibitem{TS36212}
-------, ``{E-UTRA}; multiplexing and channel coding,'' 3rd Generation
-  Partnership Project, TS 36.212.
+------, ``{E-UTRA}; multiplexing and channel coding,'' TS 36.212.
 
 \bibitem{Shao2003Tail}
 R.~Y. Shao, S.~Lin, and M.~P.~C. Fossorier, ``Two decoding algorithms for
@@ -91,21 +89,18 @@ R.~Y. Shao, S.~Lin, and M.~P.~C. Fossorier, ``Two decoding algorithms for
   no.~10, pp. 1658--1665, 2003.
 
 \bibitem{TS38211}
-{3GPP}, ``{NR}; physical channels and modulation,'' 3rd Generation Partnership
-  Project, TS 38.211.
+{3GPP}, ``{NR}; physical channels and modulation,'' TS 38.211.
 
 \bibitem{TS36211}
-------, ``{E-UTRA}; physical channels and modulation,'' 3rd Generation
-  Partnership Project, TS 36.211.
+------, ``{E-UTRA}; physical channels and modulation,'' TS 36.211.
 
 \bibitem{TS38101}
 ------, ``{NR}; user equipment ({UE}) radio transmission and reception; {Part
-  4}: Performance requirements,'' 3rd Generation Partnership Project, TS
-  38.101-4.
+  4}: Performance requirements,'' TS 38.101-4.
 
 \bibitem{TS36101}
 ------, ``{E-UTRA}; user equipment ({UE}) radio transmission and reception,
-  {Annex~B},'' 3rd Generation Partnership Project, TS 36.101.
+  {Annex~B},'' TS 36.101.
 
 \bibitem{CA02}
 F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
@@ -114,15 +109,15 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
 
 \bibitem{TS38133}
 {3GPP}, ``{NR}; requirements for support of radio resource management,
-  {Section} 7.4,'' 3rd Generation Partnership Project, TS 38.133.
+  {Section} 7.4,'' TS 38.133.
 
 \bibitem{TS38104}
 ------, ``{NR}; base station ({BS}) radio transmission and reception, {Section}
-  6.5.1,'' 3rd Generation Partnership Project, TS 38.104.
+  6.5.1,'' TS 38.104.
 
 \bibitem{TS381011}
 ------, ``{NR}; user equipment ({UE}) radio transmission and reception; {Part
-  1}, {Table} 5.4.3.3-1,'' 3rd Generation Partnership Project, TS 38.101-1.
+  1}, {Table} 5.4.3.3-1,'' TS 38.101-1.
 
 \bibitem{cv32e40p}
 {OpenHW Group}, ``{CV32E40P}: 4-stage in-order {RISC-V} core, hardware
@@ -130,8 +125,7 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
   2026.
 
 \bibitem{TS36213}
-{3GPP}, ``{E-UTRA}; physical layer procedures, {Section} 16.4.2,'' 3rd
-  Generation Partnership Project, TS 36.213.
+{3GPP}, ``{E-UTRA}; physical layer procedures, {Section} 16.4.2,'' TS 36.213.
 
 \bibitem{Rossi2022Vega}
 D.~Rossi, F.~Conti, M.~Eggiman \emph{et~al.}, ``{Vega}: A ten-core {SoC} for
@@ -145,7 +139,6 @@ A.~Sørensen, H.~Wang \emph{et~al.}, ``Modeling and experimental validation for
   Things Journal}, vol.~9, no.~12, pp. 9804--9819, 2022.
 
 \bibitem{TS38214}
-{3GPP}, ``{NR}; physical layer procedures for data, {Section} 5.3,'' 3rd
-  Generation Partnership Project, TS 38.214.
+{3GPP}, ``{NR}; physical layer procedures for data, {Section} 5.3,'' TS 38.214.
 
 \end{thebibliography}
