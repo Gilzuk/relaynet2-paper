@@ -1,5 +1,40 @@
 # IEEE article revision history
 
+## 2026-12-28 · R4 · Three open questions tested
+
+[Up to 31 taps](../../supplementary/dfe_study/strong_relays/m5_very_long/README.md) · [Second look](../../supplementary/dfe_study/strong_relays/m3_unfamiliar/README.md) · [Few states, long channels](../../supplementary/dfe_study/long_trellis/README.md)
+
+Each protocol was committed before its test trials. The article has 9 pages and the supplement 52.
+
+- **Saturated channels with 15 to 31 taps** (V-C, S41): the trellis computes its branch values from fitted weights and one curve. With four states it makes 21.5% fewer errors than the learned DFE at 10 dB, with 16 states 29.7%. It wins in all 18 families at 10 and 15 dB, and also with ideal predistortion.
+- **Unfamiliar channels** (V-E, S42): estimating the branch values again from the decisions removes 15.6% of the errors at 10 dB. A learned first estimate adds nothing after it.
+- **Long changing channels** (VI-D, S43): four competing paths lower the wrong frames in the halls from 1.21% to 1.03%, 16 paths to 0.97%. On Echo64 no clear change.
+
+These replace three statements in the limits and in Section VII that called the questions open.
+
+## 2026-12-28 · R4 · Shorter article, new structure
+
+[Article](main.pdf) · [Supplement](supplementary.pdf) · [New test](../../supplementary/dfe_study/strong_relays/m4_long_memory/README.md)
+
+The article is rewritten in the order problem, solution, what exists, what is new, then background, experiments and choice. It shrinks from 17 to 8 pages. The detail moved to Supplementary Sections S32 to S39 with its text unchanged except for references, and the supplement grows from 40 to 51 pages. No earlier result changes.
+
+One new test (Section V-C, Supplementary Section S40): on saturated channels with up to 11 taps a trellis with four or 16 states makes fewer errors than the learned DFE. This replaces the earlier remark that the learned DFE may suit channels too long for a trellis.
+
+Records older than this entry, the registry in `provenance_audit.py` and the study READMEs use the old numbers. They map as follows.
+
+| Before (R3) | Now |
+|---|---|
+| Section III, order of the impairments | Supplement S32-B |
+| Section IV, analytical insights | Section III-C; the rest in Supplement S32 |
+| Section V, receivers and design | Section IV; in full in Supplement S33 |
+| Section VI A-D, three-tap channel | Section V-A; in full in Supplement S34 |
+| Section VI-E, Tables VII and VIII | Sections V-B, V-D and V-E, Tables I and II |
+| Section VII, limits of the comparison | Supplement S35 |
+| Section VIII, service targets | Section VI, Fig. 4, Tables III and IV; in full in Supplement S36 |
+| Section IX, processing cost | Section VII; in full in Supplement S37 |
+| Section X, common budget | Section VI-E; in full in Supplement S38 |
+| Data section, list of protocol commits | Supplement S39 |
+
 ## 2026-12-25 · R3 · Unfamiliar channels with few pilots
 
 [Article](main.pdf) · [Supplement](supplementary.pdf) · [Data](../../supplementary/dfe_study/strong_relays/m3_unfamiliar/README.md)

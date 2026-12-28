@@ -615,6 +615,16 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/real/energy.py", ["supplementary/dfe_study/letter_gain/3gpp/real/energy.csv", "supplementary/dfe_study/letter_gain/3gpp/real/budget.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: work against lost packets for all prices": (
         "supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.py", ["supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Longer saturated channels and trellis with few states": (
+        "supplementary/dfe_study/strong_relays/m4_long_memory/analyse.py", ["supplementary/dfe_study/strong_relays/m4_long_memory/counts/test_%s_L%d_T%d_%d.npz" % (p, L, T, s) for p in ("gentle", "slow") for L in (7, 9, 11) for T in (0, 1000, 50) for s in (10, 15)] + ["supplementary/dfe_study/strong_relays/m4_long_memory/results/summary.csv", "supplementary/dfe_study/strong_relays/m4_long_memory/results/contrasts.csv"], ["Section V-C, Supplementary Section S40"]),
+    "Longer saturated channels, larger networks": (
+        "supplementary/dfe_study/strong_relays/m4_long_memory/wide.py", ["supplementary/dfe_study/strong_relays/m4_long_memory/counts/wide_%s_L%d_T%d_10.npz" % (p, L, T) for p in ("gentle", "slow") for L in (9, 11) for T in (0, 1000, 50)] + ["supplementary/dfe_study/strong_relays/m4_long_memory/results/wide.csv"], ["Section V-C, Supplementary Section S40"]),
+    "Saturated channels with up to 31 taps, computed branch values, predistortion": (
+        "supplementary/dfe_study/strong_relays/m5_very_long/analyse.py", ["supplementary/dfe_study/strong_relays/m5_very_long/counts/test_%s_L%d_T%d_%d.npz" % (p, L, T, s) for p in ("gentle", "slow") for L in (15, 21, 31) for T in (0, 1000, 50) for s in (10, 15)] + ["supplementary/dfe_study/strong_relays/m5_very_long/counts/test_%s-pre_L15_T%d_10.npz" % (p, T) for p in ("gentle", "slow") for T in (0, 1000)] + ["supplementary/dfe_study/strong_relays/m5_very_long/results/summary.csv", "supplementary/dfe_study/strong_relays/m5_very_long/results/contrasts.csv"], ["Section V-C, Supplementary Section S41"]),
+    "Second look on unfamiliar channels": (
+        "supplementary/dfe_study/strong_relays/m3_unfamiliar/scripts/second_look.py", ["supplementary/dfe_study/strong_relays/m3_unfamiliar/counts/second_test_snr%d.npz" % s for s in (10, 15)] + ["supplementary/dfe_study/strong_relays/m3_unfamiliar/results/second_summary.csv", "supplementary/dfe_study/strong_relays/m3_unfamiliar/results/second_contrasts.csv"], ["Section V-E, Supplementary Section S42"]),
+    "A few states behind the linear filter on long channels": (
+        "supplementary/dfe_study/long_trellis/lt.py", ["supplementary/dfe_study/long_trellis/test_%s_0.npz" % w for w in ("5", "20", "40", "70", "echo")] + ["supplementary/dfe_study/long_trellis/results.csv"], ["Section VI-D, Supplementary Section S43"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (
@@ -979,6 +989,17 @@ REVIEWED_STALE.update({
     for f in ("figures/ber_bounds.png", "figures/coded.png", "figures/robot_route.png",
               "figures/qos_front.png", "figures/stream_snr.png", "paper/main.pdf",
               "paper/supplementary.pdf")})
+REVIEWED_STALE.update({
+    (_M4, out): "2026-12-28: a column header of summary.csv renamed (T to correlation_time). The counts are "
+                "inputs that the script only reads; contrasts.csv came out byte-identical in the rerun."
+    for _M4 in ("supplementary/dfe_study/strong_relays/m4_long_memory/analyse.py",)
+    for out in REGISTRY["Longer saturated channels and trellis with few states"][1]})
+REVIEWED_STALE.update({
+    (_PA, out): "2026-12-28: only the row label changed (Averaged trellis). Rerun on that day: this output "
+                "came out byte-identical, so git recorded no change to it."
+    for _PA in ("supplementary/dfe_study/strong_relays/paper_assets.py",)
+    for out in ("strong_values.tex", "strong_families.tex", "strong_contrasts.tex")
+    for out in ("paper/ieee/figures/" + out,)})
 # Additive change on 2026-12-19, appended to each output's earlier explanation so that none is lost.
 for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_relay.pdf"):
     _key = ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f)
