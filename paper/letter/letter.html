@@ -25,7 +25,7 @@ th,td{padding:.5rem .42rem;text-align:right;border-bottom:1px solid var(--line)}
 @media (min-width:1000px){#tab-main{margin-inline:-3.6rem}}td:last-child{white-space:nowrap}
 @media print{body{font-size:11pt}nav{display:none}}</style></head><body>
 <header><p class="kicker">Submitted to IEEE Communications Letters</p><h1>Is This Packet Worth the Effort? Learned Stopping Across an Interference-Cancelling Receiver for Cellular IoT</h1><p class="by">Gil Zukerman</p><p class="aff">G. Zukerman received the M.Sc. degree in electrical engineering from Tel Aviv University, Tel Aviv, Israel, and is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University (e-mail: <a href="mailto:gil.zukerman@mail.tau.ac.il">gil.zukerman@mail.tau.ac.il</a>). The source code and data are available from the author upon request. The test rules were written before each run.</p>
-<section class="abs"><h2>Abstract</h2><p>A receiver works hardest on the packets it cannot save. Simple 5G devices (RedCap) can also detect an interfering cell and deliver 13 to 14 more packets in every hundred, at almost twice the computation. We decide at every step, not only in the decoder, whether the next one is worth its clock cycles, counted on a simulated RISC-V processor. Tiny neural networks save 55 to 59% of the cycles (47 to 49% for NB-IoT) and lose at most 0.3 percentage points of the packets in 3GPP and measured channels. The device measures the offsets between the cells itself.</p></section><p class="kw"><b>Index terms:</b> Co-channel interference, early stopping, low-complexity receivers, NB-IoT, neural networks, RedCap.</p>
+<section class="abs"><h2>Abstract</h2><p>A receiver works hardest on the packets it cannot save. Simple 5G devices (RedCap) can detect an interfering cell and deliver 13 to 14 more packets in every hundred, at almost twice the computation. We decide at every step, not only in the decoder, whether the next one is worth its clock cycles on a simulated RISC-V processor. In 3GPP and measured channels, tiny neural networks save 55 to 59% of the cycles (NB-IoT: 47 to 49%) and lose at most 0.3% of the packets. As an illustration, not simulated, receiving a RedCap packet would take about 30% less energy.</p></section><p class="kw"><b>Index terms:</b> Co-channel interference, early stopping, low-complexity receivers, NB-IoT, neural networks, RedCap.</p>
 <nav aria-label="Sections"><ul><li><a href="#introduction">Introduction</a></li><li><a href="#link-and-receiver">Link and Receiver</a></li><li><a href="#when-to-stop">When to Stop</a></li><li><a href="#results">Results</a></li><li><a href="#limits">Limits</a></li><li><a href="#conclusion">Conclusion</a></li><li><a href="#acknowledgment">Acknowledgment</a></li><li><a href="#references">References</a></li></ul></nav></header>
 <main>
 <h2 id="introduction"><span>I.</span> Introduction</h2>
@@ -326,73 +326,97 @@ th,td{padding:.5rem .42rem;text-align:right;border-bottom:1px solid var(--line)}
 <path clip-rule="nonzero" d="M 143.457031 28.597656 L 153.464844 28.597656 L 153.464844 42.242188 L 143.457031 42.242188 Z M 143.457031 28.597656 "/>
 </clipPath>
 <clipPath id="clip-23">
-<path clip-rule="nonzero" d="M 155.75 28.320312 L 169.394531 28.320312 L 169.394531 41.964844 L 155.75 41.964844 Z M 155.75 28.320312 "/>
+<path clip-rule="nonzero" d="M 143.804688 28.433594 L 157.449219 28.433594 L 157.449219 42.074219 L 143.804688 42.074219 Z M 143.804688 28.433594 "/>
 </clipPath>
 <clipPath id="clip-24">
-<path clip-rule="nonzero" d="M 171.679688 28.207031 L 185.324219 28.207031 L 185.324219 41.851562 L 171.679688 41.851562 Z M 171.679688 28.207031 "/>
+<path clip-rule="nonzero" d="M 147.789062 28.386719 L 161.429688 28.386719 L 161.429688 42.03125 L 147.789062 42.03125 Z M 147.789062 28.386719 "/>
 </clipPath>
 <clipPath id="clip-25">
-<path clip-rule="nonzero" d="M 187.609375 28.058594 L 201.253906 28.058594 L 201.253906 41.703125 L 187.609375 41.703125 Z M 187.609375 28.058594 "/>
+<path clip-rule="nonzero" d="M 155.75 28.320312 L 169.394531 28.320312 L 169.394531 41.964844 L 155.75 41.964844 Z M 155.75 28.320312 "/>
 </clipPath>
 <clipPath id="clip-26">
-<path clip-rule="nonzero" d="M 203.539062 28.058594 L 217.183594 28.058594 L 217.183594 41.703125 L 203.539062 41.703125 Z M 203.539062 28.058594 "/>
+<path clip-rule="nonzero" d="M 171.679688 28.207031 L 185.324219 28.207031 L 185.324219 41.851562 L 171.679688 41.851562 Z M 171.679688 28.207031 "/>
 </clipPath>
 <clipPath id="clip-27">
-<path clip-rule="nonzero" d="M 235.398438 29.832031 L 245.40625 29.832031 L 245.40625 43.476562 L 235.398438 43.476562 Z M 235.398438 29.832031 "/>
+<path clip-rule="nonzero" d="M 187.609375 28.058594 L 201.253906 28.058594 L 201.253906 41.703125 L 187.609375 41.703125 Z M 187.609375 28.058594 "/>
 </clipPath>
 <clipPath id="clip-28">
-<path clip-rule="nonzero" d="M 143.457031 28.9375 L 153.128906 28.9375 L 153.128906 41.90625 L 143.457031 41.90625 Z M 143.457031 28.9375 "/>
+<path clip-rule="nonzero" d="M 203.539062 28.058594 L 217.183594 28.058594 L 217.183594 41.703125 L 203.539062 41.703125 Z M 203.539062 28.058594 "/>
 </clipPath>
 <clipPath id="clip-29">
-<path clip-rule="nonzero" d="M 144.140625 28.957031 L 157.109375 28.957031 L 157.109375 41.921875 L 144.140625 41.921875 Z M 144.140625 28.957031 "/>
+<path clip-rule="nonzero" d="M 235.398438 29.832031 L 245.40625 29.832031 L 245.40625 43.476562 L 235.398438 43.476562 Z M 235.398438 29.832031 "/>
 </clipPath>
 <clipPath id="clip-30">
-<path clip-rule="nonzero" d="M 148.125 29.34375 L 161.09375 29.34375 L 161.09375 42.3125 L 148.125 42.3125 Z M 148.125 29.34375 "/>
+<path clip-rule="nonzero" d="M 143.457031 28.9375 L 153.128906 28.9375 L 153.128906 41.90625 L 143.457031 41.90625 Z M 143.457031 28.9375 "/>
 </clipPath>
 <clipPath id="clip-31">
-<path clip-rule="nonzero" d="M 156.089844 31.667969 L 169.058594 31.667969 L 169.058594 44.636719 L 156.089844 44.636719 Z M 156.089844 31.667969 "/>
+<path clip-rule="nonzero" d="M 144.140625 28.957031 L 157.109375 28.957031 L 157.109375 41.921875 L 144.140625 41.921875 Z M 144.140625 28.957031 "/>
 </clipPath>
 <clipPath id="clip-32">
-<path clip-rule="nonzero" d="M 172.019531 37.375 L 184.988281 37.375 L 184.988281 50.34375 L 172.019531 50.34375 Z M 172.019531 37.375 "/>
+<path clip-rule="nonzero" d="M 148.125 29.34375 L 161.09375 29.34375 L 161.09375 42.3125 L 148.125 42.3125 Z M 148.125 29.34375 "/>
 </clipPath>
 <clipPath id="clip-33">
-<path clip-rule="nonzero" d="M 203.878906 38.359375 L 216.847656 38.359375 L 216.847656 51.328125 L 203.878906 51.328125 Z M 203.878906 38.359375 "/>
+<path clip-rule="nonzero" d="M 156.089844 31.667969 L 169.058594 31.667969 L 169.058594 44.636719 L 156.089844 44.636719 Z M 156.089844 31.667969 "/>
 </clipPath>
 <clipPath id="clip-34">
-<path clip-rule="nonzero" d="M 143.457031 24.230469 L 153.464844 24.230469 L 153.464844 37.875 L 143.457031 37.875 Z M 143.457031 24.230469 "/>
+<path clip-rule="nonzero" d="M 172.019531 37.375 L 184.988281 37.375 L 184.988281 50.34375 L 172.019531 50.34375 Z M 172.019531 37.375 "/>
 </clipPath>
 <clipPath id="clip-35">
-<path clip-rule="nonzero" d="M 155.75 23.609375 L 169.394531 23.609375 L 169.394531 37.253906 L 155.75 37.253906 Z M 155.75 23.609375 "/>
+<path clip-rule="nonzero" d="M 187.949219 38.25 L 200.917969 38.25 L 200.917969 51.21875 L 187.949219 51.21875 Z M 187.949219 38.25 "/>
 </clipPath>
 <clipPath id="clip-36">
-<path clip-rule="nonzero" d="M 171.679688 23.484375 L 185.324219 23.484375 L 185.324219 37.125 L 171.679688 37.125 Z M 171.679688 23.484375 "/>
+<path clip-rule="nonzero" d="M 203.878906 38.359375 L 216.847656 38.359375 L 216.847656 51.328125 L 203.878906 51.328125 Z M 203.878906 38.359375 "/>
 </clipPath>
 <clipPath id="clip-37">
-<path clip-rule="nonzero" d="M 187.609375 23.300781 L 201.253906 23.300781 L 201.253906 36.945312 L 187.609375 36.945312 Z M 187.609375 23.300781 "/>
+<path clip-rule="nonzero" d="M 235.738281 38.621094 L 245.40625 38.621094 L 245.40625 51.589844 L 235.738281 51.589844 Z M 235.738281 38.621094 "/>
 </clipPath>
 <clipPath id="clip-38">
-<path clip-rule="nonzero" d="M 203.539062 23.171875 L 217.183594 23.171875 L 217.183594 36.816406 L 203.539062 36.816406 Z M 203.539062 23.171875 "/>
+<path clip-rule="nonzero" d="M 143.457031 24.230469 L 153.464844 24.230469 L 153.464844 37.875 L 143.457031 37.875 Z M 143.457031 24.230469 "/>
 </clipPath>
 <clipPath id="clip-39">
-<path clip-rule="nonzero" d="M 235.398438 24.054688 L 245.40625 24.054688 L 245.40625 37.699219 L 235.398438 37.699219 Z M 235.398438 24.054688 "/>
+<path clip-rule="nonzero" d="M 143.804688 24.105469 L 157.449219 24.105469 L 157.449219 37.75 L 143.804688 37.75 Z M 143.804688 24.105469 "/>
 </clipPath>
 <clipPath id="clip-40">
-<path clip-rule="nonzero" d="M 143.457031 24.566406 L 153.128906 24.566406 L 153.128906 37.535156 L 143.457031 37.535156 Z M 143.457031 24.566406 "/>
+<path clip-rule="nonzero" d="M 147.789062 24 L 161.429688 24 L 161.429688 37.640625 L 147.789062 37.640625 Z M 147.789062 24 "/>
 </clipPath>
 <clipPath id="clip-41">
-<path clip-rule="nonzero" d="M 144.140625 25.035156 L 157.109375 25.035156 L 157.109375 38.003906 L 144.140625 38.003906 Z M 144.140625 25.035156 "/>
+<path clip-rule="nonzero" d="M 155.75 23.609375 L 169.394531 23.609375 L 169.394531 37.253906 L 155.75 37.253906 Z M 155.75 23.609375 "/>
 </clipPath>
 <clipPath id="clip-42">
-<path clip-rule="nonzero" d="M 148.125 25.96875 L 161.09375 25.96875 L 161.09375 38.9375 L 148.125 38.9375 Z M 148.125 25.96875 "/>
+<path clip-rule="nonzero" d="M 171.679688 23.484375 L 185.324219 23.484375 L 185.324219 37.125 L 171.679688 37.125 Z M 171.679688 23.484375 "/>
 </clipPath>
 <clipPath id="clip-43">
-<path clip-rule="nonzero" d="M 156.089844 29.617188 L 169.058594 29.617188 L 169.058594 42.585938 L 156.089844 42.585938 Z M 156.089844 29.617188 "/>
+<path clip-rule="nonzero" d="M 187.609375 23.300781 L 201.253906 23.300781 L 201.253906 36.945312 L 187.609375 36.945312 Z M 187.609375 23.300781 "/>
 </clipPath>
 <clipPath id="clip-44">
-<path clip-rule="nonzero" d="M 172.019531 37.335938 L 184.988281 37.335938 L 184.988281 50.304688 L 172.019531 50.304688 Z M 172.019531 37.335938 "/>
+<path clip-rule="nonzero" d="M 203.539062 23.171875 L 217.183594 23.171875 L 217.183594 36.816406 L 203.539062 36.816406 Z M 203.539062 23.171875 "/>
 </clipPath>
 <clipPath id="clip-45">
+<path clip-rule="nonzero" d="M 235.398438 24.054688 L 245.40625 24.054688 L 245.40625 37.699219 L 235.398438 37.699219 Z M 235.398438 24.054688 "/>
+</clipPath>
+<clipPath id="clip-46">
+<path clip-rule="nonzero" d="M 143.457031 24.566406 L 153.128906 24.566406 L 153.128906 37.535156 L 143.457031 37.535156 Z M 143.457031 24.566406 "/>
+</clipPath>
+<clipPath id="clip-47">
+<path clip-rule="nonzero" d="M 144.140625 25.035156 L 157.109375 25.035156 L 157.109375 38.003906 L 144.140625 38.003906 Z M 144.140625 25.035156 "/>
+</clipPath>
+<clipPath id="clip-48">
+<path clip-rule="nonzero" d="M 148.125 25.96875 L 161.09375 25.96875 L 161.09375 38.9375 L 148.125 38.9375 Z M 148.125 25.96875 "/>
+</clipPath>
+<clipPath id="clip-49">
+<path clip-rule="nonzero" d="M 156.089844 29.617188 L 169.058594 29.617188 L 169.058594 42.585938 L 156.089844 42.585938 Z M 156.089844 29.617188 "/>
+</clipPath>
+<clipPath id="clip-50">
+<path clip-rule="nonzero" d="M 172.019531 37.335938 L 184.988281 37.335938 L 184.988281 50.304688 L 172.019531 50.304688 Z M 172.019531 37.335938 "/>
+</clipPath>
+<clipPath id="clip-51">
+<path clip-rule="nonzero" d="M 187.949219 38.199219 L 200.917969 38.199219 L 200.917969 51.167969 L 187.949219 51.167969 Z M 187.949219 38.199219 "/>
+</clipPath>
+<clipPath id="clip-52">
 <path clip-rule="nonzero" d="M 203.878906 38.40625 L 216.847656 38.40625 L 216.847656 51.375 L 203.878906 51.375 Z M 203.878906 38.40625 "/>
+</clipPath>
+<clipPath id="clip-53">
+<path clip-rule="nonzero" d="M 235.738281 38.023438 L 245.40625 38.023438 L 245.40625 50.992188 L 235.738281 50.992188 Z M 235.738281 38.023438 "/>
 </clipPath>
 </defs>
 <g clip-path="url(#clip-0)">
@@ -790,105 +814,137 @@ th,td{padding:.5rem .42rem;text-align:right;border-bottom:1px solid var(--line)}
 <path fill="none" stroke-width="0.5" stroke-linecap="square" stroke-linejoin="round" stroke="rgb(90.586853%, 90.586853%, 90.586853%)" stroke-opacity="1" stroke-miterlimit="10" d="M 143.803546 121.973866 L 245.999019 121.973866 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
 </g>
 <path fill="none" stroke-width="0.8" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 143.803546 121.973866 L 140.306839 121.973866 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
-<path fill="none" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="round" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 146.998745 101.357782 L 162.96691 101.639712 L 178.935075 101.749351 L 194.90324 101.898147 L 210.871405 101.898147 L 242.807735 100.120426 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
+<path fill="none" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="round" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 146.998745 101.357782 L 150.988829 101.526157 L 154.982828 101.573145 L 162.96691 101.639712 L 178.935075 101.749351 L 194.90324 101.898147 L 210.871405 101.898147 L 242.807735 100.120426 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 146.644531 37.253906 L 148.476562 35.421875 L 146.644531 33.585938 L 144.808594 35.421875 Z M 146.644531 37.253906 "/>
 <g clip-path="url(#clip-22)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000151344 -1.837467 L 1.836608 -0.00101092 L 0.000151344 1.839361 L -1.840221 -0.00101092 Z M 0.000151344 -1.837467 " transform="matrix(0.99759, 0, 0, -0.99759, 146.64438, 35.420867)"/>
 </g>
-<path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 162.574219 36.976562 L 164.40625 35.140625 L 162.574219 33.308594 L 160.738281 35.140625 Z M 162.574219 36.976562 "/>
+<path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 150.625 37.085938 L 152.460938 35.253906 L 150.625 33.417969 L 148.792969 35.253906 Z M 150.625 37.085938 "/>
 <g clip-path="url(#clip-23)">
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00175744 -1.836628 L 1.838615 -0.000171232 L -0.00175744 1.840201 L -1.838214 -0.000171232 Z M -0.00175744 -1.836628 " transform="matrix(0.99759, 0, 0, -0.99759, 150.626753, 35.253735)"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 154.609375 37.042969 L 156.441406 35.207031 L 154.609375 33.375 L 152.773438 35.207031 Z M 154.609375 37.042969 "/>
+<g clip-path="url(#clip-24)">
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000249472 -1.840093 L 1.836706 0.000279553 L 0.000249472 1.836736 L -1.840123 0.000279553 Z M 0.000249472 -1.840093 " transform="matrix(0.99759, 0, 0, -0.99759, 154.609126, 35.20731)"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 162.574219 36.976562 L 164.40625 35.140625 L 162.574219 33.308594 L 160.738281 35.140625 Z M 162.574219 36.976562 "/>
+<g clip-path="url(#clip-25)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.0003476 -1.838678 L 1.836804 0.00169379 L 0.0003476 1.83815 L -1.840025 0.00169379 Z M 0.0003476 -1.838678 " transform="matrix(0.99759, 0, 0, -0.99759, 162.573872, 35.142315)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 178.503906 36.863281 L 180.335938 35.03125 L 178.503906 33.195312 L 176.667969 35.03125 Z M 178.503906 36.863281 "/>
-<g clip-path="url(#clip-24)">
+<g clip-path="url(#clip-26)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000543856 -1.836813 L 1.837 -0.000356874 L 0.000543856 1.840015 L -1.839828 -0.000356874 Z M 0.000543856 -1.836813 " transform="matrix(0.99759, 0, 0, -0.99759, 178.503364, 35.030894)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 194.433594 36.714844 L 196.265625 34.882812 L 194.433594 33.046875 L 192.597656 34.882812 Z M 194.433594 36.714844 "/>
-<g clip-path="url(#clip-25)">
+<g clip-path="url(#clip-27)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000740112 -1.836937 L 1.837197 -0.000480636 L 0.000740112 1.839891 L -1.839632 -0.000480636 Z M 0.000740112 -1.836937 " transform="matrix(0.99759, 0, 0, -0.99759, 194.432855, 34.882333)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 210.363281 36.714844 L 212.195312 34.882812 L 210.363281 33.046875 L 208.527344 34.882812 Z M 210.363281 36.714844 "/>
-<g clip-path="url(#clip-26)">
+<g clip-path="url(#clip-28)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000936368 -1.836937 L 1.837393 -0.000480636 L 0.000936368 1.839891 L -1.839436 -0.000480636 Z M 0.000936368 -1.836937 " transform="matrix(0.99759, 0, 0, -0.99759, 210.362347, 34.882333)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 242.222656 38.488281 L 244.054688 36.65625 L 242.222656 34.820312 L 240.386719 36.65625 Z M 242.222656 38.488281 "/>
-<g clip-path="url(#clip-27)">
+<g clip-path="url(#clip-29)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00132888 -1.836928 L 1.837785 -0.000471614 L 0.00132888 1.839901 L -1.839043 -0.000471614 Z M 0.00132888 -1.836928 " transform="matrix(0.99759, 0, 0, -0.99759, 242.221331, 36.65578)"/>
 </g>
-<path fill="none" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-dasharray="1.3 2.145" stroke-miterlimit="10" d="M 146.998745 101.357782 L 150.988829 101.34212 L 154.982828 100.950551 L 162.96691 98.620718 L 178.935075 92.899902 L 210.871405 91.913149 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
+<path fill="none" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-dasharray="1.3 2.145" stroke-miterlimit="10" d="M 146.998745 101.357782 L 150.988829 101.34212 L 154.982828 100.950551 L 162.96691 98.620718 L 178.935075 92.899902 L 194.90324 92.022788 L 210.871405 91.913149 L 242.807735 91.650798 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 146.644531 33.925781 L 145.148438 36.917969 L 148.140625 36.917969 Z M 146.644531 33.925781 "/>
-<g clip-path="url(#clip-28)">
+<g clip-path="url(#clip-30)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000151344 1.498697 L -1.499556 -1.500718 L 1.499859 -1.500718 Z M 0.000151344 1.498697 " transform="matrix(0.99759, 0, 0, -0.99759, 146.64438, 35.420867)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 150.625 33.941406 L 149.128906 36.9375 L 152.125 36.9375 Z M 150.625 33.941406 "/>
-<g clip-path="url(#clip-29)">
+<g clip-path="url(#clip-31)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00175744 1.501649 L -1.501465 -1.501682 L 1.501866 -1.501682 Z M -0.00175744 1.501649 " transform="matrix(0.99759, 0, 0, -0.99759, 150.626753, 35.439437)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 154.609375 34.332031 L 153.113281 37.324219 L 156.105469 37.324219 Z M 154.609375 34.332031 "/>
-<g clip-path="url(#clip-30)">
+<g clip-path="url(#clip-32)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000249472 1.500995 L -1.499458 -1.49842 L 1.499957 -1.49842 Z M 0.000249472 1.500995 " transform="matrix(0.99759, 0, 0, -0.99759, 154.609126, 35.829409)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 162.574219 36.652344 L 161.078125 39.648438 L 164.070312 39.648438 Z M 162.574219 36.652344 "/>
-<g clip-path="url(#clip-31)">
+<g clip-path="url(#clip-33)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.0003476 1.50195 L -1.49936 -1.501381 L 1.500055 -1.501381 Z M 0.0003476 1.50195 " transform="matrix(0.99759, 0, 0, -0.99759, 162.573872, 38.150674)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 178.503906 42.363281 L 177.007812 45.355469 L 180 45.355469 Z M 178.503906 42.363281 "/>
-<g clip-path="url(#clip-32)">
+<g clip-path="url(#clip-34)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000543856 1.501323 L -1.499164 -1.498092 L 1.500251 -1.498092 Z M 0.000543856 1.501323 " transform="matrix(0.99759, 0, 0, -0.99759, 178.503364, 43.860986)"/>
 </g>
+<path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 194.433594 43.238281 L 192.9375 46.230469 L 195.929688 46.230469 Z M 194.433594 43.238281 "/>
+<g clip-path="url(#clip-35)">
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000740112 1.499113 L -1.498967 -1.500302 L 1.500448 -1.500302 Z M 0.000740112 1.499113 " transform="matrix(0.99759, 0, 0, -0.99759, 194.432855, 44.733782)"/>
+</g>
 <path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 210.363281 43.347656 L 208.867188 46.339844 L 211.859375 46.339844 Z M 210.363281 43.347656 "/>
-<g clip-path="url(#clip-33)">
+<g clip-path="url(#clip-36)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000936368 1.501164 L -1.498771 -1.498251 L 1.500644 -1.498251 Z M 0.000936368 1.501164 " transform="matrix(0.99759, 0, 0, -0.99759, 210.362347, 44.845203)"/>
 </g>
-<path fill="none" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="round" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 146.998745 105.739434 L 162.96691 106.362028 L 178.935075 106.48733 L 194.90324 106.667452 L 210.871405 106.800585 L 242.807735 105.91564 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
+<path fill-rule="nonzero" fill="rgb(92.155457%, 40.783691%, 20.391846%)" fill-opacity="1" d="M 242.222656 43.609375 L 240.726562 46.601562 L 243.71875 46.601562 Z M 242.222656 43.609375 "/>
+<g clip-path="url(#clip-37)">
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(92.155457%, 40.783691%, 20.391846%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00132888 1.499422 L -1.498379 -1.499993 L 1.501036 -1.499993 Z M 0.00132888 1.499422 " transform="matrix(0.99759, 0, 0, -0.99759, 242.221331, 45.105184)"/>
+</g>
+<path fill="none" stroke-width="1.3" stroke-linecap="square" stroke-linejoin="round" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 146.998745 105.739434 L 150.988829 105.864736 L 154.982828 105.97046 L 162.96691 106.362028 L 178.935075 106.48733 L 194.90324 106.667452 L 210.871405 106.800585 L 242.807735 105.91564 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 146.644531 32.886719 L 148.476562 31.050781 L 146.644531 29.21875 L 144.808594 31.050781 Z M 146.644531 32.886719 "/>
-<g clip-path="url(#clip-34)">
+<g clip-path="url(#clip-38)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000151344 -1.838904 L 1.836608 0.00146797 L 0.000151344 1.837924 L -1.840221 0.00146797 Z M 0.000151344 -1.838904 " transform="matrix(0.99759, 0, 0, -0.99759, 146.64438, 31.052246)"/>
 </g>
+<path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 150.625 32.761719 L 152.460938 30.925781 L 150.625 29.09375 L 148.792969 30.925781 Z M 150.625 32.761719 "/>
+<g clip-path="url(#clip-39)">
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00175744 -1.839253 L 1.838615 0.00111882 L -0.00175744 1.837575 L -1.838214 0.00111882 Z M -0.00175744 -1.839253 " transform="matrix(0.99759, 0, 0, -0.99759, 150.626753, 30.926897)"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 154.609375 32.652344 L 156.441406 30.820312 L 154.609375 28.984375 L 152.773438 30.820312 Z M 154.609375 32.652344 "/>
+<g clip-path="url(#clip-40)">
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000249472 -1.83665 L 1.836706 -0.000193786 L 0.000249472 1.840178 L -1.840123 -0.000193786 Z M 0.000249472 -1.83665 " transform="matrix(0.99759, 0, 0, -0.99759, 154.609126, 30.820119)"/>
+</g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 162.574219 32.265625 L 164.40625 30.429688 L 162.574219 28.597656 L 160.738281 30.429688 Z M 162.574219 32.265625 "/>
-<g clip-path="url(#clip-35)">
+<g clip-path="url(#clip-41)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.0003476 -1.839912 L 1.836804 0.000460261 L 0.0003476 1.836917 L -1.840025 0.000460261 Z M 0.0003476 -1.839912 " transform="matrix(0.99759, 0, 0, -0.99759, 162.573872, 30.430147)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 178.503906 32.140625 L 180.335938 30.304688 L 178.503906 28.472656 L 176.667969 30.304688 Z M 178.503906 32.140625 "/>
-<g clip-path="url(#clip-36)">
+<g clip-path="url(#clip-42)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000543856 -1.840261 L 1.837 0.000111107 L 0.000543856 1.836568 L -1.839828 0.000111107 Z M 0.000543856 -1.840261 " transform="matrix(0.99759, 0, 0, -0.99759, 178.503364, 30.304798)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 194.433594 31.957031 L 196.265625 30.125 L 194.433594 28.289062 L 192.597656 30.125 Z M 194.433594 31.957031 "/>
-<g clip-path="url(#clip-37)">
+<g clip-path="url(#clip-43)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000740112 -1.83772 L 1.837197 -0.00126338 L 0.000740112 1.839109 L -1.839632 -0.00126338 Z M 0.000740112 -1.83772 " transform="matrix(0.99759, 0, 0, -0.99759, 194.432855, 30.12374)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 210.363281 31.828125 L 212.195312 29.992188 L 210.363281 28.160156 L 208.527344 29.992188 Z M 210.363281 31.828125 "/>
-<g clip-path="url(#clip-38)">
+<g clip-path="url(#clip-44)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000936368 -1.838807 L 1.837393 0.00156509 L 0.000936368 1.838022 L -1.839436 0.00156509 Z M 0.000936368 -1.838807 " transform="matrix(0.99759, 0, 0, -0.99759, 210.362347, 29.993749)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 242.222656 32.710938 L 244.054688 30.875 L 242.222656 29.042969 L 240.386719 30.875 Z M 242.222656 32.710938 "/>
-<g clip-path="url(#clip-39)">
+<g clip-path="url(#clip-45)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00132888 -1.839541 L 1.837785 0.000831546 L 0.00132888 1.837288 L -1.839043 0.000831546 Z M 0.00132888 -1.839541 " transform="matrix(0.99759, 0, 0, -0.99759, 242.221331, 30.87583)"/>
 </g>
-<path fill="none" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-dasharray="1.3 2.145" stroke-miterlimit="10" d="M 146.998745 105.739434 L 150.988829 105.269552 L 154.982828 104.333703 L 162.96691 100.676453 L 178.935075 92.939059 L 210.871405 91.866161 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
+<path fill="none" stroke-width="1.3" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-dasharray="1.3 2.145" stroke-miterlimit="10" d="M 146.998745 105.739434 L 150.988829 105.269552 L 154.982828 104.333703 L 162.96691 100.676453 L 178.935075 92.939059 L 194.90324 92.073692 L 210.871405 91.866161 L 242.807735 92.249898 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 146.644531 29.554688 L 145.148438 32.546875 L 148.140625 32.546875 Z M 146.644531 29.554688 "/>
-<g clip-path="url(#clip-40)">
+<g clip-path="url(#clip-46)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000151344 1.501175 L -1.499556 -1.49824 L 1.499859 -1.49824 Z M 0.000151344 1.501175 " transform="matrix(0.99759, 0, 0, -0.99759, 146.64438, 31.052246)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 150.625 30.023438 L 149.128906 33.015625 L 152.125 33.015625 Z M 150.625 30.023438 "/>
-<g clip-path="url(#clip-41)">
+<g clip-path="url(#clip-47)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M -0.00175744 1.501321 L -1.501465 -1.498094 L 1.501866 -1.498094 Z M -0.00175744 1.501321 " transform="matrix(0.99759, 0, 0, -0.99759, 150.626753, 31.521141)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 154.609375 30.957031 L 153.113281 33.949219 L 156.105469 33.949219 Z M 154.609375 30.957031 "/>
-<g clip-path="url(#clip-42)">
+<g clip-path="url(#clip-48)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000249472 1.500875 L -1.499458 -1.49854 L 1.499957 -1.49854 Z M 0.000249472 1.500875 " transform="matrix(0.99759, 0, 0, -0.99759, 154.609126, 32.45429)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 162.574219 34.605469 L 161.078125 37.601562 L 164.070312 37.601562 Z M 162.574219 34.605469 "/>
-<g clip-path="url(#clip-43)">
+<g clip-path="url(#clip-49)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.0003476 1.501468 L -1.49936 -1.501863 L 1.500055 -1.501863 Z M 0.0003476 1.501468 " transform="matrix(0.99759, 0, 0, -0.99759, 162.573872, 36.103318)"/>
 </g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 178.503906 42.324219 L 177.007812 45.316406 L 180 45.316406 Z M 178.503906 42.324219 "/>
-<g clip-path="url(#clip-44)">
+<g clip-path="url(#clip-50)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000543856 1.498596 L -1.499164 -1.500819 L 1.500251 -1.500819 Z M 0.000543856 1.498596 " transform="matrix(0.99759, 0, 0, -0.99759, 178.503364, 43.819203)"/>
 </g>
+<path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 194.433594 43.1875 L 192.9375 46.179688 L 195.929688 46.179688 Z M 194.433594 43.1875 "/>
+<g clip-path="url(#clip-51)">
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000740112 1.498826 L -1.498967 -1.500589 L 1.500448 -1.500589 Z M 0.000740112 1.498826 " transform="matrix(0.99759, 0, 0, -0.99759, 194.432855, 44.682714)"/>
+</g>
 <path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 210.363281 43.394531 L 208.867188 46.386719 L 211.859375 46.386719 Z M 210.363281 43.394531 "/>
-<g clip-path="url(#clip-45)">
+<g clip-path="url(#clip-52)">
 <path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.000936368 1.500713 L -1.498771 -1.498702 L 1.500644 -1.498702 Z M 0.000936368 1.500713 " transform="matrix(0.99759, 0, 0, -0.99759, 210.362347, 44.891628)"/>
+</g>
+<path fill-rule="nonzero" fill="rgb(16.470337%, 47.058105%, 83.920288%)" fill-opacity="1" d="M 242.222656 43.011719 L 240.726562 46.003906 L 243.71875 46.003906 Z M 242.222656 43.011719 "/>
+<g clip-path="url(#clip-53)">
+<path fill="none" stroke-width="1" stroke-linecap="butt" stroke-linejoin="miter" stroke="rgb(16.470337%, 47.058105%, 83.920288%)" stroke-opacity="1" stroke-miterlimit="10" d="M 0.00132888 1.498189 L -1.498379 -1.501226 L 1.501036 -1.501226 Z M 0.00132888 1.498189 " transform="matrix(0.99759, 0, 0, -0.99759, 242.221331, 44.506298)"/>
 </g>
 <path fill="none" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 143.803546 28.90194 L 143.803546 121.973866 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
 <path fill="none" stroke-width="0.8" stroke-linecap="square" stroke-linejoin="miter" stroke="rgb(0%, 0%, 0%)" stroke-opacity="1" stroke-miterlimit="10" d="M 143.803546 28.90194 L 245.999019 28.90194 " transform="matrix(0.99759, 0, 0, -0.99759, 0, 136.535422)"/>
@@ -1001,8 +1057,10 @@ th,td{padding:.5rem .42rem;text-align:right;border-bottom:1px solid var(--line)}
 <p>Between −3 and −1 dB SIR the simple stage delivers 36% of the RedCap and 30% of the NB-IoT packets; with the networks it is 72 and 77% (<a href="#fig-real">Fig. 2</a>, left). At 13 to 15 dB the joint attempts add only 1 to 2 points. Over the whole range the networks save 54 to 58% for RedCap and 37 to 61% for NB-IoT.</p>
 <h3>Other conditions</h3>
 <p>Earlier tests used the same method with aligned cells and without the rule for closed paths. <em>Signal strength:</em> the saving is largest for weak signals. Over four million packets per standard, RedCap saves 71 to 76% between 0 and 5 dB and 23 to 45% between 15 and 20 dB; NB-IoT saves 59 to 69% between 5 and 10 dB, where the networks lose up to 0.6 points, and 10 to 14% between 20 and 25 dB. <em>Deadline:</em> an NB-IoT device may have to answer 12 ms after the block <a class="cite" href="#ref-TS36213">[24]</a>. At 130 MHz one attempt fits, and with thresholds for this case the networks deliver 10 to 18 points more blocks than the simple stage. <em>Retransmission:</em> with one retransmission and networks trained for it, 50 to 60% (RedCap) and 38 to 46% (NB-IoT) of the cycles of both copies are saved, if the samples of the first copy are kept. <em>More cells:</em> the joint attempt describes one other cell. In NB-IoT its gain falls from 15–20 to 6–9 points if a second one is 6 dB weaker, and to 3–6 points if both are equal, while the networks still save 34 to 50%.</p>
+<h3>Energy, an illustration</h3>
+<p>The numbers in this paragraph are neither simulated nor measured. They combine our cycle counts with published power figures and only show the order of magnitude. With 33 pJ per cycle, from the power of a 22-nm chip with the same family of cores <a class="cite" href="#ref-Rossi2022Vega">[25]</a>, the networks would save 196 to 225 µ J per RedCap packet. A radio module needs 336 µ J to receive for 1 ms <a class="cite" href="#ref-Sorensen2022Power">[26]</a>; this was measured for LTE-M, as we found no figure for RedCap. Receiving a packet under interference would then take 28 to 31% less energy, and 8 to 10% less for NB-IoT. The effect on the whole device depends on its use. A device that receives a packet every 100 ms and answers it would save about 4%. A sensor that reports once per hour with one received packet would save less than 0.02%, because it spends most of its energy on waking up and synchronizing.</p>
 <h2 id="limits"><span>V.</span> Limits</h2>
-<p>The cells must be roughly aligned, which only TDD guarantees, and one interferer must dominate. The second is not always so: in <a class="cite" href="#ref-Ding2025ICI">[3]</a>, about 40% of the devices of one operator heard more than three interfering 4G cells. We simulate one device, not a network. Channels do not change within a packet or during the measurement, whose cycles are not counted. The subcarriers are 15 kHz apart; with the 30 kHz of many TDD networks the cyclic prefix is only half as long. Each standard has one packet size. The saving is an average over the signal strengths we drew, and it lowers the mean cost, not the cost of the worst packet. This processor is too slow for the RedCap deadline of about 1 ms <a class="cite" href="#ref-TS38214">[25]</a>. The checksum, the gain control and the random numbers are not counted, and we did not measure energy.</p>
+<p>The cells must be roughly aligned, which only TDD guarantees, and one interferer must dominate. The second is not always so: in <a class="cite" href="#ref-Ding2025ICI">[3]</a>, about 40% of the devices of one operator heard more than three interfering 4G cells. We simulate one device, not a network. Channels do not change within a packet or during the measurement, whose cycles are not counted. The subcarriers are 15 kHz apart; with the 30 kHz of many TDD networks the cyclic prefix is only half as long. Each standard has one packet size. The saving is an average over the signal strengths we drew, and it lowers the mean cost, not the cost of the worst packet. This processor is too slow for the RedCap deadline of about 1 ms <a class="cite" href="#ref-TS38214">[27]</a>. The checksum, the gain control and the random numbers are not counted, and we neither simulated nor measured energy.</p>
 <h2 id="conclusion"><span>VI.</span> Conclusion</h2>
 <p>A receiver that separates two signals should decide at every step, not only in the decoder, whether a packet is still worth its cycles. With tiny neural networks this saves 55 to 59% of the computation in RedCap and 47 to 49% in NB-IoT, and costs at most 0.3 points of the packets. It holds with cells that are only roughly aligned, when the device measures and corrects the offsets. Linear rules bring most of the saving; the networks need up to 13% fewer cycles still. Next come energy measurements on a real device and a second strong interferer.</p>
 <h2 id="acknowledgment">Acknowledgment</h2>
@@ -1031,5 +1089,7 @@ th,td{padding:.5rem .42rem;text-align:right;border-bottom:1px solid var(--line)}
 <li id="ref-TS381011">3GPP, “NR; user equipment (UE) radio transmission and reception; Part 1, Table 5.4.3.3-1,” 3rd Generation Partnership Project, TS 38.101-1.</li>
 <li id="ref-cv32e40p">OpenHW Group, “CV32E40P: 4-stage in-order RISC-V core, hardware description,” <a href="https://github.com/openhwgroup/cv32e40p">https://github.com/openhwgroup/cv32e40p</a>, commit b353438, 2026.</li>
 <li id="ref-TS36213">3GPP, “E-UTRA; physical layer procedures, Section 16.4.2,” 3rd Generation Partnership Project, TS 36.213.</li>
+<li id="ref-Rossi2022Vega">D. Rossi, F. Conti, M. Eggiman <em>et al.</em>, “Vega: A ten-core SoC for IoT endnodes with DNN acceleration and cognitive wake-up from MRAM-based state-retentive sleep mode,” <em>IEEE Journal of Solid-State Circuits</em>, vol. 57, no. 1, pp. 127–139, 2022.</li>
+<li id="ref-Sorensen2022Power">A. Sørensen, H. Wang <em>et al.</em>, “Modeling and experimental validation for battery lifetime estimation in NB-IoT and LTE-M,” <em>IEEE Internet of Things Journal</em>, vol. 9, no. 12, pp. 9804–9819, 2022.</li>
 <li id="ref-TS38214">3GPP, “NR; physical layer procedures for data, Section 5.3,” 3rd Generation Partnership Project, TS 38.214.</li></ol>
 </main></body></html>

@@ -133,8 +133,19 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
 {3GPP}, ``{E-UTRA}; physical layer procedures, {Section} 16.4.2,'' 3rd
   Generation Partnership Project, TS 36.213.
 
+\bibitem{Rossi2022Vega}
+D.~Rossi, F.~Conti, M.~Eggiman \emph{et~al.}, ``{Vega}: A ten-core {SoC} for
+  {IoT} endnodes with {DNN} acceleration and cognitive wake-up from
+  {MRAM}-based state-retentive sleep mode,'' \emph{IEEE Journal of Solid-State
+  Circuits}, vol.~57, no.~1, pp. 127--139, 2022.
+
+\bibitem{Sorensen2022Power}
+A.~Sørensen, H.~Wang \emph{et~al.}, ``Modeling and experimental validation for
+  battery lifetime estimation in {NB-IoT} and {LTE-M},'' \emph{IEEE Internet of
+  Things Journal}, vol.~9, no.~12, pp. 9804--9819, 2022.
+
 \bibitem{TS38214}
-------, ``{NR}; physical layer procedures for data, {Section} 5.3,'' 3rd
+{3GPP}, ``{NR}; physical layer procedures for data, {Section} 5.3,'' 3rd
   Generation Partnership Project, TS 38.214.
 
 \end{thebibliography}

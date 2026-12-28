@@ -637,3 +637,16 @@ Same receivers, networks and thresholds as above. The device now searches the id
 - On the way (development packets): the first frequency estimate had a floor of 25 to 85 Hz because symbols on different tones were compared. It now compares only symbols on the same tones and uses all strong echoes.
 - The evaluation of robot1 (NB-IoT) started before the last of its four files was written, because two lines of a warning were counted as finished files. It was repeated with all 60,000 blocks; no saving, loss or verdict changed by more than 0.1 points.
 - `sync_sweep.csv` (4,000 packets per channel, descriptive), points behind the true offsets on TDL-A30, TDL-C300, EPA, ETU: 8 bursts: 0.85 / 0.38 / 0.18 / 0.85; 16 bursts: 0.35 / 0.08 / 0.18 / 1.25; 32 bursts: 0.35 / 0.10 / 0.05 / 1.00; 16 bursts, new fading in each: -0.05 / 0.00 / 0.05 / -0.47.
+
+### Energy: an illustration, neither simulated nor measured (`3gpp/real/energy.py`)
+Clock cycles of `confirm_sync.csv` times published power figures; sources in the head of the script. Main case: 33 pJ per cycle (Vega, 22 nm); range 28.7 (core alone, 65 nm) to 80 pJ (65 nm cluster with memory).
+
+| | RedCap | NB-IoT |
+|---|---|---|
+| processor, full receiver / with networks, uJ per packet | 360-384 / 159-164 | 47-60 / 24-32 |
+| radio module receiving for 1 ms, uJ | 336 (LTE-M as stand-in) | 222 |
+| less energy to receive a packet, main case (range) | 28-31% (26-43%) | 8-10% (7-19%) |
+
+Whole device (`budget.csv`): one report per hour with one received packet, less than 0.02% (the budget is a lower bound: sleep and synchronization, about 1.3 J for LTE-M and 0.2 J for NB-IoT; sending left out). Connected RedCap device that receives a packet and answers with 1 ms at 23 dBm: 7% every 20 ms, 4% every 100 ms, 0.6% every second. All with an interfering cell and the signal strengths of the test.
+
+`sweep.csv`: the time-offset curve without correction ended at 4 us and the one with correction at 6 us only because the other points had not been simulated. Added on the same packets: 0.25 and 0.5 us with correction, 3 and 6 us without.
