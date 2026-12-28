@@ -16,3 +16,5 @@ Rules marked * come from search results of the journal's page "Policies and Guid
 - [ ] Upload `letter.pdf` in the journal's Manuscript Central site.
 
 Done: two-column IEEEtran, 4 pages (free of charge*; the maximum is 5, and the fifth costs US$220*), abstract of at most 100 words (75 to 100 asked*), all fonts embedded, AI disclosure in the Acknowledgment.
+
+`bash overleaf.sh` makes `letter-overleaf.zip` (Overleaf: New Project, Upload Project); `bash assets_zip.sh` makes `letter-assets.zip` with all files of the letter. Both are made on demand and not stored in the repository.
