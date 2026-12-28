@@ -21,7 +21,9 @@ Co-channel interference, early stopping, low-complexity receivers, NB-IoT, neura
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{A}{n} industrial sensor receives a packet from its own base station while a neighbouring one sends to other devices on the same frequency (Fig.~\ref{fig:idea}, top). The two signals overlap, and the packet may be lost. This is common: a measurement of 4G and 5G networks on a campus found at least one interfering cell for every device \cite{Ding2025ICI}. Several antennas can suppress the second signal, but a cheap device often has only one. Such devices use RedCap, a simple 5G \cite{Docomo2024R18}, or NB-IoT with only 180~kHz \cite{Wang2017NBIoT}.
+\IEEEPARstart{A}{n} industrial sensor receives a packet from its own base station while a neighbouring one sends to other devices on the same frequency (Fig.~\ref{fig:idea}, top). The signals overlap, and the packet may be lost. This is common: on a campus, every measured 4G and 5G device had at least one interfering cell \cite{Ding2025ICI}. Several antennas can suppress the second signal, but a cheap device often has only one. Such devices use RedCap, a simple 5G \cite{Docomo2024R18}, or NB-IoT with only 180~kHz \cite{Wang2017NBIoT}.
+
+One antenna can be enough if the device estimates both channels and detects both signals together \cite{Hoeher2005SAIC,Zhou2009SAIC}. This saves packets, but costs computation. In RedCap, more than one packet in five is still lost, and the receiver learns only from the checksum at the end that its work was useless. In our tests, \vWasteMin{} to \vWasteMax\% of the cycles go into lost packets.
 
 \begin{figure}[t]
 \centering
@@ -58,9 +60,7 @@ Co-channel interference, early stopping, low-complexity receivers, NB-IoT, neura
 \caption{Top: an example of the setup. Both base stations use the same frequency; the neighbouring one sends to another device. Bottom: the receiver and its decisions. If the checksum is correct, the packet is delivered. Decisions 1, 2, 4 and 5 can skip a decoding; 3 and 6 can give up the packet. The first part of the decoder has 4 rounds in RedCap and one in NB-IoT. Only NB-IoT has decision 6.}\label{fig:idea}
 \end{figure}
 
-One antenna can be enough if the device estimates both channels and detects both signals together \cite{Hoeher2005SAIC,Zhou2009SAIC}. This saves packets, but costs computation. In RedCap, more than one packet in five is still lost, and the receiver learns only from the checksum at the end that its work was useless. In our tests, \vWasteMin{} to \vWasteMax\% of the cycles go into lost packets.
-
-\emph{When should the receiver give up on a packet?} Stopping too late wastes cycles; stopping too early loses a packet that the next step would have saved. Decoders already stop on blocks that they cannot decode \cite{Kienle2005Stop,Gunturu2021Stop}. Lazy decoding \cite{Strinati2009Lazy} predicts from information theory that a decoding will fail and does not start it. Similar predictions ask earlier for a retransmission \cite{Strodthoff2019EHARQ,Coskun2026IR}, or choose a detector that is just good enough for the channel \cite{Lai2011JAER,Chaudhari2020Select}. Each of these decides at one place. But a receiver that separates two signals and then decodes, perhaps several times, can waste work at every place, and stopping at one changes what the others are worth.
+\emph{When should the receiver give up on a packet?} Stopping too late wastes cycles; stopping too early loses a packet that the next step would have saved. Decoders already stop on blocks that they cannot decode \cite{Kienle2005Stop,Gunturu2021Stop}. Lazy decoding \cite{Strinati2009Lazy} predicts from information theory that a decoding will fail and does not start it. Similar predictions ask earlier for a retransmission \cite{Strodthoff2019EHARQ,Coskun2026IR}, or choose a detector that is just good enough for the channel \cite{Lai2011JAER,Chaudhari2020Select}. Each of these decides at one place. But a receiver that separates two signals and then decodes can waste work at every place, and stopping at one changes what the others are worth.
 
 \subsubsection*{Contribution}
 \begin{itemize}
@@ -162,13 +162,13 @@ Channel & Simple & Full & \textbf{Network} & Simple & Full & Decoder$^\dagger$ &
 \subsubsection*{Energy (estimated)} This is an estimate, neither simulated nor measured. With 33~pJ per cycle, from the power of a 22-nm chip with the same family of cores \cite{Rossi2022Vega}, and \vEnRadio~\textmu J for a radio module to receive for 1~ms \cite{Sorensen2022Power}, a RedCap packet under interference would take about \vEnAbout\% less energy to receive. A sensor that reports once per hour would hardly gain, as waking up takes most of its energy.
 
 \section{Limits}
-The cells must be roughly aligned, as in TDD; frequency division duplex, often used for NB-IoT, does not guarantee this. One interferer must dominate; in \cite{Ding2025ICI}, about 40\% of one operator's devices heard more than three interfering 4G cells. We simulate one device and have not yet measured a real one. Channels do not change within a packet or during the offset measurement. With the 30~kHz subcarriers of many TDD networks the cyclic prefix is half as long. Each standard has one packet size. The saving lowers the mean cost, not that of the worst packet. This processor is too slow for the RedCap deadline of about 1~ms \cite{TS38214}. Offset measurement, gain control, random numbers and the checksum (at most \vCrc{} cycles) are not counted.
+The cells must be roughly aligned, as in TDD; frequency division duplex, often used for NB-IoT, does not guarantee this. One interferer must dominate; about 40\% of one operator's devices in \cite{Ding2025ICI} heard more than three interfering 4G cells. We simulate one device and have not yet measured a real one. Channels do not change within a packet or during the offset measurement. With the 30~kHz subcarriers of many TDD networks the cyclic prefix is half as long. Each standard has one packet size. The saving lowers the mean cost, not that of the worst packet. This processor is too slow for the RedCap deadline of about 1~ms \cite{TS38214}. We do not count offset measurement, gain control, random numbers and checksum (at most \vCrc{} cycles).
 
 \section{Conclusion}
 A receiver should ask at every step whether a packet is still worth its cycles, not only at the decoder. With tiny neural networks this saves \vRcSaveMin{} to \vRcSaveMax\% of the computation in RedCap and \vSaveMin{} to \vSaveMax\% in NB-IoT, and costs at most \vRcLostMax{} and \vLostMax{} points of the packets. Linear rules bring most of the saving; the networks need up to \vLinTop\% fewer cycles still.
 
 \section*{Acknowledgment}
-\noindent\textit{AI disclosure.} The code, the experiments, the test rules, the analysis, the figures and the text of all sections were developed together with Anthropic Claude under the author's direction; all sections contain AI-generated content. The author chose the problem and the questions tested, and is responsible for the content.
+\noindent\textit{AI disclosure.} The code, the experiments, the test rules, the analysis, the figures and the text of all sections were developed together with Anthropic Claude under the author's direction; all sections contain AI-generated content. The author chose the problem and the questions and is responsible for the content.
 
 \bibliographystyle{IEEEtran}
 \bibliography{letter,../ieee/refs}

@@ -639,16 +639,36 @@ Same receivers, networks and thresholds as above. The device now searches the id
 - `sync_sweep.csv` (4,000 packets per channel, descriptive), points behind the true offsets on TDL-A30, TDL-C300, EPA, ETU: 8 bursts: 0.85 / 0.38 / 0.18 / 0.85; 16 bursts: 0.35 / 0.08 / 0.18 / 1.25; 32 bursts: 0.35 / 0.10 / 0.05 / 1.00; 16 bursts, new fading in each: -0.05 / 0.00 / 0.05 / -0.47.
 
 ### Energy: an illustration, neither simulated nor measured (`3gpp/real/energy.py`)
-Clock cycles of `confirm_sync.csv` times published power figures; sources in the head of the script. Main case: 33 pJ per cycle (Vega, 22 nm); range 28.7 (core alone, 65 nm) to 80 pJ (65 nm cluster with memory).
+Clock cycles of `ablation.csv` times published power figures; sources in the head of the script. Main case: 33 pJ per cycle (Vega, 22 nm); range 28.7 (core alone, 65 nm) to 80 pJ (65 nm cluster with memory).
 
 | | RedCap | NB-IoT |
 |---|---|---|
-| processor, full receiver / with networks, uJ per packet | 360-384 / 159-164 | 47-60 / 24-32 |
+| processor, full receiver / with networks, uJ per packet | 360-382 / 158-164 | 47-60 / 24-33 |
 | radio module receiving for 1 ms, uJ | 336 (LTE-M as stand-in) | 222 |
-| less energy to receive a packet, main case (range) | 28-31% (26-43%) | 8-10% (7-19%) |
+| less energy to receive a packet, main case (range) | 29-31% (27-43%) | 8-10% (7-18%) |
 
 Whole device (`budget.csv`): one report per hour with one received packet, less than 0.02% (the budget is a lower bound: sleep and synchronization, about 1.3 J for LTE-M and 0.2 J for NB-IoT; sending left out). Connected RedCap device that receives a packet and answers with 1 ms at 23 dBm: 7% every 20 ms, 4% every 100 ms, 0.6% every second. All with an interfering cell and the signal strengths of the test.
 
 `sweep.csv`: the time-offset curve without correction ended at 4 us and the one with correction at 6 us only because the other points had not been simulated. Added on the same packets: 0.25 and 0.5 us with correction, 3 and 6 us without.
 
 `tradeoff.csv` (`3gpp/real/tradeoff.py`, descriptive, Fig. 3 right of the letter): cycles and lost packets of the networks and of the three rules for all prices of a lost packet, on the test packets of `confirm_sync.py`, mean of the four channels.
+
+## Real checksum, places of the decisions, information rule, faster decoders (`3gpp/real/ablate.py`; third part of `3gpp/real/PROTOCOL.md`, committed in 60f0ef9 before the test packets)
+Same networks as above. The receivers now check the real CRC (`crc.py`) and never see the sent bits. 40,000 new RedCap packets and 60,000 new NB-IoT blocks per channel (`ablation.csv`). The main table and Figs. 2 (left) and 3 of the letter come from here.
+
+| receiver | channel | simple / full / network, % correct | saved, % [95%] | lost, points | fewer cycles than information / linear rule, % | than networks only inside the decoder / before decoding / before a joint attempt / everywhere else, % |
+|---|---|---|---|---|---|---|
+| RedCap | TDL-A30 | 64.4 / 77.8 / 77.7 | 57.3 [56.9, 57.8] | 0.10 | 9.6 / 11.8 | 26.1 / 17.3 / 45.6 / 12.5 |
+| RedCap | TDL-B100 | 66.0 / 79.2 / 79.1 | 55.9 [55.4, 56.4] | 0.12 | 9.1 / 10.7 | 25.2 / 18.1 / 43.5 / 12.7 |
+| RedCap | TDL-C300 | 65.9 / 78.9 / 78.8 | 55.0 [54.5, 55.5] | 0.15 | 8.0 / 10.6 | 24.2 / 18.4 / 42.9 / 12.1 |
+| RedCap | robot1 | 63.0 / 76.8 / 76.7 | 58.8 [58.3, 59.3] | 0.08 | 10.4 / 12.7 | 27.8 / 19.2 / 46.8 / 14.4 |
+| NB-IoT | EPA | 64.5 / 85.4 / 85.1 | 48.2 [47.2, 49.2] | 0.29 | 22.3 / 9.2 | 39.7 / 38.0 / 12.5 / 35.4 |
+| NB-IoT | ETU | 62.7 / 77.7 / 77.5 | 45.7 [44.6, 46.7] | 0.26 | 20.1 / 6.7 | 36.1 / 36.6 / 11.4 / 32.4 |
+| NB-IoT | EVA | 64.5 / 83.8 / 83.5 | 47.8 [46.7, 48.8] | 0.30 | 20.4 / 6.7 | 39.0 / 37.9 / 12.7 / 34.9 |
+| NB-IoT | robot1 | 63.6 / 84.7 / 84.4 | 49.1 [48.1, 50.1] | 0.38 | 19.2 / 7.6 | 40.6 / 38.7 / 12.4 / 36.3 |
+
+- **T1 to T4 held on all channels.** Two wrong packets passed the checksum (TDL-B100, 2 of 40,000); they count as lost.
+- In NB-IoT, stopping only inside the decoder never loses as many packets as the networks everywhere, so its cheapest point is compared. The earlier NB-IoT comparison with the decoder rule had the same flaw; wider prices fix it.
+- `decoder_cost.csv`: with a decoder 5, 10 and 20 times faster the networks save 39, 34 and 31% (RedCap) and 41, 41 and 40% (NB-IoT). The simple stage is then much cheaper than the networks.
+- `simple_stop` in `ablation.csv`: the simple stage alone with early stopping needs 2.5 to 2.8 million cycles in RedCap, the networks 4.7 to 4.9.
+- `crc_cost.csv`: the checksum costs 624 (NB-IoT) and 2,324 (RedCap) cycles. `crc_waste.csv`, `crc_sir.csv`, `crc_tradeoff.csv` (`crc_more.py`): lost work, results by SIR and by price on the same packets. `energy.csv` now uses these cycles.
