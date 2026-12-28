@@ -14,26 +14,26 @@
 \maketitle
 
 \begin{abstract}
-A receiver works hardest on the packets it cannot save. Simple 5G devices (RedCap) can detect an interfering cell and deliver \vRcGainMin{} to \vRcGainMax{} more packets in every hundred, at almost twice the computation. We decide at every step, not only in the decoder, whether the next one is worth its clock cycles on a simulated RISC-V processor. In 3GPP and measured channels, tiny neural networks save \vRcSaveMin{} to \vRcSaveMax\% of the cycles (NB-IoT: \vSaveMin{} to \vSaveMax\%) and lose at most \vLostMax{}\% of the packets. From published power figures, we estimate about \vEnAbout\% less energy to receive a RedCap packet.
+A simple 5G device (RedCap) with one antenna often hears a second base station on its channel. Detecting both signals together delivers \vRcGainMin{} to \vRcGainMax{} more packets in every hundred but almost doubles the computation, and more than half of all cycles go into packets that are lost anyway. Before every step, our receiver asks whether the packet is still worth the effort. In simulations with 3GPP and measured channels, tiny neural networks save \vRcSaveMin{} to \vRcSaveMax\% of the cycles (NB-IoT: \vSaveMin{} to \vSaveMax\%) and lose at most \vLostMax{}\% of the packets. We estimate about \vEnAbout\% less energy per RedCap packet.
 \end{abstract}
 \begin{IEEEkeywords}
 Co-channel interference, early stopping, low-complexity receivers, NB-IoT, neural networks, RedCap.
 \end{IEEEkeywords}
 
 \section{Introduction}
-\IEEEPARstart{R}{edCap} is the 5G standard for simple devices such as industrial sensors \cite{Docomo2024R18}. NB-IoT serves even simpler ones over a channel of 180~kHz \cite{Wang2017NBIoT}. Neighbouring base stations often use the same frequencies. A measurement of operating 4G and 5G networks on a campus found at least one interfering cell for every device \cite{Ding2025ICI}. A device with several antennas can suppress such a signal, but a cheap device often has only one.
+\IEEEPARstart{A}{n} industrial sensor receives a packet, and a second base station sends on the same frequency at the same time. The packet may be lost. This is common: a measurement of operating 4G and 5G networks on a campus found at least one interfering cell for every device \cite{Ding2025ICI}. Several antennas can suppress such a signal, but a cheap device often has only one. Two standards serve such devices: RedCap, a simple form of 5G \cite{Docomo2024R18}, and NB-IoT with only 180~kHz \cite{Wang2017NBIoT}.
 
-One antenna is enough if the device estimates both channels and detects both signals together. This is known from GSM \cite{Hoeher2005SAIC} and has been studied for OFDM without knowledge of the second signal \cite{Zhou2009SAIC}. The price is computation: the receiver searches from several starting points, decodes, and tries again if the checksum fails. In our tests, \vWasteMin{} to \vWasteMax\% of all cycles go into packets that are lost anyway.
+One antenna can be enough if the device estimates both channels and detects both signals together \cite{Hoeher2005SAIC,Zhou2009SAIC}. This saves many packets, but costs computation. In RedCap, more than one packet in five is still lost, and the receiver does not know which. It searches from several starting points, decodes, and learns only from the checksum at the end that the work was useless. In our tests, \vWasteMin{} to \vWasteMax\% of all cycles go into packets that are lost anyway.
 
-Stopping early is a known remedy, but the work we know of applies it to the decoder alone. Rules stop an LDPC decoder on blocks that it cannot decode \cite{Kienle2005Stop}, and learned rules do the same \cite{Gunturu2021Stop}. Others predict before or during the decoding whether it will fail, to ask earlier for a retransmission \cite{Strodthoff2019EHARQ,Coskun2026IR}. When two signals are separated, however, the decoder is only a part of the cost.
+\emph{When should the receiver give up on a packet?} If it stops too late, it wastes cycles. If it stops too early, it loses a packet that the next step would have saved. The rules we know of only stop the decoder on blocks that it cannot decode \cite{Kienle2005Stop,Gunturu2021Stop}, or predict that it will fail, to ask earlier for a retransmission \cite{Strodthoff2019EHARQ,Coskun2026IR}. When two signals are separated, however, much of the work is done before the decoder starts.
 
 \subsubsection*{Contribution}
 \begin{itemize}
-\item We treat the whole receiver, with channel estimation, separation of the signals and decoding, as one stopping problem with a single price for a lost packet, and solve it with networks of 16 units.
-\item We show how close this comes to a perfect decision (\vRcPerfMin{} to \vRcPerfMax\% of its saving in RedCap), and compare it with known rules and with a linear rule that has the same inputs.
-\item We test RedCap in the setting of time division duplex (TDD), where 3GPP requires roughly aligned cells, and NB-IoT as a second case. The remaining offsets break joint detection with a smooth channel model. The device measures them on the synchronization signals and corrects them at 1 to 2\% more cycles per attempt. All costs are cycles of a complete integer program.
+\item We let networks of 16 units decide throughout the receiver, not only in the decoder, whether to go on. One price for a lost packet links all decisions.
+\item We show how close this comes to a perfect decision (\vRcPerfMin{} to \vRcPerfMax\% of its saving in RedCap), and compare it with known rules and with a linear rule, which already brings most of the saving.
+\item We test RedCap in time division duplex (TDD), where 3GPP requires roughly aligned cells, and NB-IoT as a second case. The device measures the remaining offsets on the synchronization signals and corrects them at 1 to 2\% more cycles per attempt.
 \end{itemize}
-This letter follows the author's thesis \cite{Zukerman2026Thesis}. A longer paper \cite{Zukerman2026TwoHop} studies small networks in a two-hop link. The letter shares its measured channels; the problem, the receivers and the results are new.
+The author's thesis \cite{Zukerman2026Thesis} and a longer paper \cite{Zukerman2026TwoHop} study relay links. The letter shares only the measured channels of the latter.
 
 \section{Link and Receiver}
 \subsubsection*{Signal} Both standards send OFDM symbols with 15~kHz between the subcarriers. On the resource element of symbol $l$ and subcarrier $k$ the device receives
