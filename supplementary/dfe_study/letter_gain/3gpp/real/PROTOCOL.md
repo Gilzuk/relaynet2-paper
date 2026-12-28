@@ -56,3 +56,9 @@ Written on 2026-12-28 after a second critical review and after a few hundred tri
 - **U1:** in all five conditions the networks lose at most 0.5 points (mean of the four channels) and need fewer cycles than the full receiver on every channel (intervals above zero).
 - Descriptive: the size of the saving in each condition, the linear rule at the same delivery, and the 95th percentile of the cycles per packet.
 A failure is reported as such.
+
+**Addition, same day: all sets of decision places, thresholds together or alone (`policy.py`).** The third part compared only four smaller sets of places. Thresholds come from the threshold packets as before; the comparison was tried on four channels of the old `te*` packets and is now computed on the test packets of the third part, which were seen before, but not by these rules. Written before that computation, for all eight channels:
+- **V1:** the best union of two families of places needs at most 8% more-than-necessary cycles, that is, deciding everywhere needs fewer cycles by 0 to 8% (mean per receiver). It contains the decision before the joint attempts in both receivers: with "before decoding" in RedCap, with "inside the decoder" in NB-IoT.
+- **V2:** any single family needs at least 10% more cycles than deciding everywhere, on every channel.
+- **V3:** choosing the thresholds of the networks alone, at the same price, costs at most 3% more cycles than choosing them together (mean per receiver).
+- **V4:** networks trained on the value of going on need 0 to 4% fewer cycles than ours in RedCap and make no difference in NB-IoT (within 2%), mean per receiver.
