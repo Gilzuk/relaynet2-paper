@@ -13,3 +13,4 @@ __pycache__/
 paper/letter/*.build
 paper/letter/letter-overleaf.zip
 paper/letter/letter-assets.zip
+paper/ieee/paper-overleaf.zip
