@@ -672,3 +672,45 @@ Same networks as above. The receivers now check the real CRC (`crc.py`) and neve
 - `decoder_cost.csv`: with a decoder 5, 10 and 20 times faster the networks save 39, 34 and 31% (RedCap) and 41, 41 and 40% (NB-IoT). The simple stage is then much cheaper than the networks.
 - `simple_stop` in `ablation.csv`: the simple stage alone with early stopping needs 2.5 to 2.8 million cycles in RedCap, the networks 4.7 to 4.9.
 - `crc_cost.csv`: the checksum costs 624 (NB-IoT) and 2,324 (RedCap) cycles. `crc_waste.csv`, `crc_sir.csv`, `crc_tradeoff.csv` (`crc_more.py`): lost work, results by SIR and by price on the same packets. `energy.csv` now uses these cycles.
+
+## Every set of decision places, thresholds alone or together, other conditions (`3gpp/real/policy.py`, `outside.py`; fourth part of `3gpp/real/PROTOCOL.md`)
+A review pointed out that the third part had compared only four smaller sets of places. Two unions of two families were missing, and they are the best ones, so the earlier statement "11 to 13% fewer cycles than the best smaller set" was wrong and is withdrawn. Same test packets as the third part; predictions committed before the computation, after a trial on older packets.
+
+Fewer cycles of the networks (all places, thresholds together) at the same share of correct packets, %, mean [smallest, largest channel]:
+
+| compared with | RedCap | NB-IoT |
+|---|---|---|
+| only before decoding | 18.2 [17.3, 19.2] | 37.8 [36.6, 38.7] |
+| only inside the decoder | 25.8 [24.2, 27.8] | 38.8 [36.1, 40.6] |
+| only before the joint attempts | 44.7 [42.9, 46.8] | 12.3 [11.4, 12.7] |
+| before decoding + inside the decoder | 12.9 [12.1, 14.4] | 34.7 [32.4, 36.3] |
+| before decoding + before the joint attempts | 6.0 [5.2, 7.5] | 5.5 [4.1, 7.7] |
+| inside the decoder + before the joint attempts | 11.9 [11.0, 13.2] | 0.8 [-0.4, 1.5] |
+| networks, thresholds chosen alone | 0.4 [0.3, 0.5] | 2.3 [1.4, 3.7] |
+| networks, thresholds from the cost of the next step, no tuning | 5.1 [4.4, 5.9] | 0.8 [-0.0, 2.9] |
+| linear rule, thresholds together | 11.5 [10.6, 12.7] | 7.6 [6.7, 9.2] |
+| linear rule, thresholds alone | 14.5 [12.8, 15.4] | 9.9 [8.2, 12.2] |
+| linear rule, thresholds from the cost of the next step | 28.4 [23.9, 34.2] | 5.0 [4.4, 5.5] |
+| networks trained on the value of going on | -1.2 [-1.7, -0.5] | -0.1 [-2.0, 3.4] |
+
+- **V1 to V4 held.** V4: training on the value of going on helps by 1.2% in RedCap and not in NB-IoT.
+- In NB-IoT the untuned linear thresholds beat the tuned ones of the main table; the lead of the networks is then 4 to 6%, not 7 to 9%.
+- `all_sets.csv`: all sets of single decisions with the first training. Best with three in RedCap: 1, 3, 5. Best with four in NB-IoT: 2, 3, 5, 6.
+- Neural against linear with faster decoders (`decoder_cost.csv`, 1, 5, 10, 20 times): RedCap 11.5, 13.1, 12.4, 12.0%; NB-IoT 7.6, 3.7, 3.1, 2.4%.
+
+Frozen networks and thresholds in new conditions (`outside.csv`, mean of four channels). **U1 held:** mean loss at most 0.5 points, cycles saved on every channel.
+
+| condition | receiver | full receiver loses, % | saved, % | additional loss, points | fewer cycles than linear, % |
+|---|---|---|---|---|---|
+| link aimed at 10% loss | RedCap | 11.2 | 44 | 0.06 | 19 |
+| link aimed at 10% loss | NB-IoT | 10.6 | 32 | 0.20 | 7 |
+| link aimed at 5% | RedCap | 5.9 | 40 | 0.06 | 3 |
+| link aimed at 5% | NB-IoT | 5.2 | 15 | 0.05 | 5 |
+| link aimed at 1% | RedCap | 0.6 | 18 | 0.01 | 6 |
+| link aimed at 1% | NB-IoT | 1.9 | 8 | 0.02 | 3 |
+| third base station, 6 dB weaker | RedCap | 34.1 | 59 | 0.20 | 12 |
+| third base station, 6 dB weaker | NB-IoT | 33.2 | 46 | 0.19 | 12 |
+| SIR -10 to -3 dB | RedCap | 30.1 | 58 | 0.19 | 5 |
+| SIR -10 to -3 dB | NB-IoT | 25.9 | 34 | 0.45 | 9 |
+
+The NB-IoT links aimed at 1% lost 1.9%. In that condition the linear rule covers only three of the four channels. `tail.csv`: 95th percentile of the cycles per packet in the main test.

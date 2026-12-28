@@ -617,6 +617,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/real/ablate.py", ["supplementary/dfe_study/letter_gain/3gpp/real/ablation.csv", "supplementary/dfe_study/letter_gain/3gpp/real/decoder_cost.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: lost work, SIR and all prices with the real checksum": (
         "supplementary/dfe_study/letter_gain/3gpp/real/crc_more.py", ["supplementary/dfe_study/letter_gain/3gpp/real/crc_waste.csv", "supplementary/dfe_study/letter_gain/3gpp/real/crc_sir.csv", "supplementary/dfe_study/letter_gain/3gpp/real/crc_tradeoff.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: every set of decision places, thresholds alone or together, networks trained on the value of going on": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/policy.py", ["supplementary/dfe_study/letter_gain/3gpp/real/coordination.csv", "supplementary/dfe_study/letter_gain/3gpp/real/all_sets.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: better links, a third base station, strong interference, slowest packets": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/outside.py", ["supplementary/dfe_study/letter_gain/3gpp/real/outside.csv", "supplementary/dfe_study/letter_gain/3gpp/real/tail.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: clock cycles of the checksum": (
         "supplementary/dfe_study/letter_gain/3gpp/real/crc_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/real/crc_cost.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: work against lost packets for all prices": (
