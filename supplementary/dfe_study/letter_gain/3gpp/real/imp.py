@@ -36,7 +36,7 @@ def told(n0, how, r):
 _nre = np.array(link._n + [link._d[i] for i in link._p]); SCn = _nre[:, 1]
 def nb(kind, n, seed, tau=0, nu=0, mu=0, noise='known', win=True, snr=None, sir=None):
     """tau in us, nu and mu in Hz: a number, or (lo, hi) for a uniform draw per block"""
-    g = torch.Generator().manual_seed(seed); r = np.random.default_rng(seed); d = lambda v: r.uniform(*v, n) if isinstance(v, tuple) else np.full(n, float(v)); ta, nu, mu = d(tau) * 1e-6, d(nu), d(mu); ea = np.clip(-ta, 0, CP[2]) * win; snr = r.uniform(5, 25, n) if snr is None else np.full(n, float(snr)); sir = r.uniform(-3, 15, n) if sir is None else np.full(n, float(sir))
+    g = torch.Generator().manual_seed(seed); r = np.random.default_rng(seed); d = lambda v: r.uniform(*v, n) if isinstance(v, tuple) else np.full(n, float(v)); ta, nu, mu = d(tau) * 1e-6, d(nu), d(mu); ea = np.clip(-ta, 0, CP[2]) * win; snr = r.uniform(5, 25, n) if snr is None else d(snr); sir = r.uniform(-3, 15, n) if sir is None else d(sir)
     c, b = link.encode(torch.randint(0, 2, (n, link.A), generator=g)); e = b.reshape(n, -1)[:, link.RM].reshape(n, 160, 2); x = torch.cat([torch.randint(0, 4, (n, 8), generator=g), 2 * e[..., 0] + e[..., 1]], 1).numpy(); h, q = cells(kind, n, g, 'nb')
     S = np.zeros((n, 16, 12), np.complex64); S[:, _nre[:, 0] + 1, _nre[:, 1]] = Q[x]; z = through(Q[r.integers(0, 4, (n, 16, 12))], q, ta, nu + mu, ea) * 10 ** (-sir[:, None, None] / 20)
     y = through(S, h, np.zeros(n), mu, ea) + z; y = y[:, _nre[:, 0], _nre[:, 1]] + 10 ** (-snr[:, None] / 20) * (r.normal(size=(n, 168)) + 1j * r.normal(size=(n, 168))) / 2 ** .5
@@ -45,7 +45,7 @@ def nb(kind, n, seed, tau=0, nu=0, mu=0, noise='known', win=True, snr=None, sir=
 _dl = np.array([l for l in rc._sym for _ in range(72)]); NBL = np.stack([np.r_[[2] * 6, [11] * 6, _dl[rc.REI[b]]] for b in range(6)]); NBK = np.stack([12 * b + rc.SCI for b in range(6)])
 assert all((rc._re[rc.REI[b], 1] == NBK[b, 12:]).all() and (rc._re[rc.REI[b], 0] == NBL[b, 12:]).all() for b in range(6))
 def red(kind, n, seed, tau=0, nu=0, mu=0, noise='known', win=True, snr=None, sir=None):
-    g = torch.Generator().manual_seed(seed); r = np.random.default_rng(seed); d = lambda v: r.uniform(*v, n) if isinstance(v, tuple) else np.full(n, float(v)); ta, nu, mu = d(tau) * 1e-6, d(nu), d(mu); ea = np.clip(-ta, 0, CP[2]) * win; snr = r.uniform(0, 20, n) if snr is None else np.full(n, float(snr)); sir = r.uniform(-3, 15, n) if sir is None else np.full(n, float(sir))
+    g = torch.Generator().manual_seed(seed); r = np.random.default_rng(seed); d = lambda v: r.uniform(*v, n) if isinstance(v, tuple) else np.full(n, float(v)); ta, nu, mu = d(tau) * 1e-6, d(nu), d(mu); ea = np.clip(-ta, 0, CP[2]) * win; snr = r.uniform(0, 20, n) if snr is None else d(snr); sir = r.uniform(-3, 15, n) if sir is None else d(sir)
     a = r.integers(0, 2, (n, rc.INFO - 16)); c = np.c_[a, rc.crc16(a)]; w = rc.ldpc(c).reshape(n, -1); x = np.concatenate([r.integers(0, 4, (n, 6, 12)), 2 * w[:, rc.POS[:, ::2]] + w[:, rc.POS[:, 1::2]]], 2); h, u = cells(kind, n, g, 'rc'); at = lambda c, i: (c[0], c[1][i]) if isinstance(c, tuple) else c[i]
     S = np.zeros((n, 16, 72), np.complex64); S[:, NBL + 1, NBK] = Q[x]; z = np.concatenate([through(Q[r.integers(0, 4, (len(i), 16, 72))], at(u, i), ta[i], (nu + mu)[i], ea[i]) for i in np.array_split(np.arange(n), max(1, n // 50))]) * 10 ** (-sir[:, None, None] / 20)
     s = np.concatenate([through(S[i], at(h, i), np.zeros(len(i)), mu[i], ea[i]) for i in np.array_split(np.arange(n), max(1, n // 50))])
