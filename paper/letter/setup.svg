@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 890" role="img" aria-labelledby="st sd" font-family="'Helvetica Neue',Helvetica,Arial,'Liberation Sans',sans-serif">
+<title id="st">One sensor, two base stations, one frequency</title>
+<desc id="sd">Illustration. A sensor on a warehouse shelf receives a packet from its own base station. A neighbouring base station sends to other devices on the same frequency, and its signal also reaches the sensor. The sensor separates the two signals and, before every step, decides whether to go on or to stop.</desc>
+<defs>
+<marker id="mb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f66c1"/></marker>
+<marker id="mo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#c9501c"/></marker>
+<marker id="mk" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#33434d"/></marker>
+<g id="box"><rect width="34" height="28" rx="2" fill="#d9b98c" stroke="#a98652"/><path d="M12 0h10v11h-10z" fill="#c29d68"/></g>
+<g id="tower" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M-30 210L0 0L30 210M-22 152H22M-14 98H14M-22 152L14 98M-30 210L22 152"/><path d="M-13 -4v-36M13 -4v-36M0 0v-46" stroke-width="8"/></g>
+</defs>
+<rect width="1200" height="900" fill="#fff"/>
+<text x="600" y="46" font-size="32" font-weight="700" fill="#162026" text-anchor="middle">One sensor, two base stations, one frequency</text>
+<!-- ground and building -->
+<path d="M20 520H1180" stroke="#8a989f" stroke-width="3"/>
+<path d="M300 520V210L600 118L900 210V520z" fill="#f3f6f7" stroke="#55636d" stroke-width="4" stroke-linejoin="round"/>
+<text x="600" y="172" font-size="21" font-weight="600" fill="#55636d" text-anchor="middle">Warehouse</text>
+<!-- shelves -->
+<g stroke="#4c6472" stroke-width="5" fill="none"><path d="M340 520V330M490 520V330M340 390H490M340 455H490M710 520V330M860 520V330M710 390H860M710 455H860"/></g>
+<g><use href="#box" x="352" y="360"/><use href="#box" x="392" y="360"/><use href="#box" x="444" y="360"/><use href="#box" x="352" y="425"/><use href="#box" x="410" y="425"/><use href="#box" x="372" y="490"/><use href="#box" x="444" y="490"/><use href="#box" x="722" y="360"/><use href="#box" x="800" y="360"/><use href="#box" x="750" y="425"/><use href="#box" x="790" y="425"/><use href="#box" x="722" y="490"/><use href="#box" x="762" y="490"/><use href="#box" x="816" y="490"/></g>
+<!-- sensor on a post -->
+<path d="M600 520V436M600 384V372" stroke="#4c6472" stroke-width="6"/><rect x="566" y="314" width="68" height="58" rx="9" fill="#006c78"/><path d="M600 314v-34" stroke="#006c78" stroke-width="5"/><circle cx="600" cy="278" r="7" fill="#006c78"/><circle cx="600" cy="343" r="11" fill="#fff"/><circle cx="600" cy="343" r="5" fill="#006c78"/>
+<text x="600" y="402" font-size="20" font-weight="700" fill="#162026" text-anchor="middle" stroke="#f3f6f7" stroke-width="6" paint-order="stroke">Sensor</text><text x="600" y="426" font-size="17" fill="#33434d" text-anchor="middle" stroke="#f3f6f7" stroke-width="6" paint-order="stroke">one antenna</text>
+<!-- towers -->
+<use href="#tower" x="130" y="310" stroke="#1f66c1"/><use href="#tower" x="1070" y="310" stroke="#c9501c"/>
+<text x="130" y="550" font-size="20" font-weight="700" fill="#1f66c1" text-anchor="middle">Its own base station</text>
+<text x="1180" y="550" font-size="20" font-weight="700" fill="#b04414" text-anchor="end">Neighbouring base station</text>
+<!-- signals -->
+<path d="M160 270L582 277" stroke="#1f66c1" stroke-width="6" marker-end="url(#mb)" fill="none"/>
+<path d="M1040 270L618 277" stroke="#c9501c" stroke-width="6" stroke-dasharray="14 9" marker-end="url(#mo)" fill="none"/>
+<path d="M1050 300L964 416" stroke="#c9501c" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#mo)" fill="none"/>
+<text x="395" y="257" font-size="19" font-weight="600" fill="#1f66c1" text-anchor="middle">the packet it needs</text>
+<text x="805" y="257" font-size="19" font-weight="600" fill="#b04414" text-anchor="middle">interference</text>
+<g><rect x="944" y="458" width="32" height="56" rx="5" fill="#33434d"/><rect x="949" y="465" width="22" height="38" fill="#e3f1f2"/></g>
+<text x="960" y="440" font-size="16" fill="#33434d" text-anchor="middle" stroke="#fff" stroke-width="5" paint-order="stroke">other device</text>
+<!-- three steps -->
+<g fill="#f3f6f7" stroke="#dbe2e6" stroke-width="2"><rect x="30" y="590" width="350" height="250" rx="14"/><rect x="425" y="590" width="350" height="250" rx="14"/><rect x="820" y="590" width="350" height="250" rx="14" fill="#e3f1f2" stroke="#9cc9cd"/></g>
+<g stroke="#33434d" stroke-width="3"><path d="M384 715H418" marker-end="url(#mk)"/><path d="M779 715H813" marker-end="url(#mk)"/></g>
+<g font-size="21" font-weight="700" fill="#162026"><text x="52" y="626">1. The signals overlap</text><text x="447" y="626">2. The sensor separates them</text><text x="842" y="626">3. Before every step it asks:</text></g>
+<g fill="none" stroke-width="4"><path d="M56 685q18 -40 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0" stroke="#1f66c1"/><path d="M66 685q18 -62 36 0t36 0t36 0t36 0t36 0t36 0t36 0t36 0" stroke="#c9501c" stroke-dasharray="8 5"/></g>
+<g font-size="18" fill="#33434d"><text x="52" y="752">Same frequency, same time.</text><text x="52" y="777">If the sensor takes the second</text><text x="52" y="802">for noise, about 1 packet in 3 is lost.</text>
+<text x="447" y="668">It estimates both channels and</text><text x="447" y="693">detects both signals together.</text>
+<text x="447" y="738"><tspan font-weight="700" fill="#006c78">13 to 14 more</tspan> packets in 100</text><text x="447" y="768"><tspan font-weight="700" fill="#b04414">almost 2 ×</tspan> the computation,</text><text x="447" y="793">more than half of it for packets</text><text x="447" y="818">that are lost anyway</text>
+<text x="842" y="733"><tspan font-weight="700">Yes:</tspan> go on</text><text x="970" y="733"><tspan font-weight="700">No:</tspan> stop, save work</text>
+<text x="842" y="775"><tspan font-weight="700" fill="#006c78">55 to 59% less</tspan> computation,</text><text x="842" y="798">and at most about 1 more packet</text><text x="842" y="821">in 1000 is lost</text></g>
+<rect x="842" y="650" width="306" height="50" rx="25" fill="#006c78"/><text x="995" y="682" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">Still worth the effort?</text>
+<text x="600" y="876" font-size="16" fill="#55636d" text-anchor="middle">Illustration, not to scale. The numbers are simulation results for RedCap, a simple form of 5G.</text>
+</svg>
