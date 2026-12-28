@@ -55,10 +55,19 @@ Imported on 2026-12-19 from [Gilzuk/relaynet2](https://github.com/Gilzuk/relayne
 page files of `docs/`, byte for byte, without their history. The history stays in relaynet2,
 including the commits the paper names (the streaming protocol commits `c1362e51` … `d0dc6f70` and
 the source commits in `paper/ieee/README.md`). The paper's *Data and Code Availability* section
-still cites relaynet2. `provenance_audit.py` is relaynet2's, limited to the experiments present
+links this repository, and Supplementary Section S29 also links relaynet2. `provenance_audit.py` is relaynet2's, limited to the experiments present
 here.
 
 Not included: the thesis and its experiments, the `relaynet` simulation package, and the defense
 and seminar material. `paper/ieee/make_figures.py` reads the thesis results of relaynet2 and runs only in a
 relaynet2 checkout. `paper/ieee/check_numbers.py` runs here and reads the thesis chapters from a
 relaynet2 clone named by `THESIS_REPO` (default `../relaynet2`).
+
+## License
+
+The code and the simulation results are under the [MIT License](LICENSE). Two parts are not covered by it:
+
+- The manuscripts (the text, figures and PDFs in `paper/` and `docs/`). All rights stay with the author.
+- The robot-route data, derived from the DICHASUS CA02 recording by F. Euchner and M. Gauger
+  ([DaRUS](https://doi.org/10.18419/DARUS-2507)), which is under CC BY 4.0. See
+  [`FIELD.md`](supplementary/dfe_study/transfer200/FIELD.md).
