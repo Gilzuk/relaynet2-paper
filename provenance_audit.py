@@ -613,6 +613,12 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/real/sync_sweep.py", ["supplementary/dfe_study/letter_gain/3gpp/real/sync_sweep.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: illustration of the energy from published power figures": (
         "supplementary/dfe_study/letter_gain/3gpp/real/energy.py", ["supplementary/dfe_study/letter_gain/3gpp/real/energy.csv", "supplementary/dfe_study/letter_gain/3gpp/real/budget.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: real checksum, places of the decisions, information rule, faster decoders": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/ablate.py", ["supplementary/dfe_study/letter_gain/3gpp/real/ablation.csv", "supplementary/dfe_study/letter_gain/3gpp/real/decoder_cost.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: lost work, SIR and all prices with the real checksum": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/crc_more.py", ["supplementary/dfe_study/letter_gain/3gpp/real/crc_waste.csv", "supplementary/dfe_study/letter_gain/3gpp/real/crc_sir.csv", "supplementary/dfe_study/letter_gain/3gpp/real/crc_tradeoff.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: clock cycles of the checksum": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/crc_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/real/crc_cost.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: work against lost packets for all prices": (
         "supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.py", ["supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Longer saturated channels and trellis with few states": (
