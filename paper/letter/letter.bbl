@@ -124,9 +124,6 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
   description,'' \url{https://github.com/openhwgroup/cv32e40p}, commit b353438,
   2026.
 
-\bibitem{TS36213}
-{3GPP}, ``{E-UTRA}; physical layer procedures, {Section} 16.4.2,'' TS 36.213.
-
 \bibitem{Rossi2022Vega}
 D.~Rossi, F.~Conti, M.~Eggiman \emph{et~al.}, ``{Vega}: A ten-core {SoC} for
   {IoT} endnodes with {DNN} acceleration and cognitive wake-up from
