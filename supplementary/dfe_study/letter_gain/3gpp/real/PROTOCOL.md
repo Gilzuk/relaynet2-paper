@@ -47,3 +47,18 @@ Written on 2026-12-28 after a critical review of the letter and after exploratio
 - **T4:** with a decoder that needs 10 times fewer cycles, and thresholds chosen again, the network still saves at least 25% (RedCap) and 35% (NB-IoT) of the cycles, mean of the four channels, and loses at most 0.5 points on every channel.
 Descriptive: a receiver with the simple stage only that may also stop early (`simple_stop`); decoders 5 and 20 times faster; cycles of the checksum (`crc_cost.py`).
 A failure is reported as such.
+
+# Fourth part: other operating points, a third cell, strong interference
+Written on 2026-12-28 after a second critical review and after a few hundred trial packets (seeds 1.590e9), before any test packet of this part (seeds 1.60e9 and up). Networks and thresholds are frozen: nothing is trained or tuned again. Real checksum, measured offsets, 5,000 RedCap packets and 10,000 NB-IoT blocks per channel and condition (`gen_more.py`, `outside.py`).
+- **Operating points**, aimed at 10, 5 and 1% lost packets with the full receiver (mean of the four channels): RedCap at 11.5 dB, 14 dB, and 22 dB with 8 to 15 dB SIR; NB-IoT at 16 dB, 24 dB, and 30 dB with 8 to 15 dB SIR. Otherwise as in the main test. 22 and 30 dB lie outside the training range. The lost packets are reported as they come out.
+- **Third cell:** a second interfering base station, 6 dB weaker than the first, with its own channel, delay, frequency and identity, also in the synchronization signals. No receiver knows of it.
+- **Strong interference:** SIR from -10 to -3 dB, outside the training range.
+- **U1:** in all five conditions the networks lose at most 0.5 points (mean of the four channels) and need fewer cycles than the full receiver on every channel (intervals above zero).
+- Descriptive: the size of the saving in each condition, the linear rule at the same delivery, and the 95th percentile of the cycles per packet.
+A failure is reported as such.
+
+**Addition, same day: all sets of decision places, thresholds together or alone (`policy.py`).** The third part compared only four smaller sets of places. Thresholds come from the threshold packets as before; the comparison was tried on four channels of the old `te*` packets and is now computed on the test packets of the third part, which were seen before, but not by these rules. Written before that computation, for all eight channels:
+- **V1:** the best union of two families of places needs at most 8% more-than-necessary cycles, that is, deciding everywhere needs fewer cycles by 0 to 8% (mean per receiver). It contains the decision before the joint attempts in both receivers: with "before decoding" in RedCap, with "inside the decoder" in NB-IoT.
+- **V2:** any single family needs at least 10% more cycles than deciding everywhere, on every channel.
+- **V3:** choosing the thresholds of the networks alone, at the same price, costs at most 3% more cycles than choosing them together (mean per receiver).
+- **V4:** networks trained on the value of going on need 0 to 4% fewer cycles than ours in RedCap and make no difference in NB-IoT (within 2%), mean per receiver.

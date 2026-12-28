@@ -25,11 +25,6 @@
 D.~Ding, Y.~Pi, and C.~Chen, ``A first look at inter-cell interference in the
   wild,'' arXiv:2508.20060, 2025.
 
-\bibitem{Docomo2024R18}
-S.~Yoshioka, M.~Okano, T.~Min, M.~Okamura, and K.~Shima, ``Advanced
-  technologies for industry creation and solution co-creation in {3GPP}
-  {Release 18},'' \emph{NTT DOCOMO Tech. J.}, vol.~26, no.~2, 2024.
-
 \bibitem{Wang2017NBIoT}
 Y.-P.~E. Wang, X.~Lin, A.~Adhikary, A.~Gr{\"o}vlen, Y.~Sui, Y.~Blankenship,
   J.~Bergman, and H.~S. Razaghi, ``A primer on {3GPP} narrowband {Internet of
@@ -39,11 +34,6 @@ Y.-P.~E. Wang, X.~Lin, A.~Adhikary, A.~Gr{\"o}vlen, Y.~Sui, Y.~Blankenship,
 P.~A. Hoeher, S.~Badri-Hoeher, W.~Xu, and C.~Krakowski, ``Single-antenna
   co-channel interference cancellation for {TDMA} cellular radio systems,''
   \emph{IEEE Wireless Commun.}, vol.~12, no.~2, pp. 30--37, 2005.
-
-\bibitem{Zhou2009SAIC}
-Z.~Zhou and T.~Sato, ``A blind single antenna interference cancellation
-  algorithm for asynchronous {OFDM} communication systems,'' in \emph{Proc.
-  IEEE PIMRC}, 2009, pp. 1226--1230.
 
 \bibitem{Kienle2005Stop}
 F.~Kienle and N.~Wehn, ``Low complexity stopping criterion for {LDPC} code
@@ -63,11 +53,6 @@ N.~Strodthoff, B.~G{\"o}ktepe, T.~Schierl, C.~Hellge, and W.~Samek, ``Enhanced
   machine learning techniques for early {HARQ} feedback prediction in {5G},''
   \emph{IEEE J. Sel. Areas Commun.}, vol.~37, no.~11, pp. 2573--2587, 2019.
 
-\bibitem{Coskun2026IR}
-M.~C. Co{\c{s}}kun, A.~Elkelesh, A.~Mandal, and H.~Esfahanizadeh, ``Enhanced
-  feedback mechanisms for resource-efficient incremental redundancy,''
-  arXiv:2607.14247, 2026.
-
 \bibitem{Lai2011JAER}
 I.-W. Lai, G.~Ascheid, H.~Meyr, and T.-D. Chiueh, ``Efficient channel-adaptive
   {MIMO} detection using just-acceptable error rate,'' \emph{IEEE Trans.
@@ -78,6 +63,21 @@ S.~Chaudhari, H.~Kwon, and K.-B. Song, ``Reliable and low-complexity {MIMO}
   detector selection using neural network,'' in \emph{Proc. ICNC}, 2020, pp.
   608--613.
 
+\bibitem{Joung2011IDD}
+H.-S. Joung, K.-J. Choi, K.-J. Kim, and K.-S. Kim, ``Low complexity iterative
+  detection and decoding using an adaptive early termination scheme in {MIMO}
+  system,'' \emph{J. Korea Inf. Commun. Soc.}, vol.~36, no.~8C, pp. 522--528,
+  2011.
+
+\bibitem{Sun2005Select}
+K.-T. Sun and J.~Choi, ``Selective detection in an iterative soft-interference
+  cancellation receiver,'' in \emph{Proc. APCC}, 2005, pp. 1005--1008.
+
+\bibitem{Wiesmayr2022DUIDD}
+R.~Wiesmayr, C.~Dick, J.~Hoydis, and C.~Studer, ``{DUIDD}: Deep-unfolded
+  interleaved detection and decoding for {MIMO} wireless systems,'' in
+  \emph{Proc. Asilomar Conf. Signals, Syst., Comput.}, 2022, pp. 181--188.
+
 \bibitem{Zukerman2026Thesis}
 G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
   comparative study of classical and neural network relay strategies,'' M.Sc.
@@ -87,43 +87,27 @@ G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
 ------, ``Compact neural equalization and decoding in nonlinear two-hop
   links,'' 2026, manuscript, https://gilzuk.github.io/relaynet2-paper/.
 
-\bibitem{TS38212}
-{3GPP}, ``{NR}; multiplexing and channel coding,'' TS 38.212.
-
-\bibitem{TS36212}
-------, ``{E-UTRA}; multiplexing and channel coding,'' TS 36.212.
+\bibitem{TS212}
+{3GPP}, ``{NR} / {E-UTRA}; multiplexing and channel coding,'' TS 38.212 and TS
+  36.212.
 
 \bibitem{Shao2003Tail}
 R.~Y. Shao, S.~Lin, and M.~P.~C. Fossorier, ``Two decoding algorithms for
   tailbiting codes,'' \emph{IEEE Trans. Commun.}, vol.~51, no.~10, pp.
   1658--1665, 2003.
 
-\bibitem{TS38211}
-{3GPP}, ``{NR}; physical channels and modulation,'' TS 38.211.
+\bibitem{TS211}
+{3GPP}, ``{NR} / {E-UTRA}; physical channels and modulation,'' TS 38.211 and TS
+  36.211.
 
-\bibitem{TS36211}
-------, ``{E-UTRA}; physical channels and modulation,'' TS 36.211.
-
-\bibitem{TS38101}
-------, ``{NR}; user equipment ({UE}) radio transmission and reception; {Part
-  4}: Performance requirements,'' TS 38.101-4.
-
-\bibitem{TS36101}
-------, ``{E-UTRA}; user equipment ({UE}) radio transmission and reception,
-  {Annex~B},'' TS 36.101.
+\bibitem{TS101}
+------, ``{NR} / {E-UTRA}; {UE} radio transmission and reception,'' TS 38.101-4
+  and TS 36.101, {Annex~B}.
 
 \bibitem{CA02}
 F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
   {LoS} day 1,'' DaRUS, V1, file dichasus-ca02.tfrecords, 2022, doi:
   10.18419/DARUS-2507.
-
-\bibitem{TS38133}
-{3GPP}, ``{NR}; requirements for support of radio resource management,
-  {Section} 7.4,'' TS 38.133.
-
-\bibitem{TS38104}
-------, ``{NR}; base station ({BS}) radio transmission and reception, {Section}
-  6.5.1,'' TS 38.104.
 
 \bibitem{cv32e40p}
 {OpenHW Group}, ``{CV32E40P}: 4-stage in-order {RISC-V} core, hardware
@@ -140,8 +124,5 @@ D.~Rossi, F.~Conti, M.~Eggiman \emph{et~al.}, ``{Vega}: A ten-core {SoC} for
 A.~Sørensen, H.~Wang \emph{et~al.}, ``Modeling and experimental validation for
   battery lifetime estimation in {NB-IoT} and {LTE-M},'' \emph{IEEE Internet
   Things J.}, vol.~9, no.~12, pp. 9804--9819, 2022.
-
-\bibitem{TS38214}
-{3GPP}, ``{NR}; physical layer procedures for data, {Section} 5.3,'' TS 38.214.
 
 \end{thebibliography}
