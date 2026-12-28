@@ -32,3 +32,18 @@ Written after exploration on development packets (seeds 1.40e9 to 1.411e9) and b
 - **S3:** the same against the one-number rule and against the decoder rule.
 - **S4:** the full receiver delivers at most 1 point less with the measured offsets than with the true ones on the same packets (upper end), and the identity is found in at least 95% of the packets.
 Descriptive: errors of the measurement, results by SIR, number of bursts, new fading in every burst.
+
+# Third part: real checksum, places of the decisions, a rule from information theory, faster decoders
+Written on 2026-12-28 after a critical review of the letter and after exploration on the test packets of the second part (`te*`, now development packets), and before any new test packet (seeds 1.50e9 and up) was made.
+
+**Why.** (1) The code compared the decoded bits with the sent bits where the letter says "checksum". The packets always carried a real CRC; now the receivers check it (`crc.py`) and never see the sent bits. (2) For NB-IoT the decoder rule never lost as many packets as the network, so it was compared at a better delivery, not at the same one. All rules now get thresholds for a wider range of prices (`points.py`, WIDE), and the table says whether a rule reaches the network's delivery. (3) It was not shown which decisions bring the saving. (4) A rule from information theory was missing.
+
+**Rules.** Networks, linear rule, one-number rule and their training: unchanged, nothing trained again. New: *information* (mutual information at the estimated powers at the decisions outside the decoder, the decoder rule inside), *lazy* (the same, only before and inside a decoding), and the networks in some places only (before a decoding; inside the decoder; before a joint attempt; everywhere except before a joint attempt). No cycles are charged for deciding to any of them except the linear rule. All thresholds come from the threshold packets of the first part.
+
+**Test:** 40,000 new RedCap packets and 60,000 new NB-IoT blocks per channel, made as in the second part. A wrong packet whose checksum passes counts as lost. On every channel, 95% intervals over packets and trainings:
+- **T1:** with the real checksum the network saves at least 30% of the cycles of the full receiver (lower end), loses at most 0.5 points (upper end), and needs fewer cycles than the linear, one-number, decoder, information and lazy rules at the same share of correct packets (intervals above zero).
+- **T2:** wrong packets that pass the checksum are at most 0.01% of the packets.
+- **T3:** the networks everywhere need fewer cycles than the networks in any of the four smaller sets of places (intervals above zero).
+- **T4:** with a decoder that needs 10 times fewer cycles, and thresholds chosen again, the network still saves at least 25% (RedCap) and 35% (NB-IoT) of the cycles, mean of the four channels, and loses at most 0.5 points on every channel.
+Descriptive: a receiver with the simple stage only that may also stop early (`simple_stop`); decoders 5 and 20 times faster; cycles of the checksum (`crc_cost.py`).
+A failure is reported as such.
