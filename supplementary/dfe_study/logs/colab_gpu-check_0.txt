@@ -1,0 +1,4 @@
+nb GPU gives the same integers as the CPU code on 1200 blocks
+nb GPU 11.37 us per block
+rc GPU gives the same integers as the CPU code on 1200 blocks
+rc GPU 25.29 us per block

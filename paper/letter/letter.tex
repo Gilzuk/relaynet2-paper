@@ -1,0 +1,155 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\input{values.tex}
+\hypersetup{pdftitle={Is This Packet Worth the Effort? Learned Stopping Across an Interference-Cancelling Receiver for Cellular IoT},pdfauthor={Gil Zukerman}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{Is This Packet Worth the Effort? Learned Stopping Across an Interference-Cancelling Receiver\\for Cellular IoT}
+\author{Gil~Zukerman%
+\thanks{G. Zukerman received the M.Sc. degree in electrical engineering from Tel Aviv University, Tel Aviv, Israel, and is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University (e-mail: gil.zukerman@mail.tau.ac.il). The source code and data are available from the author upon request. The test rules were written before each run.}}
+\markboth{Submitted to IEEE Communications Letters}{Zukerman: Learned Stopping Across an Interference-Cancelling Receiver for Cellular IoT}
+\maketitle
+
+\begin{abstract}
+A receiver works hardest on the packets it cannot save. Simple 5G devices (RedCap) can detect an interfering cell and deliver \vRcGainMin{} to \vRcGainMax{} more packets in every hundred, at almost twice the computation. We decide at every step, not only in the decoder, whether the next one is worth its clock cycles on a simulated RISC-V processor. In 3GPP and measured channels, tiny neural networks save \vRcSaveMin{} to \vRcSaveMax\% of the cycles (NB-IoT: \vSaveMin{} to \vSaveMax\%) and lose at most \vLostMax{}\% of the packets. From published power figures, we estimate about \vEnAbout\% less energy to receive a RedCap packet.
+\end{abstract}
+\begin{IEEEkeywords}
+Co-channel interference, early stopping, low-complexity receivers, NB-IoT, neural networks, RedCap.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{R}{edCap} is the 5G standard for simple devices such as industrial sensors \cite{Docomo2024R18}. NB-IoT serves even simpler ones over a channel of 180~kHz \cite{Wang2017NBIoT}. Neighbouring base stations often use the same frequencies. A measurement of operating 4G and 5G networks on a campus found at least one interfering cell for every device \cite{Ding2025ICI}. A device with several antennas can suppress such a signal, but a cheap device often has only one.
+
+One antenna is enough if the device estimates both channels and detects both signals together. This is known from GSM \cite{Hoeher2005SAIC} and has been studied for OFDM without knowledge of the second signal \cite{Zhou2009SAIC}. The price is computation: the receiver searches from several starting points, decodes, and tries again if the checksum fails. In our tests, \vWasteMin{} to \vWasteMax\% of all cycles go into packets that are lost anyway.
+
+Stopping early is a known remedy, but the work we know of applies it to the decoder alone. Rules stop an LDPC decoder on blocks that it cannot decode \cite{Kienle2005Stop}, and learned rules do the same \cite{Gunturu2021Stop}. Others predict before or during the decoding whether it will fail, to ask earlier for a retransmission \cite{Strodthoff2019EHARQ,Coskun2026IR}. When two signals are separated, however, the decoder is only a part of the cost.
+
+\subsubsection*{Contribution}
+\begin{itemize}
+\item We treat the whole receiver, with channel estimation, separation of the signals and decoding, as one stopping problem with a single price for a lost packet, and solve it with networks of 16 units.
+\item We show how close this comes to a perfect decision (\vRcPerfMin{} to \vRcPerfMax\% of its saving in RedCap), and compare it with known rules and with a linear rule that has the same inputs.
+\item We test RedCap in the setting of time division duplex (TDD), where 3GPP requires roughly aligned cells, and NB-IoT as a second case. The remaining offsets break joint detection with a smooth channel model. The device measures them on the synchronization signals and corrects them at 1 to 2\% more cycles per attempt. All costs are cycles of a complete integer program.
+\end{itemize}
+This letter follows the author's thesis \cite{Zukerman2026Thesis}. A longer paper \cite{Zukerman2026TwoHop} studies small networks in a two-hop link. The letter shares its measured channels; the problem, the receivers and the results are new.
+
+\section{Link and Receiver}
+\subsubsection*{Signal} Both standards send OFDM symbols with 15~kHz between the subcarriers. On the resource element of symbol $l$ and subcarrier $k$ the device receives
+\begin{equation}
+y_{l,k}=h_k s_{l,k}+10^{-\mathrm{SIR}/20}g_k r_{l,k} b_{l,k}+w_{l,k} ,\label{eq:link}
+\end{equation}
+with the wanted symbol $s$, the unknown symbol $b$ of the other cell, the two channels $h$ and $g$, and noise $w$. SIR is the ratio of signal to interference in dB. The other cell arrives $\tau$ later and its carrier is off by $\nu$. While $\tau$ stays inside the cyclic prefix, this turns its signal by
+\begin{equation}
+r_{l,k}=e^{\,j2\pi(\nu t_l-k\Delta f\tau)} ,\label{eq:rot}
+\end{equation}
+where $t_l$ is the start of symbol $l$ and $\Delta f$ is 15~kHz. Our simulation does not use (\ref{eq:rot}) but adds up every echo with its true delay, so symbols and subcarriers also leak into each other.
+
+\subsubsection*{Packets} A RedCap packet covers 72 subcarriers and carries 528 data bits with the LDPC code of 5G \cite{TS38212}. An NB-IoT block fills 1~ms and 12 subcarriers and carries 120 data bits with a tail-biting convolutional code \cite{TS36212}. All data symbols are QPSK.
+
+\subsubsection*{Receiver} The \emph{simple} stage estimates $h$ from the known symbols and treats the other cell as noise. If the checksum fails, a \emph{joint attempt} follows. It describes each channel over 12 subcarriers by level, slope and curvature, improves four starting points by expectation maximization over the 16 possible symbol pairs on a part of the packet, refines the best one on the whole packet, and decodes. RedCap allows one attempt, NB-IoT four with new random starts. The LDPC decoder makes up to 20 rounds and ends when all parity checks hold. The NB-IoT decoder goes three times around the block and ends after the first round if the best path closes on itself, a known rule \cite{Shao2003Tail} that we give to every receiver here.
+
+\subsubsection*{Offsets} A slope can follow the turn over $k$ only for a very small $\tau$. We therefore put $r_{l,k}$ into the joint attempt as a known factor. The device obtains $\tau$ and $\nu$ from the synchronization signals: the SS/PBCH block of 5G \cite{TS38211} or the NSSS of NB-IoT \cite{TS36211}. We assume that aligned cells send them at the same moment. It subtracts the known signal of its own cell, searches the identity of the other cell among all candidates, and correlates with the known symbols of that cell over a grid of delays and frequencies, added over 16 bursts in 0.32~s. The powers of all strong echoes give their mean delay. Base stations do not move, so the result can be stored. If the other cell arrives first, the device starts its window with it.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,b/.style={draw,rounded corners=1.5pt,align=center,minimum height=8mm,inner sep=3pt,minimum width=22mm},q/.style={circle,draw,solid,fill=black!8,inner sep=1.2pt,font=\scriptsize}]
+\node[b] (s) {Simple stage};
+\node[b,right=14mm of s] (d1) {Decoder,\\first part};
+\node[b,right=8mm of d1] (d2) {Decoder, rest,\\and checksum};
+\node[b,below=9mm of s] (j) {Joint attempt};
+\node[b,below=9mm of d1] (e1) {Decoder,\\first part};
+\node[b,below=9mm of d2] (e2) {Decoder, rest,\\and checksum};
+\draw[->] (s) -- node[q]{1} (d1);
+\draw[->] (d1) -- node[q]{2} (d2);
+\draw[->] (j) -- node[q]{4} (e1);
+\draw[->] (e1) -- node[q]{5} (e2);
+\draw[->] (d2.south) -- ++(0,-3.2mm) -| node[q,pos=.25]{3} (j.north);
+\draw[->,dashed] (e2.south) -- ++(0,-4mm) -| node[q,pos=.25]{6} (j.south);
+\end{tikzpicture}
+\caption{The receiver and its decisions. If the checksum is correct, the packet is delivered and nothing more is done. Decisions 1, 2, 4 and 5 can skip a decoding; 3 and 6 can give up the packet. The first part of the decoder has 4 rounds in RedCap and one in NB-IoT. Only NB-IoT has decision 6 and further attempts.}\label{fig:idea}
+\end{figure}
+
+\section{When to Stop}
+At decision $k$ (Fig.~\ref{fig:idea}) the receiver knows a few numbers $\mathbf{x}_k$. It can go on or skip the step. Let $C$ be the cycles spent on a packet and $L$ be 1 if a packet is lost and 0 otherwise. We look for the decisions with the lowest
+\begin{equation}
+J=\mathrm{E}[C]+\lambda\,\mathrm{E}[L] ,\label{eq:cost}
+\end{equation}
+where $\lambda$ is the price of a lost packet in clock cycles. If only one step with the cost $c$ is left, and it delivers the packet with probability $p(\mathbf{x})$, the best decision is to go on when
+\begin{equation}
+p(\mathbf{x})>c/\lambda .\label{eq:stop}
+\end{equation}
+Our price is 400 million cycles for RedCap and 60 million for the smaller blocks of NB-IoT. A joint attempt with a full decoding in RedCap is then worth its cost from a chance of \vChance\% on. Earlier decisions also depend on the later ones. We therefore go on at decision $k$ when
+\begin{equation}
+\mathbf{v}_k^{\mathsf T}\tanh(\mathbf{W}_k\mathbf{x}_k+\mathbf{b}_k)+c_k>t_k ,\label{eq:net}
+\end{equation}
+learn the weights first, and then choose all thresholds $t_k$ together.
+
+\subsubsection*{Network} The left side of (\ref{eq:net}) is a network with one layer of 16 units, trained with the cross-entropy to tell whether the step will succeed; for decisions 3 and 6, whether any later attempt will. Its 6 to 13 inputs are almost free: signal and noise levels, how well the known symbols and the estimated signals fit, how reliable the symbols look, and, inside the decoder, the scores of the best paths or the number of failed parity checks. The five networks for RedCap have \vRcParams{} parameters, the six for NB-IoT \vParams.
+
+\subsubsection*{Training} We simulate packets with all steps carried out, so the outcome of every decision is known: 135\,000 for RedCap and 300\,000 for NB-IoT, with random errors of the offsets in place of the measurement. The thresholds minimize (\ref{eq:cost}) on 45\,000 and 60\,000 other packets.
+
+\subsubsection*{What we compare} \emph{Full} skips nothing. The \emph{linear} rule replaces each network by a weighted sum of the same inputs. The \emph{one-number} rule uses, for each decision, the single input that predicts best. The \emph{decoder} rule only stops the decoder, as in earlier work. The \emph{perfect} decision knows all outcomes in advance and takes the cheapest way to a correct packet, or none. It cannot be built, but no rule for this receiver can save more without losing packets. All rules have thresholds for (\ref{eq:cost}). We charge no cycles for the one-number and the decoder rule.
+
+\section{Results}
+\subsubsection*{Setting} RedCap uses the 3GPP channels TDL-A, TDL-B and TDL-C \cite{TS38101}, NB-IoT uses EPA, ETU and EVA \cite{TS36101}. Both also use channels measured along the route of a robot in a factory \cite{CA02}; one half of the route is for training, the other for the test. The signal-to-noise ratio is drawn from 0 to 20~dB for RedCap and 5 to 25~dB for NB-IoT, the SIR from $-3$ to 15~dB. The other cell is up to 4~\textmu s and 400~Hz off. In TDD networks, 3GPP requires cells on the same frequency to be aligned within 3~\textmu s \cite{TS38133}; 400~Hz are two base stations at 2~GHz, each at the limit of 0.1~ppm \cite{TS38104}. Four TDD bands between 1.9 and 2.7~GHz have synchronization signals with 15~kHz \cite{TS381011}. The device's own oscillator is up to 30~Hz off and its noise estimate up to 3~dB wrong. It stands still, so the synchronization signals see the channel of the packet, but in another part of the band. We test on \vRcN\,000 new packets per RedCap channel and \vN\,000 new blocks per NB-IoT channel, with three trainings. Test rules and predictions were fixed before the test packets were made. All of them held except one, on the channel ETU, which we report below.
+
+The same integer program runs on a computer, to count correct packets, and on the hardware description of the CV32E40P \cite{cv32e40p}, a small 32-bit RISC-V processor without floating point, to count cycles. In \vChipN{} complete runs all decisions agreed and the mean cycles were within \vChipDiff\% of the sums reported here.
+
+\begin{table*}[t]
+\caption{Correct packets and mean clock cycles per packet. Offsets between the cells measured by the device}\label{tab:main}
+\centering\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Correct packets (\%)} & \multicolumn{7}{c}{Clock cycles (millions)} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-11}
+Channel & Simple & Full & \textbf{Network} & Simple & Full & Decoder$^\dagger$ & One number$^\dagger$ & Linear$^\dagger$ & \textbf{Network} & Perfect & Saved by network (\%)\\
+\midrule
+\multicolumn{12}{@{}l}{\emph{RedCap}}\\
+\vRcRows
+\midrule
+\multicolumn{12}{@{}l}{\emph{NB-IoT}}\\
+\vRows
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\raggedright\footnotesize $^\dagger$At the same share of correct packets as the network. $^\ddagger$Channel model not used in training. In brackets: 95\% intervals over packets and trainings.
+\end{table*}
+
+\subsubsection*{Savings} Table~\ref{tab:main} lists the results. For RedCap, the full receiver delivers \vRcGainMin{} to \vRcGainMax{} points more packets than the simple one. The networks keep this gain, up to at most \vRcLostMax{} points, and remove \vRcSaveMin{} to \vRcSaveMax\% of the cycles. The receiver then needs fewer cycles than the simple one, because the simple one spends 20 decoder rounds on every packet that fails. For NB-IoT the gain is \vGainMin{} to \vGainMax{} points, the loss at most \vLostMax{}, and the saving \vSaveMin{} to \vSaveMax\%.
+
+Fig.~\ref{fig:saved} (left) draws the cycles of Table~\ref{tab:main} in percent of the full receiver. For RedCap the mean falls from \vRelRcDecoder\% with the decoder rule to \vRelRcOne\% with one number, \vRelRcLinear\% with the linear rule and \vRelRcNetwork\% with the networks; a perfect decision would need \vRelRcPerfect\%. For NB-IoT the decoder rule still needs \vRelNbDecoder\%, because the joint attempts dominate, and the networks \vRelNbNetwork\%. This is the reason to decide over the whole receiver.
+
+\subsubsection*{Quality of the decisions} The networks reach \vRcPerfMin{} to \vRcPerfMax\% of the perfect saving for RedCap and \vPerfMin{} to \vPerfMax\% for NB-IoT, where the random starts of the next attempt cannot be known in advance. At the same share of correct packets, the networks need \vRcNetOneMin{} to \vRcNetOneMax\% fewer cycles than the one-number rule for RedCap and \vNetOneMin{} to \vNetOneMax\% fewer for NB-IoT. Against the linear rule it is \vRcNetLinMin{} to \vRcNetLinMax\% and \vNetLinMin{} to \vNetLinMax\%. All these intervals exclude zero on every channel. Fig.~\ref{fig:saved} (right) shows that this does not depend on our price. A higher price $\lambda$ loses fewer packets but saves less. The networks lie above every other rule wherever both can be compared, and the lead grows when hardly any loss is allowed: at 0.02 points they save \vTrNet\% of the cycles, the linear rule \vTrLin\%, the one-number rule \vTrOne\% and the decoder rule \vTrDec\%. So most of the saving comes from deciding everywhere with several inputs, and the networks add a smaller part that is still worth having: in RedCap, all answers for a packet cost at most \vRcJudge{} cycles, a joint attempt \vRcJoint{} million.
+
+\begin{figure}[t]
+\centering\includegraphics{fig_real.pdf}
+\caption{Correct packets, mean of four channels. Left: against the strength of the interference, in the setting of Table~\ref{tab:main}. Right: full receiver against the time offset of the other cell, with and without the correction, other conditions ideal. The cyclic prefix is 4.7~\textmu s long.}\label{fig:real}
+\end{figure}
+
+\begin{figure*}[t]
+\centering\includegraphics{fig_saved.pdf}
+\caption{Clock cycles in the setting of Table~\ref{tab:main}. Left: in percent of the full receiver, mean and the four channels (dots); decoder, one-number and linear rule at the network's share of correct packets. Middle: cycles saved by the networks. Right: RedCap, cycles saved against the packets lost, for \vTrPrices{} prices of a lost packet, logarithmic axis; the ring marks the price used in Table~\ref{tab:main}.}\label{fig:saved}
+\end{figure*}
+
+\subsubsection*{Measured offsets} The device finds the right identity in \vIdMin{} to \vIdMax\% of the packets. For RedCap, half of the errors are below \vEtRc~\textmu s and \vEnRc~Hz. The full receiver delivers at most \vRcBehind{} points less than with the true offsets. For NB-IoT on ETU it is \vBehind{} points, more than the one point that we had predicted: echoes up to 5~\textmu s late blur the time measurement in such a narrow band. Without the correction (\ref{eq:rot}), joint detection kept only \vKeepMin{} to \vKeepMax\% of its gain in a separate test with up to 200~Hz; an offset of 1~\textmu s alone costs \vOffOne{} points in RedCap (Fig.~\ref{fig:real}, right). If the cells are not aligned at all, the joint attempt gains only \vAsyncMin{} to \vAsyncMax{} points even with known offsets.
+
+\subsubsection*{Strength of the interference} Between $-3$ and $-1$~dB SIR the simple stage delivers \vSiRcSim\% of the RedCap and \vSiSim\% of the NB-IoT packets; with the networks it is \vSiRcNet{} and \vSiNet\% (Fig.~\ref{fig:real}, left). At 13 to 15~dB the joint attempts add only \vHiMin{} to \vHiMax{} points. The saving (Fig.~\ref{fig:saved}, middle) stays between \vSiRcSavMin{} and \vSiRcSavMax\% for RedCap. For NB-IoT it grows from \vSiSavMin\% under strong to \vSiSavMax\% under weak interference, where a joint attempt pays off less often.
+
+\subsubsection*{Other conditions} Earlier tests used the same method with aligned cells and without the rule for closed paths. \emph{Signal strength:} the saving is largest for weak signals. Over four million packets per standard, RedCap saves \vBgRcWeakMin{} to \vBgRcWeakMax\% between 0 and 5~dB and \vBgRcStrMin{} to \vBgRcStrMax\% between 15 and 20~dB; NB-IoT saves \vBgWeakMin{} to \vBgWeakMax\% between 5 and 10~dB, where the networks lose up to \vBgLost{} points, and \vBgStrMin{} to \vBgStrMax\% between 20 and 25~dB. \emph{More cells:} the joint attempt describes one other cell. In NB-IoT its gain falls from \vCrOneMin--\vCrOneMax{} to \vCrSixMin--\vCrSixMax{} points if a second one is 6~dB weaker, and to \vCrTwoMin--\vCrTwoMax{} points if both are equal, while the networks still save \vCrSaveMin{} to \vCrSaveMax\%.
+
+\subsubsection*{Energy (estimated)} These numbers are estimates for illustration, neither simulated nor measured. They combine our cycle counts with published power figures. With 33~pJ per cycle, from the power of a 22-nm chip with the same family of cores \cite{Rossi2022Vega}, the networks would save \vEnSaveMin{} to \vEnSaveMax~\textmu J per RedCap packet. A radio module needs \vEnRadio~\textmu J to receive for 1~ms \cite{Sorensen2022Power}; this was measured for LTE-M, as we found no figure for RedCap. Receiving a packet under interference would then take \vEnRcMin{} to \vEnRcMax\% less energy, and \vEnNbMin{} to \vEnNbMax\% less for NB-IoT. For the whole device it depends on the use: one that receives a packet every 100~ms and answers it would save about \vEnPoll\%. A sensor that reports once per hour with one received packet would save less than \vEnHour\%, because it spends most of its energy on waking up and synchronizing.
+
+\section{Limits}
+The cells must be roughly aligned. TDD guarantees this; frequency division duplex, often used for NB-IoT, does not. One interferer must dominate, which is not always so: in \cite{Ding2025ICI}, about 40\% of the devices of one operator heard more than three interfering 4G cells. We simulate one device, not a network. Channels do not change within a packet or during the measurement, whose cycles are not counted. The subcarriers are 15~kHz apart; with the 30~kHz of many TDD networks the cyclic prefix is only half as long. Each standard has one packet size. The saving is an average over the signal strengths we drew, and it lowers the mean cost, not the cost of the worst packet. This processor is too slow for the RedCap deadline of about 1~ms \cite{TS38214}. Checksum, gain control and random numbers are not counted.
+
+\section{Conclusion}
+A receiver that separates two signals should decide at every step, not only in the decoder, whether a packet is still worth its cycles. With tiny neural networks this saves \vRcSaveMin{} to \vRcSaveMax\% of the computation in RedCap and \vSaveMin{} to \vSaveMax\% in NB-IoT, and costs at most \vLostMax{} points of the packets. It holds for roughly aligned cells whose offsets the device measures and corrects. Linear rules bring most of the saving; the networks need up to \vLinTop\% fewer cycles still. Next come measurements on a device.
+
+\section*{Acknowledgment}
+\noindent\textit{AI disclosure.} At the author's direction, Anthropic Claude generated the simulation, receiver, training, test and plotting code of this letter, ran the experiments, and drafted the text of all sections, including the test rules and the analysis. The author chose the problem, the standards and the questions tested, and is responsible for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{letter,../ieee/refs}
+\end{document}

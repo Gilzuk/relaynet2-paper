@@ -1,0 +1,1497 @@
+channel,pilots,receiver,setting,ber
+"SNR 20, SIR 14",32,linear DFE,0.3,0.0091589
+"SNR 20, SIR 14",32,trellis 4 states,"(0.3, 0, 0)",0.0026919
+"SNR 20, SIR 14",32,trellis 4 states,"(0.3, 0, 9)",0.038512
+"SNR 20, SIR 14",32,trellis 4 states,"(0.3, 0, 4)",0.10129
+"SNR 20, SIR 14",32,trellis 4 states,"(0.3, 2, 0)",0.001504
+"SNR 20, SIR 14",32,trellis 4 states,"(0.3, 2, 9)",0.033254
+"SNR 20, SIR 14",32,trellis 4 states,"(0.3, 2, 4)",0.11056
+"SNR 20, SIR 14",32,trellis 4 states,"(0.3, 5, 0)",0.0054088
+"SNR 20, SIR 14",32,trellis 4 states,"(0.3, 5, 9)",0.053335
+"SNR 20, SIR 14",32,trellis 4 states,"(0.3, 5, 4)",0.15031
+"SNR 20, SIR 14",32,trellis 16 states,"(0.3, 0, 0)",0.003963
+"SNR 20, SIR 14",32,trellis 16 states,"(0.3, 0, 9)",0.17285
+"SNR 20, SIR 14",32,trellis 16 states,"(0.3, 0, 4)",0.24796
+"SNR 20, SIR 14",32,trellis 16 states,"(0.3, 2, 0)",0.0037642
+"SNR 20, SIR 14",32,trellis 16 states,"(0.3, 2, 9)",0.1916
+"SNR 20, SIR 14",32,trellis 16 states,"(0.3, 2, 4)",0.27064
+"SNR 20, SIR 14",32,trellis 16 states,"(0.3, 5, 0)",0.0067198
+"SNR 20, SIR 14",32,trellis 16 states,"(0.3, 5, 9)",0.1949
+"SNR 20, SIR 14",32,trellis 16 states,"(0.3, 5, 4)",0.27784
+"SNR 20, SIR 14",32,linear DFE,3.0,0.0036253
+"SNR 20, SIR 14",32,trellis 4 states,"(3.0, 0, 0)",0.0011064
+"SNR 20, SIR 14",32,trellis 4 states,"(3.0, 0, 9)",0.015553
+"SNR 20, SIR 14",32,trellis 4 states,"(3.0, 0, 4)",0.067234
+"SNR 20, SIR 14",32,trellis 4 states,"(3.0, 2, 0)",0.0002479
+"SNR 20, SIR 14",32,trellis 4 states,"(3.0, 2, 9)",0.011666
+"SNR 20, SIR 14",32,trellis 4 states,"(3.0, 2, 4)",0.065709
+"SNR 20, SIR 14",32,trellis 4 states,"(3.0, 5, 0)",0.0009084
+"SNR 20, SIR 14",32,trellis 4 states,"(3.0, 5, 9)",0.016494
+"SNR 20, SIR 14",32,trellis 4 states,"(3.0, 5, 4)",0.086221
+"SNR 20, SIR 14",32,trellis 16 states,"(3.0, 0, 0)",0.0016887
+"SNR 20, SIR 14",32,trellis 16 states,"(3.0, 0, 9)",0.023689
+"SNR 20, SIR 14",32,trellis 16 states,"(3.0, 0, 4)",0.083266
+"SNR 20, SIR 14",32,trellis 16 states,"(3.0, 2, 0)",0.00081856
+"SNR 20, SIR 14",32,trellis 16 states,"(3.0, 2, 9)",0.023786
+"SNR 20, SIR 14",32,trellis 16 states,"(3.0, 2, 4)",0.09496
+"SNR 20, SIR 14",32,trellis 16 states,"(3.0, 5, 0)",0.0022269
+"SNR 20, SIR 14",32,trellis 16 states,"(3.0, 5, 9)",0.029719
+"SNR 20, SIR 14",32,trellis 16 states,"(3.0, 5, 4)",0.10629
+"SNR 20, SIR 14",32,linear DFE,30.0,0.00030779
+"SNR 20, SIR 14",32,trellis 4 states,"(30.0, 0, 0)",0.0016371
+"SNR 20, SIR 14",32,trellis 4 states,"(30.0, 0, 9)",0.0080101
+"SNR 20, SIR 14",32,trellis 4 states,"(30.0, 0, 4)",0.046037
+"SNR 20, SIR 14",32,trellis 4 states,"(30.0, 2, 0)",0.00045087
+"SNR 20, SIR 14",32,trellis 4 states,"(30.0, 2, 9)",0.0048365
+"SNR 20, SIR 14",32,trellis 4 states,"(30.0, 2, 4)",0.045086
+"SNR 20, SIR 14",32,trellis 4 states,"(30.0, 5, 0)",0.00062057
+"SNR 20, SIR 14",32,trellis 4 states,"(30.0, 5, 9)",0.0059229
+"SNR 20, SIR 14",32,trellis 4 states,"(30.0, 5, 4)",0.048314
+"SNR 20, SIR 14",32,trellis 16 states,"(30.0, 0, 0)",0.002088
+"SNR 20, SIR 14",32,trellis 16 states,"(30.0, 0, 9)",0.00899
+"SNR 20, SIR 14",32,trellis 16 states,"(30.0, 0, 4)",0.046408
+"SNR 20, SIR 14",32,trellis 16 states,"(30.0, 2, 0)",0.00069877
+"SNR 20, SIR 14",32,trellis 16 states,"(30.0, 2, 9)",0.0074036
+"SNR 20, SIR 14",32,trellis 16 states,"(30.0, 2, 4)",0.053281
+"SNR 20, SIR 14",32,trellis 16 states,"(30.0, 5, 0)",0.0009633
+"SNR 20, SIR 14",32,trellis 16 states,"(30.0, 5, 9)",0.0077813
+"SNR 20, SIR 14",32,trellis 16 states,"(30.0, 5, 4)",0.056589
+"SNR 20, SIR 14",32,linear DFE,300.0,0.00084684
+"SNR 20, SIR 14",32,trellis 4 states,"(300.0, 0, 0)",0.0021462
+"SNR 20, SIR 14",32,trellis 4 states,"(300.0, 0, 9)",0.0078129
+"SNR 20, SIR 14",32,trellis 4 states,"(300.0, 0, 4)",0.042054
+"SNR 20, SIR 14",32,trellis 4 states,"(300.0, 2, 0)",0.00070709
+"SNR 20, SIR 14",32,trellis 4 states,"(300.0, 2, 9)",0.007931
+"SNR 20, SIR 14",32,trellis 4 states,"(300.0, 2, 4)",0.052633
+"SNR 20, SIR 14",32,trellis 4 states,"(300.0, 5, 0)",0.00076698
+"SNR 20, SIR 14",32,trellis 4 states,"(300.0, 5, 9)",0.0081232
+"SNR 20, SIR 14",32,trellis 4 states,"(300.0, 5, 4)",0.052817
+"SNR 20, SIR 14",32,trellis 16 states,"(300.0, 0, 0)",0.0022261
+"SNR 20, SIR 14",32,trellis 16 states,"(300.0, 0, 9)",0.0078379
+"SNR 20, SIR 14",32,trellis 16 states,"(300.0, 0, 4)",0.041738
+"SNR 20, SIR 14",32,trellis 16 states,"(300.0, 2, 0)",0.00075534
+"SNR 20, SIR 14",32,trellis 16 states,"(300.0, 2, 9)",0.010165
+"SNR 20, SIR 14",32,trellis 16 states,"(300.0, 2, 4)",0.060107
+"SNR 20, SIR 14",32,trellis 16 states,"(300.0, 5, 0)",0.00081523
+"SNR 20, SIR 14",32,trellis 16 states,"(300.0, 5, 9)",0.0091056
+"SNR 20, SIR 14",32,trellis 16 states,"(300.0, 5, 4)",0.056932
+"SNR 20, SIR 14",32,network 12,"(0.003, 1)",0.00038432
+"SNR 20, SIR 14",32,network 12,"(0.003, 5)",0.00038432
+"SNR 20, SIR 14",32,network 12,"(0.01, 1)",0.00038432
+"SNR 20, SIR 14",32,network 12,"(0.01, 5)",0.00038432
+"SNR 20, SIR 14",32,network 12,"(0.03, 1)",0.00038432
+"SNR 20, SIR 14",32,network 12,"(0.03, 5)",0.00038266
+"SNR 20, SIR 14",32,network 12,"(0.1, 1)",0.00038432
+"SNR 20, SIR 14",32,network 12,"(0.1, 5)",0.00038266
+"SNR 20, SIR 14",32,network 12,"(0.3, 1)",0.00038266
+"SNR 20, SIR 14",32,network 12,"(0.3, 5)",0.000376
+"SNR 20, SIR 14",32,network 32,"(0.003, 1)",0.00048082
+"SNR 20, SIR 14",32,network 32,"(0.003, 5)",0.00048082
+"SNR 20, SIR 14",32,network 32,"(0.01, 1)",0.00048082
+"SNR 20, SIR 14",32,network 32,"(0.01, 5)",0.00047916
+"SNR 20, SIR 14",32,network 32,"(0.03, 1)",0.00048082
+"SNR 20, SIR 14",32,network 32,"(0.03, 5)",0.00047916
+"SNR 20, SIR 14",32,network 32,"(0.1, 1)",0.00047916
+"SNR 20, SIR 14",32,network 32,"(0.1, 5)",0.00047916
+"SNR 20, SIR 14",32,network 32,"(0.3, 1)",0.00047916
+"SNR 20, SIR 14",32,network 32,"(0.3, 5)",0.00047417
+"SNR 20, SIR 14",64,linear DFE,0.3,0.0015806
+"SNR 20, SIR 14",64,trellis 4 states,"(0.3, 0, 0)",0.0011996
+"SNR 20, SIR 14",64,trellis 4 states,"(0.3, 0, 9)",0.010304
+"SNR 20, SIR 14",64,trellis 4 states,"(0.3, 0, 4)",0.053243
+"SNR 20, SIR 14",64,trellis 4 states,"(0.3, 2, 0)",0.00013643
+"SNR 20, SIR 14",64,trellis 4 states,"(0.3, 2, 9)",0.0038649
+"SNR 20, SIR 14",64,trellis 4 states,"(0.3, 2, 4)",0.045403
+"SNR 20, SIR 14",64,trellis 4 states,"(0.3, 5, 0)",0.00059728
+"SNR 20, SIR 14",64,trellis 4 states,"(0.3, 5, 9)",0.0063347
+"SNR 20, SIR 14",64,trellis 4 states,"(0.3, 5, 4)",0.057623
+"SNR 20, SIR 14",64,trellis 16 states,"(0.3, 0, 0)",0.0037118
+"SNR 20, SIR 14",64,trellis 16 states,"(0.3, 0, 9)",0.083107
+"SNR 20, SIR 14",64,trellis 16 states,"(0.3, 0, 4)",0.16766
+"SNR 20, SIR 14",64,trellis 16 states,"(0.3, 2, 0)",0.0021362
+"SNR 20, SIR 14",64,trellis 16 states,"(0.3, 2, 9)",0.085898
+"SNR 20, SIR 14",64,trellis 16 states,"(0.3, 2, 4)",0.18453
+"SNR 20, SIR 14",64,trellis 16 states,"(0.3, 5, 0)",0.0041727
+"SNR 20, SIR 14",64,trellis 16 states,"(0.3, 5, 9)",0.087879
+"SNR 20, SIR 14",64,trellis 16 states,"(0.3, 5, 4)",0.18638
+"SNR 20, SIR 14",64,linear DFE,3.0,0.00092005
+"SNR 20, SIR 14",64,trellis 4 states,"(3.0, 0, 0)",0.00085516
+"SNR 20, SIR 14",64,trellis 4 states,"(3.0, 0, 9)",0.0079444
+"SNR 20, SIR 14",64,trellis 4 states,"(3.0, 0, 4)",0.046994
+"SNR 20, SIR 14",64,trellis 4 states,"(3.0, 2, 0)",7.6532e-05
+"SNR 20, SIR 14",64,trellis 4 states,"(3.0, 2, 9)",0.002459
+"SNR 20, SIR 14",64,trellis 4 states,"(3.0, 2, 4)",0.035245
+"SNR 20, SIR 14",64,trellis 4 states,"(3.0, 5, 0)",0.00027951
+"SNR 20, SIR 14",64,trellis 4 states,"(3.0, 5, 9)",0.0037484
+"SNR 20, SIR 14",64,trellis 4 states,"(3.0, 5, 4)",0.044705
+"SNR 20, SIR 14",64,trellis 16 states,"(3.0, 0, 0)",0.0016055
+"SNR 20, SIR 14",64,trellis 16 states,"(3.0, 0, 9)",0.016558
+"SNR 20, SIR 14",64,trellis 16 states,"(3.0, 0, 4)",0.072355
+"SNR 20, SIR 14",64,trellis 16 states,"(3.0, 2, 0)",0.00051576
+"SNR 20, SIR 14",64,trellis 16 states,"(3.0, 2, 9)",0.011231
+"SNR 20, SIR 14",64,trellis 16 states,"(3.0, 2, 4)",0.07458
+"SNR 20, SIR 14",64,trellis 16 states,"(3.0, 5, 0)",0.00095665
+"SNR 20, SIR 14",64,trellis 16 states,"(3.0, 5, 9)",0.013155
+"SNR 20, SIR 14",64,trellis 16 states,"(3.0, 5, 4)",0.07908
+"SNR 20, SIR 14",64,linear DFE,30.0,0.00027285
+"SNR 20, SIR 14",64,trellis 4 states,"(30.0, 0, 0)",0.0013776
+"SNR 20, SIR 14",64,trellis 4 states,"(30.0, 0, 9)",0.0052408
+"SNR 20, SIR 14",64,trellis 4 states,"(30.0, 0, 4)",0.039279
+"SNR 20, SIR 14",64,trellis 4 states,"(30.0, 2, 0)",0.00032609
+"SNR 20, SIR 14",64,trellis 4 states,"(30.0, 2, 9)",0.0015107
+"SNR 20, SIR 14",64,trellis 4 states,"(30.0, 2, 4)",0.030866
+"SNR 20, SIR 14",64,trellis 4 states,"(30.0, 5, 0)",0.00047583
+"SNR 20, SIR 14",64,trellis 4 states,"(30.0, 5, 9)",0.0019166
+"SNR 20, SIR 14",64,trellis 4 states,"(30.0, 5, 4)",0.032761
+"SNR 20, SIR 14",64,trellis 16 states,"(30.0, 0, 0)",0.0019732
+"SNR 20, SIR 14",64,trellis 16 states,"(30.0, 0, 9)",0.0070476
+"SNR 20, SIR 14",64,trellis 16 states,"(30.0, 0, 4)",0.043189
+"SNR 20, SIR 14",64,trellis 16 states,"(30.0, 2, 0)",0.00062224
+"SNR 20, SIR 14",64,trellis 16 states,"(30.0, 2, 9)",0.0036685
+"SNR 20, SIR 14",64,trellis 16 states,"(30.0, 2, 4)",0.041891
+"SNR 20, SIR 14",64,trellis 16 states,"(30.0, 5, 0)",0.00087513
+"SNR 20, SIR 14",64,trellis 16 states,"(30.0, 5, 9)",0.0041311
+"SNR 20, SIR 14",64,trellis 16 states,"(30.0, 5, 4)",0.04343
+"SNR 20, SIR 14",64,linear DFE,300.0,0.00064719
+"SNR 20, SIR 14",64,trellis 4 states,"(300.0, 0, 0)",0.002098
+"SNR 20, SIR 14",64,trellis 4 states,"(300.0, 0, 9)",0.0060244
+"SNR 20, SIR 14",64,trellis 4 states,"(300.0, 0, 4)",0.039588
+"SNR 20, SIR 14",64,trellis 4 states,"(300.0, 2, 0)",0.0006838
+"SNR 20, SIR 14",64,trellis 4 states,"(300.0, 2, 9)",0.0042974
+"SNR 20, SIR 14",64,trellis 4 states,"(300.0, 2, 4)",0.044213
+"SNR 20, SIR 14",64,trellis 4 states,"(300.0, 5, 0)",0.00074369
+"SNR 20, SIR 14",64,trellis 4 states,"(300.0, 5, 9)",0.00473
+"SNR 20, SIR 14",64,trellis 4 states,"(300.0, 5, 4)",0.044348
+"SNR 20, SIR 14",64,trellis 16 states,"(300.0, 0, 0)",0.0022078
+"SNR 20, SIR 14",64,trellis 16 states,"(300.0, 0, 9)",0.0061508
+"SNR 20, SIR 14",64,trellis 16 states,"(300.0, 0, 4)",0.039724
+"SNR 20, SIR 14",64,trellis 16 states,"(300.0, 2, 0)",0.0007387
+"SNR 20, SIR 14",64,trellis 16 states,"(300.0, 2, 9)",0.0062066
+"SNR 20, SIR 14",64,trellis 16 states,"(300.0, 2, 4)",0.052917
+"SNR 20, SIR 14",64,trellis 16 states,"(300.0, 5, 0)",0.00080691
+"SNR 20, SIR 14",64,trellis 16 states,"(300.0, 5, 9)",0.0052824
+"SNR 20, SIR 14",64,trellis 16 states,"(300.0, 5, 4)",0.048609
+"SNR 20, SIR 14",64,network 12,"(0.003, 1)",0.00038432
+"SNR 20, SIR 14",64,network 12,"(0.003, 5)",0.00038432
+"SNR 20, SIR 14",64,network 12,"(0.01, 1)",0.00038432
+"SNR 20, SIR 14",64,network 12,"(0.01, 5)",0.00038432
+"SNR 20, SIR 14",64,network 12,"(0.03, 1)",0.00038432
+"SNR 20, SIR 14",64,network 12,"(0.03, 5)",0.00038266
+"SNR 20, SIR 14",64,network 12,"(0.1, 1)",0.00038432
+"SNR 20, SIR 14",64,network 12,"(0.1, 5)",0.00038266
+"SNR 20, SIR 14",64,network 12,"(0.3, 1)",0.00038266
+"SNR 20, SIR 14",64,network 12,"(0.3, 5)",0.000376
+"SNR 20, SIR 14",64,network 32,"(0.003, 1)",0.00048082
+"SNR 20, SIR 14",64,network 32,"(0.003, 5)",0.00048082
+"SNR 20, SIR 14",64,network 32,"(0.01, 1)",0.00048082
+"SNR 20, SIR 14",64,network 32,"(0.01, 5)",0.00047916
+"SNR 20, SIR 14",64,network 32,"(0.03, 1)",0.00048082
+"SNR 20, SIR 14",64,network 32,"(0.03, 5)",0.00047916
+"SNR 20, SIR 14",64,network 32,"(0.1, 1)",0.00047916
+"SNR 20, SIR 14",64,network 32,"(0.1, 5)",0.00047916
+"SNR 20, SIR 14",64,network 32,"(0.3, 1)",0.00047916
+"SNR 20, SIR 14",64,network 32,"(0.3, 5)",0.00047417
+"SNR 20, SIR 14",256,linear DFE,0.3,0.00021795
+"SNR 20, SIR 14",256,trellis 4 states,"(0.3, 0, 0)",0.00063555
+"SNR 20, SIR 14",256,trellis 4 states,"(0.3, 0, 9)",0.002296
+"SNR 20, SIR 14",256,trellis 4 states,"(0.3, 0, 4)",0.035747
+"SNR 20, SIR 14",256,trellis 4 states,"(0.3, 2, 0)",1.8301e-05
+"SNR 20, SIR 14",256,trellis 4 states,"(0.3, 2, 9)",0.0002246
+"SNR 20, SIR 14",256,trellis 4 states,"(0.3, 2, 4)",0.011004
+"SNR 20, SIR 14",256,trellis 4 states,"(0.3, 5, 0)",1.6637e-05
+"SNR 20, SIR 14",256,trellis 4 states,"(0.3, 5, 9)",0.00023791
+"SNR 20, SIR 14",256,trellis 4 states,"(0.3, 5, 4)",0.011666
+"SNR 20, SIR 14",256,trellis 16 states,"(0.3, 0, 0)",0.001301
+"SNR 20, SIR 14",256,trellis 16 states,"(0.3, 0, 9)",0.0097096
+"SNR 20, SIR 14",256,trellis 16 states,"(0.3, 0, 4)",0.06035
+"SNR 20, SIR 14",256,trellis 16 states,"(0.3, 2, 0)",0.00015972
+"SNR 20, SIR 14",256,trellis 16 states,"(0.3, 2, 9)",0.002672
+"SNR 20, SIR 14",256,trellis 16 states,"(0.3, 2, 4)",0.049059
+"SNR 20, SIR 14",256,trellis 16 states,"(0.3, 5, 0)",0.00014641
+"SNR 20, SIR 14",256,trellis 16 states,"(0.3, 5, 9)",0.0028916
+"SNR 20, SIR 14",256,trellis 16 states,"(0.3, 5, 4)",0.051191
+"SNR 20, SIR 14",256,linear DFE,3.0,0.00019133
+"SNR 20, SIR 14",256,trellis 4 states,"(3.0, 0, 0)",0.00058896
+"SNR 20, SIR 14",256,trellis 4 states,"(3.0, 0, 9)",0.0021762
+"SNR 20, SIR 14",256,trellis 4 states,"(3.0, 0, 4)",0.03514
+"SNR 20, SIR 14",256,trellis 4 states,"(3.0, 2, 0)",2.1629e-05
+"SNR 20, SIR 14",256,trellis 4 states,"(3.0, 2, 9)",0.00023625
+"SNR 20, SIR 14",256,trellis 4 states,"(3.0, 2, 4)",0.010606
+"SNR 20, SIR 14",256,trellis 4 states,"(3.0, 5, 0)",1.1646e-05
+"SNR 20, SIR 14",256,trellis 4 states,"(3.0, 5, 9)",0.0002479
+"SNR 20, SIR 14",256,trellis 4 states,"(3.0, 5, 4)",0.011285
+"SNR 20, SIR 14",256,trellis 16 states,"(3.0, 0, 0)",0.00093502
+"SNR 20, SIR 14",256,trellis 16 states,"(3.0, 0, 9)",0.0053789
+"SNR 20, SIR 14",256,trellis 16 states,"(3.0, 0, 4)",0.049584
+"SNR 20, SIR 14",256,trellis 16 states,"(3.0, 2, 0)",9.4833e-05
+"SNR 20, SIR 14",256,trellis 16 states,"(3.0, 2, 9)",0.0011879
+"SNR 20, SIR 14",256,trellis 16 states,"(3.0, 2, 4)",0.033251
+"SNR 20, SIR 14",256,trellis 16 states,"(3.0, 5, 0)",0.00010981
+"SNR 20, SIR 14",256,trellis 16 states,"(3.0, 5, 9)",0.0012961
+"SNR 20, SIR 14",256,trellis 16 states,"(3.0, 5, 4)",0.033445
+"SNR 20, SIR 14",256,linear DFE,30.0,0.00013144
+"SNR 20, SIR 14",256,trellis 4 states,"(30.0, 0, 0)",0.00071707
+"SNR 20, SIR 14",256,trellis 4 states,"(30.0, 0, 9)",0.0019233
+"SNR 20, SIR 14",256,trellis 4 states,"(30.0, 0, 4)",0.033675
+"SNR 20, SIR 14",256,trellis 4 states,"(30.0, 2, 0)",6.1558e-05
+"SNR 20, SIR 14",256,trellis 4 states,"(30.0, 2, 9)",0.00024291
+"SNR 20, SIR 14",256,trellis 4 states,"(30.0, 2, 4)",0.01163
+"SNR 20, SIR 14",256,trellis 4 states,"(30.0, 5, 0)",7.1541e-05
+"SNR 20, SIR 14",256,trellis 4 states,"(30.0, 5, 9)",0.00026121
+"SNR 20, SIR 14",256,trellis 4 states,"(30.0, 5, 4)",0.01124
+"SNR 20, SIR 14",256,trellis 16 states,"(30.0, 0, 0)",0.0014541
+"SNR 20, SIR 14",256,trellis 16 states,"(30.0, 0, 9)",0.0031112
+"SNR 20, SIR 14",256,trellis 16 states,"(30.0, 0, 4)",0.038084
+"SNR 20, SIR 14",256,trellis 16 states,"(30.0, 2, 0)",0.00026453
+"SNR 20, SIR 14",256,trellis 16 states,"(30.0, 2, 9)",0.00077031
+"SNR 20, SIR 14",256,trellis 16 states,"(30.0, 2, 4)",0.025483
+"SNR 20, SIR 14",256,trellis 16 states,"(30.0, 5, 0)",0.00032776
+"SNR 20, SIR 14",256,trellis 16 states,"(30.0, 5, 9)",0.0008119
+"SNR 20, SIR 14",256,trellis 16 states,"(30.0, 5, 4)",0.024414
+"SNR 20, SIR 14",256,linear DFE,300.0,0.00022627
+"SNR 20, SIR 14",256,trellis 4 states,"(300.0, 0, 0)",0.0017852
+"SNR 20, SIR 14",256,trellis 4 states,"(300.0, 0, 9)",0.0031528
+"SNR 20, SIR 14",256,trellis 4 states,"(300.0, 0, 4)",0.035522
+"SNR 20, SIR 14",256,trellis 4 states,"(300.0, 2, 0)",0.00044089
+"SNR 20, SIR 14",256,trellis 4 states,"(300.0, 2, 9)",0.00081357
+"SNR 20, SIR 14",256,trellis 4 states,"(300.0, 2, 4)",0.024212
+"SNR 20, SIR 14",256,trellis 4 states,"(300.0, 5, 0)",0.0004542
+"SNR 20, SIR 14",256,trellis 4 states,"(300.0, 5, 9)",0.00084684
+"SNR 20, SIR 14",256,trellis 4 states,"(300.0, 5, 4)",0.023625
+"SNR 20, SIR 14",256,trellis 16 states,"(300.0, 0, 0)",0.0021146
+"SNR 20, SIR 14",256,trellis 16 states,"(300.0, 0, 9)",0.0035754
+"SNR 20, SIR 14",256,trellis 16 states,"(300.0, 0, 4)",0.036322
+"SNR 20, SIR 14",256,trellis 16 states,"(300.0, 2, 0)",0.000569
+"SNR 20, SIR 14",256,trellis 16 states,"(300.0, 2, 9)",0.0011679
+"SNR 20, SIR 14",256,trellis 16 states,"(300.0, 2, 4)",0.032427
+"SNR 20, SIR 14",256,trellis 16 states,"(300.0, 5, 0)",0.00061891
+"SNR 20, SIR 14",256,trellis 16 states,"(300.0, 5, 9)",0.0010798
+"SNR 20, SIR 14",256,trellis 16 states,"(300.0, 5, 4)",0.028946
+"SNR 20, SIR 14",256,network 12,"(0.003, 1)",0.00038432
+"SNR 20, SIR 14",256,network 12,"(0.003, 5)",0.000381
+"SNR 20, SIR 14",256,network 12,"(0.01, 1)",0.00038266
+"SNR 20, SIR 14",256,network 12,"(0.01, 5)",0.000376
+"SNR 20, SIR 14",256,network 12,"(0.03, 1)",0.00037767
+"SNR 20, SIR 14",256,network 12,"(0.03, 5)",0.00036935
+"SNR 20, SIR 14",256,network 12,"(0.1, 1)",0.00037434
+"SNR 20, SIR 14",256,network 12,"(0.1, 5)",0.00033608
+"SNR 20, SIR 14",256,network 12,"(0.3, 1)",0.00035937
+"SNR 20, SIR 14",256,network 12,"(0.3, 5)",0.00029947
+"SNR 20, SIR 14",256,network 32,"(0.003, 1)",0.00048082
+"SNR 20, SIR 14",256,network 32,"(0.003, 5)",0.00047916
+"SNR 20, SIR 14",256,network 32,"(0.01, 1)",0.00047916
+"SNR 20, SIR 14",256,network 32,"(0.01, 5)",0.00047916
+"SNR 20, SIR 14",256,network 32,"(0.03, 1)",0.00047916
+"SNR 20, SIR 14",256,network 32,"(0.03, 5)",0.00047749
+"SNR 20, SIR 14",256,network 32,"(0.1, 1)",0.00047749
+"SNR 20, SIR 14",256,network 32,"(0.1, 5)",0.00046751
+"SNR 20, SIR 14",256,network 32,"(0.3, 1)",0.00047417
+"SNR 20, SIR 14",256,network 32,"(0.3, 5)",0.0004542
+"SNR 20, SIR 14",4096,linear DFE,0.3,5.8231e-05
+"SNR 20, SIR 14",4096,trellis 4 states,"(0.3, 0, 0)",0.00040762
+"SNR 20, SIR 14",4096,trellis 4 states,"(0.3, 0, 9)",0.00080192
+"SNR 20, SIR 14",4096,trellis 4 states,"(0.3, 0, 4)",0.026788
+"SNR 20, SIR 14",4096,trellis 4 states,"(0.3, 2, 0)",8.3187e-06
+"SNR 20, SIR 14",4096,trellis 4 states,"(0.3, 2, 9)",0.00017469
+"SNR 20, SIR 14",4096,trellis 4 states,"(0.3, 2, 4)",0.0055278
+"SNR 20, SIR 14",4096,trellis 4 states,"(0.3, 5, 0)",4.9912e-06
+"SNR 20, SIR 14",4096,trellis 4 states,"(0.3, 5, 9)",0.00017137
+"SNR 20, SIR 14",4096,trellis 4 states,"(0.3, 5, 4)",0.005012
+"SNR 20, SIR 14",4096,trellis 16 states,"(0.3, 0, 0)",0.00044089
+"SNR 20, SIR 14",4096,trellis 16 states,"(0.3, 0, 9)",0.00091838
+"SNR 20, SIR 14",4096,trellis 16 states,"(0.3, 0, 4)",0.028293
+"SNR 20, SIR 14",4096,trellis 16 states,"(0.3, 2, 0)",9.9824e-06
+"SNR 20, SIR 14",4096,trellis 16 states,"(0.3, 2, 9)",0.00021629
+"SNR 20, SIR 14",4096,trellis 16 states,"(0.3, 2, 4)",0.0084177
+"SNR 20, SIR 14",4096,trellis 16 states,"(0.3, 5, 0)",6.655e-06
+"SNR 20, SIR 14",4096,trellis 16 states,"(0.3, 5, 9)",0.00020797
+"SNR 20, SIR 14",4096,trellis 16 states,"(0.3, 5, 4)",0.0070617
+"SNR 20, SIR 14",4096,linear DFE,3.0,5.9895e-05
+"SNR 20, SIR 14",4096,trellis 4 states,"(3.0, 0, 0)",0.00040262
+"SNR 20, SIR 14",4096,trellis 4 states,"(3.0, 0, 9)",0.00080192
+"SNR 20, SIR 14",4096,trellis 4 states,"(3.0, 0, 4)",0.02677
+"SNR 20, SIR 14",4096,trellis 4 states,"(3.0, 2, 0)",8.3187e-06
+"SNR 20, SIR 14",4096,trellis 4 states,"(3.0, 2, 9)",0.00017469
+"SNR 20, SIR 14",4096,trellis 4 states,"(3.0, 2, 4)",0.0055311
+"SNR 20, SIR 14",4096,trellis 4 states,"(3.0, 5, 0)",4.9912e-06
+"SNR 20, SIR 14",4096,trellis 4 states,"(3.0, 5, 9)",0.00017137
+"SNR 20, SIR 14",4096,trellis 4 states,"(3.0, 5, 4)",0.004992
+"SNR 20, SIR 14",4096,trellis 16 states,"(3.0, 0, 0)",0.00043756
+"SNR 20, SIR 14",4096,trellis 16 states,"(3.0, 0, 9)",0.00091838
+"SNR 20, SIR 14",4096,trellis 16 states,"(3.0, 0, 4)",0.028244
+"SNR 20, SIR 14",4096,trellis 16 states,"(3.0, 2, 0)",9.9824e-06
+"SNR 20, SIR 14",4096,trellis 16 states,"(3.0, 2, 9)",0.00021629
+"SNR 20, SIR 14",4096,trellis 16 states,"(3.0, 2, 4)",0.0083428
+"SNR 20, SIR 14",4096,trellis 16 states,"(3.0, 5, 0)",8.3187e-06
+"SNR 20, SIR 14",4096,trellis 16 states,"(3.0, 5, 9)",0.00020298
+"SNR 20, SIR 14",4096,trellis 16 states,"(3.0, 5, 4)",0.006917
+"SNR 20, SIR 14",4096,linear DFE,30.0,6.1558e-05
+"SNR 20, SIR 14",4096,trellis 4 states,"(30.0, 0, 0)",0.00038765
+"SNR 20, SIR 14",4096,trellis 4 states,"(30.0, 0, 9)",0.00079028
+"SNR 20, SIR 14",4096,trellis 4 states,"(30.0, 0, 4)",0.026813
+"SNR 20, SIR 14",4096,trellis 4 states,"(30.0, 2, 0)",8.3187e-06
+"SNR 20, SIR 14",4096,trellis 4 states,"(30.0, 2, 9)",0.00017469
+"SNR 20, SIR 14",4096,trellis 4 states,"(30.0, 2, 4)",0.0054546
+"SNR 20, SIR 14",4096,trellis 4 states,"(30.0, 5, 0)",6.655e-06
+"SNR 20, SIR 14",4096,trellis 4 states,"(30.0, 5, 9)",0.00017303
+"SNR 20, SIR 14",4096,trellis 4 states,"(30.0, 5, 4)",0.0049505
+"SNR 20, SIR 14",4096,trellis 16 states,"(30.0, 0, 0)",0.00042425
+"SNR 20, SIR 14",4096,trellis 16 states,"(30.0, 0, 9)",0.00092837
+"SNR 20, SIR 14",4096,trellis 16 states,"(30.0, 0, 4)",0.028224
+"SNR 20, SIR 14",4096,trellis 16 states,"(30.0, 2, 0)",1.8301e-05
+"SNR 20, SIR 14",4096,trellis 16 states,"(30.0, 2, 9)",0.00020464
+"SNR 20, SIR 14",4096,trellis 16 states,"(30.0, 2, 4)",0.0082164
+"SNR 20, SIR 14",4096,trellis 16 states,"(30.0, 5, 0)",1.6637e-05
+"SNR 20, SIR 14",4096,trellis 16 states,"(30.0, 5, 9)",0.00018967
+"SNR 20, SIR 14",4096,trellis 16 states,"(30.0, 5, 4)",0.0065443
+"SNR 20, SIR 14",4096,linear DFE,300.0,5.6567e-05
+"SNR 20, SIR 14",4096,trellis 4 states,"(300.0, 0, 0)",0.0005141
+"SNR 20, SIR 14",4096,trellis 4 states,"(300.0, 0, 9)",0.0010199
+"SNR 20, SIR 14",4096,trellis 4 states,"(300.0, 0, 4)",0.02858
+"SNR 20, SIR 14",4096,trellis 4 states,"(300.0, 2, 0)",3.3275e-05
+"SNR 20, SIR 14",4096,trellis 4 states,"(300.0, 2, 9)",0.00018634
+"SNR 20, SIR 14",4096,trellis 4 states,"(300.0, 2, 4)",0.0067282
+"SNR 20, SIR 14",4096,trellis 4 states,"(300.0, 5, 0)",3.1611e-05
+"SNR 20, SIR 14",4096,trellis 4 states,"(300.0, 5, 9)",0.00018135
+"SNR 20, SIR 14",4096,trellis 4 states,"(300.0, 5, 4)",0.0060685
+"SNR 20, SIR 14",4096,trellis 16 states,"(300.0, 0, 0)",0.0010365
+"SNR 20, SIR 14",4096,trellis 16 states,"(300.0, 0, 9)",0.001687
+"SNR 20, SIR 14",4096,trellis 16 states,"(300.0, 0, 4)",0.031951
+"SNR 20, SIR 14",4096,trellis 16 states,"(300.0, 2, 0)",0.00013643
+"SNR 20, SIR 14",4096,trellis 16 states,"(300.0, 2, 9)",0.00029282
+"SNR 20, SIR 14",4096,trellis 16 states,"(300.0, 2, 4)",0.01614
+"SNR 20, SIR 14",4096,trellis 16 states,"(300.0, 5, 0)",0.00013809
+"SNR 20, SIR 14",4096,trellis 16 states,"(300.0, 5, 9)",0.00028284
+"SNR 20, SIR 14",4096,trellis 16 states,"(300.0, 5, 4)",0.012828
+"SNR 20, SIR 14",4096,network 12,"(0.003, 1)",0.00037933
+"SNR 20, SIR 14",4096,network 12,"(0.01, 1)",0.00037268
+"SNR 20, SIR 14",4096,network 12,"(0.03, 1)",0.00035937
+"SNR 20, SIR 14",4096,network 12,"(0.1, 1)",0.00030779
+"SNR 20, SIR 14",4096,network 12,"(0.3, 1)",0.00024124
+"SNR 20, SIR 14",4096,network 32,"(0.003, 1)",0.00047583
+"SNR 20, SIR 14",4096,network 32,"(0.01, 1)",0.00047084
+"SNR 20, SIR 14",4096,network 32,"(0.03, 1)",0.00045586
+"SNR 20, SIR 14",4096,network 32,"(0.1, 1)",0.00040096
+"SNR 20, SIR 14",4096,network 32,"(0.3, 1)",0.00031278
+"SNR 20, SIR 10",32,linear DFE,0.3,0.057421
+"SNR 20, SIR 10",32,trellis 4 states,"(0.3, 0, 0)",0.049644
+"SNR 20, SIR 10",32,trellis 4 states,"(0.3, 0, 9)",0.07427
+"SNR 20, SIR 10",32,trellis 4 states,"(0.3, 0, 4)",0.14977
+"SNR 20, SIR 10",32,trellis 4 states,"(0.3, 2, 0)",0.030708
+"SNR 20, SIR 10",32,trellis 4 states,"(0.3, 2, 9)",0.055051
+"SNR 20, SIR 10",32,trellis 4 states,"(0.3, 2, 4)",0.1462
+"SNR 20, SIR 10",32,trellis 4 states,"(0.3, 5, 0)",0.046191
+"SNR 20, SIR 10",32,trellis 4 states,"(0.3, 5, 9)",0.080339
+"SNR 20, SIR 10",32,trellis 4 states,"(0.3, 5, 4)",0.18715
+"SNR 20, SIR 10",32,trellis 16 states,"(0.3, 0, 0)",0.058165
+"SNR 20, SIR 10",32,trellis 16 states,"(0.3, 0, 9)",0.22524
+"SNR 20, SIR 10",32,trellis 16 states,"(0.3, 0, 4)",0.29767
+"SNR 20, SIR 10",32,trellis 16 states,"(0.3, 2, 0)",0.047914
+"SNR 20, SIR 10",32,trellis 16 states,"(0.3, 2, 9)",0.23703
+"SNR 20, SIR 10",32,trellis 16 states,"(0.3, 2, 4)",0.31396
+"SNR 20, SIR 10",32,trellis 16 states,"(0.3, 5, 0)",0.059675
+"SNR 20, SIR 10",32,trellis 16 states,"(0.3, 5, 9)",0.24641
+"SNR 20, SIR 10",32,trellis 16 states,"(0.3, 5, 4)",0.32364
+"SNR 20, SIR 10",32,linear DFE,3.0,0.035874
+"SNR 20, SIR 10",32,trellis 4 states,"(3.0, 0, 0)",0.036246
+"SNR 20, SIR 10",32,trellis 4 states,"(3.0, 0, 9)",0.043993
+"SNR 20, SIR 10",32,trellis 4 states,"(3.0, 0, 4)",0.097433
+"SNR 20, SIR 10",32,trellis 4 states,"(3.0, 2, 0)",0.01321
+"SNR 20, SIR 10",32,trellis 4 states,"(3.0, 2, 9)",0.019098
+"SNR 20, SIR 10",32,trellis 4 states,"(3.0, 2, 4)",0.068289
+"SNR 20, SIR 10",32,trellis 4 states,"(3.0, 5, 0)",0.019848
+"SNR 20, SIR 10",32,trellis 4 states,"(3.0, 5, 9)",0.028362
+"SNR 20, SIR 10",32,trellis 4 states,"(3.0, 5, 4)",0.089536
+"SNR 20, SIR 10",32,trellis 16 states,"(3.0, 0, 0)",0.03712
+"SNR 20, SIR 10",32,trellis 16 states,"(3.0, 0, 9)",0.05229
+"SNR 20, SIR 10",32,trellis 16 states,"(3.0, 0, 4)",0.11752
+"SNR 20, SIR 10",32,trellis 16 states,"(3.0, 2, 0)",0.01614
+"SNR 20, SIR 10",32,trellis 16 states,"(3.0, 2, 9)",0.031471
+"SNR 20, SIR 10",32,trellis 16 states,"(3.0, 2, 4)",0.10086
+"SNR 20, SIR 10",32,trellis 16 states,"(3.0, 5, 0)",0.023232
+"SNR 20, SIR 10",32,trellis 16 states,"(3.0, 5, 9)",0.040518
+"SNR 20, SIR 10",32,trellis 16 states,"(3.0, 5, 4)",0.11345
+"SNR 20, SIR 10",32,linear DFE,30.0,0.0084235
+"SNR 20, SIR 10",32,trellis 4 states,"(30.0, 0, 0)",0.034829
+"SNR 20, SIR 10",32,trellis 4 states,"(30.0, 0, 9)",0.038762
+"SNR 20, SIR 10",32,trellis 4 states,"(30.0, 0, 4)",0.071206
+"SNR 20, SIR 10",32,trellis 4 states,"(30.0, 2, 0)",0.0085866
+"SNR 20, SIR 10",32,trellis 4 states,"(30.0, 2, 9)",0.012145
+"SNR 20, SIR 10",32,trellis 4 states,"(30.0, 2, 4)",0.034837
+"SNR 20, SIR 10",32,trellis 4 states,"(30.0, 5, 0)",0.0088419
+"SNR 20, SIR 10",32,trellis 4 states,"(30.0, 5, 9)",0.013331
+"SNR 20, SIR 10",32,trellis 4 states,"(30.0, 5, 4)",0.037192
+"SNR 20, SIR 10",32,trellis 16 states,"(30.0, 0, 0)",0.036394
+"SNR 20, SIR 10",32,trellis 16 states,"(30.0, 0, 9)",0.040352
+"SNR 20, SIR 10",32,trellis 16 states,"(30.0, 0, 4)",0.073239
+"SNR 20, SIR 10",32,trellis 16 states,"(30.0, 2, 0)",0.010793
+"SNR 20, SIR 10",32,trellis 16 states,"(30.0, 2, 9)",0.014453
+"SNR 20, SIR 10",32,trellis 16 states,"(30.0, 2, 4)",0.043592
+"SNR 20, SIR 10",32,trellis 16 states,"(30.0, 5, 0)",0.011356
+"SNR 20, SIR 10",32,trellis 16 states,"(30.0, 5, 9)",0.01561
+"SNR 20, SIR 10",32,trellis 16 states,"(30.0, 5, 4)",0.044754
+"SNR 20, SIR 10",32,linear DFE,300.0,0.008124
+"SNR 20, SIR 10",32,trellis 4 states,"(300.0, 0, 0)",0.036647
+"SNR 20, SIR 10",32,trellis 4 states,"(300.0, 0, 9)",0.040093
+"SNR 20, SIR 10",32,trellis 4 states,"(300.0, 0, 4)",0.069217
+"SNR 20, SIR 10",32,trellis 4 states,"(300.0, 2, 0)",0.0099683
+"SNR 20, SIR 10",32,trellis 4 states,"(300.0, 2, 9)",0.015927
+"SNR 20, SIR 10",32,trellis 4 states,"(300.0, 2, 4)",0.042207
+"SNR 20, SIR 10",32,trellis 4 states,"(300.0, 5, 0)",0.0092421
+"SNR 20, SIR 10",32,trellis 4 states,"(300.0, 5, 9)",0.015374
+"SNR 20, SIR 10",32,trellis 4 states,"(300.0, 5, 4)",0.040655
+"SNR 20, SIR 10",32,trellis 16 states,"(300.0, 0, 0)",0.03691
+"SNR 20, SIR 10",32,trellis 16 states,"(300.0, 0, 9)",0.040213
+"SNR 20, SIR 10",32,trellis 16 states,"(300.0, 0, 4)",0.069078
+"SNR 20, SIR 10",32,trellis 16 states,"(300.0, 2, 0)",0.010773
+"SNR 20, SIR 10",32,trellis 16 states,"(300.0, 2, 9)",0.017754
+"SNR 20, SIR 10",32,trellis 16 states,"(300.0, 2, 4)",0.046767
+"SNR 20, SIR 10",32,trellis 16 states,"(300.0, 5, 0)",0.0095756
+"SNR 20, SIR 10",32,trellis 16 states,"(300.0, 5, 9)",0.016087
+"SNR 20, SIR 10",32,trellis 16 states,"(300.0, 5, 4)",0.042944
+"SNR 20, SIR 10",32,network 12,"(0.003, 1)",0.0044339
+"SNR 20, SIR 10",32,network 12,"(0.003, 5)",0.0044239
+"SNR 20, SIR 10",32,network 12,"(0.01, 1)",0.0044239
+"SNR 20, SIR 10",32,network 12,"(0.01, 5)",0.0044156
+"SNR 20, SIR 10",32,network 12,"(0.03, 1)",0.0044222
+"SNR 20, SIR 10",32,network 12,"(0.03, 5)",0.0043656
+"SNR 20, SIR 10",32,network 12,"(0.1, 1)",0.0043889
+"SNR 20, SIR 10",32,network 12,"(0.1, 5)",0.0041677
+"SNR 20, SIR 10",32,network 12,"(0.3, 1)",0.0042741
+"SNR 20, SIR 10",32,network 12,"(0.3, 5)",0.0039131
+"SNR 20, SIR 10",32,network 32,"(0.003, 1)",0.0046235
+"SNR 20, SIR 10",32,network 32,"(0.003, 5)",0.0046169
+"SNR 20, SIR 10",32,network 32,"(0.01, 1)",0.0046202
+"SNR 20, SIR 10",32,network 32,"(0.01, 5)",0.0045986
+"SNR 20, SIR 10",32,network 32,"(0.03, 1)",0.0046119
+"SNR 20, SIR 10",32,network 32,"(0.03, 5)",0.0045686
+"SNR 20, SIR 10",32,network 32,"(0.1, 1)",0.0045819
+"SNR 20, SIR 10",32,network 32,"(0.1, 5)",0.0044172
+"SNR 20, SIR 10",32,network 32,"(0.3, 1)",0.004522
+"SNR 20, SIR 10",32,network 32,"(0.3, 5)",0.0041876
+"SNR 20, SIR 10",64,linear DFE,0.3,0.024866
+"SNR 20, SIR 10",64,trellis 4 states,"(0.3, 0, 0)",0.036324
+"SNR 20, SIR 10",64,trellis 4 states,"(0.3, 0, 9)",0.041279
+"SNR 20, SIR 10",64,trellis 4 states,"(0.3, 0, 4)",0.082945
+"SNR 20, SIR 10",64,trellis 4 states,"(0.3, 2, 0)",0.012411
+"SNR 20, SIR 10",64,trellis 4 states,"(0.3, 2, 9)",0.0146
+"SNR 20, SIR 10",64,trellis 4 states,"(0.3, 2, 4)",0.049927
+"SNR 20, SIR 10",64,trellis 4 states,"(0.3, 5, 0)",0.017633
+"SNR 20, SIR 10",64,trellis 4 states,"(0.3, 5, 9)",0.020152
+"SNR 20, SIR 10",64,trellis 4 states,"(0.3, 5, 4)",0.059297
+"SNR 20, SIR 10",64,trellis 16 states,"(0.3, 0, 0)",0.058105
+"SNR 20, SIR 10",64,trellis 16 states,"(0.3, 0, 9)",0.13496
+"SNR 20, SIR 10",64,trellis 16 states,"(0.3, 0, 4)",0.22354
+"SNR 20, SIR 10",64,trellis 16 states,"(0.3, 2, 0)",0.040421
+"SNR 20, SIR 10",64,trellis 16 states,"(0.3, 2, 9)",0.12607
+"SNR 20, SIR 10",64,trellis 16 states,"(0.3, 2, 4)",0.22683
+"SNR 20, SIR 10",64,trellis 16 states,"(0.3, 5, 0)",0.048552
+"SNR 20, SIR 10",64,trellis 16 states,"(0.3, 5, 9)",0.13243
+"SNR 20, SIR 10",64,trellis 16 states,"(0.3, 5, 4)",0.23152
+"SNR 20, SIR 10",64,linear DFE,3.0,0.018546
+"SNR 20, SIR 10",64,trellis 4 states,"(3.0, 0, 0)",0.032826
+"SNR 20, SIR 10",64,trellis 4 states,"(3.0, 0, 9)",0.036235
+"SNR 20, SIR 10",64,trellis 4 states,"(3.0, 0, 4)",0.074942
+"SNR 20, SIR 10",64,trellis 4 states,"(3.0, 2, 0)",0.0080492
+"SNR 20, SIR 10",64,trellis 4 states,"(3.0, 2, 9)",0.0092887
+"SNR 20, SIR 10",64,trellis 4 states,"(3.0, 2, 4)",0.034853
+"SNR 20, SIR 10",64,trellis 4 states,"(3.0, 5, 0)",0.011175
+"SNR 20, SIR 10",64,trellis 4 states,"(3.0, 5, 9)",0.012408
+"SNR 20, SIR 10",64,trellis 4 states,"(3.0, 5, 4)",0.041049
+"SNR 20, SIR 10",64,trellis 16 states,"(3.0, 0, 0)",0.037241
+"SNR 20, SIR 10",64,trellis 16 states,"(3.0, 0, 9)",0.045787
+"SNR 20, SIR 10",64,trellis 16 states,"(3.0, 0, 4)",0.10823
+"SNR 20, SIR 10",64,trellis 16 states,"(3.0, 2, 0)",0.014082
+"SNR 20, SIR 10",64,trellis 16 states,"(3.0, 2, 9)",0.020033
+"SNR 20, SIR 10",64,trellis 16 states,"(3.0, 2, 4)",0.079939
+"SNR 20, SIR 10",64,trellis 16 states,"(3.0, 5, 0)",0.016948
+"SNR 20, SIR 10",64,trellis 16 states,"(3.0, 5, 9)",0.023628
+"SNR 20, SIR 10",64,trellis 16 states,"(3.0, 5, 4)",0.084648
+"SNR 20, SIR 10",64,linear DFE,30.0,0.006981
+"SNR 20, SIR 10",64,trellis 4 states,"(30.0, 0, 0)",0.033717
+"SNR 20, SIR 10",64,trellis 4 states,"(30.0, 0, 9)",0.03524
+"SNR 20, SIR 10",64,trellis 4 states,"(30.0, 0, 4)",0.064561
+"SNR 20, SIR 10",64,trellis 4 states,"(30.0, 2, 0)",0.007506
+"SNR 20, SIR 10",64,trellis 4 states,"(30.0, 2, 9)",0.0089102
+"SNR 20, SIR 10",64,trellis 4 states,"(30.0, 2, 4)",0.024232
+"SNR 20, SIR 10",64,trellis 4 states,"(30.0, 5, 0)",0.0075309
+"SNR 20, SIR 10",64,trellis 4 states,"(30.0, 5, 9)",0.009173
+"SNR 20, SIR 10",64,trellis 4 states,"(30.0, 5, 4)",0.024342
+"SNR 20, SIR 10",64,trellis 16 states,"(30.0, 0, 0)",0.036043
+"SNR 20, SIR 10",64,trellis 16 states,"(30.0, 0, 9)",0.037437
+"SNR 20, SIR 10",64,trellis 16 states,"(30.0, 0, 4)",0.06835
+"SNR 20, SIR 10",64,trellis 16 states,"(30.0, 2, 0)",0.010283
+"SNR 20, SIR 10",64,trellis 16 states,"(30.0, 2, 9)",0.011905
+"SNR 20, SIR 10",64,trellis 16 states,"(30.0, 2, 4)",0.032775
+"SNR 20, SIR 10",64,trellis 16 states,"(30.0, 5, 0)",0.010374
+"SNR 20, SIR 10",64,trellis 16 states,"(30.0, 5, 9)",0.01184
+"SNR 20, SIR 10",64,trellis 16 states,"(30.0, 5, 4)",0.032572
+"SNR 20, SIR 10",64,linear DFE,300.0,0.0070409
+"SNR 20, SIR 10",64,trellis 4 states,"(300.0, 0, 0)",0.036466
+"SNR 20, SIR 10",64,trellis 4 states,"(300.0, 0, 9)",0.037403
+"SNR 20, SIR 10",64,trellis 4 states,"(300.0, 0, 4)",0.06467
+"SNR 20, SIR 10",64,trellis 4 states,"(300.0, 2, 0)",0.0098219
+"SNR 20, SIR 10",64,trellis 4 states,"(300.0, 2, 9)",0.0133
+"SNR 20, SIR 10",64,trellis 4 states,"(300.0, 2, 4)",0.034845
+"SNR 20, SIR 10",64,trellis 4 states,"(300.0, 5, 0)",0.0090749
+"SNR 20, SIR 10",64,trellis 4 states,"(300.0, 5, 9)",0.012871
+"SNR 20, SIR 10",64,trellis 4 states,"(300.0, 5, 4)",0.033436
+"SNR 20, SIR 10",64,trellis 16 states,"(300.0, 0, 0)",0.036842
+"SNR 20, SIR 10",64,trellis 16 states,"(300.0, 0, 9)",0.037825
+"SNR 20, SIR 10",64,trellis 16 states,"(300.0, 0, 4)",0.065444
+"SNR 20, SIR 10",64,trellis 16 states,"(300.0, 2, 0)",0.010717
+"SNR 20, SIR 10",64,trellis 16 states,"(300.0, 2, 9)",0.01567
+"SNR 20, SIR 10",64,trellis 16 states,"(300.0, 2, 4)",0.041743
+"SNR 20, SIR 10",64,trellis 16 states,"(300.0, 5, 0)",0.0095224
+"SNR 20, SIR 10",64,trellis 16 states,"(300.0, 5, 9)",0.013796
+"SNR 20, SIR 10",64,trellis 16 states,"(300.0, 5, 4)",0.036326
+"SNR 20, SIR 10",64,network 12,"(0.003, 1)",0.0044339
+"SNR 20, SIR 10",64,network 12,"(0.003, 5)",0.0044272
+"SNR 20, SIR 10",64,network 12,"(0.01, 1)",0.0044272
+"SNR 20, SIR 10",64,network 12,"(0.01, 5)",0.0044156
+"SNR 20, SIR 10",64,network 12,"(0.03, 1)",0.0044239
+"SNR 20, SIR 10",64,network 12,"(0.03, 5)",0.0043656
+"SNR 20, SIR 10",64,network 12,"(0.1, 1)",0.0043906
+"SNR 20, SIR 10",64,network 12,"(0.1, 5)",0.004156
+"SNR 20, SIR 10",64,network 12,"(0.3, 1)",0.0042642
+"SNR 20, SIR 10",64,network 12,"(0.3, 5)",0.0038499
+"SNR 20, SIR 10",64,network 32,"(0.003, 1)",0.0046235
+"SNR 20, SIR 10",64,network 32,"(0.003, 5)",0.0046135
+"SNR 20, SIR 10",64,network 32,"(0.01, 1)",0.0046185
+"SNR 20, SIR 10",64,network 32,"(0.01, 5)",0.0045952
+"SNR 20, SIR 10",64,network 32,"(0.03, 1)",0.0046069
+"SNR 20, SIR 10",64,network 32,"(0.03, 5)",0.004542
+"SNR 20, SIR 10",64,network 32,"(0.1, 1)",0.0045703
+"SNR 20, SIR 10",64,network 32,"(0.1, 5)",0.0043507
+"SNR 20, SIR 10",64,network 32,"(0.3, 1)",0.0044788
+"SNR 20, SIR 10",64,network 32,"(0.3, 5)",0.0040645
+"SNR 20, SIR 10",256,linear DFE,0.3,0.0065751
+"SNR 20, SIR 10",256,trellis 4 states,"(0.3, 0, 0)",0.030704
+"SNR 20, SIR 10",256,trellis 4 states,"(0.3, 0, 9)",0.031055
+"SNR 20, SIR 10",256,trellis 4 states,"(0.3, 0, 4)",0.056098
+"SNR 20, SIR 10",256,trellis 4 states,"(0.3, 2, 0)",0.0040637
+"SNR 20, SIR 10",256,trellis 4 states,"(0.3, 2, 9)",0.004235
+"SNR 20, SIR 10",256,trellis 4 states,"(0.3, 2, 4)",0.010209
+"SNR 20, SIR 10",256,trellis 4 states,"(0.3, 5, 0)",0.0039381
+"SNR 20, SIR 10",256,trellis 4 states,"(0.3, 5, 9)",0.0041377
+"SNR 20, SIR 10",256,trellis 4 states,"(0.3, 5, 4)",0.01013
+"SNR 20, SIR 10",256,trellis 16 states,"(0.3, 0, 0)",0.039195
+"SNR 20, SIR 10",256,trellis 16 states,"(0.3, 0, 9)",0.041999
+"SNR 20, SIR 10",256,trellis 16 states,"(0.3, 0, 4)",0.093477
+"SNR 20, SIR 10",256,trellis 16 states,"(0.3, 2, 0)",0.012245
+"SNR 20, SIR 10",256,trellis 16 states,"(0.3, 2, 9)",0.013425
+"SNR 20, SIR 10",256,trellis 16 states,"(0.3, 2, 4)",0.052503
+"SNR 20, SIR 10",256,trellis 16 states,"(0.3, 5, 0)",0.011472
+"SNR 20, SIR 10",256,trellis 16 states,"(0.3, 5, 9)",0.01268
+"SNR 20, SIR 10",256,trellis 16 states,"(0.3, 5, 4)",0.05305
+"SNR 20, SIR 10",256,linear DFE,3.0,0.0061974
+"SNR 20, SIR 10",256,trellis 4 states,"(3.0, 0, 0)",0.030312
+"SNR 20, SIR 10",256,trellis 4 states,"(3.0, 0, 9)",0.030614
+"SNR 20, SIR 10",256,trellis 4 states,"(3.0, 0, 4)",0.054408
+"SNR 20, SIR 10",256,trellis 4 states,"(3.0, 2, 0)",0.0036877
+"SNR 20, SIR 10",256,trellis 4 states,"(3.0, 2, 9)",0.003859
+"SNR 20, SIR 10",256,trellis 4 states,"(3.0, 2, 4)",0.0088303
+"SNR 20, SIR 10",256,trellis 4 states,"(3.0, 5, 0)",0.0034606
+"SNR 20, SIR 10",256,trellis 4 states,"(3.0, 5, 9)",0.0036253
+"SNR 20, SIR 10",256,trellis 4 states,"(3.0, 5, 4)",0.0086489
+"SNR 20, SIR 10",256,trellis 16 states,"(3.0, 0, 0)",0.034563
+"SNR 20, SIR 10",256,trellis 16 states,"(3.0, 0, 9)",0.035605
+"SNR 20, SIR 10",256,trellis 16 states,"(3.0, 0, 4)",0.075428
+"SNR 20, SIR 10",256,trellis 16 states,"(3.0, 2, 0)",0.007684
+"SNR 20, SIR 10",256,trellis 16 states,"(3.0, 2, 9)",0.0081415
+"SNR 20, SIR 10",256,trellis 16 states,"(3.0, 2, 4)",0.02867
+"SNR 20, SIR 10",256,trellis 16 states,"(3.0, 5, 0)",0.0068837
+"SNR 20, SIR 10",256,trellis 16 states,"(3.0, 5, 9)",0.0073828
+"SNR 20, SIR 10",256,trellis 16 states,"(3.0, 5, 4)",0.027876
+"SNR 20, SIR 10",256,linear DFE,30.0,0.0046901
+"SNR 20, SIR 10",256,trellis 4 states,"(30.0, 0, 0)",0.030698
+"SNR 20, SIR 10",256,trellis 4 states,"(30.0, 0, 9)",0.030912
+"SNR 20, SIR 10",256,trellis 4 states,"(30.0, 0, 4)",0.052549
+"SNR 20, SIR 10",256,trellis 4 states,"(30.0, 2, 0)",0.0038041
+"SNR 20, SIR 10",256,trellis 4 states,"(30.0, 2, 9)",0.0039189
+"SNR 20, SIR 10",256,trellis 4 states,"(30.0, 2, 4)",0.0083711
+"SNR 20, SIR 10",256,trellis 4 states,"(30.0, 5, 0)",0.0034506
+"SNR 20, SIR 10",256,trellis 4 states,"(30.0, 5, 9)",0.0035887
+"SNR 20, SIR 10",256,trellis 4 states,"(30.0, 5, 4)",0.0082754
+"SNR 20, SIR 10",256,trellis 16 states,"(30.0, 0, 0)",0.033924
+"SNR 20, SIR 10",256,trellis 16 states,"(30.0, 0, 9)",0.03421
+"SNR 20, SIR 10",256,trellis 16 states,"(30.0, 0, 4)",0.058018
+"SNR 20, SIR 10",256,trellis 16 states,"(30.0, 2, 0)",0.0071857
+"SNR 20, SIR 10",256,trellis 16 states,"(30.0, 2, 9)",0.0073521
+"SNR 20, SIR 10",256,trellis 16 states,"(30.0, 2, 4)",0.01623
+"SNR 20, SIR 10",256,trellis 16 states,"(30.0, 5, 0)",0.0065901
+"SNR 20, SIR 10",256,trellis 16 states,"(30.0, 5, 9)",0.006798
+"SNR 20, SIR 10",256,trellis 16 states,"(30.0, 5, 4)",0.014762
+"SNR 20, SIR 10",256,linear DFE,300.0,0.0043731
+"SNR 20, SIR 10",256,trellis 4 states,"(300.0, 0, 0)",0.03524
+"SNR 20, SIR 10",256,trellis 4 states,"(300.0, 0, 9)",0.035506
+"SNR 20, SIR 10",256,trellis 4 states,"(300.0, 0, 4)",0.055976
+"SNR 20, SIR 10",256,trellis 4 states,"(300.0, 2, 0)",0.0080292
+"SNR 20, SIR 10",256,trellis 4 states,"(300.0, 2, 9)",0.0082854
+"SNR 20, SIR 10",256,trellis 4 states,"(300.0, 2, 4)",0.017787
+"SNR 20, SIR 10",256,trellis 4 states,"(300.0, 5, 0)",0.0073745
+"SNR 20, SIR 10",256,trellis 4 states,"(300.0, 5, 9)",0.007679
+"SNR 20, SIR 10",256,trellis 4 states,"(300.0, 5, 4)",0.016998
+"SNR 20, SIR 10",256,trellis 16 states,"(300.0, 0, 0)",0.036458
+"SNR 20, SIR 10",256,trellis 16 states,"(300.0, 0, 9)",0.036719
+"SNR 20, SIR 10",256,trellis 16 states,"(300.0, 0, 4)",0.057904
+"SNR 20, SIR 10",256,trellis 16 states,"(300.0, 2, 0)",0.0097753
+"SNR 20, SIR 10",256,trellis 16 states,"(300.0, 2, 9)",0.010268
+"SNR 20, SIR 10",256,trellis 16 states,"(300.0, 2, 4)",0.023345
+"SNR 20, SIR 10",256,trellis 16 states,"(300.0, 5, 0)",0.0087205
+"SNR 20, SIR 10",256,trellis 16 states,"(300.0, 5, 9)",0.0091031
+"SNR 20, SIR 10",256,trellis 16 states,"(300.0, 5, 4)",0.019836
+"SNR 20, SIR 10",256,network 12,"(0.003, 1)",0.0044272
+"SNR 20, SIR 10",256,network 12,"(0.003, 5)",0.0043973
+"SNR 20, SIR 10",256,network 12,"(0.01, 1)",0.0044122
+"SNR 20, SIR 10",256,network 12,"(0.01, 5)",0.0043107
+"SNR 20, SIR 10",256,network 12,"(0.03, 1)",0.004369
+"SNR 20, SIR 10",256,network 12,"(0.03, 5)",0.0040495
+"SNR 20, SIR 10",256,network 12,"(0.1, 1)",0.0041893
+"SNR 20, SIR 10",256,network 12,"(0.1, 5)",0.0033541
+"SNR 20, SIR 10",256,network 12,"(0.3, 1)",0.0036752
+"SNR 20, SIR 10",256,network 12,"(0.3, 5)",0.0028217
+"SNR 20, SIR 10",256,network 32,"(0.003, 1)",0.0046152
+"SNR 20, SIR 10",256,network 32,"(0.003, 5)",0.004572
+"SNR 20, SIR 10",256,network 32,"(0.01, 1)",0.0045919
+"SNR 20, SIR 10",256,network 32,"(0.01, 5)",0.0044838
+"SNR 20, SIR 10",256,network 32,"(0.03, 1)",0.004542
+"SNR 20, SIR 10",256,network 32,"(0.03, 5)",0.0042242
+"SNR 20, SIR 10",256,network 32,"(0.1, 1)",0.004354
+"SNR 20, SIR 10",256,network 32,"(0.1, 5)",0.003612
+"SNR 20, SIR 10",256,network 32,"(0.3, 1)",0.0038965
+"SNR 20, SIR 10",256,network 32,"(0.3, 5)",0.0029798
+"SNR 20, SIR 10",4096,linear DFE,0.3,0.0022577
+"SNR 20, SIR 10",4096,trellis 4 states,"(0.3, 0, 0)",0.027901
+"SNR 20, SIR 10",4096,trellis 4 states,"(0.3, 0, 9)",0.028064
+"SNR 20, SIR 10",4096,trellis 4 states,"(0.3, 0, 4)",0.044756
+"SNR 20, SIR 10",4096,trellis 4 states,"(0.3, 2, 0)",0.0020855
+"SNR 20, SIR 10",4096,trellis 4 states,"(0.3, 2, 9)",0.0021737
+"SNR 20, SIR 10",4096,trellis 4 states,"(0.3, 2, 4)",0.0058139
+"SNR 20, SIR 10",4096,trellis 4 states,"(0.3, 5, 0)",0.0012753
+"SNR 20, SIR 10",4096,trellis 4 states,"(0.3, 5, 9)",0.0013701
+"SNR 20, SIR 10",4096,trellis 4 states,"(0.3, 5, 4)",0.0047691
+"SNR 20, SIR 10",4096,trellis 16 states,"(0.3, 0, 0)",0.028325
+"SNR 20, SIR 10",4096,trellis 16 states,"(0.3, 0, 9)",0.028477
+"SNR 20, SIR 10",4096,trellis 16 states,"(0.3, 0, 4)",0.046648
+"SNR 20, SIR 10",4096,trellis 16 states,"(0.3, 2, 0)",0.003102
+"SNR 20, SIR 10",4096,trellis 16 states,"(0.3, 2, 9)",0.0032318
+"SNR 20, SIR 10",4096,trellis 16 states,"(0.3, 2, 4)",0.0079502
+"SNR 20, SIR 10",4096,trellis 16 states,"(0.3, 5, 0)",0.0018409
+"SNR 20, SIR 10",4096,trellis 16 states,"(0.3, 5, 9)",0.0019524
+"SNR 20, SIR 10",4096,trellis 16 states,"(0.3, 5, 4)",0.0060269
+"SNR 20, SIR 10",4096,linear DFE,3.0,0.002261
+"SNR 20, SIR 10",4096,trellis 4 states,"(3.0, 0, 0)",0.027909
+"SNR 20, SIR 10",4096,trellis 4 states,"(3.0, 0, 9)",0.028072
+"SNR 20, SIR 10",4096,trellis 4 states,"(3.0, 0, 4)",0.044778
+"SNR 20, SIR 10",4096,trellis 4 states,"(3.0, 2, 0)",0.0020938
+"SNR 20, SIR 10",4096,trellis 4 states,"(3.0, 2, 9)",0.0021837
+"SNR 20, SIR 10",4096,trellis 4 states,"(3.0, 2, 4)",0.0058089
+"SNR 20, SIR 10",4096,trellis 4 states,"(3.0, 5, 0)",0.0012686
+"SNR 20, SIR 10",4096,trellis 4 states,"(3.0, 5, 9)",0.0013634
+"SNR 20, SIR 10",4096,trellis 4 states,"(3.0, 5, 4)",0.0047608
+"SNR 20, SIR 10",4096,trellis 16 states,"(3.0, 0, 0)",0.028309
+"SNR 20, SIR 10",4096,trellis 16 states,"(3.0, 0, 9)",0.028462
+"SNR 20, SIR 10",4096,trellis 16 states,"(3.0, 0, 4)",0.04655
+"SNR 20, SIR 10",4096,trellis 16 states,"(3.0, 2, 0)",0.0030555
+"SNR 20, SIR 10",4096,trellis 16 states,"(3.0, 2, 9)",0.0031802
+"SNR 20, SIR 10",4096,trellis 16 states,"(3.0, 2, 4)",0.0078903
+"SNR 20, SIR 10",4096,trellis 16 states,"(3.0, 5, 0)",0.0017877
+"SNR 20, SIR 10",4096,trellis 16 states,"(3.0, 5, 9)",0.0019008
+"SNR 20, SIR 10",4096,trellis 16 states,"(3.0, 5, 4)",0.0059337
+"SNR 20, SIR 10",4096,linear DFE,30.0,0.0022294
+"SNR 20, SIR 10",4096,trellis 4 states,"(30.0, 0, 0)",0.027936
+"SNR 20, SIR 10",4096,trellis 4 states,"(30.0, 0, 9)",0.028104
+"SNR 20, SIR 10",4096,trellis 4 states,"(30.0, 0, 4)",0.044878
+"SNR 20, SIR 10",4096,trellis 4 states,"(30.0, 2, 0)",0.002009
+"SNR 20, SIR 10",4096,trellis 4 states,"(30.0, 2, 9)",0.0021038
+"SNR 20, SIR 10",4096,trellis 4 states,"(30.0, 2, 4)",0.0056792
+"SNR 20, SIR 10",4096,trellis 4 states,"(30.0, 5, 0)",0.0012453
+"SNR 20, SIR 10",4096,trellis 4 states,"(30.0, 5, 9)",0.0013485
+"SNR 20, SIR 10",4096,trellis 4 states,"(30.0, 5, 4)",0.0046793
+"SNR 20, SIR 10",4096,trellis 16 states,"(30.0, 0, 0)",0.028498
+"SNR 20, SIR 10",4096,trellis 16 states,"(30.0, 0, 9)",0.028658
+"SNR 20, SIR 10",4096,trellis 16 states,"(30.0, 0, 4)",0.04656
+"SNR 20, SIR 10",4096,trellis 16 states,"(30.0, 2, 0)",0.0028558
+"SNR 20, SIR 10",4096,trellis 16 states,"(30.0, 2, 9)",0.0029972
+"SNR 20, SIR 10",4096,trellis 16 states,"(30.0, 2, 4)",0.0074161
+"SNR 20, SIR 10",4096,trellis 16 states,"(30.0, 5, 0)",0.0016296
+"SNR 20, SIR 10",4096,trellis 16 states,"(30.0, 5, 9)",0.0017444
+"SNR 20, SIR 10",4096,trellis 16 states,"(30.0, 5, 4)",0.0055111
+"SNR 20, SIR 10",4096,linear DFE,300.0,0.0022028
+"SNR 20, SIR 10",4096,trellis 4 states,"(300.0, 0, 0)",0.028909
+"SNR 20, SIR 10",4096,trellis 4 states,"(300.0, 0, 9)",0.029054
+"SNR 20, SIR 10",4096,trellis 4 states,"(300.0, 0, 4)",0.045928
+"SNR 20, SIR 10",4096,trellis 4 states,"(300.0, 2, 0)",0.0025114
+"SNR 20, SIR 10",4096,trellis 4 states,"(300.0, 2, 9)",0.0026229
+"SNR 20, SIR 10",4096,trellis 4 states,"(300.0, 2, 4)",0.00614
+"SNR 20, SIR 10",4096,trellis 4 states,"(300.0, 5, 0)",0.0017577
+"SNR 20, SIR 10",4096,trellis 4 states,"(300.0, 5, 9)",0.0018709
+"SNR 20, SIR 10",4096,trellis 4 states,"(300.0, 5, 4)",0.0052017
+"SNR 20, SIR 10",4096,trellis 16 states,"(300.0, 0, 0)",0.032193
+"SNR 20, SIR 10",4096,trellis 16 states,"(300.0, 0, 9)",0.032318
+"SNR 20, SIR 10",4096,trellis 16 states,"(300.0, 0, 4)",0.050549
+"SNR 20, SIR 10",4096,trellis 16 states,"(300.0, 2, 0)",0.0052191
+"SNR 20, SIR 10",4096,trellis 16 states,"(300.0, 2, 9)",0.0053955
+"SNR 20, SIR 10",4096,trellis 16 states,"(300.0, 2, 4)",0.010773
+"SNR 20, SIR 10",4096,trellis 16 states,"(300.0, 5, 0)",0.0040262
+"SNR 20, SIR 10",4096,trellis 16 states,"(300.0, 5, 9)",0.0041776
+"SNR 20, SIR 10",4096,trellis 16 states,"(300.0, 5, 4)",0.0084984
+"SNR 20, SIR 10",4096,network 12,"(0.003, 1)",0.0043224
+"SNR 20, SIR 10",4096,network 12,"(0.01, 1)",0.0040512
+"SNR 20, SIR 10",4096,network 12,"(0.03, 1)",0.0033641
+"SNR 20, SIR 10",4096,network 12,"(0.1, 1)",0.0022144
+"SNR 20, SIR 10",4096,network 12,"(0.3, 1)",0.0015639
+"SNR 20, SIR 10",4096,network 32,"(0.003, 1)",0.0045087
+"SNR 20, SIR 10",4096,network 32,"(0.01, 1)",0.0042326
+"SNR 20, SIR 10",4096,network 32,"(0.03, 1)",0.0036186
+"SNR 20, SIR 10",4096,network 32,"(0.1, 1)",0.0024207
+"SNR 20, SIR 10",4096,network 32,"(0.3, 1)",0.0017386
+"SNR 15, SIR 10",32,linear DFE,0.3,0.082696
+"SNR 15, SIR 10",32,trellis 4 states,"(0.3, 0, 0)",0.063107
+"SNR 15, SIR 10",32,trellis 4 states,"(0.3, 0, 9)",0.091363
+"SNR 15, SIR 10",32,trellis 4 states,"(0.3, 0, 4)",0.16709
+"SNR 15, SIR 10",32,trellis 4 states,"(0.3, 2, 0)",0.05047
+"SNR 15, SIR 10",32,trellis 4 states,"(0.3, 2, 9)",0.080337
+"SNR 15, SIR 10",32,trellis 4 states,"(0.3, 2, 4)",0.16846
+"SNR 15, SIR 10",32,trellis 4 states,"(0.3, 5, 0)",0.066604
+"SNR 15, SIR 10",32,trellis 4 states,"(0.3, 5, 9)",0.10419
+"SNR 15, SIR 10",32,trellis 4 states,"(0.3, 5, 4)",0.19912
+"SNR 15, SIR 10",32,trellis 16 states,"(0.3, 0, 0)",0.073186
+"SNR 15, SIR 10",32,trellis 16 states,"(0.3, 0, 9)",0.23804
+"SNR 15, SIR 10",32,trellis 16 states,"(0.3, 0, 4)",0.30948
+"SNR 15, SIR 10",32,trellis 16 states,"(0.3, 2, 0)",0.067933
+"SNR 15, SIR 10",32,trellis 16 states,"(0.3, 2, 9)",0.25209
+"SNR 15, SIR 10",32,trellis 16 states,"(0.3, 2, 4)",0.32717
+"SNR 15, SIR 10",32,trellis 16 states,"(0.3, 5, 0)",0.079994
+"SNR 15, SIR 10",32,trellis 16 states,"(0.3, 5, 9)",0.26131
+"SNR 15, SIR 10",32,trellis 16 states,"(0.3, 5, 4)",0.33545
+"SNR 15, SIR 10",32,linear DFE,3.0,0.058931
+"SNR 15, SIR 10",32,trellis 4 states,"(3.0, 0, 0)",0.048348
+"SNR 15, SIR 10",32,trellis 4 states,"(3.0, 0, 9)",0.058871
+"SNR 15, SIR 10",32,trellis 4 states,"(3.0, 0, 4)",0.11646
+"SNR 15, SIR 10",32,trellis 4 states,"(3.0, 2, 0)",0.029809
+"SNR 15, SIR 10",32,trellis 4 states,"(3.0, 2, 9)",0.039208
+"SNR 15, SIR 10",32,trellis 4 states,"(3.0, 2, 4)",0.099196
+"SNR 15, SIR 10",32,trellis 4 states,"(3.0, 5, 0)",0.038823
+"SNR 15, SIR 10",32,trellis 4 states,"(3.0, 5, 9)",0.050803
+"SNR 15, SIR 10",32,trellis 4 states,"(3.0, 5, 4)",0.11931
+"SNR 15, SIR 10",32,trellis 16 states,"(3.0, 0, 0)",0.049304
+"SNR 15, SIR 10",32,trellis 16 states,"(3.0, 0, 9)",0.066324
+"SNR 15, SIR 10",32,trellis 16 states,"(3.0, 0, 4)",0.13424
+"SNR 15, SIR 10",32,trellis 16 states,"(3.0, 2, 0)",0.032544
+"SNR 15, SIR 10",32,trellis 16 states,"(3.0, 2, 9)",0.047729
+"SNR 15, SIR 10",32,trellis 16 states,"(3.0, 2, 4)",0.12306
+"SNR 15, SIR 10",32,trellis 16 states,"(3.0, 5, 0)",0.041984
+"SNR 15, SIR 10",32,trellis 16 states,"(3.0, 5, 9)",0.060325
+"SNR 15, SIR 10",32,trellis 16 states,"(3.0, 5, 4)",0.14062
+"SNR 15, SIR 10",32,linear DFE,30.0,0.027314
+"SNR 15, SIR 10",32,trellis 4 states,"(30.0, 0, 0)",0.046772
+"SNR 15, SIR 10",32,trellis 4 states,"(30.0, 0, 9)",0.051176
+"SNR 15, SIR 10",32,trellis 4 states,"(30.0, 0, 4)",0.08786
+"SNR 15, SIR 10",32,trellis 4 states,"(30.0, 2, 0)",0.023428
+"SNR 15, SIR 10",32,trellis 4 states,"(30.0, 2, 9)",0.026597
+"SNR 15, SIR 10",32,trellis 4 states,"(30.0, 2, 4)",0.055686
+"SNR 15, SIR 10",32,trellis 4 states,"(30.0, 5, 0)",0.024018
+"SNR 15, SIR 10",32,trellis 4 states,"(30.0, 5, 9)",0.027823
+"SNR 15, SIR 10",32,trellis 4 states,"(30.0, 5, 4)",0.057381
+"SNR 15, SIR 10",32,trellis 16 states,"(30.0, 0, 0)",0.048224
+"SNR 15, SIR 10",32,trellis 16 states,"(30.0, 0, 9)",0.052272
+"SNR 15, SIR 10",32,trellis 16 states,"(30.0, 0, 4)",0.088429
+"SNR 15, SIR 10",32,trellis 16 states,"(30.0, 2, 0)",0.025726
+"SNR 15, SIR 10",32,trellis 16 states,"(30.0, 2, 9)",0.029309
+"SNR 15, SIR 10",32,trellis 16 states,"(30.0, 2, 4)",0.060195
+"SNR 15, SIR 10",32,trellis 16 states,"(30.0, 5, 0)",0.026966
+"SNR 15, SIR 10",32,trellis 16 states,"(30.0, 5, 9)",0.030862
+"SNR 15, SIR 10",32,trellis 16 states,"(30.0, 5, 4)",0.062474
+"SNR 15, SIR 10",32,linear DFE,300.0,0.024473
+"SNR 15, SIR 10",32,trellis 4 states,"(300.0, 0, 0)",0.048614
+"SNR 15, SIR 10",32,trellis 4 states,"(300.0, 0, 9)",0.051894
+"SNR 15, SIR 10",32,trellis 4 states,"(300.0, 0, 4)",0.08436
+"SNR 15, SIR 10",32,trellis 4 states,"(300.0, 2, 0)",0.024143
+"SNR 15, SIR 10",32,trellis 4 states,"(300.0, 2, 9)",0.028012
+"SNR 15, SIR 10",32,trellis 4 states,"(300.0, 2, 4)",0.054363
+"SNR 15, SIR 10",32,trellis 4 states,"(300.0, 5, 0)",0.022872
+"SNR 15, SIR 10",32,trellis 4 states,"(300.0, 5, 9)",0.026809
+"SNR 15, SIR 10",32,trellis 4 states,"(300.0, 5, 4)",0.05231
+"SNR 15, SIR 10",32,trellis 16 states,"(300.0, 0, 0)",0.04882
+"SNR 15, SIR 10",32,trellis 16 states,"(300.0, 0, 9)",0.052056
+"SNR 15, SIR 10",32,trellis 16 states,"(300.0, 0, 4)",0.084458
+"SNR 15, SIR 10",32,trellis 16 states,"(300.0, 2, 0)",0.024746
+"SNR 15, SIR 10",32,trellis 16 states,"(300.0, 2, 9)",0.029262
+"SNR 15, SIR 10",32,trellis 16 states,"(300.0, 2, 4)",0.058485
+"SNR 15, SIR 10",32,trellis 16 states,"(300.0, 5, 0)",0.0231
+"SNR 15, SIR 10",32,trellis 16 states,"(300.0, 5, 9)",0.027272
+"SNR 15, SIR 10",32,trellis 16 states,"(300.0, 5, 4)",0.053795
+"SNR 15, SIR 10",32,network 12,"(0.003, 1)",0.02115
+"SNR 15, SIR 10",32,network 12,"(0.003, 5)",0.021095
+"SNR 15, SIR 10",32,network 12,"(0.01, 1)",0.02111
+"SNR 15, SIR 10",32,network 12,"(0.01, 5)",0.020942
+"SNR 15, SIR 10",32,network 12,"(0.03, 1)",0.021034
+"SNR 15, SIR 10",32,network 12,"(0.03, 5)",0.020556
+"SNR 15, SIR 10",32,network 12,"(0.1, 1)",0.020744
+"SNR 15, SIR 10",32,network 12,"(0.1, 5)",0.019595
+"SNR 15, SIR 10",32,network 12,"(0.3, 1)",0.019986
+"SNR 15, SIR 10",32,network 12,"(0.3, 5)",0.018633
+"SNR 15, SIR 10",32,network 32,"(0.003, 1)",0.020708
+"SNR 15, SIR 10",32,network 32,"(0.003, 5)",0.020646
+"SNR 15, SIR 10",32,network 32,"(0.01, 1)",0.020664
+"SNR 15, SIR 10",32,network 32,"(0.01, 5)",0.020536
+"SNR 15, SIR 10",32,network 32,"(0.03, 1)",0.020585
+"SNR 15, SIR 10",32,network 32,"(0.03, 5)",0.020235
+"SNR 15, SIR 10",32,network 32,"(0.1, 1)",0.020385
+"SNR 15, SIR 10",32,network 32,"(0.1, 5)",0.019338
+"SNR 15, SIR 10",32,network 32,"(0.3, 1)",0.019746
+"SNR 15, SIR 10",32,network 32,"(0.3, 5)",0.018334
+"SNR 15, SIR 10",64,linear DFE,0.3,0.044844
+"SNR 15, SIR 10",64,trellis 4 states,"(0.3, 0, 0)",0.048892
+"SNR 15, SIR 10",64,trellis 4 states,"(0.3, 0, 9)",0.055027
+"SNR 15, SIR 10",64,trellis 4 states,"(0.3, 0, 4)",0.10512
+"SNR 15, SIR 10",64,trellis 4 states,"(0.3, 2, 0)",0.028623
+"SNR 15, SIR 10",64,trellis 4 states,"(0.3, 2, 9)",0.032825
+"SNR 15, SIR 10",64,trellis 4 states,"(0.3, 2, 4)",0.082621
+"SNR 15, SIR 10",64,trellis 4 states,"(0.3, 5, 0)",0.035028
+"SNR 15, SIR 10",64,trellis 4 states,"(0.3, 5, 9)",0.040182
+"SNR 15, SIR 10",64,trellis 4 states,"(0.3, 5, 4)",0.095911
+"SNR 15, SIR 10",64,trellis 16 states,"(0.3, 0, 0)",0.072442
+"SNR 15, SIR 10",64,trellis 16 states,"(0.3, 0, 9)",0.1454
+"SNR 15, SIR 10",64,trellis 16 states,"(0.3, 0, 4)",0.23256
+"SNR 15, SIR 10",64,trellis 16 states,"(0.3, 2, 0)",0.060402
+"SNR 15, SIR 10",64,trellis 16 states,"(0.3, 2, 9)",0.13963
+"SNR 15, SIR 10",64,trellis 16 states,"(0.3, 2, 4)",0.2371
+"SNR 15, SIR 10",64,trellis 16 states,"(0.3, 5, 0)",0.068885
+"SNR 15, SIR 10",64,trellis 16 states,"(0.3, 5, 9)",0.14719
+"SNR 15, SIR 10",64,trellis 16 states,"(0.3, 5, 4)",0.24364
+"SNR 15, SIR 10",64,linear DFE,3.0,0.038096
+"SNR 15, SIR 10",64,trellis 4 states,"(3.0, 0, 0)",0.044969
+"SNR 15, SIR 10",64,trellis 4 states,"(3.0, 0, 9)",0.049767
+"SNR 15, SIR 10",64,trellis 4 states,"(3.0, 0, 4)",0.093055
+"SNR 15, SIR 10",64,trellis 4 states,"(3.0, 2, 0)",0.023185
+"SNR 15, SIR 10",64,trellis 4 states,"(3.0, 2, 9)",0.026013
+"SNR 15, SIR 10",64,trellis 4 states,"(3.0, 2, 4)",0.063592
+"SNR 15, SIR 10",64,trellis 4 states,"(3.0, 5, 0)",0.027798
+"SNR 15, SIR 10",64,trellis 4 states,"(3.0, 5, 9)",0.031077
+"SNR 15, SIR 10",64,trellis 4 states,"(3.0, 5, 4)",0.073402
+"SNR 15, SIR 10",64,trellis 16 states,"(3.0, 0, 0)",0.049283
+"SNR 15, SIR 10",64,trellis 16 states,"(3.0, 0, 9)",0.058888
+"SNR 15, SIR 10",64,trellis 16 states,"(3.0, 0, 4)",0.12224
+"SNR 15, SIR 10",64,trellis 16 states,"(3.0, 2, 0)",0.029981
+"SNR 15, SIR 10",64,trellis 16 states,"(3.0, 2, 9)",0.037556
+"SNR 15, SIR 10",64,trellis 16 states,"(3.0, 2, 4)",0.10139
+"SNR 15, SIR 10",64,trellis 16 states,"(3.0, 5, 0)",0.034526
+"SNR 15, SIR 10",64,trellis 16 states,"(3.0, 5, 9)",0.043404
+"SNR 15, SIR 10",64,trellis 16 states,"(3.0, 5, 4)",0.1101
+"SNR 15, SIR 10",64,linear DFE,30.0,0.024276
+"SNR 15, SIR 10",64,trellis 4 states,"(30.0, 0, 0)",0.045576
+"SNR 15, SIR 10",64,trellis 4 states,"(30.0, 0, 9)",0.048456
+"SNR 15, SIR 10",64,trellis 4 states,"(30.0, 0, 4)",0.0826
+"SNR 15, SIR 10",64,trellis 4 states,"(30.0, 2, 0)",0.021514
+"SNR 15, SIR 10",64,trellis 4 states,"(30.0, 2, 9)",0.0235
+"SNR 15, SIR 10",64,trellis 4 states,"(30.0, 2, 4)",0.046698
+"SNR 15, SIR 10",64,trellis 4 states,"(30.0, 5, 0)",0.022113
+"SNR 15, SIR 10",64,trellis 4 states,"(30.0, 5, 9)",0.024422
+"SNR 15, SIR 10",64,trellis 4 states,"(30.0, 5, 4)",0.04797
+"SNR 15, SIR 10",64,trellis 16 states,"(30.0, 0, 0)",0.047868
+"SNR 15, SIR 10",64,trellis 16 states,"(30.0, 0, 9)",0.050322
+"SNR 15, SIR 10",64,trellis 16 states,"(30.0, 0, 4)",0.084129
+"SNR 15, SIR 10",64,trellis 16 states,"(30.0, 2, 0)",0.025034
+"SNR 15, SIR 10",64,trellis 16 states,"(30.0, 2, 9)",0.026889
+"SNR 15, SIR 10",64,trellis 16 states,"(30.0, 2, 4)",0.053451
+"SNR 15, SIR 10",64,trellis 16 states,"(30.0, 5, 0)",0.025697
+"SNR 15, SIR 10",64,trellis 16 states,"(30.0, 5, 9)",0.027843
+"SNR 15, SIR 10",64,trellis 16 states,"(30.0, 5, 4)",0.054467
+"SNR 15, SIR 10",64,linear DFE,300.0,0.023034
+"SNR 15, SIR 10",64,trellis 4 states,"(300.0, 0, 0)",0.048366
+"SNR 15, SIR 10",64,trellis 4 states,"(300.0, 0, 9)",0.050256
+"SNR 15, SIR 10",64,trellis 4 states,"(300.0, 0, 4)",0.080013
+"SNR 15, SIR 10",64,trellis 4 states,"(300.0, 2, 0)",0.02393
+"SNR 15, SIR 10",64,trellis 4 states,"(300.0, 2, 9)",0.026016
+"SNR 15, SIR 10",64,trellis 4 states,"(300.0, 2, 4)",0.049114
+"SNR 15, SIR 10",64,trellis 4 states,"(300.0, 5, 0)",0.022583
+"SNR 15, SIR 10",64,trellis 4 states,"(300.0, 5, 9)",0.024716
+"SNR 15, SIR 10",64,trellis 4 states,"(300.0, 5, 4)",0.047187
+"SNR 15, SIR 10",64,trellis 16 states,"(300.0, 0, 0)",0.048745
+"SNR 15, SIR 10",64,trellis 16 states,"(300.0, 0, 9)",0.050512
+"SNR 15, SIR 10",64,trellis 16 states,"(300.0, 0, 4)",0.080261
+"SNR 15, SIR 10",64,trellis 16 states,"(300.0, 2, 0)",0.024703
+"SNR 15, SIR 10",64,trellis 16 states,"(300.0, 2, 9)",0.027314
+"SNR 15, SIR 10",64,trellis 16 states,"(300.0, 2, 4)",0.053122
+"SNR 15, SIR 10",64,trellis 16 states,"(300.0, 5, 0)",0.022969
+"SNR 15, SIR 10",64,trellis 16 states,"(300.0, 5, 9)",0.02529
+"SNR 15, SIR 10",64,trellis 16 states,"(300.0, 5, 4)",0.048664
+"SNR 15, SIR 10",64,network 12,"(0.003, 1)",0.02115
+"SNR 15, SIR 10",64,network 12,"(0.003, 5)",0.021054
+"SNR 15, SIR 10",64,network 12,"(0.01, 1)",0.021094
+"SNR 15, SIR 10",64,network 12,"(0.01, 5)",0.020816
+"SNR 15, SIR 10",64,network 12,"(0.03, 1)",0.020939
+"SNR 15, SIR 10",64,network 12,"(0.03, 5)",0.020177
+"SNR 15, SIR 10",64,network 12,"(0.1, 1)",0.020443
+"SNR 15, SIR 10",64,network 12,"(0.1, 5)",0.018868
+"SNR 15, SIR 10",64,network 12,"(0.3, 1)",0.019378
+"SNR 15, SIR 10",64,network 12,"(0.3, 5)",0.01813
+"SNR 15, SIR 10",64,network 32,"(0.003, 1)",0.020696
+"SNR 15, SIR 10",64,network 32,"(0.003, 5)",0.020608
+"SNR 15, SIR 10",64,network 32,"(0.01, 1)",0.020643
+"SNR 15, SIR 10",64,network 32,"(0.01, 5)",0.02041
+"SNR 15, SIR 10",64,network 32,"(0.03, 1)",0.020515
+"SNR 15, SIR 10",64,network 32,"(0.03, 5)",0.019914
+"SNR 15, SIR 10",64,network 32,"(0.1, 1)",0.02015
+"SNR 15, SIR 10",64,network 32,"(0.1, 5)",0.01861
+"SNR 15, SIR 10",64,network 32,"(0.3, 1)",0.019121
+"SNR 15, SIR 10",64,network 32,"(0.3, 5)",0.017869
+"SNR 15, SIR 10",256,linear DFE,0.3,0.021431
+"SNR 15, SIR 10",256,trellis 4 states,"(0.3, 0, 0)",0.042622
+"SNR 15, SIR 10",256,trellis 4 states,"(0.3, 0, 9)",0.043698
+"SNR 15, SIR 10",256,trellis 4 states,"(0.3, 0, 4)",0.073209
+"SNR 15, SIR 10",256,trellis 4 states,"(0.3, 2, 0)",0.016436
+"SNR 15, SIR 10",256,trellis 4 states,"(0.3, 2, 9)",0.017228
+"SNR 15, SIR 10",256,trellis 4 states,"(0.3, 2, 4)",0.031778
+"SNR 15, SIR 10",256,trellis 4 states,"(0.3, 5, 0)",0.01634
+"SNR 15, SIR 10",256,trellis 4 states,"(0.3, 5, 9)",0.017211
+"SNR 15, SIR 10",256,trellis 4 states,"(0.3, 5, 4)",0.032098
+"SNR 15, SIR 10",256,trellis 16 states,"(0.3, 0, 0)",0.051898
+"SNR 15, SIR 10",256,trellis 16 states,"(0.3, 0, 9)",0.056882
+"SNR 15, SIR 10",256,trellis 16 states,"(0.3, 0, 4)",0.11185
+"SNR 15, SIR 10",256,trellis 16 states,"(0.3, 2, 0)",0.028096
+"SNR 15, SIR 10",256,trellis 16 states,"(0.3, 2, 9)",0.031535
+"SNR 15, SIR 10",256,trellis 16 states,"(0.3, 2, 4)",0.08357
+"SNR 15, SIR 10",256,trellis 16 states,"(0.3, 5, 0)",0.028172
+"SNR 15, SIR 10",256,trellis 16 states,"(0.3, 5, 9)",0.031734
+"SNR 15, SIR 10",256,trellis 16 states,"(0.3, 5, 4)",0.08489
+"SNR 15, SIR 10",256,linear DFE,3.0,0.020879
+"SNR 15, SIR 10",256,trellis 4 states,"(3.0, 0, 0)",0.042296
+"SNR 15, SIR 10",256,trellis 4 states,"(3.0, 0, 9)",0.043367
+"SNR 15, SIR 10",256,trellis 4 states,"(3.0, 0, 4)",0.072169
+"SNR 15, SIR 10",256,trellis 4 states,"(3.0, 2, 0)",0.015822
+"SNR 15, SIR 10",256,trellis 4 states,"(3.0, 2, 9)",0.016647
+"SNR 15, SIR 10",256,trellis 4 states,"(3.0, 2, 4)",0.030298
+"SNR 15, SIR 10",256,trellis 4 states,"(3.0, 5, 0)",0.015682
+"SNR 15, SIR 10",256,trellis 4 states,"(3.0, 5, 9)",0.016566
+"SNR 15, SIR 10",256,trellis 4 states,"(3.0, 5, 4)",0.030433
+"SNR 15, SIR 10",256,trellis 16 states,"(3.0, 0, 0)",0.046872
+"SNR 15, SIR 10",256,trellis 16 states,"(3.0, 0, 9)",0.049332
+"SNR 15, SIR 10",256,trellis 16 states,"(3.0, 0, 4)",0.094999
+"SNR 15, SIR 10",256,trellis 16 states,"(3.0, 2, 0)",0.021814
+"SNR 15, SIR 10",256,trellis 16 states,"(3.0, 2, 9)",0.023489
+"SNR 15, SIR 10",256,trellis 16 states,"(3.0, 2, 4)",0.057343
+"SNR 15, SIR 10",256,trellis 16 states,"(3.0, 5, 0)",0.021644
+"SNR 15, SIR 10",256,trellis 16 states,"(3.0, 5, 9)",0.023396
+"SNR 15, SIR 10",256,trellis 16 states,"(3.0, 5, 4)",0.057584
+"SNR 15, SIR 10",256,linear DFE,30.0,0.019155
+"SNR 15, SIR 10",256,trellis 4 states,"(30.0, 0, 0)",0.042551
+"SNR 15, SIR 10",256,trellis 4 states,"(30.0, 0, 9)",0.043419
+"SNR 15, SIR 10",256,trellis 4 states,"(30.0, 0, 4)",0.070315
+"SNR 15, SIR 10",256,trellis 4 states,"(30.0, 2, 0)",0.016028
+"SNR 15, SIR 10",256,trellis 4 states,"(30.0, 2, 9)",0.016646
+"SNR 15, SIR 10",256,trellis 4 states,"(30.0, 2, 4)",0.028125
+"SNR 15, SIR 10",256,trellis 4 states,"(30.0, 5, 0)",0.01546
+"SNR 15, SIR 10",256,trellis 4 states,"(30.0, 5, 9)",0.016094
+"SNR 15, SIR 10",256,trellis 4 states,"(30.0, 5, 4)",0.027606
+"SNR 15, SIR 10",256,trellis 16 states,"(30.0, 0, 0)",0.045863
+"SNR 15, SIR 10",256,trellis 16 states,"(30.0, 0, 9)",0.046835
+"SNR 15, SIR 10",256,trellis 16 states,"(30.0, 0, 4)",0.074952
+"SNR 15, SIR 10",256,trellis 16 states,"(30.0, 2, 0)",0.020599
+"SNR 15, SIR 10",256,trellis 16 states,"(30.0, 2, 9)",0.021334
+"SNR 15, SIR 10",256,trellis 16 states,"(30.0, 2, 4)",0.036563
+"SNR 15, SIR 10",256,trellis 16 states,"(30.0, 5, 0)",0.020526
+"SNR 15, SIR 10",256,trellis 16 states,"(30.0, 5, 9)",0.021294
+"SNR 15, SIR 10",256,trellis 16 states,"(30.0, 5, 4)",0.035631
+"SNR 15, SIR 10",256,linear DFE,300.0,0.019215
+"SNR 15, SIR 10",256,trellis 4 states,"(300.0, 0, 0)",0.047271
+"SNR 15, SIR 10",256,trellis 4 states,"(300.0, 0, 9)",0.047863
+"SNR 15, SIR 10",256,trellis 4 states,"(300.0, 0, 4)",0.07174
+"SNR 15, SIR 10",256,trellis 4 states,"(300.0, 2, 0)",0.021978
+"SNR 15, SIR 10",256,trellis 4 states,"(300.0, 2, 9)",0.022457
+"SNR 15, SIR 10",256,trellis 4 states,"(300.0, 2, 4)",0.035683
+"SNR 15, SIR 10",256,trellis 4 states,"(300.0, 5, 0)",0.020724
+"SNR 15, SIR 10",256,trellis 4 states,"(300.0, 5, 9)",0.021235
+"SNR 15, SIR 10",256,trellis 4 states,"(300.0, 5, 4)",0.034118
+"SNR 15, SIR 10",256,trellis 16 states,"(300.0, 0, 0)",0.048377
+"SNR 15, SIR 10",256,trellis 16 states,"(300.0, 0, 9)",0.048971
+"SNR 15, SIR 10",256,trellis 16 states,"(300.0, 0, 4)",0.073016
+"SNR 15, SIR 10",256,trellis 16 states,"(300.0, 2, 0)",0.023881
+"SNR 15, SIR 10",256,trellis 16 states,"(300.0, 2, 9)",0.024437
+"SNR 15, SIR 10",256,trellis 16 states,"(300.0, 2, 4)",0.040524
+"SNR 15, SIR 10",256,trellis 16 states,"(300.0, 5, 0)",0.02237
+"SNR 15, SIR 10",256,trellis 16 states,"(300.0, 5, 9)",0.022909
+"SNR 15, SIR 10",256,trellis 16 states,"(300.0, 5, 4)",0.03738
+"SNR 15, SIR 10",256,network 12,"(0.003, 1)",0.021079
+"SNR 15, SIR 10",256,network 12,"(0.003, 5)",0.020728
+"SNR 15, SIR 10",256,network 12,"(0.01, 1)",0.020882
+"SNR 15, SIR 10",256,network 12,"(0.01, 5)",0.019848
+"SNR 15, SIR 10",256,network 12,"(0.03, 1)",0.02029
+"SNR 15, SIR 10",256,network 12,"(0.03, 5)",0.018052
+"SNR 15, SIR 10",256,network 12,"(0.1, 1)",0.018799
+"SNR 15, SIR 10",256,network 12,"(0.1, 5)",0.016271
+"SNR 15, SIR 10",256,network 12,"(0.3, 1)",0.016872
+"SNR 15, SIR 10",256,network 12,"(0.3, 5)",0.01648
+"SNR 15, SIR 10",256,network 32,"(0.003, 1)",0.020623
+"SNR 15, SIR 10",256,network 32,"(0.003, 5)",0.020343
+"SNR 15, SIR 10",256,network 32,"(0.01, 1)",0.020458
+"SNR 15, SIR 10",256,network 32,"(0.01, 5)",0.019625
+"SNR 15, SIR 10",256,network 32,"(0.03, 1)",0.020042
+"SNR 15, SIR 10",256,network 32,"(0.03, 5)",0.017991
+"SNR 15, SIR 10",256,network 32,"(0.1, 1)",0.018648
+"SNR 15, SIR 10",256,network 32,"(0.1, 5)",0.015879
+"SNR 15, SIR 10",256,network 32,"(0.3, 1)",0.016686
+"SNR 15, SIR 10",256,network 32,"(0.3, 5)",0.015661
+"SNR 15, SIR 10",4096,linear DFE,0.3,0.014434
+"SNR 15, SIR 10",4096,trellis 4 states,"(0.3, 0, 0)",0.039609
+"SNR 15, SIR 10",4096,trellis 4 states,"(0.3, 0, 9)",0.040282
+"SNR 15, SIR 10",4096,trellis 4 states,"(0.3, 0, 4)",0.061659
+"SNR 15, SIR 10",4096,trellis 4 states,"(0.3, 2, 0)",0.012792
+"SNR 15, SIR 10",4096,trellis 4 states,"(0.3, 2, 9)",0.013277
+"SNR 15, SIR 10",4096,trellis 4 states,"(0.3, 2, 4)",0.022132
+"SNR 15, SIR 10",4096,trellis 4 states,"(0.3, 5, 0)",0.011456
+"SNR 15, SIR 10",4096,trellis 4 states,"(0.3, 5, 9)",0.011955
+"SNR 15, SIR 10",4096,trellis 4 states,"(0.3, 5, 4)",0.020176
+"SNR 15, SIR 10",4096,trellis 16 states,"(0.3, 0, 0)",0.039993
+"SNR 15, SIR 10",4096,trellis 16 states,"(0.3, 0, 9)",0.040685
+"SNR 15, SIR 10",4096,trellis 16 states,"(0.3, 0, 4)",0.06365
+"SNR 15, SIR 10",4096,trellis 16 states,"(0.3, 2, 0)",0.013795
+"SNR 15, SIR 10",4096,trellis 16 states,"(0.3, 2, 9)",0.014332
+"SNR 15, SIR 10",4096,trellis 16 states,"(0.3, 2, 4)",0.02542
+"SNR 15, SIR 10",4096,trellis 16 states,"(0.3, 5, 0)",0.011961
+"SNR 15, SIR 10",4096,trellis 16 states,"(0.3, 5, 9)",0.012469
+"SNR 15, SIR 10",4096,trellis 16 states,"(0.3, 5, 4)",0.022396
+"SNR 15, SIR 10",4096,linear DFE,3.0,0.014432
+"SNR 15, SIR 10",4096,trellis 4 states,"(3.0, 0, 0)",0.039593
+"SNR 15, SIR 10",4096,trellis 4 states,"(3.0, 0, 9)",0.040268
+"SNR 15, SIR 10",4096,trellis 4 states,"(3.0, 0, 4)",0.061682
+"SNR 15, SIR 10",4096,trellis 4 states,"(3.0, 2, 0)",0.012758
+"SNR 15, SIR 10",4096,trellis 4 states,"(3.0, 2, 9)",0.01324
+"SNR 15, SIR 10",4096,trellis 4 states,"(3.0, 2, 4)",0.02211
+"SNR 15, SIR 10",4096,trellis 4 states,"(3.0, 5, 0)",0.011451
+"SNR 15, SIR 10",4096,trellis 4 states,"(3.0, 5, 9)",0.01195
+"SNR 15, SIR 10",4096,trellis 4 states,"(3.0, 5, 4)",0.020181
+"SNR 15, SIR 10",4096,trellis 16 states,"(3.0, 0, 0)",0.039998
+"SNR 15, SIR 10",4096,trellis 16 states,"(3.0, 0, 9)",0.040688
+"SNR 15, SIR 10",4096,trellis 16 states,"(3.0, 0, 4)",0.063524
+"SNR 15, SIR 10",4096,trellis 16 states,"(3.0, 2, 0)",0.013715
+"SNR 15, SIR 10",4096,trellis 16 states,"(3.0, 2, 9)",0.014251
+"SNR 15, SIR 10",4096,trellis 16 states,"(3.0, 2, 4)",0.025196
+"SNR 15, SIR 10",4096,trellis 16 states,"(3.0, 5, 0)",0.011865
+"SNR 15, SIR 10",4096,trellis 16 states,"(3.0, 5, 9)",0.012371
+"SNR 15, SIR 10",4096,trellis 16 states,"(3.0, 5, 4)",0.022149
+"SNR 15, SIR 10",4096,linear DFE,30.0,0.01448
+"SNR 15, SIR 10",4096,trellis 4 states,"(30.0, 0, 0)",0.039563
+"SNR 15, SIR 10",4096,trellis 4 states,"(30.0, 0, 9)",0.040235
+"SNR 15, SIR 10",4096,trellis 4 states,"(30.0, 0, 4)",0.061633
+"SNR 15, SIR 10",4096,trellis 4 states,"(30.0, 2, 0)",0.012671
+"SNR 15, SIR 10",4096,trellis 4 states,"(30.0, 2, 9)",0.013155
+"SNR 15, SIR 10",4096,trellis 4 states,"(30.0, 2, 4)",0.021782
+"SNR 15, SIR 10",4096,trellis 4 states,"(30.0, 5, 0)",0.011316
+"SNR 15, SIR 10",4096,trellis 4 states,"(30.0, 5, 9)",0.011813
+"SNR 15, SIR 10",4096,trellis 4 states,"(30.0, 5, 4)",0.019887
+"SNR 15, SIR 10",4096,trellis 16 states,"(30.0, 0, 0)",0.040006
+"SNR 15, SIR 10",4096,trellis 16 states,"(30.0, 0, 9)",0.040687
+"SNR 15, SIR 10",4096,trellis 16 states,"(30.0, 0, 4)",0.063155
+"SNR 15, SIR 10",4096,trellis 16 states,"(30.0, 2, 0)",0.013521
+"SNR 15, SIR 10",4096,trellis 16 states,"(30.0, 2, 9)",0.014037
+"SNR 15, SIR 10",4096,trellis 16 states,"(30.0, 2, 4)",0.024148
+"SNR 15, SIR 10",4096,trellis 16 states,"(30.0, 5, 0)",0.011753
+"SNR 15, SIR 10",4096,trellis 16 states,"(30.0, 5, 9)",0.012246
+"SNR 15, SIR 10",4096,trellis 16 states,"(30.0, 5, 4)",0.021204
+"SNR 15, SIR 10",4096,linear DFE,300.0,0.014757
+"SNR 15, SIR 10",4096,trellis 4 states,"(300.0, 0, 0)",0.04066
+"SNR 15, SIR 10",4096,trellis 4 states,"(300.0, 0, 9)",0.041292
+"SNR 15, SIR 10",4096,trellis 4 states,"(300.0, 0, 4)",0.062895
+"SNR 15, SIR 10",4096,trellis 4 states,"(300.0, 2, 0)",0.013632
+"SNR 15, SIR 10",4096,trellis 4 states,"(300.0, 2, 9)",0.014098
+"SNR 15, SIR 10",4096,trellis 4 states,"(300.0, 2, 4)",0.022517
+"SNR 15, SIR 10",4096,trellis 4 states,"(300.0, 5, 0)",0.012185
+"SNR 15, SIR 10",4096,trellis 4 states,"(300.0, 5, 9)",0.012646
+"SNR 15, SIR 10",4096,trellis 4 states,"(300.0, 5, 4)",0.020593
+"SNR 15, SIR 10",4096,trellis 16 states,"(300.0, 0, 0)",0.044071
+"SNR 15, SIR 10",4096,trellis 16 states,"(300.0, 0, 9)",0.044683
+"SNR 15, SIR 10",4096,trellis 16 states,"(300.0, 0, 4)",0.066845
+"SNR 15, SIR 10",4096,trellis 16 states,"(300.0, 2, 0)",0.017519
+"SNR 15, SIR 10",4096,trellis 16 states,"(300.0, 2, 9)",0.018038
+"SNR 15, SIR 10",4096,trellis 16 states,"(300.0, 2, 4)",0.028481
+"SNR 15, SIR 10",4096,trellis 16 states,"(300.0, 5, 0)",0.015685
+"SNR 15, SIR 10",4096,trellis 16 states,"(300.0, 5, 9)",0.016184
+"SNR 15, SIR 10",4096,trellis 16 states,"(300.0, 5, 4)",0.025164
+"SNR 15, SIR 10",4096,network 12,"(0.003, 1)",0.019814
+"SNR 15, SIR 10",4096,network 12,"(0.01, 1)",0.017735
+"SNR 15, SIR 10",4096,network 12,"(0.03, 1)",0.015361
+"SNR 15, SIR 10",4096,network 12,"(0.1, 1)",0.013752
+"SNR 15, SIR 10",4096,network 12,"(0.3, 1)",0.013369
+"SNR 15, SIR 10",4096,network 32,"(0.003, 1)",0.019651
+"SNR 15, SIR 10",4096,network 32,"(0.01, 1)",0.017663
+"SNR 15, SIR 10",4096,network 32,"(0.03, 1)",0.015246
+"SNR 15, SIR 10",4096,network 32,"(0.1, 1)",0.013435
+"SNR 15, SIR 10",4096,network 32,"(0.3, 1)",0.013041
+"SNR 15, impulses 5%",32,linear DFE,0.3,0.069838
+"SNR 15, impulses 5%",32,trellis 4 states,"(0.3, 0, 0)",0.033273
+"SNR 15, impulses 5%",32,trellis 4 states,"(0.3, 0, 9)",0.039062
+"SNR 15, impulses 5%",32,trellis 4 states,"(0.3, 0, 4)",0.073704
+"SNR 15, impulses 5%",32,trellis 4 states,"(0.3, 2, 0)",0.03611
+"SNR 15, impulses 5%",32,trellis 4 states,"(0.3, 2, 9)",0.06197
+"SNR 15, impulses 5%",32,trellis 4 states,"(0.3, 2, 4)",0.10419
+"SNR 15, impulses 5%",32,trellis 4 states,"(0.3, 5, 0)",0.040622
+"SNR 15, impulses 5%",32,trellis 4 states,"(0.3, 5, 9)",0.099431
+"SNR 15, impulses 5%",32,trellis 4 states,"(0.3, 5, 4)",0.16425
+"SNR 15, impulses 5%",32,trellis 16 states,"(0.3, 0, 0)",0.043005
+"SNR 15, impulses 5%",32,trellis 16 states,"(0.3, 0, 9)",0.14603
+"SNR 15, impulses 5%",32,trellis 16 states,"(0.3, 0, 4)",0.21632
+"SNR 15, impulses 5%",32,trellis 16 states,"(0.3, 2, 0)",0.046047
+"SNR 15, impulses 5%",32,trellis 16 states,"(0.3, 2, 9)",0.17028
+"SNR 15, impulses 5%",32,trellis 16 states,"(0.3, 2, 4)",0.23946
+"SNR 15, impulses 5%",32,trellis 16 states,"(0.3, 5, 0)",0.049683
+"SNR 15, impulses 5%",32,trellis 16 states,"(0.3, 5, 9)",0.19891
+"SNR 15, impulses 5%",32,trellis 16 states,"(0.3, 5, 4)",0.27489
+"SNR 15, impulses 5%",32,linear DFE,3.0,0.050117
+"SNR 15, impulses 5%",32,trellis 4 states,"(3.0, 0, 0)",0.026412
+"SNR 15, impulses 5%",32,trellis 4 states,"(3.0, 0, 9)",0.024477
+"SNR 15, impulses 5%",32,trellis 4 states,"(3.0, 0, 4)",0.054388
+"SNR 15, impulses 5%",32,trellis 4 states,"(3.0, 2, 0)",0.028615
+"SNR 15, impulses 5%",32,trellis 4 states,"(3.0, 2, 9)",0.04187
+"SNR 15, impulses 5%",32,trellis 4 states,"(3.0, 2, 4)",0.078704
+"SNR 15, impulses 5%",32,trellis 4 states,"(3.0, 5, 0)",0.032412
+"SNR 15, impulses 5%",32,trellis 4 states,"(3.0, 5, 9)",0.071843
+"SNR 15, impulses 5%",32,trellis 4 states,"(3.0, 5, 4)",0.12585
+"SNR 15, impulses 5%",32,trellis 16 states,"(3.0, 0, 0)",0.026511
+"SNR 15, impulses 5%",32,trellis 16 states,"(3.0, 0, 9)",0.031777
+"SNR 15, impulses 5%",32,trellis 16 states,"(3.0, 0, 4)",0.073126
+"SNR 15, impulses 5%",32,trellis 16 states,"(3.0, 2, 0)",0.028259
+"SNR 15, impulses 5%",32,trellis 16 states,"(3.0, 2, 9)",0.04601
+"SNR 15, impulses 5%",32,trellis 16 states,"(3.0, 2, 4)",0.089608
+"SNR 15, impulses 5%",32,trellis 16 states,"(3.0, 5, 0)",0.03103
+"SNR 15, impulses 5%",32,trellis 16 states,"(3.0, 5, 9)",0.066025
+"SNR 15, impulses 5%",32,trellis 16 states,"(3.0, 5, 4)",0.12008
+"SNR 15, impulses 5%",32,linear DFE,30.0,0.031056
+"SNR 15, impulses 5%",32,trellis 4 states,"(30.0, 0, 0)",0.025815
+"SNR 15, impulses 5%",32,trellis 4 states,"(30.0, 0, 9)",0.018093
+"SNR 15, impulses 5%",32,trellis 4 states,"(30.0, 0, 4)",0.039826
+"SNR 15, impulses 5%",32,trellis 4 states,"(30.0, 2, 0)",0.026722
+"SNR 15, impulses 5%",32,trellis 4 states,"(30.0, 2, 9)",0.022975
+"SNR 15, impulses 5%",32,trellis 4 states,"(30.0, 2, 4)",0.045112
+"SNR 15, impulses 5%",32,trellis 4 states,"(30.0, 5, 0)",0.027541
+"SNR 15, impulses 5%",32,trellis 4 states,"(30.0, 5, 9)",0.031643
+"SNR 15, impulses 5%",32,trellis 4 states,"(30.0, 5, 4)",0.059422
+"SNR 15, impulses 5%",32,trellis 16 states,"(30.0, 0, 0)",0.025894
+"SNR 15, impulses 5%",32,trellis 16 states,"(30.0, 0, 9)",0.018767
+"SNR 15, impulses 5%",32,trellis 16 states,"(30.0, 0, 4)",0.041579
+"SNR 15, impulses 5%",32,trellis 16 states,"(30.0, 2, 0)",0.026817
+"SNR 15, impulses 5%",32,trellis 16 states,"(30.0, 2, 9)",0.024021
+"SNR 15, impulses 5%",32,trellis 16 states,"(30.0, 2, 4)",0.047175
+"SNR 15, impulses 5%",32,trellis 16 states,"(30.0, 5, 0)",0.027547
+"SNR 15, impulses 5%",32,trellis 16 states,"(30.0, 5, 9)",0.029907
+"SNR 15, impulses 5%",32,trellis 16 states,"(30.0, 5, 4)",0.059336
+"SNR 15, impulses 5%",32,linear DFE,300.0,0.02798
+"SNR 15, impulses 5%",32,trellis 4 states,"(300.0, 0, 0)",0.025909
+"SNR 15, impulses 5%",32,trellis 4 states,"(300.0, 0, 9)",0.017487
+"SNR 15, impulses 5%",32,trellis 4 states,"(300.0, 0, 4)",0.037052
+"SNR 15, impulses 5%",32,trellis 4 states,"(300.0, 2, 0)",0.026063
+"SNR 15, impulses 5%",32,trellis 4 states,"(300.0, 2, 9)",0.017846
+"SNR 15, impulses 5%",32,trellis 4 states,"(300.0, 2, 4)",0.036518
+"SNR 15, impulses 5%",32,trellis 4 states,"(300.0, 5, 0)",0.02604
+"SNR 15, impulses 5%",32,trellis 4 states,"(300.0, 5, 9)",0.018052
+"SNR 15, impulses 5%",32,trellis 4 states,"(300.0, 5, 4)",0.036996
+"SNR 15, impulses 5%",32,trellis 16 states,"(300.0, 0, 0)",0.025914
+"SNR 15, impulses 5%",32,trellis 16 states,"(300.0, 0, 9)",0.017881
+"SNR 15, impulses 5%",32,trellis 16 states,"(300.0, 0, 4)",0.037704
+"SNR 15, impulses 5%",32,trellis 16 states,"(300.0, 2, 0)",0.026088
+"SNR 15, impulses 5%",32,trellis 16 states,"(300.0, 2, 9)",0.018217
+"SNR 15, impulses 5%",32,trellis 16 states,"(300.0, 2, 4)",0.037425
+"SNR 15, impulses 5%",32,trellis 16 states,"(300.0, 5, 0)",0.026082
+"SNR 15, impulses 5%",32,trellis 16 states,"(300.0, 5, 9)",0.018617
+"SNR 15, impulses 5%",32,trellis 16 states,"(300.0, 5, 4)",0.038659
+"SNR 15, impulses 5%",32,network 12,"(0.003, 1)",0.018144
+"SNR 15, impulses 5%",32,network 12,"(0.003, 5)",0.018147
+"SNR 15, impulses 5%",32,network 12,"(0.01, 1)",0.018147
+"SNR 15, impulses 5%",32,network 12,"(0.01, 5)",0.018149
+"SNR 15, impulses 5%",32,network 12,"(0.03, 1)",0.018142
+"SNR 15, impulses 5%",32,network 12,"(0.03, 5)",0.018124
+"SNR 15, impulses 5%",32,network 12,"(0.1, 1)",0.018121
+"SNR 15, impulses 5%",32,network 12,"(0.1, 5)",0.018112
+"SNR 15, impulses 5%",32,network 12,"(0.3, 1)",0.018147
+"SNR 15, impulses 5%",32,network 12,"(0.3, 5)",0.018367
+"SNR 15, impulses 5%",32,network 32,"(0.003, 1)",0.016098
+"SNR 15, impulses 5%",32,network 32,"(0.003, 5)",0.016096
+"SNR 15, impulses 5%",32,network 32,"(0.01, 1)",0.016096
+"SNR 15, impulses 5%",32,network 32,"(0.01, 5)",0.016088
+"SNR 15, impulses 5%",32,network 32,"(0.03, 1)",0.016088
+"SNR 15, impulses 5%",32,network 32,"(0.03, 5)",0.016083
+"SNR 15, impulses 5%",32,network 32,"(0.1, 1)",0.016093
+"SNR 15, impulses 5%",32,network 32,"(0.1, 5)",0.016076
+"SNR 15, impulses 5%",32,network 32,"(0.3, 1)",0.016076
+"SNR 15, impulses 5%",32,network 32,"(0.3, 5)",0.016084
+"SNR 15, impulses 5%",64,linear DFE,0.3,0.033772
+"SNR 15, impulses 5%",64,trellis 4 states,"(0.3, 0, 0)",0.026703
+"SNR 15, impulses 5%",64,trellis 4 states,"(0.3, 0, 9)",0.021412
+"SNR 15, impulses 5%",64,trellis 4 states,"(0.3, 0, 4)",0.050236
+"SNR 15, impulses 5%",64,trellis 4 states,"(0.3, 2, 0)",0.027675
+"SNR 15, impulses 5%",64,trellis 4 states,"(0.3, 2, 9)",0.029638
+"SNR 15, impulses 5%",64,trellis 4 states,"(0.3, 2, 4)",0.06271
+"SNR 15, impulses 5%",64,trellis 4 states,"(0.3, 5, 0)",0.028314
+"SNR 15, impulses 5%",64,trellis 4 states,"(0.3, 5, 9)",0.039569
+"SNR 15, impulses 5%",64,trellis 4 states,"(0.3, 5, 4)",0.08392
+"SNR 15, impulses 5%",64,trellis 16 states,"(0.3, 0, 0)",0.037841
+"SNR 15, impulses 5%",64,trellis 16 states,"(0.3, 0, 9)",0.08157
+"SNR 15, impulses 5%",64,trellis 16 states,"(0.3, 0, 4)",0.14957
+"SNR 15, impulses 5%",64,trellis 16 states,"(0.3, 2, 0)",0.039209
+"SNR 15, impulses 5%",64,trellis 16 states,"(0.3, 2, 9)",0.093744
+"SNR 15, impulses 5%",64,trellis 16 states,"(0.3, 2, 4)",0.16151
+"SNR 15, impulses 5%",64,trellis 16 states,"(0.3, 5, 0)",0.041036
+"SNR 15, impulses 5%",64,trellis 16 states,"(0.3, 5, 9)",0.10718
+"SNR 15, impulses 5%",64,trellis 16 states,"(0.3, 5, 4)",0.18117
+"SNR 15, impulses 5%",64,linear DFE,3.0,0.031465
+"SNR 15, impulses 5%",64,trellis 4 states,"(3.0, 0, 0)",0.025902
+"SNR 15, impulses 5%",64,trellis 4 states,"(3.0, 0, 9)",0.017205
+"SNR 15, impulses 5%",64,trellis 4 states,"(3.0, 0, 4)",0.042479
+"SNR 15, impulses 5%",64,trellis 4 states,"(3.0, 2, 0)",0.026794
+"SNR 15, impulses 5%",64,trellis 4 states,"(3.0, 2, 9)",0.024725
+"SNR 15, impulses 5%",64,trellis 4 states,"(3.0, 2, 4)",0.053633
+"SNR 15, impulses 5%",64,trellis 4 states,"(3.0, 5, 0)",0.02715
+"SNR 15, impulses 5%",64,trellis 4 states,"(3.0, 5, 9)",0.032895
+"SNR 15, impulses 5%",64,trellis 4 states,"(3.0, 5, 4)",0.071771
+"SNR 15, impulses 5%",64,trellis 16 states,"(3.0, 0, 0)",0.02626
+"SNR 15, impulses 5%",64,trellis 16 states,"(3.0, 0, 9)",0.028996
+"SNR 15, impulses 5%",64,trellis 16 states,"(3.0, 0, 4)",0.070246
+"SNR 15, impulses 5%",64,trellis 16 states,"(3.0, 2, 0)",0.027063
+"SNR 15, impulses 5%",64,trellis 16 states,"(3.0, 2, 9)",0.03674
+"SNR 15, impulses 5%",64,trellis 16 states,"(3.0, 2, 4)",0.0796
+"SNR 15, impulses 5%",64,trellis 16 states,"(3.0, 5, 0)",0.027857
+"SNR 15, impulses 5%",64,trellis 16 states,"(3.0, 5, 9)",0.043393
+"SNR 15, impulses 5%",64,trellis 16 states,"(3.0, 5, 4)",0.094006
+"SNR 15, impulses 5%",64,linear DFE,30.0,0.02815
+"SNR 15, impulses 5%",64,trellis 4 states,"(30.0, 0, 0)",0.025729
+"SNR 15, impulses 5%",64,trellis 4 states,"(30.0, 0, 9)",0.015319
+"SNR 15, impulses 5%",64,trellis 4 states,"(30.0, 0, 4)",0.035562
+"SNR 15, impulses 5%",64,trellis 4 states,"(30.0, 2, 0)",0.026328
+"SNR 15, impulses 5%",64,trellis 4 states,"(30.0, 2, 9)",0.019422
+"SNR 15, impulses 5%",64,trellis 4 states,"(30.0, 2, 4)",0.040554
+"SNR 15, impulses 5%",64,trellis 4 states,"(30.0, 5, 0)",0.026431
+"SNR 15, impulses 5%",64,trellis 4 states,"(30.0, 5, 9)",0.022438
+"SNR 15, impulses 5%",64,trellis 4 states,"(30.0, 5, 4)",0.048213
+"SNR 15, impulses 5%",64,trellis 16 states,"(30.0, 0, 0)",0.025847
+"SNR 15, impulses 5%",64,trellis 16 states,"(30.0, 0, 9)",0.016445
+"SNR 15, impulses 5%",64,trellis 16 states,"(30.0, 0, 4)",0.03933
+"SNR 15, impulses 5%",64,trellis 16 states,"(30.0, 2, 0)",0.026434
+"SNR 15, impulses 5%",64,trellis 16 states,"(30.0, 2, 9)",0.02109
+"SNR 15, impulses 5%",64,trellis 16 states,"(30.0, 2, 4)",0.044778
+"SNR 15, impulses 5%",64,trellis 16 states,"(30.0, 5, 0)",0.026797
+"SNR 15, impulses 5%",64,trellis 16 states,"(30.0, 5, 9)",0.02433
+"SNR 15, impulses 5%",64,trellis 16 states,"(30.0, 5, 4)",0.053563
+"SNR 15, impulses 5%",64,linear DFE,300.0,0.0278
+"SNR 15, impulses 5%",64,trellis 4 states,"(300.0, 0, 0)",0.025884
+"SNR 15, impulses 5%",64,trellis 4 states,"(300.0, 0, 9)",0.015934
+"SNR 15, impulses 5%",64,trellis 4 states,"(300.0, 0, 4)",0.035933
+"SNR 15, impulses 5%",64,trellis 4 states,"(300.0, 2, 0)",0.025998
+"SNR 15, impulses 5%",64,trellis 4 states,"(300.0, 2, 9)",0.016538
+"SNR 15, impulses 5%",64,trellis 4 states,"(300.0, 2, 4)",0.035976
+"SNR 15, impulses 5%",64,trellis 4 states,"(300.0, 5, 0)",0.026032
+"SNR 15, impulses 5%",64,trellis 4 states,"(300.0, 5, 9)",0.016836
+"SNR 15, impulses 5%",64,trellis 4 states,"(300.0, 5, 4)",0.037049
+"SNR 15, impulses 5%",64,trellis 16 states,"(300.0, 0, 0)",0.025892
+"SNR 15, impulses 5%",64,trellis 16 states,"(300.0, 0, 9)",0.016271
+"SNR 15, impulses 5%",64,trellis 16 states,"(300.0, 0, 4)",0.036663
+"SNR 15, impulses 5%",64,trellis 16 states,"(300.0, 2, 0)",0.026032
+"SNR 15, impulses 5%",64,trellis 16 states,"(300.0, 2, 9)",0.016921
+"SNR 15, impulses 5%",64,trellis 16 states,"(300.0, 2, 4)",0.036899
+"SNR 15, impulses 5%",64,trellis 16 states,"(300.0, 5, 0)",0.026127
+"SNR 15, impulses 5%",64,trellis 16 states,"(300.0, 5, 9)",0.017485
+"SNR 15, impulses 5%",64,trellis 16 states,"(300.0, 5, 4)",0.038663
+"SNR 15, impulses 5%",64,network 12,"(0.003, 1)",0.018142
+"SNR 15, impulses 5%",64,network 12,"(0.003, 5)",0.018146
+"SNR 15, impulses 5%",64,network 12,"(0.01, 1)",0.018147
+"SNR 15, impulses 5%",64,network 12,"(0.01, 5)",0.018129
+"SNR 15, impulses 5%",64,network 12,"(0.03, 1)",0.018139
+"SNR 15, impulses 5%",64,network 12,"(0.03, 5)",0.018106
+"SNR 15, impulses 5%",64,network 12,"(0.1, 1)",0.018116
+"SNR 15, impulses 5%",64,network 12,"(0.1, 5)",0.018107
+"SNR 15, impulses 5%",64,network 12,"(0.3, 1)",0.018081
+"SNR 15, impulses 5%",64,network 12,"(0.3, 5)",0.018942
+"SNR 15, impulses 5%",64,network 32,"(0.003, 1)",0.016093
+"SNR 15, impulses 5%",64,network 32,"(0.003, 5)",0.016089
+"SNR 15, impulses 5%",64,network 32,"(0.01, 1)",0.016089
+"SNR 15, impulses 5%",64,network 32,"(0.01, 5)",0.016081
+"SNR 15, impulses 5%",64,network 32,"(0.03, 1)",0.016084
+"SNR 15, impulses 5%",64,network 32,"(0.03, 5)",0.016089
+"SNR 15, impulses 5%",64,network 32,"(0.1, 1)",0.016086
+"SNR 15, impulses 5%",64,network 32,"(0.1, 5)",0.016117
+"SNR 15, impulses 5%",64,network 32,"(0.3, 1)",0.016101
+"SNR 15, impulses 5%",64,network 32,"(0.3, 5)",0.016422
+"SNR 15, impulses 5%",256,linear DFE,0.3,0.02861
+"SNR 15, impulses 5%",256,trellis 4 states,"(0.3, 0, 0)",0.025942
+"SNR 15, impulses 5%",256,trellis 4 states,"(0.3, 0, 9)",0.012898
+"SNR 15, impulses 5%",256,trellis 4 states,"(0.3, 0, 4)",0.030045
+"SNR 15, impulses 5%",256,trellis 4 states,"(0.3, 2, 0)",0.026156
+"SNR 15, impulses 5%",256,trellis 4 states,"(0.3, 2, 9)",0.015131
+"SNR 15, impulses 5%",256,trellis 4 states,"(0.3, 2, 4)",0.033981
+"SNR 15, impulses 5%",256,trellis 4 states,"(0.3, 5, 0)",0.026155
+"SNR 15, impulses 5%",256,trellis 4 states,"(0.3, 5, 9)",0.016434
+"SNR 15, impulses 5%",256,trellis 4 states,"(0.3, 5, 4)",0.03838
+"SNR 15, impulses 5%",256,trellis 16 states,"(0.3, 0, 0)",0.027566
+"SNR 15, impulses 5%",256,trellis 16 states,"(0.3, 0, 9)",0.027435
+"SNR 15, impulses 5%",256,trellis 16 states,"(0.3, 0, 4)",0.062909
+"SNR 15, impulses 5%",256,trellis 16 states,"(0.3, 2, 0)",0.027845
+"SNR 15, impulses 5%",256,trellis 16 states,"(0.3, 2, 9)",0.029782
+"SNR 15, impulses 5%",256,trellis 16 states,"(0.3, 2, 4)",0.066877
+"SNR 15, impulses 5%",256,trellis 16 states,"(0.3, 5, 0)",0.027968
+"SNR 15, impulses 5%",256,trellis 16 states,"(0.3, 5, 9)",0.03077
+"SNR 15, impulses 5%",256,trellis 16 states,"(0.3, 5, 4)",0.069449
+"SNR 15, impulses 5%",256,linear DFE,3.0,0.028461
+"SNR 15, impulses 5%",256,trellis 4 states,"(3.0, 0, 0)",0.025794
+"SNR 15, impulses 5%",256,trellis 4 states,"(3.0, 0, 9)",0.01269
+"SNR 15, impulses 5%",256,trellis 4 states,"(3.0, 0, 4)",0.029399
+"SNR 15, impulses 5%",256,trellis 4 states,"(3.0, 2, 0)",0.026068
+"SNR 15, impulses 5%",256,trellis 4 states,"(3.0, 2, 9)",0.014658
+"SNR 15, impulses 5%",256,trellis 4 states,"(3.0, 2, 4)",0.033171
+"SNR 15, impulses 5%",256,trellis 4 states,"(3.0, 5, 0)",0.026108
+"SNR 15, impulses 5%",256,trellis 4 states,"(3.0, 5, 9)",0.016171
+"SNR 15, impulses 5%",256,trellis 4 states,"(3.0, 5, 4)",0.037533
+"SNR 15, impulses 5%",256,trellis 16 states,"(3.0, 0, 0)",0.026326
+"SNR 15, impulses 5%",256,trellis 16 states,"(3.0, 0, 9)",0.019363
+"SNR 15, impulses 5%",256,trellis 16 states,"(3.0, 0, 4)",0.048777
+"SNR 15, impulses 5%",256,trellis 16 states,"(3.0, 2, 0)",0.026494
+"SNR 15, impulses 5%",256,trellis 16 states,"(3.0, 2, 9)",0.021775
+"SNR 15, impulses 5%",256,trellis 16 states,"(3.0, 2, 4)",0.052663
+"SNR 15, impulses 5%",256,trellis 16 states,"(3.0, 5, 0)",0.026631
+"SNR 15, impulses 5%",256,trellis 16 states,"(3.0, 5, 9)",0.022792
+"SNR 15, impulses 5%",256,trellis 16 states,"(3.0, 5, 4)",0.055531
+"SNR 15, impulses 5%",256,linear DFE,30.0,0.027988
+"SNR 15, impulses 5%",256,trellis 4 states,"(30.0, 0, 0)",0.025637
+"SNR 15, impulses 5%",256,trellis 4 states,"(30.0, 0, 9)",0.012511
+"SNR 15, impulses 5%",256,trellis 4 states,"(30.0, 0, 4)",0.028724
+"SNR 15, impulses 5%",256,trellis 4 states,"(30.0, 2, 0)",0.025825
+"SNR 15, impulses 5%",256,trellis 4 states,"(30.0, 2, 9)",0.01408
+"SNR 15, impulses 5%",256,trellis 4 states,"(30.0, 2, 4)",0.030936
+"SNR 15, impulses 5%",256,trellis 4 states,"(30.0, 5, 0)",0.025889
+"SNR 15, impulses 5%",256,trellis 4 states,"(30.0, 5, 9)",0.015175
+"SNR 15, impulses 5%",256,trellis 4 states,"(30.0, 5, 4)",0.034629
+"SNR 15, impulses 5%",256,trellis 16 states,"(30.0, 0, 0)",0.025722
+"SNR 15, impulses 5%",256,trellis 16 states,"(30.0, 0, 9)",0.013729
+"SNR 15, impulses 5%",256,trellis 16 states,"(30.0, 0, 4)",0.031542
+"SNR 15, impulses 5%",256,trellis 16 states,"(30.0, 2, 0)",0.02597
+"SNR 15, impulses 5%",256,trellis 16 states,"(30.0, 2, 9)",0.015374
+"SNR 15, impulses 5%",256,trellis 16 states,"(30.0, 2, 4)",0.032625
+"SNR 15, impulses 5%",256,trellis 16 states,"(30.0, 5, 0)",0.026115
+"SNR 15, impulses 5%",256,trellis 16 states,"(30.0, 5, 9)",0.016082
+"SNR 15, impulses 5%",256,trellis 16 states,"(30.0, 5, 4)",0.03522
+"SNR 15, impulses 5%",256,linear DFE,300.0,0.027654
+"SNR 15, impulses 5%",256,trellis 4 states,"(300.0, 0, 0)",0.025807
+"SNR 15, impulses 5%",256,trellis 4 states,"(300.0, 0, 9)",0.013746
+"SNR 15, impulses 5%",256,trellis 4 states,"(300.0, 0, 4)",0.029763
+"SNR 15, impulses 5%",256,trellis 4 states,"(300.0, 2, 0)",0.025899
+"SNR 15, impulses 5%",256,trellis 4 states,"(300.0, 2, 9)",0.014372
+"SNR 15, impulses 5%",256,trellis 4 states,"(300.0, 2, 4)",0.029099
+"SNR 15, impulses 5%",256,trellis 4 states,"(300.0, 5, 0)",0.025958
+"SNR 15, impulses 5%",256,trellis 4 states,"(300.0, 5, 9)",0.014751
+"SNR 15, impulses 5%",256,trellis 4 states,"(300.0, 5, 4)",0.030675
+"SNR 15, impulses 5%",256,trellis 16 states,"(300.0, 0, 0)",0.025869
+"SNR 15, impulses 5%",256,trellis 16 states,"(300.0, 0, 9)",0.014163
+"SNR 15, impulses 5%",256,trellis 16 states,"(300.0, 0, 4)",0.030249
+"SNR 15, impulses 5%",256,trellis 16 states,"(300.0, 2, 0)",0.025985
+"SNR 15, impulses 5%",256,trellis 16 states,"(300.0, 2, 9)",0.014665
+"SNR 15, impulses 5%",256,trellis 16 states,"(300.0, 2, 4)",0.029342
+"SNR 15, impulses 5%",256,trellis 16 states,"(300.0, 5, 0)",0.026082
+"SNR 15, impulses 5%",256,trellis 16 states,"(300.0, 5, 9)",0.014954
+"SNR 15, impulses 5%",256,trellis 16 states,"(300.0, 5, 4)",0.030745
+"SNR 15, impulses 5%",256,network 12,"(0.003, 1)",0.018142
+"SNR 15, impulses 5%",256,network 12,"(0.003, 5)",0.018142
+"SNR 15, impulses 5%",256,network 12,"(0.01, 1)",0.018151
+"SNR 15, impulses 5%",256,network 12,"(0.01, 5)",0.018089
+"SNR 15, impulses 5%",256,network 12,"(0.03, 1)",0.018114
+"SNR 15, impulses 5%",256,network 12,"(0.03, 5)",0.017999
+"SNR 15, impulses 5%",256,network 12,"(0.1, 1)",0.018026
+"SNR 15, impulses 5%",256,network 12,"(0.1, 5)",0.018032
+"SNR 15, impulses 5%",256,network 12,"(0.3, 1)",0.017994
+"SNR 15, impulses 5%",256,network 12,"(0.3, 5)",0.019183
+"SNR 15, impulses 5%",256,network 32,"(0.003, 1)",0.016094
+"SNR 15, impulses 5%",256,network 32,"(0.003, 5)",0.016078
+"SNR 15, impulses 5%",256,network 32,"(0.01, 1)",0.016083
+"SNR 15, impulses 5%",256,network 32,"(0.01, 5)",0.016059
+"SNR 15, impulses 5%",256,network 32,"(0.03, 1)",0.016066
+"SNR 15, impulses 5%",256,network 32,"(0.03, 5)",0.016016
+"SNR 15, impulses 5%",256,network 32,"(0.1, 1)",0.016059
+"SNR 15, impulses 5%",256,network 32,"(0.1, 5)",0.015993
+"SNR 15, impulses 5%",256,network 32,"(0.3, 1)",0.015978
+"SNR 15, impulses 5%",256,network 32,"(0.3, 5)",0.016295
+"SNR 15, impulses 5%",4096,linear DFE,0.3,0.027517
+"SNR 15, impulses 5%",4096,trellis 4 states,"(0.3, 0, 0)",0.025682
+"SNR 15, impulses 5%",4096,trellis 4 states,"(0.3, 0, 9)",0.010709
+"SNR 15, impulses 5%",4096,trellis 4 states,"(0.3, 0, 4)",0.024757
+"SNR 15, impulses 5%",4096,trellis 4 states,"(0.3, 2, 0)",0.025697
+"SNR 15, impulses 5%",4096,trellis 4 states,"(0.3, 2, 9)",0.010921
+"SNR 15, impulses 5%",4096,trellis 4 states,"(0.3, 2, 4)",0.024849
+"SNR 15, impulses 5%",4096,trellis 4 states,"(0.3, 5, 0)",0.025699
+"SNR 15, impulses 5%",4096,trellis 4 states,"(0.3, 5, 9)",0.010907
+"SNR 15, impulses 5%",4096,trellis 4 states,"(0.3, 5, 4)",0.025008
+"SNR 15, impulses 5%",4096,trellis 16 states,"(0.3, 0, 0)",0.025734
+"SNR 15, impulses 5%",4096,trellis 16 states,"(0.3, 0, 9)",0.011332
+"SNR 15, impulses 5%",4096,trellis 16 states,"(0.3, 0, 4)",0.026941
+"SNR 15, impulses 5%",4096,trellis 16 states,"(0.3, 2, 0)",0.025736
+"SNR 15, impulses 5%",4096,trellis 16 states,"(0.3, 2, 9)",0.011432
+"SNR 15, impulses 5%",4096,trellis 16 states,"(0.3, 2, 4)",0.027021
+"SNR 15, impulses 5%",4096,trellis 16 states,"(0.3, 5, 0)",0.025756
+"SNR 15, impulses 5%",4096,trellis 16 states,"(0.3, 5, 9)",0.011506
+"SNR 15, impulses 5%",4096,trellis 16 states,"(0.3, 5, 4)",0.027161
+"SNR 15, impulses 5%",4096,linear DFE,3.0,0.027519
+"SNR 15, impulses 5%",4096,trellis 4 states,"(3.0, 0, 0)",0.025674
+"SNR 15, impulses 5%",4096,trellis 4 states,"(3.0, 0, 9)",0.010698
+"SNR 15, impulses 5%",4096,trellis 4 states,"(3.0, 0, 4)",0.024694
+"SNR 15, impulses 5%",4096,trellis 4 states,"(3.0, 2, 0)",0.025697
+"SNR 15, impulses 5%",4096,trellis 4 states,"(3.0, 2, 9)",0.010907
+"SNR 15, impulses 5%",4096,trellis 4 states,"(3.0, 2, 4)",0.02482
+"SNR 15, impulses 5%",4096,trellis 4 states,"(3.0, 5, 0)",0.025692
+"SNR 15, impulses 5%",4096,trellis 4 states,"(3.0, 5, 9)",0.010914
+"SNR 15, impulses 5%",4096,trellis 4 states,"(3.0, 5, 4)",0.024951
+"SNR 15, impulses 5%",4096,trellis 16 states,"(3.0, 0, 0)",0.025687
+"SNR 15, impulses 5%",4096,trellis 16 states,"(3.0, 0, 9)",0.0113
+"SNR 15, impulses 5%",4096,trellis 16 states,"(3.0, 0, 4)",0.026798
+"SNR 15, impulses 5%",4096,trellis 16 states,"(3.0, 2, 0)",0.025687
+"SNR 15, impulses 5%",4096,trellis 16 states,"(3.0, 2, 9)",0.0114
+"SNR 15, impulses 5%",4096,trellis 16 states,"(3.0, 2, 4)",0.026878
+"SNR 15, impulses 5%",4096,trellis 16 states,"(3.0, 5, 0)",0.025716
+"SNR 15, impulses 5%",4096,trellis 16 states,"(3.0, 5, 9)",0.011483
+"SNR 15, impulses 5%",4096,trellis 16 states,"(3.0, 5, 4)",0.027012
+"SNR 15, impulses 5%",4096,linear DFE,30.0,0.027516
+"SNR 15, impulses 5%",4096,trellis 4 states,"(30.0, 0, 0)",0.025617
+"SNR 15, impulses 5%",4096,trellis 4 states,"(30.0, 0, 9)",0.010706
+"SNR 15, impulses 5%",4096,trellis 4 states,"(30.0, 0, 4)",0.024656
+"SNR 15, impulses 5%",4096,trellis 4 states,"(30.0, 2, 0)",0.025642
+"SNR 15, impulses 5%",4096,trellis 4 states,"(30.0, 2, 9)",0.010939
+"SNR 15, impulses 5%",4096,trellis 4 states,"(30.0, 2, 4)",0.024812
+"SNR 15, impulses 5%",4096,trellis 4 states,"(30.0, 5, 0)",0.025637
+"SNR 15, impulses 5%",4096,trellis 4 states,"(30.0, 5, 9)",0.010957
+"SNR 15, impulses 5%",4096,trellis 4 states,"(30.0, 5, 4)",0.024985
+"SNR 15, impulses 5%",4096,trellis 16 states,"(30.0, 0, 0)",0.025601
+"SNR 15, impulses 5%",4096,trellis 16 states,"(30.0, 0, 9)",0.011287
+"SNR 15, impulses 5%",4096,trellis 16 states,"(30.0, 0, 4)",0.026425
+"SNR 15, impulses 5%",4096,trellis 16 states,"(30.0, 2, 0)",0.025632
+"SNR 15, impulses 5%",4096,trellis 16 states,"(30.0, 2, 9)",0.011415
+"SNR 15, impulses 5%",4096,trellis 16 states,"(30.0, 2, 4)",0.026522
+"SNR 15, impulses 5%",4096,trellis 16 states,"(30.0, 5, 0)",0.025659
+"SNR 15, impulses 5%",4096,trellis 16 states,"(30.0, 5, 9)",0.011473
+"SNR 15, impulses 5%",4096,trellis 16 states,"(30.0, 5, 4)",0.026757
+"SNR 15, impulses 5%",4096,linear DFE,300.0,0.027484
+"SNR 15, impulses 5%",4096,trellis 4 states,"(300.0, 0, 0)",0.025483
+"SNR 15, impulses 5%",4096,trellis 4 states,"(300.0, 0, 9)",0.011254
+"SNR 15, impulses 5%",4096,trellis 4 states,"(300.0, 0, 4)",0.025769
+"SNR 15, impulses 5%",4096,trellis 4 states,"(300.0, 2, 0)",0.025543
+"SNR 15, impulses 5%",4096,trellis 4 states,"(300.0, 2, 9)",0.011368
+"SNR 15, impulses 5%",4096,trellis 4 states,"(300.0, 2, 4)",0.025439
+"SNR 15, impulses 5%",4096,trellis 4 states,"(300.0, 5, 0)",0.025553
+"SNR 15, impulses 5%",4096,trellis 4 states,"(300.0, 5, 9)",0.011461
+"SNR 15, impulses 5%",4096,trellis 4 states,"(300.0, 5, 4)",0.025622
+"SNR 15, impulses 5%",4096,trellis 16 states,"(300.0, 0, 0)",0.025594
+"SNR 15, impulses 5%",4096,trellis 16 states,"(300.0, 0, 9)",0.012375
+"SNR 15, impulses 5%",4096,trellis 16 states,"(300.0, 0, 4)",0.027958
+"SNR 15, impulses 5%",4096,trellis 16 states,"(300.0, 2, 0)",0.025719
+"SNR 15, impulses 5%",4096,trellis 16 states,"(300.0, 2, 9)",0.01225
+"SNR 15, impulses 5%",4096,trellis 16 states,"(300.0, 2, 4)",0.02614
+"SNR 15, impulses 5%",4096,trellis 16 states,"(300.0, 5, 0)",0.025749
+"SNR 15, impulses 5%",4096,trellis 16 states,"(300.0, 5, 9)",0.012283
+"SNR 15, impulses 5%",4096,trellis 16 states,"(300.0, 5, 4)",0.026349
+"SNR 15, impulses 5%",4096,network 12,"(0.003, 1)",0.018107
+"SNR 15, impulses 5%",4096,network 12,"(0.01, 1)",0.018006
+"SNR 15, impulses 5%",4096,network 12,"(0.03, 1)",0.017818
+"SNR 15, impulses 5%",4096,network 12,"(0.1, 1)",0.017413
+"SNR 15, impulses 5%",4096,network 12,"(0.3, 1)",0.017626
+"SNR 15, impulses 5%",4096,network 32,"(0.003, 1)",0.016063
+"SNR 15, impulses 5%",4096,network 32,"(0.01, 1)",0.015976
+"SNR 15, impulses 5%",4096,network 32,"(0.03, 1)",0.015858
+"SNR 15, impulses 5%",4096,network 32,"(0.1, 1)",0.01552
+"SNR 15, impulses 5%",4096,network 32,"(0.3, 1)",0.015394

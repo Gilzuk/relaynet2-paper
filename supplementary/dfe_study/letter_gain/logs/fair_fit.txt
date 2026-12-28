@@ -1,0 +1,65 @@
+saturation 0.6  4 [((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0)] 38
+saturation 0.6  8 [((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0)] 75
+saturation 0.8  4 [((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0)] 111
+saturation 0.8  8 [((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0)] 151
+saturation 1.0  4 [((4, 3, 2, 1), 3.0), ((4, 3, 1, 2), 3.0), ((4, 3, 2, 1), 3.0)] 192
+saturation 1.0  8 [((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0)] 233
+saturation 1.6  4 [((4, 3, 1, 2), 3.0), ((4, 3, 1, 2), 3.0), ((4, 3, 1, 2), 3.0)] 272
+saturation 1.6  8 [((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0)] 310
+saturation 1000000.0  4 [((4, 3, 2, 1), 3.0), ((4, 3, 1, 2), 3.0), ((4, 3, 1, 2), 3.0)] 346
+saturation 1000000.0  8 [((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 3.0), ((4, 3, 2, 1), 30.0)] 385
+channel 1.2 mild 8 [((2, 3, 2, 2), 3.0), ((2, 3, 2, 2), 30.0), ((2, 3, 2, 2), 3.0)] 420
+channel 1.2 two interferers 8 [((2, 3, 2, 2), 30.0), ((2, 3, 2, 2), 3.0), ((2, 3, 2, 2), 3.0)] 450
+          part          A             kind  sir   measure  network  fitted  not_fitted  difference       lo       hi        winner
+0   saturation        0.6                     4       ber   0.0314  0.0424      0.0492     -0.2589  -0.3252  -0.1853       network
+1   saturation        0.6                     4  packets0   0.7605  0.7392      0.7148      0.0213   0.0062   0.0368       network
+2   saturation        0.6                     4  packets3   0.8323  0.8060      0.7822      0.0263   0.0132   0.0389       network
+6   saturation        0.6                     8       ber   0.0106  0.0122      0.0148     -0.1379  -0.2242  -0.0442       network
+7   saturation        0.6                     8  packets0   0.8321  0.8718      0.8298     -0.0397  -0.0525  -0.0268     classical
+8   saturation        0.6                     8  packets3   0.9195  0.9160      0.8970      0.0035  -0.0061   0.0129  not resolved
+12  saturation        0.8                     4       ber   0.0296  0.0440      0.0479     -0.3282  -0.3900  -0.2649       network
+13  saturation        0.8                     4  packets0   0.7839  0.7312      0.7162      0.0527   0.0378   0.0679       network
+14  saturation        0.8                     4  packets3   0.8457  0.7998      0.7844      0.0459   0.0330   0.0583       network
+18  saturation        0.8                     8       ber   0.0077  0.0118      0.0123     -0.3419  -0.4084  -0.2650       network
+19  saturation        0.8                     8  packets0   0.8645  0.8798      0.8676     -0.0153  -0.0262  -0.0045     classical
+20  saturation        0.8                     8  packets3   0.9401  0.9222      0.9168      0.0179   0.0092   0.0262       network
+24  saturation        1.0                     4       ber   0.0290  0.0466      0.0466     -0.3774  -0.4323  -0.3230       network
+25  saturation        1.0                     4  packets0   0.7948  0.7250      0.7218      0.0698   0.0559   0.0835       network
+26  saturation        1.0                     4  packets3   0.8503  0.7890      0.7848      0.0613   0.0485   0.0740       network
+30  saturation        1.0                     8       ber   0.0062  0.0109      0.0114     -0.4348  -0.5037  -0.3598       network
+31  saturation        1.0                     8  packets0   0.8853  0.8854      0.8638     -0.0001  -0.0114   0.0119  not resolved
+32  saturation        1.0                     8  packets3   0.9534  0.9256      0.9246      0.0278   0.0193   0.0369       network
+36  saturation        1.6                     4       ber   0.0292  0.0546      0.0515     -0.4650  -0.5078  -0.4197       network
+37  saturation        1.6                     4  packets0   0.8030  0.7056      0.7002      0.0974   0.0839   0.1112       network
+38  saturation        1.6                     4  packets3   0.8559  0.7642      0.7634      0.0917   0.0793   0.1040       network
+42  saturation        1.6                     8       ber   0.0050  0.0101      0.0112     -0.5070  -0.5698  -0.4377       network
+43  saturation        1.6                     8  packets0   0.9037  0.9002      0.8880      0.0035  -0.0079   0.0142  not resolved
+44  saturation        1.6                     8  packets3   0.9633  0.9366      0.9266      0.0267   0.0188   0.0345       network
+48  saturation  1000000.0                     4       ber   0.0329  0.0593      0.0669     -0.4450  -0.4833  -0.4047       network
+49  saturation  1000000.0                     4  packets0   0.7845  0.6906      0.6560      0.0939   0.0792   0.1088       network
+50  saturation  1000000.0                     4  packets3   0.8417  0.7474      0.7114      0.0943   0.0817   0.1068       network
+54  saturation  1000000.0                     8       ber   0.0068  0.0106      0.0181     -0.3547  -0.4270  -0.2723       network
+55  saturation  1000000.0                     8  packets0   0.8831  0.9012      0.8548     -0.0181  -0.0281  -0.0079     classical
+56  saturation  1000000.0                     8  packets3   0.9456  0.9380      0.8864      0.0076  -0.0005   0.0158  not resolved
+60     channel        1.2             mild    8       ber   0.0079  0.0004      0.0171     19.3253  11.0923  41.7562     classical
+61     channel        1.2             mild    8  packets0   0.8571  0.9970      0.7718     -0.1399  -0.1614  -0.1157     classical
+62     channel        1.2             mild    8  packets3   0.9407  0.9978      0.8638     -0.0571  -0.0723  -0.0424     classical
+66     channel        1.2  two interferers    8       ber   0.0166  0.0499      0.0276     -0.6680  -0.6839  -0.6522       network
+67     channel        1.2  two interferers    8  packets0   0.7363  0.4678      0.6234      0.2685   0.2548   0.2811       network
+68     channel        1.2  two interferers    8  packets3   0.8678  0.6300      0.7752      0.2378   0.2248   0.2505       network
+winner                                         classical  network  not resolved
+networks part       A         kind                                             
+ten      channel    1.2       mild                     3        0             0
+                              two interferers          0        3             0
+         saturation 0.6                                1        4             1
+                    0.8                                1        5             0
+                    1.0                                0        5             1
+                    1.6                                0        5             1
+                    1000000.0                          1        4             1
+three    channel    1.2       mild                     3        0             0
+                              two interferers          0        3             0
+         saturation 0.6                                1        4             1
+                    0.8                                1        5             0
+                    1.0                                0        5             1
+                    1.6                                0        5             1
+                    1000000.0                          1        4             1

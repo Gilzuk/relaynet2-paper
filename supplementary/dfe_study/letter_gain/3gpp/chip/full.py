@@ -1,0 +1,9 @@
+"""Complete receiver on the CV32E40P. full(OPT, selector, thresholds, signals, parts) -> per-block decisions and cycles, mean cycles per part."""
+import os; from rx import *
+def full(opt, o, t, s, parts, tag):
+    n = len(s['Y']); H = max(o['H'], 1); O = HD / f'build{opt}_{tag}'; O.mkdir(exist_ok=True)
+    (O / 'blocks.h').write_text(f"#define NB {n}\n#define SELECTOR\n#define HID {H}\n#define TANH {int(o['H'] > 0)}\n" + tables2() + arr('Y', 'int16_t', s['Y']) + arr('XK', 'uint8_t', s['K']) + arr('N0', 'int32_t', s['N']) + arr('RN', 'int16_t', s['R']) + arr('BITS', 'uint8_t', s['C']) + arr('W1', 'int16_t', o['W1']) + arr('B1', 'int32_t', o['B1']) + arr('W2', 'int16_t', o['W2']) + arr('B2', 'int32_t', o['B2']) + arr('TH', 'int32_t', [max(v, -2 ** 31 + 1) for v in t]) + arr('TAB', 'int16_t', q_(np.tanh(np.arange(130) / 32), 4096)))
+    subprocess.run(['riscv64-unknown-elf-gcc', '-w', '-march=rv32imc_zicsr', '-mabi=ilp32', '-mcmodel=medany', '-msmall-data-limit=0', '--specs=picolibc.specs', '-DRTL', *(['-DPARTS'] if parts else []), opt, '-ffunction-sections', '-fno-inline-functions-called-once', '-Wl,--gc-sections', '-nostartfiles', '-T', str(HD.parent.parent / 'cortex_m4/link_riscv.ld'), f'-I{O}', str(HD / 'full.c'), '-o', str(O / 'f.elf')], check=True)
+    subprocess.run(['riscv64-unknown-elf-objcopy', '-O', 'binary', str(O / 'f.elf'), str(O / 'f.bin')], check=True); b = (O / 'f.bin').read_bytes(); b += b'\0' * (-len(b) % 4); (O / 'f.hex').write_text('\n'.join(f'{v:08x}' for v in np.frombuffer(b, '<u4')))
+    r = subprocess.run([os.environ['SIM'], f"+hex={O / 'f.hex'}", '+iwait=0'], capture_output=True, text=True, timeout=900); L = [l.split() for l in (r.stderr + r.stdout).splitlines()]; B = np.array([l for l in L if len(l) == 6 and l[0].isdigit()], int); P = np.array([l[1:] for l in L if l and l[0] == 'P'], float)
+    assert len(B) == n, r.stdout[-300:] + r.stderr[-300:]; return B, (P[:, 1] / np.maximum(P[:, 2], 1) if parts else None)

@@ -1,0 +1,5 @@
+channel,checks_first,checks_second,correct_full,correct_stopping,correct_linear,correct_network,saved_stopping,saved_linear,saved_network
+TDL-A30,499,550,0.78385,0.7833,0.78315,0.78358,0.39979,0.55021,0.59349
+TDL-C300,499,550,0.79715,0.7963,0.79615,0.79607,0.37401,0.52491,0.56161
+TDL-B100,499,550,0.7943,0.7936,0.79325,0.79363,0.38411,0.54011,0.57668
+robot1,499,550,0.77645,0.77565,0.7757,0.7759,0.40398,0.56239,0.60391

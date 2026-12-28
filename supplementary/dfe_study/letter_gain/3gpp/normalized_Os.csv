@@ -1,0 +1,4 @@
+channel,correct_no_selector,correct,in_range,simple_correct,simple,no_selector,linear,network,network_vs_linear,extra_net_cycles_vs_linear_max
+EPA,0.83925,0.83675,True,0.64608,24.092,100,65.574,60.194,0.91795,34850
+ETU,0.78442,0.78153,True,0.621,20.498,100,77.137,63.468,0.8228,34850
+robot1,0.83142,0.82936,True,0.63983,23.521,100,63.272,58.88,0.93059,34850

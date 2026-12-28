@@ -1,0 +1,5 @@
+trellis 4 143
+trellis 6 284
+trellis 8 396
+trellis 10 495
+trellis 12 576

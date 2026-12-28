@@ -460,6 +460,137 @@ REGISTRY = {
         "supplementary/dfe_study/letter_control/second.py", ["supplementary/dfe_study/letter_control/second_family.csv", "supplementary/dfe_study/letter_control/second_family_tuning.csv", "supplementary/dfe_study/letter_control/second_own.csv", "supplementary/dfe_study/letter_control/second_own_tuning.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
     "Letter: tuned retest on both channel types": (
         "supplementary/dfe_study/letter_control/retest.py", ["supplementary/dfe_study/letter_control/retest_first_family.csv", "supplementary/dfe_study/letter_control/retest_first_family_tuning.csv", "supplementary/dfe_study/letter_control/retest_first_own.csv", "supplementary/dfe_study/letter_control/retest_first_own_tuning.csv", "supplementary/dfe_study/letter_control/retest_second_family.csv", "supplementary/dfe_study/letter_control/retest_second_family_tuning.csv", "supplementary/dfe_study/letter_control/retest_second_own.csv", "supplementary/dfe_study/letter_control/retest_second_own_tuning.csv"], ["Supplementary Section S30; supplementary/dfe_study/letter_control/README.md"]),
+    "Letter: gain search, attempt 1": ("supplementary/dfe_study/letter_gain/explore1.py", ["supplementary/dfe_study/letter_gain/explore1.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter: gain search, attempt 2": ("supplementary/dfe_study/letter_gain/explore2.py", ["supplementary/dfe_study/letter_gain/explore2.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter: gain search, attempt 3": ("supplementary/dfe_study/letter_gain/explore3.py", ["supplementary/dfe_study/letter_gain/explore3.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter: gain search, attempt 4": ("supplementary/dfe_study/letter_gain/explore4.py", ["supplementary/dfe_study/letter_gain/explore4.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter: gain search, attempt 5": ("supplementary/dfe_study/letter_gain/explore5.py", ["supplementary/dfe_study/letter_gain/explore5.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter: gain with an interferer, confirmation": (
+        "supplementary/dfe_study/letter_gain/explore6.py", ["supplementary/dfe_study/letter_gain/gain_dev.csv", "supplementary/dfe_study/letter_gain/gain_confirm.csv", "supplementary/dfe_study/letter_gain/gain_confirm_differences.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: gain with an interferer, SNR sweep": (
+        "supplementary/dfe_study/letter_gain/sweep.py", ["supplementary/dfe_study/letter_gain/sweep.csv", "supplementary/dfe_study/letter_gain/sweep_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: two links sharing a channel": (
+        "supplementary/dfe_study/letter_gain/share.py", ["supplementary/dfe_study/letter_gain/share.csv", "supplementary/dfe_study/letter_gain/share_tuning.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: gain with an interferer, 20,000 frames per SNR": (
+        "supplementary/dfe_study/letter_gain/mc.py", ["supplementary/dfe_study/letter_gain/mc.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: whole-frame recurrent receiver, CPU set": (
+        "supplementary/dfe_study/letter_gain/gru_eval.py", ["supplementary/dfe_study/letter_gain/gru_cpu_share.csv", "supplementary/dfe_study/letter_gain/gru_cpu_sweep.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: whole-frame recurrent receiver, T4 set": (
+        "supplementary/dfe_study/letter_gain/gru_eval.py", ["supplementary/dfe_study/letter_gain/gru_t4_share.csv", "supplementary/dfe_study/letter_gain/gru_t4_sweep.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: equal arithmetic, T4 set": (
+        "supplementary/dfe_study/letter_gain/fair.py", ["supplementary/dfe_study/letter_gain/fair_t4.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: smallest budget at other SNRs": (
+        "supplementary/dfe_study/letter_gain/fair_snr.py", ["supplementary/dfe_study/letter_gain/fair_snr_tuning.csv", "supplementary/dfe_study/letter_gain/fair_snr.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: saturation, capacity and other channels": (
+        "supplementary/dfe_study/letter_gain/fair_more.py", ["supplementary/dfe_study/letter_gain/fair_more_tuning.csv", "supplementary/dfe_study/letter_gain/fair_more.csv", "supplementary/dfe_study/letter_gain/fair_more_capacity.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: wide training": (
+        "supplementary/dfe_study/letter_gain/gru_wide.py", ["supplementary/dfe_study/letter_gain/fair_more_wide.csv", "supplementary/dfe_study/letter_gain/fair_more_wide_capacity.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: equal arithmetic, CPU set": (
+        "supplementary/dfe_study/letter_gain/fair.py", ["supplementary/dfe_study/letter_gain/fair_cpu.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: ten trainings at the smallest budget": (
+        "supplementary/dfe_study/letter_gain/fair_seeds.py", ["supplementary/dfe_study/letter_gain/fair_seeds.csv", "supplementary/dfe_study/letter_gain/fair_seeds_each.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: online training on known packets": (
+        "supplementary/dfe_study/letter_gain/online_test.py", ["supplementary/dfe_study/letter_gain/online_classical.csv", "supplementary/dfe_study/letter_gain/online_network.csv", "supplementary/dfe_study/letter_gain/online_loop.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: online training against classical": (
+        "supplementary/dfe_study/letter_gain/online_report.py", ["supplementary/dfe_study/letter_gain/online.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: switching of coefficients, version 2": (
+        "supplementary/dfe_study/letter_gain/online_loop2.py", ["supplementary/dfe_study/letter_gain/online_loop2.csv", "supplementary/dfe_study/letter_gain/online_loop2_events.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: trained for the site": (
+        "supplementary/dfe_study/letter_gain/site_test.py", ["supplementary/dfe_study/letter_gain/site.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: saturation, classical receiver fitted": (
+        "supplementary/dfe_study/letter_gain/fair_fit.py", ["supplementary/dfe_study/letter_gain/fair_fit.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: two receivers in one device": (
+        "supplementary/dfe_study/letter_gain/pair.py", ["supplementary/dfe_study/letter_gain/pair.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: energy estimate of the pair": (
+        "supplementary/dfe_study/letter_gain/pair_energy.py", ["supplementary/dfe_study/letter_gain/pair_energy.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: instructions on a Cortex-M4": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/run.py", ["supplementary/dfe_study/letter_gain/cortex_m4/cortex.csv"] + [f"supplementary/dfe_study/letter_gain/cortex_m4/cortex_{q}.csv" for q in (4, 6, 8, 10, 12)], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: instructions on RISC-V": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/run.py", [f"supplementary/dfe_study/letter_gain/cortex_m4/{n}{q}.csv" for n in ("riscv", "riscvsoft") for q in ("", "_4", "_6", "_8", "_10", "_12")], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: fixed-point receivers, decisions": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/fixed.py", [f"supplementary/dfe_study/letter_gain/cortex_m4/fixed_{q}.npz" for q in (4, 6, 8, 10, 12)], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: fixed-point receivers, comparisons": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/fixed_report.py", ["supplementary/dfe_study/letter_gain/cortex_m4/fixed.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: fixed-point receivers, instructions and cycles": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/run.py", [f"supplementary/dfe_study/letter_gain/cortex_m4/{n}{o}{q}.csv" for n in ("m4int", "rv32int", "cv32int", "cv32wait") for o in ("", "_os") for q in ("", "_4", "_6", "_8", "_10", "_12")], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: fixed-point receivers, memory": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/sizes.py", ["supplementary/dfe_study/letter_gain/cortex_m4/sizes.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles per instruction of a Cortex-M4": (
+        "supplementary/dfe_study/letter_gain/cortex_m4/embench_m4.py", ["supplementary/dfe_study/letter_gain/cortex_m4/embench_m4.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: robot channels in the bandwidth of IoT standards": (
+        "supplementary/dfe_study/letter_gain/bandwidth.py", ["supplementary/dfe_study/letter_gain/bandwidth.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: robot route": (
+        "supplementary/dfe_study/letter_gain/robot_test.py", ["supplementary/dfe_study/letter_gain/robot.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: one OFDM resource block": (
+        "supplementary/dfe_study/letter_gain/3gpp/ofdm.py", ["supplementary/dfe_study/letter_gain/3gpp/ofdm.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter: NB-IoT downlink": (
+        "supplementary/dfe_study/letter_gain/3gpp/nb_test.py", ["supplementary/dfe_study/letter_gain/3gpp/nb_10.csv", "supplementary/dfe_study/letter_gain/3gpp/nb_20.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: neural selector on NB-IoT": (
+        "supplementary/dfe_study/letter_gain/3gpp/selector_test.py", ["supplementary/dfe_study/letter_gain/3gpp/selector.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: neural selector with a peek into the decoder": (
+        "supplementary/dfe_study/letter_gain/3gpp/peek_test.py", ["supplementary/dfe_study/letter_gain/3gpp/peek.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the selector and the NB-IoT decoder": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/cost_Os.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/cost_O3.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the joint attempt": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/joint_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/joint_cost_O3.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/joint_cost_Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the whole NB-IoT receiver": (
+        "supplementary/dfe_study/letter_gain/3gpp/cycles.py", ["supplementary/dfe_study/letter_gain/3gpp/cycles_O3.csv", "supplementary/dfe_study/letter_gain/3gpp/cycles_Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: deciders on one scale": (
+        "supplementary/dfe_study/letter_gain/3gpp/normalized.py", ["supplementary/dfe_study/letter_gain/3gpp/normalized_O3.csv", "supplementary/dfe_study/letter_gain/3gpp/normalized_Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: complete integer receiver with selector": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/rx_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/rx_test.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_parts-O3_network.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_parts-Os_network.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_parts-O3_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_parts-Os_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_chip-O3.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/rx_chip-Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: RedCap receiver with selector": (
+        "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_test.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/rc_test.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-O3_16.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-Os_16.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-O3_0.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/rc_chip-Os_0.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the RedCap parts": (
+        "supplementary/dfe_study/letter_gain/3gpp/redcap/parts.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/parts-O3.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/parts-Os.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT deadline of 12 ms": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/deadline_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/deadline.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: more than one interfering cell": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/crowd_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/crowd.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT with slower program memory": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/wait_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/wait.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: RedCap with slower program memory, classical stopping rule": (
+        "supplementary/dfe_study/letter_gain/3gpp/redcap/wait_test.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/wait.csv", "supplementary/dfe_study/letter_gain/3gpp/redcap/stopping.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: RedCap with one HARQ retransmission": (
+        "supplementary/dfe_study/letter_gain/3gpp/redcap/harq_test.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/harq_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the longer RedCap decoder": (
+        "supplementary/dfe_study/letter_gain/3gpp/redcap/harq_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/redcap/harq_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT with one HARQ retransmission": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/harq_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/harq_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the added steps of the second NB-IoT copy": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/harq_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/harq_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT with 1 to 2048 copies": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/rep_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/rep_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the steps for repetitions": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/rep_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/rep_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter, 3GPP: saving of the selector against training steps and blocks": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/learn.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/learn.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter, 3GPP: cycles of the training on the CV32E40P": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/learn_parts.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/learn_parts.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter, 3GPP: saving after paying for the training": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/learn_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/learn_cost.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/learn_ledger.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter, exploration: selector with a memory of earlier outcomes": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/history.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/history.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter, exploration: search started from the last channels": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/warm.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/warm.csv"], ["not in the article; supplementary/dfe_study/letter_gain/SEARCH.md"]),
+    "Letter: NB-IoT receiver with a memory of the channels": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/mem_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_test.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: control, memory of another moment or device": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/mem_control.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_control.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles of the receiver with memory": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/mem_full.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-O3_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-O3_network.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-Os_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_parts-Os_network.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: complete chip runs with memory": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/mem_chip.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/mem_chip_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/mem_chip_network.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: NB-IoT with stored better starts": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/starts_test.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/starts_test.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cycles and complete chip runs with stored starts": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/starts_rx.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/starts_parts-O3_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/starts_parts-O3_network.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/starts_chip_linear.csv", "supplementary/dfe_study/letter_gain/3gpp/chip/starts_chip_network.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: eight million packets and ten retrainings on a GPU": (
+        "supplementary/dfe_study/letter_gain/3gpp/gpu/big.py", ["supplementary/dfe_study/letter_gain/3gpp/gpu/big_test.csv", "supplementary/dfe_study/letter_gain/3gpp/gpu/big_bins.csv", "supplementary/dfe_study/letter_gain/3gpp/gpu/big_repeat.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: stored starts, network against linear rule at equal reliability": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/starts_linear.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/starts_linear.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: savings with an attempt measured on other blocks": (
+        "supplementary/dfe_study/letter_gain/3gpp/chip/starts_cost.py", ["supplementary/dfe_study/letter_gain/3gpp/chip/starts_cost.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "More learning: network over four linear looks, confirmation": (
         "supplementary/dfe_study/more_learning/confirm.py", ["supplementary/dfe_study/more_learning/confirm.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/README.md"]),
     "More learning: cheaper version, extra looks on doubtful frames": (
@@ -468,6 +599,22 @@ REGISTRY = {
         "supplementary/dfe_study/more_learning/cheap/hops.py", ["supplementary/dfe_study/more_learning/cheap/hops.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/cheap/README.md"]),
     "More learning: cheaper version, SNR sweep over both hops": (
         "supplementary/dfe_study/more_learning/cheap/sweep.py", ["supplementary/dfe_study/more_learning/cheap/sweep.csv"], ["Section X, Supplementary Section S31; supplementary/dfe_study/more_learning/cheap/README.md"]),
+    "Letter: sweep over SIR, eight million packets": (
+        "supplementary/dfe_study/letter_gain/3gpp/gpu/sir.py", ["supplementary/dfe_study/letter_gain/3gpp/gpu/sir.csv", "supplementary/dfe_study/letter_gain/3gpp/gpu/sir_mean.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: cells not aligned, known rules, perfect decision": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/confirm.py", ["supplementary/dfe_study/letter_gain/3gpp/real/confirm.csv", "supplementary/dfe_study/letter_gain/3gpp/real/sir.csv", "supplementary/dfe_study/letter_gain/3gpp/real/selectors.json", "supplementary/dfe_study/letter_gain/3gpp/real/wasted.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: sweep over the offsets between the cells": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/sweep.py", ["supplementary/dfe_study/letter_gain/3gpp/real/sweep.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: receivers with offset correction on the simulated processor": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/chip.py", ["supplementary/dfe_study/letter_gain/3gpp/real/parts_nb.csv", "supplementary/dfe_study/letter_gain/3gpp/real/parts_rc.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_nb_0.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_nb_1.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_nb_2.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_rc_0.csv", "supplementary/dfe_study/letter_gain/3gpp/real/full_rc_1.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: offsets measured by the device on the synchronization signals": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/confirm_sync.py", ["supplementary/dfe_study/letter_gain/3gpp/real/confirm_sync.csv", "supplementary/dfe_study/letter_gain/3gpp/real/sir_sync.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: number of synchronization bursts": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/sync_sweep.py", ["supplementary/dfe_study/letter_gain/3gpp/real/sync_sweep.csv"], ["not in the article; supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: illustration of the energy from published power figures": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/energy.py", ["supplementary/dfe_study/letter_gain/3gpp/real/energy.csv", "supplementary/dfe_study/letter_gain/3gpp/real/budget.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Letter: work against lost packets for all prices": (
+        "supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.py", ["supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

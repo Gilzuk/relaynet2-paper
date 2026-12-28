@@ -1,0 +1,16 @@
+sir,receiver,ber,blocks0,mults
+4,ignore interferer,0.033684,0.1405,4
+4,"joint, 24 elements",0.0057763,0.6865,118
+4,"joint, 48 elements",0.0054161,0.69075,203
+4,"joint, 96 elements",0.0053257,0.69225,375
+4,"joint, told h and g",0.0052163,0.69475,32
+8,ignore interferer,4.1118e-05,0.9915,4
+8,"joint, 24 elements",8.2237e-07,0.99975,118
+8,"joint, 48 elements",0,1,203
+8,"joint, 96 elements",0,1,375
+8,"joint, told h and g",0,1,32
+12,ignore interferer,0,1,4
+12,"joint, 24 elements",0,1,118
+12,"joint, 48 elements",0,1,203
+12,"joint, 96 elements",0,1,375
+12,"joint, told h and g",0,1,32

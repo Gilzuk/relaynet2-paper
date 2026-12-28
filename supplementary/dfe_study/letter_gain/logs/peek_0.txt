@@ -1,0 +1,4 @@
+hidden 0 accuracy (AUC): simple before 0.9768 after first round 0.9972 | attempt 1 after the starts 0.9609 complete 0.9673 after first round 0.9962
+D 0.3: no selector correct 0.8185 work 1.544 | four decisions: 0.8160, 0.691 | + peek in search: 0.8160, 0.691 | + peek in decoder: 0.8159, 0.673 | + both: 0.8159, 0.673
+D 1.0: no selector correct 0.8185 work 2.914 | four decisions: 0.8160, 0.707 | + peek in search: 0.8160, 0.707 | + peek in decoder: 0.8159, 0.674 | + both: 0.8159, 0.674
+D 3.0: no selector correct 0.8185 work 6.827 | four decisions: 0.8160, 0.718 | + peek in search: 0.8159, 0.718 | + peek in decoder: 0.8159, 0.676 | + both: 0.8158, 0.676

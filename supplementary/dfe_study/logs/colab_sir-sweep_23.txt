@@ -1,0 +1,6 @@
+rc GPU gives the same integers as the CPU code on 1200 blocks
+rc robot1 10000 5 s
+rc robot1 60000 32 s
+rc robot1 110000 60 s
+rc robot1 160000 88 s
+rc robot1 210000 112 s

@@ -1,0 +1,6 @@
+nb GPU gives the same integers as the CPU code on 1200 blocks
+nb robot1 10000 2 s
+nb robot1 60000 13 s
+nb robot1 110000 23 s
+nb robot1 160000 31 s
+nb robot1 210000 42 s

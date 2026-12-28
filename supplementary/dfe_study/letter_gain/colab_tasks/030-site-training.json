@@ -1,0 +1,44 @@
+{
+ "files": [
+  "gru.py",
+  "gru_site.py"
+ ],
+ "steps": [
+  {
+   "run": [
+    "gru_site.py",
+    "10",
+    "60000",
+    "1024",
+    "21"
+   ],
+   "out": [
+    "gru_site/h10_s21.pt"
+   ]
+  },
+  {
+   "run": [
+    "gru_site.py",
+    "10",
+    "60000",
+    "1024",
+    "22"
+   ],
+   "out": [
+    "gru_site/h10_s22.pt"
+   ]
+  },
+  {
+   "run": [
+    "gru_site.py",
+    "10",
+    "60000",
+    "1024",
+    "23"
+   ],
+   "out": [
+    "gru_site/h10_s23.pt"
+   ]
+  }
+ ]
+}

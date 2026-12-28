@@ -1,0 +1,3 @@
+frame,ins_network,err_network,ins_small,err_small,ins_large,err_large,cyc_network,cyc_small,cyc_large,ref_network,ref_small,ref_large
+0,555797,0,731219,2,5052836,0,672314,876939,6088038,0,2,0
+1,555743,0,729885,0,5052817,0,672356,876706,6085671,0,0,0

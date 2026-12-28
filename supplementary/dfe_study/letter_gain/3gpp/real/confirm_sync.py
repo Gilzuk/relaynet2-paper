@@ -1,0 +1,12 @@
+"""Verdict of the second part of PROTOCOL.md: python confirm_sync.py nb|rc CHANNEL FOLDER -> FOLDER/res_*.csv; python confirm_sync.py collect FOLDER -> confirm_sync.csv, sir_sync.csv. Packets in FOLDER/sy, selectors in FOLDER"""
+import sys; A = sys.argv[1:]; from test import *
+if A[0] != 'collect':
+    w, ch, F = A; Z = [np.load(f) for f in sorted(glob.glob(f'{F}/sy/te*_{w}_{ch}.npz'))]; g = lambda k: np.concatenate([z[k] for z in Z]); full = lambda d: out(w, d, [np.zeros_like(v) for v in best_path(w, d)], [LO] * NQ[w], 0)
+    d = data(w, g('o')); X = everyone(w, d, F); r = dict(receiver=w, channel=ch) | summary(w, X, 1000); f, m = X['full'][:, 0].T; t = full(data(w, g('true')))[0].astype(float); e = t - f; s = 1.96 * e.std() / len(e) ** .5; hit, et, en = g('hit'), abs(g('etau')), abs(g('enu'))
+    r |= dict(full_true_offsets=t.mean(), behind_true=e.mean(), behind_true_lo=e.mean() - s, behind_true_hi=e.mean() + s, identity=hit.mean(), etau_median=np.median(et), etau_90=np.quantile(et, .9), enu_median=np.median(en), enu_90=np.quantile(en, .9), into_lost=m[f == 0].sum() / m.sum()); pd.DataFrame([r]).to_csv(f'{F}/sy/res_{w}_{ch}.csv', index=False)
+    b = np.minimum((g('sir') + 3) // 2, 8).astype(int); q = pickle.load(open(f'{F}/sel_{w}_0_0.pkl', 'rb'))['main']; n, l, p, si = X['network'].mean(1), X['linear'][:, q], X['perfect'][:, 0], X['simple'][:, 0]
+    pd.DataFrame([dict(receiver=w, channel=ch, sir_from=-3 + 2 * j, n=(b == j).sum(), identity=hit[b == j].mean(), etau_median=np.median(et[b == j]), enu_median=np.median(en[b == j]), simple=si[b == j, 0].mean(), full=f[b == j].mean(), full_true=t[b == j].mean(), network=n[b == j, 0].mean(), M_full=m[b == j].mean() / 1e6, M_network=n[b == j, 1].mean() / 1e6, M_perfect=p[b == j, 1].mean() / 1e6) for j in range(9)]).to_csv(f'{F}/sy/bysir_{w}_{ch}.csv', index=False); print(w, ch, 'done', flush=True)
+else:
+    F = A[1]; D = pd.concat([pd.read_csv(f'{F}/sy/res_{w}_{c}.csv') for w, C in (('rc', ('TDL-A30', 'TDL-B100', 'TDL-C300', 'robot1')), ('nb', ('EPA', 'ETU', 'EVA', 'robot1'))) for c in C])
+    D['S1'] = (D.saved_lo >= .3) & (D.lost_hi <= .005); D['S2'] = D.against_linear_lo > 0; D['S3'] = (D.against_one_lo > 0) & (D.against_decoder_lo > 0); D['S4'] = (D.behind_true_hi <= .01) & (D.identity >= .95); D.to_csv(HM / 'confirm_sync.csv', index=False, float_format='%.5g'); print(D.set_index(['receiver', 'channel']).T.to_string())
+    pd.concat([pd.read_csv(f) for f in sorted(glob.glob(f'{F}/sy/bysir_*.csv'))]).to_csv(HM / 'sir_sync.csv', index=False, float_format='%.5g')

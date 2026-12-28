@@ -1,0 +1,412 @@
+{
+ "files": [
+  "letter_gain/3gpp/chip/joint.h",
+  "letter_gain/3gpp/chip/joint_check.py",
+  "letter_gain/3gpp/chip/rx.h",
+  "letter_gain/3gpp/chip/rx.py",
+  "letter_gain/3gpp/chip/rx_parts-O3_linear.csv",
+  "letter_gain/3gpp/chip/rx_parts-O3_network.csv",
+  "letter_gain/3gpp/chip/rx_sel.py",
+  "letter_gain/3gpp/gpu/big.py",
+  "letter_gain/3gpp/gpu/gpu.py",
+  "letter_gain/3gpp/gpu/selectors.json",
+  "letter_gain/3gpp/gpu/sir.py",
+  "letter_gain/3gpp/link.py",
+  "letter_gain/3gpp/nb.py",
+  "letter_gain/3gpp/redcap/bg2_set4.csv",
+  "letter_gain/3gpp/redcap/parts-O3.csv",
+  "letter_gain/3gpp/redcap/rc.h",
+  "letter_gain/3gpp/redcap/rc.py",
+  "letter_gain/3gpp/redcap/rc_sel.py",
+  "letter_gain/3gpp/redcap/tdl.json",
+  "letter_gain/3gpp/selector.py",
+  "transfer200/ca02_subset.npz"
+ ],
+ "steps": [
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "EPA",
+    "0",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_EPA_0.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "ETU",
+    "0",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_ETU_0.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "EVA",
+    "0",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_EVA_0.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "robot1",
+    "0",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_robot1_0.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-A30",
+    "0",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-A30_0.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-B100",
+    "0",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-B100_0.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-C300",
+    "0",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-C300_0.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "robot1",
+    "0",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_robot1_0.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "EPA",
+    "1",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_EPA_1.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "ETU",
+    "1",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_ETU_1.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "EVA",
+    "1",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_EVA_1.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "robot1",
+    "1",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_robot1_1.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-A30",
+    "1",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-A30_1.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-B100",
+    "1",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-B100_1.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-C300",
+    "1",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-C300_1.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "robot1",
+    "1",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_robot1_1.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "EPA",
+    "2",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_EPA_2.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "ETU",
+    "2",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_ETU_2.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "EVA",
+    "2",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_EVA_2.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "robot1",
+    "2",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_robot1_2.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-A30",
+    "2",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-A30_2.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-B100",
+    "2",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-B100_2.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-C300",
+    "2",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-C300_2.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "robot1",
+    "2",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_robot1_2.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "EPA",
+    "3",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_EPA_3.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "ETU",
+    "3",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_ETU_3.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "EVA",
+    "3",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_EVA_3.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "nb",
+    "robot1",
+    "3",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_nb_robot1_3.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-A30",
+    "3",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-A30_3.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-B100",
+    "3",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-B100_3.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "TDL-C300",
+    "3",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_TDL-C300_3.npz"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/sir.py",
+    "rc",
+    "robot1",
+    "3",
+    "250000"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/sir_rc_robot1_3.npz"
+   ]
+  }
+ ],
+ "minutes": 60
+}

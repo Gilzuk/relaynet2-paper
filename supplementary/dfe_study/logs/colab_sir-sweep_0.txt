@@ -1,0 +1,6 @@
+nb GPU gives the same integers as the CPU code on 1200 blocks
+nb EPA 10000 2 s
+nb EPA 60000 12 s
+nb EPA 110000 23 s
+nb EPA 160000 34 s
+nb EPA 210000 45 s

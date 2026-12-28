@@ -1,0 +1,247 @@
+{
+ "files": [
+  "letter_gain/3gpp/gpu/gpu.py",
+  "letter_gain/3gpp/nb.py",
+  "letter_gain/3gpp/link.py",
+  "letter_gain/3gpp/chip/rx.py",
+  "letter_gain/3gpp/chip/rx.h",
+  "letter_gain/3gpp/chip/joint.h",
+  "letter_gain/3gpp/chip/joint_check.py",
+  "letter_gain/3gpp/redcap/rc.py",
+  "letter_gain/3gpp/redcap/rc.h",
+  "letter_gain/3gpp/redcap/bg2_set4.csv",
+  "letter_gain/3gpp/redcap/tdl.json",
+  "transfer200/ca02_subset.npz",
+  "letter_gain/3gpp/gpu/big.py",
+  "letter_gain/3gpp/gpu/selectors.json",
+  "letter_gain/3gpp/selector.py",
+  "letter_gain/3gpp/chip/rx_sel.py",
+  "letter_gain/3gpp/redcap/rc_sel.py",
+  "letter_gain/3gpp/redcap/parts-O3.csv",
+  "letter_gain/3gpp/chip/rx_parts-O3_network.csv",
+  "letter_gain/3gpp/chip/rx_parts-O3_linear.csv"
+ ],
+ "steps": [
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "0"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_0.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "0"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_0.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "1"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_1.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "1"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_1.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "2"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_2.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "2"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_2.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "3"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_3.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "3"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_3.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "4"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_4.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "4"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_4.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "5"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_5.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "5"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_5.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "6"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_6.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "6"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_6.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "7"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_7.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "7"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_7.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "8"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_8.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "8"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_8.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "nb",
+    "9"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_nb_9.json"
+   ]
+  },
+  {
+   "run": [
+    "letter_gain/3gpp/gpu/big.py",
+    "repeat",
+    "rc",
+    "9"
+   ],
+   "out": [
+    "letter_gain/3gpp/gpu/out/repeat_rc_9.json"
+   ]
+  }
+ ],
+ "minutes": 120
+}

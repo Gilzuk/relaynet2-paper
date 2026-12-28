@@ -1,0 +1,73 @@
+networks,part,A,kind,sir,measure,network,fitted,not_fitted,difference,lo,hi,winner
+three,saturation,0.6,,4,ber,0.0313917,0.0423562,0.0492219,-0.258866,-0.325238,-0.185291,network
+three,saturation,0.6,,4,packets0,0.760533,0.7392,0.7148,0.0213333,0.0062,0.0368,network
+three,saturation,0.6,,4,packets3,0.832267,0.806,0.7822,0.0262667,0.0132,0.0389333,network
+ten,saturation,0.6,,4,ber,0.0319322,0.0423562,0.0492219,-0.246104,-0.304014,-0.184843,network
+ten,saturation,0.6,,4,packets0,0.75846,0.7392,0.7148,0.01926,0.0048995,0.0331805,network
+ten,saturation,0.6,,4,packets3,0.83044,0.806,0.7822,0.02444,0.0114795,0.03722,network
+three,saturation,0.6,,8,ber,0.01055,0.0122375,0.0148,-0.137896,-0.224225,-0.0442047,network
+three,saturation,0.6,,8,packets0,0.832133,0.8718,0.8298,-0.0396667,-0.0524667,-0.0268,classical
+three,saturation,0.6,,8,packets3,0.919533,0.916,0.897,0.00353333,-0.00613333,0.0128683,not resolved
+ten,saturation,0.6,,8,ber,0.0102988,0.0122375,0.0148,-0.158427,-0.233207,-0.0704665,network
+ten,saturation,0.6,,8,packets0,0.83726,0.8718,0.8298,-0.03454,-0.0462005,-0.023477,classical
+ten,saturation,0.6,,8,packets3,0.92134,0.916,0.897,0.00534,-0.003521,0.0143,not resolved
+three,saturation,0.8,,4,ber,0.0295781,0.0440313,0.0479,-0.328247,-0.390007,-0.264883,network
+three,saturation,0.8,,4,packets0,0.783933,0.7312,0.7162,0.0527333,0.0377983,0.0679333,network
+three,saturation,0.8,,4,packets3,0.845667,0.7998,0.7844,0.0458667,0.0329983,0.0583333,network
+ten,saturation,0.8,,4,ber,0.03016,0.0440313,0.0479,-0.315032,-0.366839,-0.259477,network
+ten,saturation,0.8,,4,packets0,0.7815,0.7312,0.7162,0.0503,0.0366995,0.0635005,network
+ten,saturation,0.8,,4,packets3,0.84292,0.7998,0.7844,0.04312,0.0306595,0.0551805,network
+three,saturation,0.8,,8,ber,0.00774896,0.011775,0.0123469,-0.341914,-0.408392,-0.264973,network
+three,saturation,0.8,,8,packets0,0.864533,0.8798,0.8676,-0.0152667,-0.0262017,-0.004465,classical
+three,saturation,0.8,,8,packets3,0.940067,0.9222,0.9168,0.0178667,0.00919833,0.0262017,network
+ten,saturation,0.8,,8,ber,0.00758344,0.011775,0.0123469,-0.355971,-0.416256,-0.286098,network
+ten,saturation,0.8,,8,packets0,0.8688,0.8798,0.8676,-0.011,-0.02152,-0.0006995,classical
+ten,saturation,0.8,,8,packets3,0.94164,0.9222,0.9168,0.01944,0.0113,0.0275,network
+three,saturation,1,,4,ber,0.0290354,0.0466375,0.0465906,-0.377423,-0.432305,-0.322997,network
+three,saturation,1,,4,packets0,0.7948,0.725,0.7218,0.0698,0.0559317,0.083535,network
+three,saturation,1,,4,packets3,0.850267,0.789,0.7848,0.0612667,0.0484667,0.0740017,network
+ten,saturation,1,,4,ber,0.0294387,0.0466375,0.0465906,-0.368775,-0.415359,-0.319354,network
+ten,saturation,1,,4,packets0,0.79264,0.725,0.7218,0.06764,0.0540195,0.08112,network
+ten,saturation,1,,4,packets3,0.84906,0.789,0.7848,0.06006,0.0476595,0.0716215,network
+three,saturation,1,,8,ber,0.00617292,0.0109219,0.0113531,-0.434812,-0.503694,-0.359791,network
+three,saturation,1,,8,packets0,0.885333,0.8854,0.8638,-6.66667e-05,-0.0114,0.011935,not resolved
+three,saturation,1,,8,packets3,0.9534,0.9256,0.9246,0.0278,0.0193333,0.0368667,network
+ten,saturation,1,,8,ber,0.0060325,0.0109219,0.0113531,-0.447668,-0.503426,-0.38514,network
+ten,saturation,1,,8,packets0,0.88846,0.8854,0.8638,0.00306,-0.00698,0.01262,not resolved
+ten,saturation,1,,8,packets3,0.95432,0.9256,0.9246,0.02872,0.0210795,0.0365405,network
+three,saturation,1.6,,4,ber,0.0292104,0.0546031,0.0515313,-0.465041,-0.507771,-0.419657,network
+three,saturation,1.6,,4,packets0,0.803,0.7056,0.7002,0.0974,0.083865,0.1112,network
+three,saturation,1.6,,4,packets3,0.855933,0.7642,0.7634,0.0917333,0.0792667,0.104,network
+ten,saturation,1.6,,4,ber,0.0296069,0.0546031,0.0515313,-0.457781,-0.495464,-0.41731,network
+ten,saturation,1.6,,4,packets0,0.80068,0.7056,0.7002,0.09508,0.0825995,0.10746,network
+ten,saturation,1.6,,4,packets3,0.85316,0.7642,0.7634,0.08896,0.0774385,0.10044,network
+three,saturation,1.6,,8,ber,0.00495729,0.0100562,0.0111906,-0.507044,-0.569787,-0.437694,network
+three,saturation,1.6,,8,packets0,0.903667,0.9002,0.888,0.00346667,-0.007935,0.0142,not resolved
+three,saturation,1.6,,8,packets3,0.963267,0.9366,0.9266,0.0266667,0.0188,0.0344683,network
+ten,saturation,1.6,,8,ber,0.00485406,0.0100562,0.0111906,-0.517309,-0.571925,-0.453281,network
+ten,saturation,1.6,,8,packets0,0.90516,0.9002,0.888,0.00496,-0.00448,0.0142405,not resolved
+ten,saturation,1.6,,8,packets3,0.96424,0.9366,0.9266,0.02764,0.0202195,0.034781,network
+three,saturation,1e+06,,4,ber,0.0328979,0.059275,0.0668906,-0.444995,-0.483315,-0.404742,network
+three,saturation,1e+06,,4,packets0,0.784533,0.6906,0.656,0.0939333,0.0792,0.1088,network
+three,saturation,1e+06,,4,packets3,0.841667,0.7474,0.7114,0.0942667,0.0816667,0.106802,network
+ten,saturation,1e+06,,4,ber,0.0332372,0.059275,0.0668906,-0.439271,-0.473979,-0.399892,network
+ten,saturation,1e+06,,4,packets0,0.78398,0.6906,0.656,0.09338,0.0806,0.105922,network
+ten,saturation,1e+06,,4,packets3,0.84094,0.7474,0.7114,0.09354,0.0816595,0.10522,network
+three,saturation,1e+06,,8,ber,0.00684271,0.0106031,0.0180531,-0.354652,-0.426962,-0.272251,network
+three,saturation,1e+06,,8,packets0,0.883133,0.9012,0.8548,-0.0180667,-0.0281333,-0.00793167,classical
+three,saturation,1e+06,,8,packets3,0.9456,0.938,0.8864,0.0076,-0.000468333,0.0158033,not resolved
+ten,saturation,1e+06,,8,ber,0.00688219,0.0106031,0.0180531,-0.350928,-0.42101,-0.27018,network
+ten,saturation,1e+06,,8,packets0,0.88272,0.9012,0.8548,-0.01848,-0.028261,-0.0085195,classical
+ten,saturation,1e+06,,8,packets3,0.94508,0.938,0.8864,0.00708,-0.000281,0.014582,not resolved
+three,channel,1.2,mild,8,ber,0.00793958,0.000390625,0.0171219,19.3253,11.0923,41.7562,classical
+three,channel,1.2,mild,8,packets0,0.857067,0.997,0.7718,-0.139933,-0.161403,-0.115665,classical
+three,channel,1.2,mild,8,packets3,0.940733,0.9978,0.8638,-0.0570667,-0.0722683,-0.0424,classical
+ten,channel,1.2,mild,8,ber,0.00826344,0.000390625,0.0171219,20.1544,11.952,42.4755,classical
+ten,channel,1.2,mild,8,packets0,0.85884,0.997,0.7718,-0.13816,-0.152022,-0.12466,classical
+ten,channel,1.2,mild,8,packets3,0.93882,0.9978,0.8638,-0.05898,-0.06846,-0.05012,classical
+three,channel,1.2,two interferers,8,ber,0.0165802,0.0499438,0.0275719,-0.668022,-0.68385,-0.65218,network
+three,channel,1.2,two interferers,8,packets0,0.736267,0.4678,0.6234,0.268467,0.2548,0.281067,network
+three,channel,1.2,two interferers,8,packets3,0.8678,0.63,0.7752,0.2378,0.2248,0.250535,network
+ten,channel,1.2,two interferers,8,ber,0.0162172,0.0499438,0.0275719,-0.675291,-0.690375,-0.658938,network
+ten,channel,1.2,two interferers,8,packets0,0.74198,0.4678,0.6234,0.27418,0.261177,0.28664,network
+ten,channel,1.2,two interferers,8,packets3,0.87262,0.63,0.7752,0.24262,0.230039,0.255441,network

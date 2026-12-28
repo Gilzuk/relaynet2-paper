@@ -1,0 +1,18 @@
+860 9 searches
+4 21 {'width': 10, 'budget': 860, 'sir': 4, 'search': '(4, 3, 2, 1)', 'prior': 3.0, 'cost': 744, 'ber': np.float64(0.054890625), 'packets0': np.float64(0.702), 'packets3': np.float64(0.764)}
+6 40 {'width': 10, 'budget': 860, 'sir': 6, 'search': '(4, 3, 2, 1)', 'prior': 30.0, 'cost': 744, 'ber': np.float64(0.026765625), 'packets0': np.float64(0.791), 'packets3': np.float64(0.851)}
+8 54 {'width': 10, 'budget': 860, 'sir': 8, 'search': '(4, 3, 2, 1)', 'prior': 30.0, 'cost': 744, 'ber': np.float64(0.01228125), 'packets0': np.float64(0.869), 'packets3': np.float64(0.917)}
+10 70 {'width': 10, 'budget': 860, 'sir': 10, 'search': '(2, 3, 2, 2)', 'prior': 3.0, 'cost': 837, 'ber': np.float64(0.00440625), 'packets0': np.float64(0.93), 'packets3': np.float64(0.965)}
+12 85 {'width': 10, 'budget': 860, 'sir': 12, 'search': '(2, 3, 2, 2)', 'prior': 3.0, 'cost': 837, 'ber': np.float64(0.00115625), 'packets0': np.float64(0.972), 'packets3': np.float64(0.992)}
+4080 60 searches
+4 209 {'width': 24, 'budget': 4080, 'sir': 4, 'search': '(16, 3, 6, 3)', 'prior': 3.0, 'cost': 3929, 'ber': np.float64(0.014703125), 'packets0': np.float64(0.88), 'packets3': np.float64(0.922)}
+6 336 {'width': 24, 'budget': 4080, 'sir': 6, 'search': '(24, 3, 4, 3)', 'prior': 3.0, 'cost': 3825, 'ber': np.float64(0.00653125), 'packets0': np.float64(0.926), 'packets3': np.float64(0.962)}
+8 439 {'width': 24, 'budget': 4080, 'sir': 8, 'search': '(8, 3, 8, 3)', 'prior': 3.0, 'cost': 4034, 'ber': np.float64(0.00146875), 'packets0': np.float64(0.978), 'packets3': np.float64(0.99)}
+10 523 {'width': 24, 'budget': 4080, 'sir': 10, 'search': '(8, 3, 8, 3)', 'prior': 3.0, 'cost': 4034, 'ber': np.float64(0.00040625), 'packets0': np.float64(0.989), 'packets3': np.float64(0.998)}
+12 615 {'width': 24, 'budget': 4080, 'sir': 12, 'search': '(8, 3, 8, 3)', 'prior': 3.0, 'cost': 4034, 'ber': np.float64(6.25e-05), 'packets0': np.float64(0.998), 'packets3': np.float64(1.0)}
+6976 60 searches
+4 767 {'width': 32, 'budget': 6976, 'sir': 4, 'search': '(24, 5, 6, 4)', 'prior': 3.0, 'cost': 6825, 'ber': np.float64(0.012875), 'packets0': np.float64(0.886), 'packets3': np.float64(0.927)}
+6 921 {'width': 32, 'budget': 6976, 'sir': 6, 'search': '(12, 3, 8, 5)', 'prior': 3.0, 'cost': 6521, 'ber': np.float64(0.0045625), 'packets0': np.float64(0.935), 'packets3': np.float64(0.969)}
+8 1077 {'width': 32, 'budget': 6976, 'sir': 8, 'search': '(12, 5, 10, 3)', 'prior': 3.0, 'cost': 5882, 'ber': np.float64(0.00121875), 'packets0': np.float64(0.98), 'packets3': np.float64(0.993)}
+10 1282 {'width': 32, 'budget': 6976, 'sir': 10, 'search': '(12, 5, 10, 3)', 'prior': 3.0, 'cost': 5882, 'ber': np.float64(0.00034375), 'packets0': np.float64(0.992), 'packets3': np.float64(0.998)}
+12 1452 {'width': 32, 'budget': 6976, 'sir': 12, 'search': '(8, 3, 8, 5)', 'prior': 3.0, 'cost': 6172, 'ber': np.float64(3.125e-05), 'packets0': np.float64(0.999), 'packets3': np.float64(1.0)}

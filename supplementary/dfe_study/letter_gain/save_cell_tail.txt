@@ -1,0 +1,16 @@
+
+# restore what is missing here, save what is missing on GitHub; a zip if GitHub does not work
+import glob, os, shutil
+def zip_download():
+    from google.colab import files
+    files.download(shutil.make_archive("gru_t4_fair", "zip", ".", "gru"))
+try:
+    from google.colab import userdata
+    hub = Sync(userdata.get("GITHUB_TOKEN"))
+    hub.pull("gru")
+    nets = sorted(glob.glob("gru/h*_s[123].pt")) + sorted(glob.glob("logs/gru_t4_h*.txt"))
+    for f in nets: hub.push(f)
+    print("done:", sum(f.endswith(".pt") for f in nets), "networks are here and on GitHub")
+except Exception as e:
+    print("GitHub did not work, downloading a zip instead. Reason:", type(e).__name__, e)
+    zip_download()

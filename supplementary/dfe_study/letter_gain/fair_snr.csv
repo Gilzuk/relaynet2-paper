@@ -1,0 +1,37 @@
+snr,sir,measure,against,network,classical,difference,lo,hi,winner
+8,4,ber,"joint, tuned search",0.178452,0.218012,-0.181459,-0.197786,-0.166394,network
+8,4,packets0,"joint, tuned search",0.0367333,0.0506,-0.0138667,-0.020935,-0.0072,classical
+8,4,packets3,"joint, tuned search",0.1228,0.1168,0.006,-0.00393333,0.015735,not resolved
+8,8,ber,trellis,0.12547,0.127494,-0.015875,-0.0339646,0.0029366,not resolved
+8,8,packets0,"joint, tuned search",0.0629333,0.0948,-0.0318667,-0.041,-0.0227983,classical
+8,8,packets3,"joint, tuned search",0.189933,0.2262,-0.0362667,-0.0484017,-0.0238,classical
+8,12,ber,trellis,0.0869417,0.0693875,0.252987,0.225838,0.280429,classical
+8,12,packets0,trellis,0.105467,0.1698,-0.0643333,-0.0746,-0.0546667,classical
+8,12,packets3,trellis,0.299467,0.4034,-0.103933,-0.117267,-0.091065,classical
+12,4,ber,"joint, tuned search",0.0913219,0.121228,-0.246694,-0.282906,-0.213075,network
+12,4,packets0,"joint, tuned search",0.3518,0.3302,0.0216,0.00353167,0.0398017,network
+12,4,packets3,"joint, tuned search",0.539867,0.4562,0.0836667,0.0666,0.101938,network
+12,8,ber,"joint, tuned search",0.0475469,0.0552344,-0.13918,-0.169251,-0.109818,network
+12,8,packets0,"joint, tuned search",0.4436,0.498,-0.0544,-0.0682,-0.0396,classical
+12,8,packets3,"joint, tuned search",0.6472,0.6368,0.0104,-0.0022,0.0234667,not resolved
+12,12,ber,trellis,0.0195927,0.0186906,0.0482639,0.00664737,0.0914218,classical
+12,12,packets0,"joint, tuned search",0.6066,0.6378,-0.0312,-0.0474,-0.015,classical
+12,12,packets3,trellis,0.847533,0.861,-0.0134667,-0.0234,-0.0038,classical
+16,4,ber,"joint, tuned search",0.0509875,0.0720188,-0.292025,-0.336916,-0.25048,network
+16,4,packets0,"joint, tuned search",0.651533,0.5584,0.0931333,0.0781967,0.1086,network
+16,4,packets3,"joint, tuned search",0.749533,0.6584,0.0911333,0.0782,0.104335,network
+16,8,ber,"joint, tuned search",0.0165896,0.021725,-0.236383,-0.286122,-0.18377,network
+16,8,packets0,"joint, tuned search",0.746533,0.7674,-0.0208667,-0.0322667,-0.00886667,classical
+16,8,packets3,"joint, tuned search",0.8704,0.8528,0.0176,0.007065,0.0276667,network
+16,12,ber,trellis,0.00252917,0.003725,-0.321029,-0.389172,-0.249541,network
+16,12,packets0,"joint, tuned search",0.929467,0.9148,0.0146667,0.00633167,0.0229333,network
+16,12,packets3,trellis,0.9908,0.9782,0.0126,0.00886667,0.0166667,network
+24,4,ber,"joint, tuned search",0.0237083,0.0435344,-0.455411,-0.515509,-0.39621,network
+24,4,packets0,"joint, tuned search",0.8458,0.7638,0.082,0.0685967,0.095735,network
+24,4,packets3,"joint, tuned search",0.881067,0.8088,0.0722667,0.0593983,0.0860683,network
+24,8,ber,"joint, tuned search",0.00269688,0.00794375,-0.660504,-0.716079,-0.598319,network
+24,8,packets0,"joint, tuned search",0.943267,0.9164,0.0268667,0.017665,0.0368,network
+24,8,packets3,"joint, tuned search",0.9824,0.9466,0.0358,0.0291333,0.0428,network
+24,12,ber,linear DFE,1.66667e-05,0.00019375,-0.913978,-0.988095,-0.81606,network
+24,12,packets0,linear DFE,0.999533,0.9944,0.00513333,0.0032,0.0072,network
+24,12,packets3,linear DFE,0.999933,0.9994,0.000533333,-1.77636e-15,0.0012,not resolved

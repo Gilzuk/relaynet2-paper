@@ -1,0 +1,6 @@
+rc GPU gives the same integers as the CPU code on 1200 blocks
+rc TDL-B100 10000 5 s
+rc TDL-B100 60000 31 s
+rc TDL-B100 110000 58 s
+rc TDL-B100 160000 85 s
+rc TDL-B100 210000 113 s

@@ -1,0 +1,4 @@
+{"files": ["gru.py", "robot.py", "robot_taps.npy", "gru/h10_s1.pt", "gru/h10_s2.pt", "gru/h10_s3.pt"],
+ "steps": [{"run": ["robot.py", "1", "60000", "1024", "gru_robot/long_s1.pt"], "out": ["gru_robot/long_s1.pt"]},
+           {"run": ["robot.py", "2", "60000", "1024", "gru_robot/long_s2.pt"], "out": ["gru_robot/long_s2.pt"]},
+           {"run": ["robot.py", "3", "60000", "1024", "gru_robot/long_s3.pt"], "out": ["gru_robot/long_s3.pt"]}]}

@@ -1,0 +1,2 @@
+"""python mem_make.py OUT SEED BATCHES: training log of mem.py, batches of 5,000 blocks, EPA and ETU in turn (mixture of mem.mixed)"""
+import sys; _a = sys.argv; sys.argv = ['x']; from mem import *; torch.set_num_threads(1); out, seed, n = _a[1], int(_a[2]), int(_a[3]); f = loglib(str(seed)); np.savez_compressed(out, o=np.concatenate([log(mixed(('EPA', 'ETU')[i % 2], 125, seed * 1000 + i), f) for i in range(n)])); print(out, n * 5000, flush=True)

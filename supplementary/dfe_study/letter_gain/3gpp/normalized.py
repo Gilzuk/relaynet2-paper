@@ -1,0 +1,8 @@
+"""All deciders on one scale: python normalized.py TRAINING_FOLDER O3|Os -> normalized_O3.csv. Each pays its own measured cost (network or linear rule, 13 inputs), and the linear rule is read off at the same share of correct blocks as the network: its thresholds are chosen on the training blocks for a range of allowed losses, and its work on the test blocks is interpolated between them. Descriptive, blocks of peek_test.py. 100 = no selector."""
+import sys; from cycles import *
+def tot(s, ok, t, cost): g, w, dec, att = run4(s, ok, t, D); a = np.round(att); return g.mean(), (c.cyc_simple + J * w + (F + 2 * cost + a * (F + 2 * cost) + starts_(s, ok, t) * (P + cost) if cost else 0)).mean()
+LO = (.0003, .001, .002, .003, .004, .006, .009, .013); r0 = R['linear + peek'][0]; s = scores4(r0, tr); TL = [choose4(s, tr['ok'], D, l, (0, 1, 2, 3, 5, 6)) for l in LO]; rows = []
+for ch in ('EPA', 'ETU', 'robot1'):
+    d = load([HD / f'peek_test/{ch}.npz']); sl = scores4(r0, d); g0, b = tot(sl, d['ok'], [-1e9] * 7, 0); L = np.array(sorted([tot(sl, d['ok'], t, c.cyc_linear) for t in TL])); g, m = np.mean([tot(scores4(r, d), d['ok'], t, N) for r, t in zip(R['network + peek'], T['network + peek'])], 0); l = np.interp(g, L[:, 0], L[:, 1]); q = d['ok'][:, 0].mean()
+    rows.append(dict(channel=ch, correct_no_selector=g0, correct=g, in_range=L[0, 0] <= g <= L[-1, 0], simple_correct=q, simple=100 * (c.cyc_simple + DEC) / b, no_selector=100., linear=100 * l / b, network=100 * m / b, network_vs_linear=m / l, extra_net_cycles_vs_linear_max=15 * (N - c.cyc_linear))); print(O, rows[-1], '\n  linear curve', np.round(np.c_[L[:, 0], 100 * L[:, 1] / b], 4).tolist(), flush=True)
+pd.DataFrame(rows).to_csv(HD / f'normalized_{O}.csv', index=False, float_format='%.5g')

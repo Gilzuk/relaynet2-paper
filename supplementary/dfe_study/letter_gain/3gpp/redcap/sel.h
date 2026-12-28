@@ -1,0 +1,10 @@
+/* Complete RedCap receiver with its selector (rc_sel.py), for the chip. TH, W1, B1, W2, B2, TAB, TANH, HID from rc_test.py */
+static i32 judge(int n,const i32*f){i32 o=0;for(int j=0;j<HID;j++){i32 s=B1[n][j];for(int i=0;i<11;i++)s+=W1[n][j][i]*f[i];if(!TANH)return s;i32 a=(s<0?-s:s)>>8,t;if(a>=1023)t=4096;else{int i=a>>3;t=TAB[i]+((a&7)*(TAB[i+1]-TAB[i])>>3);}o+=W2[n][j]*(s<0?-t:t);}return o+B2[n];}
+static inline i32 fl(i32 a){return a>=0?a/6:-((5-a)/6);}                                             /* floor of a / 6 */
+static int dec_(int n,i32*f,int nf,const uint8_t*c,int*p){start();p[1]++;for(int i=0;i<IT;i++){int bad=iterate();p[2]++;if(i<CK)f[nf+i]=bad;if(!bad){for(int j=0;j<FI0;j++)if((post[j]<0)!=c[j])return 0;return 1;}if(i==CK-1){for(int j=nf+CK;j<11;j++)f[j]=0;if(judge(n,f)<TH[n])return 0;}}return 0;}
+static int receive(const int16_t(*y)[NEL][2],const uint8_t(*k)[NPI],const i32*n0,const int16_t(*rn)[4][2],const uint8_t*c,int*p){
+ i32 f[11]={0},g[11]={0},q[3],a=0,amin=0x7FFFFFFF,e=0,emax=-0x7FFFFFFF,n=0;for(int b=0;b<NB_;b++){simple(b,y[b],k[b],n0[b],q);i32 u=q[0]-q[1],v=q[1]-q[2];a+=u;if(u<amin)amin=u;e+=v;if(v>emax)emax=v;n+=q[2];}i32 w=load();
+ f[0]=fl(a);f[1]=amin;f[2]=fl(e);f[3]=emax;f[4]=fl(n);f[5]=w;for(int i=0;i<6;i++)g[i]=f[i];if(judge(0,f)>=TH[0]&&dec_(1,g,6,c,p))return 1;for(int i=6;i<11;i++)f[i]=0;if(judge(2,f)<TH[2])return 0;p[0]++;
+ i32 r=0,resmax=-0x7FFFFFFF,h=0,hmin=0x7FFFFFFF,s=0,d=0x7FFFFFFF;for(int b=0;b<NB_;b++){joint_attempt(y[b],k[b],n0[b],rn[b]);uint32_t pw=0,hh=0,gg=0;for(int i=NPI;i<NEL;i++){int u=y[b][i][0],v=y[b][i][1];pw+=(uint32_t)(u*u+v*v)>>8;}i32 z=(i32)pw+2*RES;if(z<1)z=1;
+  for(int i=0;i<12;i++){hh+=(uint32_t)(HT[i][0]*HT[i][0]+HT[i][1]*HT[i][1])>>6;gg+=(uint32_t)(GT[i][0]*GT[i][0]+GT[i][1]*GT[i][1])>>6;}i32 v=(z/ND)<<4,l=lg(n0[b]),A=lg(z)-l,B=lg(hh)-l,C=lg(gg)-l,D=B>C?B-C:C-B;put(b,LL,v>n0[b]?v:n0[b]);r+=A;if(A>resmax)resmax=A;h+=B;if(B<hmin)hmin=B;s+=C;if(D<d)d=D;}
+ w=load();g[0]=fl(r);g[1]=resmax;g[2]=fl(h);g[3]=hmin;g[4]=fl(s);g[5]=d;g[6]=w;for(int i=7;i<11;i++)g[i]=0;if(judge(3,g)<TH[3])return 0;return dec_(4,g,7,c,p);}

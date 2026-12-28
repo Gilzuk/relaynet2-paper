@@ -1,0 +1,581 @@
+channel,pilots,payload,receiver,setting,ber,se
+"SNR 20, SIR 10, 1 interferer",32,256,linear DFE,"(30.0, 0)",0.0062891,0.0007711
+"SNR 20, SIR 10, 1 interferer",32,256,linear DFE,"(30.0, 1)",0.0039844,0.00063064
+"SNR 20, SIR 10, 1 interferer",32,256,linear DFE,"(30.0, 2)",0.0038281,0.00063306
+"SNR 20, SIR 10, 1 interferer",32,256,linear DFE,"(300.0, 0)",0.0044141,0.00062159
+"SNR 20, SIR 10, 1 interferer",32,256,linear DFE,"(300.0, 1)",0.0033203,0.00054467
+"SNR 20, SIR 10, 1 interferer",32,256,linear DFE,"(300.0, 2)",0.0032031,0.00054713
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(3.0, 2, 0)",0.0098047,0.00099561
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(3.0, 2, 1)",0.0044531,0.0006355
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(3.0, 2, 2)",0.0037695,0.00054961
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(3.0, 2, 3)",0.0034766,0.00049964
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(3.0, 5, 0)",0.015586,0.001335
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(3.0, 5, 1)",0.0044727,0.00063183
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(3.0, 5, 2)",0.0029883,0.00049025
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(3.0, 5, 3)",0.0025977,0.00042521
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(30.0, 2, 0)",0.0052734,0.00066367
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(30.0, 2, 1)",0.003125,0.00050694
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(30.0, 2, 2)",0.0029688,0.00047751
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(30.0, 2, 3)",0.0029297,0.00047005
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(30.0, 5, 0)",0.0058008,0.00066962
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(30.0, 5, 1)",0.0027344,0.00043684
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(30.0, 5, 2)",0.0023242,0.00037494
+"SNR 20, SIR 10, 1 interferer",32,256,trellis,"(30.0, 5, 3)",0.0022852,0.00036626
+"SNR 20, SIR 10, 1 interferer",32,256,network 12,"(1, 0)",0.0022461,0.00029002
+"SNR 20, SIR 10, 1 interferer",32,256,network 12,"(1, 1)",0.0022461,0.00029002
+"SNR 20, SIR 10, 1 interferer",32,256,network 12,"(1, 2)",0.0022461,0.00029002
+"SNR 20, SIR 10, 1 interferer",32,256,network 12,"(5, 0)",0.0021875,0.00028516
+"SNR 20, SIR 10, 1 interferer",32,256,network 12,"(5, 1)",0.0021875,0.00028516
+"SNR 20, SIR 10, 1 interferer",32,256,network 12,"(5, 2)",0.0021875,0.00028516
+"SNR 20, SIR 10, 1 interferer",32,256,network 32,"(1, 0)",0.0023242,0.00030016
+"SNR 20, SIR 10, 1 interferer",32,256,network 32,"(1, 1)",0.0023242,0.00030016
+"SNR 20, SIR 10, 1 interferer",32,256,network 32,"(1, 2)",0.0023242,0.00030016
+"SNR 20, SIR 10, 1 interferer",32,256,network 32,"(5, 0)",0.0022461,0.00029654
+"SNR 20, SIR 10, 1 interferer",32,256,network 32,"(5, 1)",0.0022461,0.00029654
+"SNR 20, SIR 10, 1 interferer",32,256,network 32,"(5, 2)",0.0022461,0.00029654
+"SNR 20, SIR 10, 1 interferer",32,256,"joint trellis, blind","(3.0, 0)",0.0051172,0.00097864
+"SNR 20, SIR 10, 1 interferer",32,256,"joint trellis, blind","(3.0, 1)",0.0030078,0.00080837
+"SNR 20, SIR 10, 1 interferer",32,256,"joint trellis, blind","(3.0, 2)",0.0025391,0.0007553
+"SNR 20, SIR 10, 1 interferer",32,256,"joint trellis, blind","(3.0, 3)",0.0020508,0.00066185
+"SNR 20, SIR 10, 1 interferer",32,256,"joint trellis, genie",(),5.8594e-05,3.3744e-05
+"SNR 20, SIR 10, 1 interferer",32,1000,linear DFE,"(30.0, 0)",0.006095,0.00067211
+"SNR 20, SIR 10, 1 interferer",32,1000,linear DFE,"(30.0, 1)",0.002965,0.00046485
+"SNR 20, SIR 10, 1 interferer",32,1000,linear DFE,"(30.0, 2)",0.00253,0.00042873
+"SNR 20, SIR 10, 1 interferer",32,1000,linear DFE,"(300.0, 0)",0.00452,0.00061837
+"SNR 20, SIR 10, 1 interferer",32,1000,linear DFE,"(300.0, 1)",0.00297,0.00053236
+"SNR 20, SIR 10, 1 interferer",32,1000,linear DFE,"(300.0, 2)",0.002775,0.00055312
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(3.0, 2, 0)",0.009925,0.00095654
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(3.0, 2, 1)",0.00347,0.00051333
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(3.0, 2, 2)",0.002445,0.00036772
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(3.0, 2, 3)",0.00213,0.00031305
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(3.0, 5, 0)",0.014683,0.0012323
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(3.0, 5, 1)",0.003085,0.00044787
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(3.0, 5, 2)",0.00157,0.00024277
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(3.0, 5, 3)",0.001355,0.00020258
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(30.0, 2, 0)",0.00547,0.00064261
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(30.0, 2, 1)",0.0024225,0.0003913
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(30.0, 2, 2)",0.002035,0.00031435
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(30.0, 2, 3)",0.00195,0.00029489
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(30.0, 5, 0)",0.0056325,0.00062238
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(30.0, 5, 1)",0.00183,0.00031204
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(30.0, 5, 2)",0.001415,0.00023206
+"SNR 20, SIR 10, 1 interferer",32,1000,trellis,"(30.0, 5, 3)",0.001325,0.00021059
+"SNR 20, SIR 10, 1 interferer",32,1000,network 12,"(1, 0)",0.0023375,0.00027383
+"SNR 20, SIR 10, 1 interferer",32,1000,network 12,"(1, 1)",0.0023075,0.00026875
+"SNR 20, SIR 10, 1 interferer",32,1000,network 12,"(1, 2)",0.0023025,0.00026675
+"SNR 20, SIR 10, 1 interferer",32,1000,network 12,"(5, 0)",0.0022275,0.00025576
+"SNR 20, SIR 10, 1 interferer",32,1000,network 12,"(5, 1)",0.0022125,0.00025309
+"SNR 20, SIR 10, 1 interferer",32,1000,network 12,"(5, 2)",0.0022125,0.00025309
+"SNR 20, SIR 10, 1 interferer",32,1000,network 32,"(1, 0)",0.0024175,0.00027643
+"SNR 20, SIR 10, 1 interferer",32,1000,network 32,"(1, 1)",0.0024125,0.00027712
+"SNR 20, SIR 10, 1 interferer",32,1000,network 32,"(1, 2)",0.0024175,0.00027904
+"SNR 20, SIR 10, 1 interferer",32,1000,network 32,"(5, 0)",0.0023225,0.00026693
+"SNR 20, SIR 10, 1 interferer",32,1000,network 32,"(5, 1)",0.0023225,0.00026693
+"SNR 20, SIR 10, 1 interferer",32,1000,network 32,"(5, 2)",0.0023225,0.00026693
+"SNR 20, SIR 10, 1 interferer",32,1000,"joint trellis, blind","(3.0, 0)",0.00575,0.0009322
+"SNR 20, SIR 10, 1 interferer",32,1000,"joint trellis, blind","(3.0, 1)",0.002795,0.0007098
+"SNR 20, SIR 10, 1 interferer",32,1000,"joint trellis, blind","(3.0, 2)",0.0018675,0.00060792
+"SNR 20, SIR 10, 1 interferer",32,1000,"joint trellis, blind","(3.0, 3)",0.00144,0.00052945
+"SNR 20, SIR 10, 1 interferer",32,1000,"joint trellis, genie",(),4.5e-05,1.4849e-05
+"SNR 20, SIR 10, 1 interferer",64,256,linear DFE,"(30.0, 0)",0.0047852,0.00061139
+"SNR 20, SIR 10, 1 interferer",64,256,linear DFE,"(30.0, 1)",0.0032324,0.00050345
+"SNR 20, SIR 10, 1 interferer",64,256,linear DFE,"(30.0, 2)",0.0030762,0.00047871
+"SNR 20, SIR 10, 1 interferer",64,256,linear DFE,"(300.0, 0)",0.0033984,0.00049174
+"SNR 20, SIR 10, 1 interferer",64,256,linear DFE,"(300.0, 1)",0.0027734,0.00043972
+"SNR 20, SIR 10, 1 interferer",64,256,linear DFE,"(300.0, 2)",0.0027344,0.00044293
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(3.0, 2, 0)",0.0061328,0.00069126
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(3.0, 2, 1)",0.0035059,0.00052644
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(3.0, 2, 2)",0.0032031,0.00047692
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(3.0, 2, 3)",0.0031055,0.00046351
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(3.0, 5, 0)",0.0073047,0.00076212
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(3.0, 5, 1)",0.002832,0.00041319
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(3.0, 5, 2)",0.0023242,0.00033736
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(3.0, 5, 3)",0.0023047,0.00034828
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(30.0, 2, 0)",0.0042383,0.00056179
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(30.0, 2, 1)",0.0026367,0.00038691
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(30.0, 2, 2)",0.0024414,0.00036582
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(30.0, 2, 3)",0.0023633,0.00035974
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(30.0, 5, 0)",0.0044336,0.00057154
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(30.0, 5, 1)",0.0022461,0.00036372
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(30.0, 5, 2)",0.0019531,0.00032781
+"SNR 20, SIR 10, 1 interferer",64,256,trellis,"(30.0, 5, 3)",0.0018945,0.00032458
+"SNR 20, SIR 10, 1 interferer",64,256,network 12,"(1, 0)",0.0022266,0.00026201
+"SNR 20, SIR 10, 1 interferer",64,256,network 12,"(1, 1)",0.0022266,0.00026201
+"SNR 20, SIR 10, 1 interferer",64,256,network 12,"(1, 2)",0.0022266,0.00026201
+"SNR 20, SIR 10, 1 interferer",64,256,network 12,"(5, 0)",0.0020313,0.00024027
+"SNR 20, SIR 10, 1 interferer",64,256,network 12,"(5, 1)",0.0020313,0.00024027
+"SNR 20, SIR 10, 1 interferer",64,256,network 12,"(5, 2)",0.0020313,0.00024027
+"SNR 20, SIR 10, 1 interferer",64,256,network 32,"(1, 0)",0.0022168,0.00027866
+"SNR 20, SIR 10, 1 interferer",64,256,network 32,"(1, 1)",0.0022168,0.00027866
+"SNR 20, SIR 10, 1 interferer",64,256,network 32,"(1, 2)",0.0022168,0.00027866
+"SNR 20, SIR 10, 1 interferer",64,256,network 32,"(5, 0)",0.0019824,0.00024851
+"SNR 20, SIR 10, 1 interferer",64,256,network 32,"(5, 1)",0.0019824,0.00024851
+"SNR 20, SIR 10, 1 interferer",64,256,network 32,"(5, 2)",0.0019824,0.00024851
+"SNR 20, SIR 10, 1 interferer",64,256,"joint trellis, blind","(3.0, 0)",0.00095703,0.00031593
+"SNR 20, SIR 10, 1 interferer",64,256,"joint trellis, blind","(3.0, 1)",0.00048828,0.00030133
+"SNR 20, SIR 10, 1 interferer",64,256,"joint trellis, blind","(3.0, 2)",0.00048828,0.00030006
+"SNR 20, SIR 10, 1 interferer",64,256,"joint trellis, blind","(3.0, 3)",0.00048828,0.00031861
+"SNR 20, SIR 10, 1 interferer",64,256,"joint trellis, genie",(),7.8125e-05,3.8915e-05
+"SNR 20, SIR 10, 1 interferer",64,1000,linear DFE,"(30.0, 0)",0.004635,0.0005045
+"SNR 20, SIR 10, 1 interferer",64,1000,linear DFE,"(30.0, 1)",0.002295,0.00033035
+"SNR 20, SIR 10, 1 interferer",64,1000,linear DFE,"(30.0, 2)",0.002025,0.00030033
+"SNR 20, SIR 10, 1 interferer",64,1000,linear DFE,"(300.0, 0)",0.00351,0.00049026
+"SNR 20, SIR 10, 1 interferer",64,1000,linear DFE,"(300.0, 1)",0.00235,0.0003899
+"SNR 20, SIR 10, 1 interferer",64,1000,linear DFE,"(300.0, 2)",0.002195,0.00038137
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(3.0, 2, 0)",0.00624,0.00062103
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(3.0, 2, 1)",0.0025275,0.00034439
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(3.0, 2, 2)",0.0020375,0.00029132
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(3.0, 2, 3)",0.0019725,0.00027735
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(3.0, 5, 0)",0.0076975,0.00072283
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(3.0, 5, 1)",0.00185,0.00025993
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(3.0, 5, 2)",0.00127,0.00018562
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(3.0, 5, 3)",0.001185,0.00016803
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(30.0, 2, 0)",0.00447,0.00054386
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(30.0, 2, 1)",0.002,0.00030171
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(30.0, 2, 2)",0.0017725,0.00026391
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(30.0, 2, 3)",0.0017125,0.00025285
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(30.0, 5, 0)",0.00447,0.00053339
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(30.0, 5, 1)",0.001605,0.00026686
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(30.0, 5, 2)",0.00133,0.00021701
+"SNR 20, SIR 10, 1 interferer",64,1000,trellis,"(30.0, 5, 3)",0.001265,0.00020574
+"SNR 20, SIR 10, 1 interferer",64,1000,network 12,"(1, 0)",0.00227,0.00026758
+"SNR 20, SIR 10, 1 interferer",64,1000,network 12,"(1, 1)",0.002245,0.00026571
+"SNR 20, SIR 10, 1 interferer",64,1000,network 12,"(1, 2)",0.002245,0.00026571
+"SNR 20, SIR 10, 1 interferer",64,1000,network 12,"(5, 0)",0.00204,0.00023255
+"SNR 20, SIR 10, 1 interferer",64,1000,network 12,"(5, 1)",0.002025,0.00023001
+"SNR 20, SIR 10, 1 interferer",64,1000,network 12,"(5, 2)",0.002015,0.00022848
+"SNR 20, SIR 10, 1 interferer",64,1000,network 32,"(1, 0)",0.002345,0.00027057
+"SNR 20, SIR 10, 1 interferer",64,1000,network 32,"(1, 1)",0.00235,0.00027227
+"SNR 20, SIR 10, 1 interferer",64,1000,network 32,"(1, 2)",0.002355,0.00027404
+"SNR 20, SIR 10, 1 interferer",64,1000,network 32,"(5, 0)",0.002135,0.00023647
+"SNR 20, SIR 10, 1 interferer",64,1000,network 32,"(5, 1)",0.002115,0.00023287
+"SNR 20, SIR 10, 1 interferer",64,1000,network 32,"(5, 2)",0.002115,0.00023287
+"SNR 20, SIR 10, 1 interferer",64,1000,"joint trellis, blind","(3.0, 0)",0.000715,0.00020616
+"SNR 20, SIR 10, 1 interferer",64,1000,"joint trellis, blind","(3.0, 1)",0.000205,0.0001027
+"SNR 20, SIR 10, 1 interferer",64,1000,"joint trellis, blind","(3.0, 2)",0.00017,7.7088e-05
+"SNR 20, SIR 10, 1 interferer",64,1000,"joint trellis, blind","(3.0, 3)",0.00015,6.3275e-05
+"SNR 20, SIR 10, 1 interferer",64,1000,"joint trellis, genie",(),4.5e-05,1.4849e-05
+"SNR 20, SIR 10, 1 interferer",64,4000,linear DFE,"(30.0, 0)",0.0045831,0.00048524
+"SNR 20, SIR 10, 1 interferer",64,4000,linear DFE,"(30.0, 1)",0.0018688,0.000291
+"SNR 20, SIR 10, 1 interferer",64,4000,linear DFE,"(30.0, 2)",0.0016937,0.0002626
+"SNR 20, SIR 10, 1 interferer",64,4000,linear DFE,"(300.0, 0)",0.0035019,0.00048613
+"SNR 20, SIR 10, 1 interferer",64,4000,linear DFE,"(300.0, 1)",0.0021663,0.00037871
+"SNR 20, SIR 10, 1 interferer",64,4000,linear DFE,"(300.0, 2)",0.0019788,0.00036623
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(3.0, 2, 0)",0.0064019,0.00061963
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(3.0, 2, 1)",0.0021025,0.00030075
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(3.0, 2, 2)",0.0016613,0.00023401
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(3.0, 2, 3)",0.001605,0.00022155
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(3.0, 5, 0)",0.0077331,0.0007166
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(3.0, 5, 1)",0.0015725,0.00024168
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(3.0, 5, 2)",0.00097625,0.00014817
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(3.0, 5, 3)",0.00090125,0.00013212
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(30.0, 2, 0)",0.0045119,0.00053068
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(30.0, 2, 1)",0.0018788,0.00027326
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(30.0, 2, 2)",0.00158,0.00021748
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(30.0, 2, 3)",0.0015338,0.00021208
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(30.0, 5, 0)",0.0044419,0.00052933
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(30.0, 5, 1)",0.0012612,0.00020623
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(30.0, 5, 2)",0.00093625,0.00014522
+"SNR 20, SIR 10, 1 interferer",64,4000,trellis,"(30.0, 5, 3)",0.00088125,0.00013143
+"SNR 20, SIR 10, 1 interferer",64,4000,network 12,"(1, 0)",0.0022294,0.00025345
+"SNR 20, SIR 10, 1 interferer",64,4000,network 12,"(1, 1)",0.0021719,0.00024811
+"SNR 20, SIR 10, 1 interferer",64,4000,network 12,"(1, 2)",0.0021506,0.00024588
+"SNR 20, SIR 10, 1 interferer",64,4000,network 12,"(5, 0)",0.0020594,0.00022553
+"SNR 20, SIR 10, 1 interferer",64,4000,network 12,"(5, 1)",0.0020269,0.00022525
+"SNR 20, SIR 10, 1 interferer",64,4000,network 12,"(5, 2)",0.0020206,0.00022483
+"SNR 20, SIR 10, 1 interferer",64,4000,network 32,"(1, 0)",0.0023775,0.00027212
+"SNR 20, SIR 10, 1 interferer",64,4000,network 32,"(1, 1)",0.0023075,0.00026282
+"SNR 20, SIR 10, 1 interferer",64,4000,network 32,"(1, 2)",0.0022663,0.00025589
+"SNR 20, SIR 10, 1 interferer",64,4000,network 32,"(5, 0)",0.0022088,0.00024655
+"SNR 20, SIR 10, 1 interferer",64,4000,network 32,"(5, 1)",0.00216,0.00024187
+"SNR 20, SIR 10, 1 interferer",64,4000,network 32,"(5, 2)",0.0021463,0.00023963
+"SNR 20, SIR 10, 1 interferer",64,4000,"joint trellis, blind","(3.0, 0)",0.00051875,0.00011716
+"SNR 20, SIR 10, 1 interferer",64,4000,"joint trellis, blind","(3.0, 1)",0.00010375,2.7585e-05
+"SNR 20, SIR 10, 1 interferer",64,4000,"joint trellis, blind","(3.0, 2)",8.5e-05,2.4024e-05
+"SNR 20, SIR 10, 1 interferer",64,4000,"joint trellis, blind","(3.0, 3)",8.25e-05,2.3585e-05
+"SNR 20, SIR 10, 1 interferer",64,4000,"joint trellis, genie",(),3.75e-05,9.6744e-06
+"SNR 20, SIR 10, 3 interferers",32,256,linear DFE,"(30.0, 0)",0.010918,0.00083515
+"SNR 20, SIR 10, 3 interferers",32,256,linear DFE,"(30.0, 1)",0.0086816,0.00074653
+"SNR 20, SIR 10, 3 interferers",32,256,linear DFE,"(30.0, 2)",0.008584,0.00075292
+"SNR 20, SIR 10, 3 interferers",32,256,linear DFE,"(300.0, 0)",0.010693,0.00091492
+"SNR 20, SIR 10, 3 interferers",32,256,linear DFE,"(300.0, 1)",0.0091504,0.00083049
+"SNR 20, SIR 10, 3 interferers",32,256,linear DFE,"(300.0, 2)",0.0090527,0.00082995
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(3.0, 2, 0)",0.012227,0.00087495
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(3.0, 2, 1)",0.0075391,0.00069057
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(3.0, 2, 2)",0.0071289,0.00065546
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(3.0, 2, 3)",0.0070703,0.00064826
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(3.0, 5, 0)",0.016045,0.0010425
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(3.0, 5, 1)",0.007373,0.0006689
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(3.0, 5, 2)",0.0068262,0.00064737
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(3.0, 5, 3)",0.0066992,0.00063935
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(30.0, 2, 0)",0.010156,0.00083576
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(30.0, 2, 1)",0.0079102,0.00075014
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(30.0, 2, 2)",0.0076367,0.00072258
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(30.0, 2, 3)",0.0076367,0.00072311
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(30.0, 5, 0)",0.010342,0.0008371
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(30.0, 5, 1)",0.0074121,0.00069614
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(30.0, 5, 2)",0.0069824,0.00064348
+"SNR 20, SIR 10, 3 interferers",32,256,trellis,"(30.0, 5, 3)",0.0069434,0.00064513
+"SNR 20, SIR 10, 3 interferers",32,256,network 12,"(1, 0)",0.008291,0.00072482
+"SNR 20, SIR 10, 3 interferers",32,256,network 12,"(1, 1)",0.0083301,0.00072843
+"SNR 20, SIR 10, 3 interferers",32,256,network 12,"(1, 2)",0.0083496,0.00072971
+"SNR 20, SIR 10, 3 interferers",32,256,network 12,"(5, 0)",0.0079199,0.00070215
+"SNR 20, SIR 10, 3 interferers",32,256,network 12,"(5, 1)",0.0079199,0.00070215
+"SNR 20, SIR 10, 3 interferers",32,256,network 12,"(5, 2)",0.0079199,0.00070215
+"SNR 20, SIR 10, 3 interferers",32,256,network 32,"(1, 0)",0.007998,0.00069582
+"SNR 20, SIR 10, 3 interferers",32,256,network 32,"(1, 1)",0.007998,0.00069582
+"SNR 20, SIR 10, 3 interferers",32,256,network 32,"(1, 2)",0.007998,0.00069582
+"SNR 20, SIR 10, 3 interferers",32,256,network 32,"(5, 0)",0.0078809,0.00069642
+"SNR 20, SIR 10, 3 interferers",32,256,network 32,"(5, 1)",0.0078809,0.00069642
+"SNR 20, SIR 10, 3 interferers",32,256,network 32,"(5, 2)",0.0078809,0.00069642
+"SNR 20, SIR 10, 3 interferers",32,256,"joint trellis, blind","(3.0, 0)",0.020596,0.0014717
+"SNR 20, SIR 10, 3 interferers",32,256,"joint trellis, blind","(3.0, 1)",0.016025,0.0012671
+"SNR 20, SIR 10, 3 interferers",32,256,"joint trellis, blind","(3.0, 2)",0.01417,0.0011833
+"SNR 20, SIR 10, 3 interferers",32,256,"joint trellis, blind","(3.0, 3)",0.013389,0.0011387
+"SNR 20, SIR 10, 3 interferers",32,1000,linear DFE,"(30.0, 0)",0.01002,0.00074974
+"SNR 20, SIR 10, 3 interferers",32,1000,linear DFE,"(30.0, 1)",0.00675,0.00058716
+"SNR 20, SIR 10, 3 interferers",32,1000,linear DFE,"(30.0, 2)",0.00652,0.00057524
+"SNR 20, SIR 10, 3 interferers",32,1000,linear DFE,"(300.0, 0)",0.00993,0.00080794
+"SNR 20, SIR 10, 3 interferers",32,1000,linear DFE,"(300.0, 1)",0.007525,0.0006742
+"SNR 20, SIR 10, 3 interferers",32,1000,linear DFE,"(300.0, 2)",0.00712,0.00064599
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(3.0, 2, 0)",0.012075,0.00081856
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(3.0, 2, 1)",0.006045,0.00052584
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(3.0, 2, 2)",0.005525,0.00048734
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(3.0, 2, 3)",0.005505,0.00048606
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(3.0, 5, 0)",0.015803,0.00094106
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(3.0, 5, 1)",0.005525,0.00049338
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(3.0, 5, 2)",0.004735,0.00043074
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(3.0, 5, 3)",0.004635,0.00042007
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(30.0, 2, 0)",0.010145,0.00076421
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(30.0, 2, 1)",0.00586,0.00052181
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(30.0, 2, 2)",0.00546,0.00048353
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(30.0, 2, 3)",0.00535,0.00047345
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(30.0, 5, 0)",0.01005,0.00073477
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(30.0, 5, 1)",0.005125,0.00048103
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(30.0, 5, 2)",0.00467,0.0004383
+"SNR 20, SIR 10, 3 interferers",32,1000,trellis,"(30.0, 5, 3)",0.00462,0.0004318
+"SNR 20, SIR 10, 3 interferers",32,1000,network 12,"(1, 0)",0.008095,0.0006342
+"SNR 20, SIR 10, 3 interferers",32,1000,network 12,"(1, 1)",0.008095,0.00063538
+"SNR 20, SIR 10, 3 interferers",32,1000,network 12,"(1, 2)",0.0081,0.00063647
+"SNR 20, SIR 10, 3 interferers",32,1000,network 12,"(5, 0)",0.00786,0.00061608
+"SNR 20, SIR 10, 3 interferers",32,1000,network 12,"(5, 1)",0.00788,0.000618
+"SNR 20, SIR 10, 3 interferers",32,1000,network 12,"(5, 2)",0.00788,0.00061767
+"SNR 20, SIR 10, 3 interferers",32,1000,network 32,"(1, 0)",0.00791,0.00060754
+"SNR 20, SIR 10, 3 interferers",32,1000,network 32,"(1, 1)",0.007895,0.00060768
+"SNR 20, SIR 10, 3 interferers",32,1000,network 32,"(1, 2)",0.00789,0.00060745
+"SNR 20, SIR 10, 3 interferers",32,1000,network 32,"(5, 0)",0.007855,0.00059742
+"SNR 20, SIR 10, 3 interferers",32,1000,network 32,"(5, 1)",0.00781,0.00059582
+"SNR 20, SIR 10, 3 interferers",32,1000,network 32,"(5, 2)",0.00781,0.00059653
+"SNR 20, SIR 10, 3 interferers",32,1000,"joint trellis, blind","(3.0, 0)",0.020555,0.0014282
+"SNR 20, SIR 10, 3 interferers",32,1000,"joint trellis, blind","(3.0, 1)",0.014392,0.0011491
+"SNR 20, SIR 10, 3 interferers",32,1000,"joint trellis, blind","(3.0, 2)",0.012063,0.001014
+"SNR 20, SIR 10, 3 interferers",32,1000,"joint trellis, blind","(3.0, 3)",0.010823,0.00094213
+"SNR 20, SIR 10, 3 interferers",64,256,linear DFE,"(30.0, 0)",0.010498,0.0008739
+"SNR 20, SIR 10, 3 interferers",64,256,linear DFE,"(30.0, 1)",0.0088184,0.00076695
+"SNR 20, SIR 10, 3 interferers",64,256,linear DFE,"(30.0, 2)",0.0086621,0.00076718
+"SNR 20, SIR 10, 3 interferers",64,256,linear DFE,"(300.0, 0)",0.010059,0.00085509
+"SNR 20, SIR 10, 3 interferers",64,256,linear DFE,"(300.0, 1)",0.0087695,0.00078296
+"SNR 20, SIR 10, 3 interferers",64,256,linear DFE,"(300.0, 2)",0.0086719,0.0007808
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(3.0, 2, 0)",0.0090723,0.00075254
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(3.0, 2, 1)",0.0067285,0.00065301
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(3.0, 2, 2)",0.0064551,0.00062139
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(3.0, 2, 3)",0.006416,0.00061249
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(3.0, 5, 0)",0.010322,0.0008007
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(3.0, 5, 1)",0.0066113,0.00064037
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(3.0, 5, 2)",0.0064355,0.00063332
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(3.0, 5, 3)",0.0063379,0.00063065
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(30.0, 2, 0)",0.008877,0.00076551
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(30.0, 2, 1)",0.0070801,0.00067438
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(30.0, 2, 2)",0.007041,0.00067823
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(30.0, 2, 3)",0.007041,0.0006771
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(30.0, 5, 0)",0.0088379,0.00077359
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(30.0, 5, 1)",0.006748,0.00065863
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(30.0, 5, 2)",0.0064941,0.00064722
+"SNR 20, SIR 10, 3 interferers",64,256,trellis,"(30.0, 5, 3)",0.0064941,0.00064663
+"SNR 20, SIR 10, 3 interferers",64,256,network 12,"(1, 0)",0.0081836,0.00072833
+"SNR 20, SIR 10, 3 interferers",64,256,network 12,"(1, 1)",0.0082422,0.00073426
+"SNR 20, SIR 10, 3 interferers",64,256,network 12,"(1, 2)",0.0082617,0.00073553
+"SNR 20, SIR 10, 3 interferers",64,256,network 12,"(5, 0)",0.0078418,0.0007115
+"SNR 20, SIR 10, 3 interferers",64,256,network 12,"(5, 1)",0.0078418,0.00071043
+"SNR 20, SIR 10, 3 interferers",64,256,network 12,"(5, 2)",0.0078418,0.00071043
+"SNR 20, SIR 10, 3 interferers",64,256,network 32,"(1, 0)",0.0079102,0.00070751
+"SNR 20, SIR 10, 3 interferers",64,256,network 32,"(1, 1)",0.0079688,0.00071099
+"SNR 20, SIR 10, 3 interferers",64,256,network 32,"(1, 2)",0.0079688,0.00071099
+"SNR 20, SIR 10, 3 interferers",64,256,network 32,"(5, 0)",0.0079688,0.00072826
+"SNR 20, SIR 10, 3 interferers",64,256,network 32,"(5, 1)",0.0079688,0.00072774
+"SNR 20, SIR 10, 3 interferers",64,256,network 32,"(5, 2)",0.0079688,0.00072774
+"SNR 20, SIR 10, 3 interferers",64,256,"joint trellis, blind","(3.0, 0)",0.013037,0.00093159
+"SNR 20, SIR 10, 3 interferers",64,256,"joint trellis, blind","(3.0, 1)",0.011064,0.00088227
+"SNR 20, SIR 10, 3 interferers",64,256,"joint trellis, blind","(3.0, 2)",0.010293,0.00085369
+"SNR 20, SIR 10, 3 interferers",64,256,"joint trellis, blind","(3.0, 3)",0.0098242,0.00084214
+"SNR 20, SIR 10, 3 interferers",64,1000,linear DFE,"(30.0, 0)",0.0094875,0.00073562
+"SNR 20, SIR 10, 3 interferers",64,1000,linear DFE,"(30.0, 1)",0.006725,0.00059147
+"SNR 20, SIR 10, 3 interferers",64,1000,linear DFE,"(30.0, 2)",0.006515,0.00058242
+"SNR 20, SIR 10, 3 interferers",64,1000,linear DFE,"(300.0, 0)",0.0092275,0.00075776
+"SNR 20, SIR 10, 3 interferers",64,1000,linear DFE,"(300.0, 1)",0.0071675,0.00063923
+"SNR 20, SIR 10, 3 interferers",64,1000,linear DFE,"(300.0, 2)",0.0069875,0.00062148
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(3.0, 2, 0)",0.00885,0.00065492
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(3.0, 2, 1)",0.005625,0.0005022
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(3.0, 2, 2)",0.00531,0.00047595
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(3.0, 2, 3)",0.005285,0.00047245
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(3.0, 5, 0)",0.01003,0.00068174
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(3.0, 5, 1)",0.004865,0.00044328
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(3.0, 5, 2)",0.0045275,0.0004165
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(3.0, 5, 3)",0.0045175,0.00041611
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(30.0, 2, 0)",0.00876,0.00067317
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(30.0, 2, 1)",0.0055525,0.00049998
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(30.0, 2, 2)",0.00528,0.00047282
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(30.0, 2, 3)",0.00528,0.00047208
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(30.0, 5, 0)",0.0086375,0.00066071
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(30.0, 5, 1)",0.0047825,0.00045447
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(30.0, 5, 2)",0.0045575,0.00043431
+"SNR 20, SIR 10, 3 interferers",64,1000,trellis,"(30.0, 5, 3)",0.0045525,0.00043314
+"SNR 20, SIR 10, 3 interferers",64,1000,network 12,"(1, 0)",0.0079725,0.0006319
+"SNR 20, SIR 10, 3 interferers",64,1000,network 12,"(1, 1)",0.0079675,0.00063169
+"SNR 20, SIR 10, 3 interferers",64,1000,network 12,"(1, 2)",0.0079625,0.00063166
+"SNR 20, SIR 10, 3 interferers",64,1000,network 12,"(5, 0)",0.0076275,0.00059859
+"SNR 20, SIR 10, 3 interferers",64,1000,network 12,"(5, 1)",0.0076025,0.00059432
+"SNR 20, SIR 10, 3 interferers",64,1000,network 12,"(5, 2)",0.0076025,0.00059432
+"SNR 20, SIR 10, 3 interferers",64,1000,network 32,"(1, 0)",0.0077625,0.0006017
+"SNR 20, SIR 10, 3 interferers",64,1000,network 32,"(1, 1)",0.0077475,0.00060119
+"SNR 20, SIR 10, 3 interferers",64,1000,network 32,"(1, 2)",0.0077475,0.00060119
+"SNR 20, SIR 10, 3 interferers",64,1000,network 32,"(5, 0)",0.0077175,0.00060558
+"SNR 20, SIR 10, 3 interferers",64,1000,network 32,"(5, 1)",0.0076775,0.00060416
+"SNR 20, SIR 10, 3 interferers",64,1000,network 32,"(5, 2)",0.0076675,0.00060309
+"SNR 20, SIR 10, 3 interferers",64,1000,"joint trellis, blind","(3.0, 0)",0.013277,0.00090461
+"SNR 20, SIR 10, 3 interferers",64,1000,"joint trellis, blind","(3.0, 1)",0.010185,0.00076891
+"SNR 20, SIR 10, 3 interferers",64,1000,"joint trellis, blind","(3.0, 2)",0.008925,0.0006935
+"SNR 20, SIR 10, 3 interferers",64,1000,"joint trellis, blind","(3.0, 3)",0.008405,0.00066892
+"SNR 20, SIR 10, 3 interferers",64,4000,linear DFE,"(30.0, 0)",0.0093519,0.00070985
+"SNR 20, SIR 10, 3 interferers",64,4000,linear DFE,"(30.0, 1)",0.0062363,0.00056698
+"SNR 20, SIR 10, 3 interferers",64,4000,linear DFE,"(30.0, 2)",0.0060325,0.00055549
+"SNR 20, SIR 10, 3 interferers",64,4000,linear DFE,"(300.0, 0)",0.009125,0.00074161
+"SNR 20, SIR 10, 3 interferers",64,4000,linear DFE,"(300.0, 1)",0.0066787,0.00061812
+"SNR 20, SIR 10, 3 interferers",64,4000,linear DFE,"(300.0, 2)",0.0063763,0.0005956
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(3.0, 2, 0)",0.0088494,0.0006385
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(3.0, 2, 1)",0.00518,0.00046276
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(3.0, 2, 2)",0.00496,0.00044099
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(3.0, 2, 3)",0.004955,0.0004396
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(3.0, 5, 0)",0.0099675,0.00067125
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(3.0, 5, 1)",0.0043675,0.00041572
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(3.0, 5, 2)",0.0041138,0.00039197
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(3.0, 5, 3)",0.0040713,0.00038617
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(30.0, 2, 0)",0.0087575,0.00066106
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(30.0, 2, 1)",0.005105,0.00046052
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(30.0, 2, 2)",0.0049638,0.0004451
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(30.0, 2, 3)",0.004955,0.0004412
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(30.0, 5, 0)",0.00871,0.00064662
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(30.0, 5, 1)",0.0043038,0.00041818
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(30.0, 5, 2)",0.0040875,0.0003906
+"SNR 20, SIR 10, 3 interferers",64,4000,trellis,"(30.0, 5, 3)",0.0040825,0.00038829
+"SNR 20, SIR 10, 3 interferers",64,4000,network 12,"(1, 0)",0.0077831,0.00060981
+"SNR 20, SIR 10, 3 interferers",64,4000,network 12,"(1, 1)",0.0076544,0.00061045
+"SNR 20, SIR 10, 3 interferers",64,4000,network 12,"(1, 2)",0.0076369,0.00061297
+"SNR 20, SIR 10, 3 interferers",64,4000,network 12,"(5, 0)",0.0075081,0.00058376
+"SNR 20, SIR 10, 3 interferers",64,4000,network 12,"(5, 1)",0.0074144,0.00058179
+"SNR 20, SIR 10, 3 interferers",64,4000,network 12,"(5, 2)",0.0074094,0.00058204
+"SNR 20, SIR 10, 3 interferers",64,4000,network 32,"(1, 0)",0.0076556,0.00058833
+"SNR 20, SIR 10, 3 interferers",64,4000,network 32,"(1, 1)",0.0075156,0.00058745
+"SNR 20, SIR 10, 3 interferers",64,4000,network 32,"(1, 2)",0.0074819,0.00058971
+"SNR 20, SIR 10, 3 interferers",64,4000,network 32,"(5, 0)",0.0074931,0.00057704
+"SNR 20, SIR 10, 3 interferers",64,4000,network 32,"(5, 1)",0.0074119,0.00057648
+"SNR 20, SIR 10, 3 interferers",64,4000,network 32,"(5, 2)",0.0073931,0.00057556
+"SNR 20, SIR 10, 3 interferers",64,4000,"joint trellis, blind","(3.0, 0)",0.013233,0.00096128
+"SNR 20, SIR 10, 3 interferers",64,4000,"joint trellis, blind","(3.0, 1)",0.0098481,0.00080205
+"SNR 20, SIR 10, 3 interferers",64,4000,"joint trellis, blind","(3.0, 2)",0.0084256,0.00073537
+"SNR 20, SIR 10, 3 interferers",64,4000,"joint trellis, blind","(3.0, 3)",0.0076506,0.00067363
+"SNR 20, SIR 8, 1 interferer",32,256,linear DFE,"(30.0, 0)",0.024863,0.001885
+"SNR 20, SIR 8, 1 interferer",32,256,linear DFE,"(30.0, 1)",0.022588,0.0020108
+"SNR 20, SIR 8, 1 interferer",32,256,linear DFE,"(30.0, 2)",0.023594,0.0021683
+"SNR 20, SIR 8, 1 interferer",32,256,linear DFE,"(300.0, 0)",0.01624,0.001551
+"SNR 20, SIR 8, 1 interferer",32,256,linear DFE,"(300.0, 1)",0.016514,0.0017833
+"SNR 20, SIR 8, 1 interferer",32,256,linear DFE,"(300.0, 2)",0.017373,0.001939
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(3.0, 2, 0)",0.037031,0.0024013
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(3.0, 2, 1)",0.027959,0.0021622
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(3.0, 2, 2)",0.026807,0.002168
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(3.0, 2, 3)",0.026572,0.0021844
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(3.0, 5, 0)",0.046152,0.0027661
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(3.0, 5, 1)",0.029922,0.0022858
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(3.0, 5, 2)",0.027373,0.0022721
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(3.0, 5, 3)",0.027002,0.0022863
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(30.0, 2, 0)",0.023711,0.0016908
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(30.0, 2, 1)",0.019609,0.0016067
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(30.0, 2, 2)",0.019453,0.0016244
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(30.0, 2, 3)",0.01958,0.0016468
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(30.0, 5, 0)",0.023887,0.0017111
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(30.0, 5, 1)",0.017646,0.0015497
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(30.0, 5, 2)",0.016826,0.0015377
+"SNR 20, SIR 8, 1 interferer",32,256,trellis,"(30.0, 5, 3)",0.01708,0.0015925
+"SNR 20, SIR 8, 1 interferer",32,256,network 12,"(1, 0)",0.011553,0.0010068
+"SNR 20, SIR 8, 1 interferer",32,256,network 12,"(1, 1)",0.011572,0.0010129
+"SNR 20, SIR 8, 1 interferer",32,256,network 12,"(1, 2)",0.011572,0.0010129
+"SNR 20, SIR 8, 1 interferer",32,256,network 12,"(5, 0)",0.010518,0.0009104
+"SNR 20, SIR 8, 1 interferer",32,256,network 12,"(5, 1)",0.010479,0.00090985
+"SNR 20, SIR 8, 1 interferer",32,256,network 12,"(5, 2)",0.010479,0.00090985
+"SNR 20, SIR 8, 1 interferer",32,256,network 32,"(1, 0)",0.010479,0.00093514
+"SNR 20, SIR 8, 1 interferer",32,256,network 32,"(1, 1)",0.010518,0.00094341
+"SNR 20, SIR 8, 1 interferer",32,256,network 32,"(1, 2)",0.010557,0.0009504
+"SNR 20, SIR 8, 1 interferer",32,256,network 32,"(5, 0)",0.009502,0.00083851
+"SNR 20, SIR 8, 1 interferer",32,256,network 32,"(5, 1)",0.009502,0.00083851
+"SNR 20, SIR 8, 1 interferer",32,256,network 32,"(5, 2)",0.009502,0.00083851
+"SNR 20, SIR 8, 1 interferer",32,256,"joint trellis, blind","(3.0, 0)",0.0099023,0.0016098
+"SNR 20, SIR 8, 1 interferer",32,256,"joint trellis, blind","(3.0, 1)",0.0064453,0.0014191
+"SNR 20, SIR 8, 1 interferer",32,256,"joint trellis, blind","(3.0, 2)",0.0054102,0.0013357
+"SNR 20, SIR 8, 1 interferer",32,256,"joint trellis, blind","(3.0, 3)",0.0050195,0.0013051
+"SNR 20, SIR 8, 1 interferer",32,256,"joint trellis, genie",(),0.00054688,0.00013554
+"SNR 20, SIR 8, 1 interferer",32,1000,linear DFE,"(30.0, 0)",0.02447,0.0017824
+"SNR 20, SIR 8, 1 interferer",32,1000,linear DFE,"(30.0, 1)",0.01971,0.001932
+"SNR 20, SIR 8, 1 interferer",32,1000,linear DFE,"(30.0, 2)",0.020202,0.0021428
+"SNR 20, SIR 8, 1 interferer",32,1000,linear DFE,"(300.0, 0)",0.016348,0.0014856
+"SNR 20, SIR 8, 1 interferer",32,1000,linear DFE,"(300.0, 1)",0.015992,0.0017897
+"SNR 20, SIR 8, 1 interferer",32,1000,linear DFE,"(300.0, 2)",0.01759,0.0020878
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(3.0, 2, 0)",0.036737,0.0023134
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(3.0, 2, 1)",0.0242,0.0019851
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(3.0, 2, 2)",0.02158,0.0019038
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(3.0, 2, 3)",0.02097,0.0018912
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(3.0, 5, 0)",0.046003,0.0026388
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(3.0, 5, 1)",0.02388,0.0019847
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(3.0, 5, 2)",0.01901,0.0018205
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(3.0, 5, 3)",0.017907,0.0018034
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(30.0, 2, 0)",0.02316,0.0016024
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(30.0, 2, 1)",0.017292,0.001503
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(30.0, 2, 2)",0.016895,0.0015177
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(30.0, 2, 3)",0.017028,0.001538
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(30.0, 5, 0)",0.02256,0.0015801
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(30.0, 5, 1)",0.01393,0.0013493
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(30.0, 5, 2)",0.012892,0.0013189
+"SNR 20, SIR 8, 1 interferer",32,1000,trellis,"(30.0, 5, 3)",0.012843,0.0013341
+"SNR 20, SIR 8, 1 interferer",32,1000,network 12,"(1, 0)",0.011763,0.00099526
+"SNR 20, SIR 8, 1 interferer",32,1000,network 12,"(1, 1)",0.011583,0.0010035
+"SNR 20, SIR 8, 1 interferer",32,1000,network 12,"(1, 2)",0.011532,0.0010106
+"SNR 20, SIR 8, 1 interferer",32,1000,network 12,"(5, 0)",0.010913,0.00094094
+"SNR 20, SIR 8, 1 interferer",32,1000,network 12,"(5, 1)",0.010787,0.00094977
+"SNR 20, SIR 8, 1 interferer",32,1000,network 12,"(5, 2)",0.010752,0.00094967
+"SNR 20, SIR 8, 1 interferer",32,1000,network 32,"(1, 0)",0.010257,0.0008733
+"SNR 20, SIR 8, 1 interferer",32,1000,network 32,"(1, 1)",0.010123,0.00087178
+"SNR 20, SIR 8, 1 interferer",32,1000,network 32,"(1, 2)",0.010092,0.00087153
+"SNR 20, SIR 8, 1 interferer",32,1000,network 32,"(5, 0)",0.0095825,0.00081035
+"SNR 20, SIR 8, 1 interferer",32,1000,network 32,"(5, 1)",0.0094425,0.00080372
+"SNR 20, SIR 8, 1 interferer",32,1000,network 32,"(5, 2)",0.0094175,0.00080113
+"SNR 20, SIR 8, 1 interferer",32,1000,"joint trellis, blind","(3.0, 0)",0.010412,0.0014534
+"SNR 20, SIR 8, 1 interferer",32,1000,"joint trellis, blind","(3.0, 1)",0.0061925,0.0011579
+"SNR 20, SIR 8, 1 interferer",32,1000,"joint trellis, blind","(3.0, 2)",0.0049475,0.0010136
+"SNR 20, SIR 8, 1 interferer",32,1000,"joint trellis, blind","(3.0, 3)",0.0043125,0.00093801
+"SNR 20, SIR 8, 1 interferer",32,1000,"joint trellis, genie",(),0.000435,9.4203e-05
+"SNR 20, SIR 8, 1 interferer",64,256,linear DFE,"(30.0, 0)",0.0229,0.0017212
+"SNR 20, SIR 8, 1 interferer",64,256,linear DFE,"(30.0, 1)",0.020313,0.0018079
+"SNR 20, SIR 8, 1 interferer",64,256,linear DFE,"(30.0, 2)",0.020664,0.0018871
+"SNR 20, SIR 8, 1 interferer",64,256,linear DFE,"(300.0, 0)",0.014648,0.001342
+"SNR 20, SIR 8, 1 interferer",64,256,linear DFE,"(300.0, 1)",0.014883,0.0015477
+"SNR 20, SIR 8, 1 interferer",64,256,linear DFE,"(300.0, 2)",0.01584,0.0017262
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(3.0, 2, 0)",0.029756,0.0020099
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(3.0, 2, 1)",0.024443,0.001913
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(3.0, 2, 2)",0.023867,0.001911
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(3.0, 2, 3)",0.024063,0.0019686
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(3.0, 5, 0)",0.032451,0.0021579
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(3.0, 5, 1)",0.0225,0.0018501
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(3.0, 5, 2)",0.021738,0.0018731
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(3.0, 5, 3)",0.021562,0.0018618
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(30.0, 2, 0)",0.02043,0.0015021
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(30.0, 2, 1)",0.018369,0.001503
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(30.0, 2, 2)",0.01834,0.0015447
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(30.0, 2, 3)",0.018545,0.001571
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(30.0, 5, 0)",0.019844,0.0015135
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(30.0, 5, 1)",0.015977,0.0014023
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(30.0, 5, 2)",0.015635,0.0014276
+"SNR 20, SIR 8, 1 interferer",64,256,trellis,"(30.0, 5, 3)",0.015654,0.0014399
+"SNR 20, SIR 8, 1 interferer",64,256,network 12,"(1, 0)",0.010762,0.00091922
+"SNR 20, SIR 8, 1 interferer",64,256,network 12,"(1, 1)",0.011035,0.00094607
+"SNR 20, SIR 8, 1 interferer",64,256,network 12,"(1, 2)",0.011055,0.00094852
+"SNR 20, SIR 8, 1 interferer",64,256,network 12,"(5, 0)",0.0095312,0.00081271
+"SNR 20, SIR 8, 1 interferer",64,256,network 12,"(5, 1)",0.0095898,0.00081966
+"SNR 20, SIR 8, 1 interferer",64,256,network 12,"(5, 2)",0.0095898,0.00081966
+"SNR 20, SIR 8, 1 interferer",64,256,network 32,"(1, 0)",0.0097461,0.00083725
+"SNR 20, SIR 8, 1 interferer",64,256,network 32,"(1, 1)",0.0098438,0.00085319
+"SNR 20, SIR 8, 1 interferer",64,256,network 32,"(1, 2)",0.0098438,0.00085409
+"SNR 20, SIR 8, 1 interferer",64,256,network 32,"(5, 0)",0.0081055,0.00067826
+"SNR 20, SIR 8, 1 interferer",64,256,network 32,"(5, 1)",0.0080859,0.0006746
+"SNR 20, SIR 8, 1 interferer",64,256,network 32,"(5, 2)",0.0080664,0.0006715
+"SNR 20, SIR 8, 1 interferer",64,256,"joint trellis, blind","(3.0, 0)",0.0019727,0.00040053
+"SNR 20, SIR 8, 1 interferer",64,256,"joint trellis, blind","(3.0, 1)",0.0013672,0.00034859
+"SNR 20, SIR 8, 1 interferer",64,256,"joint trellis, blind","(3.0, 2)",0.0012891,0.00034493
+"SNR 20, SIR 8, 1 interferer",64,256,"joint trellis, blind","(3.0, 3)",0.0012695,0.00034121
+"SNR 20, SIR 8, 1 interferer",64,256,"joint trellis, genie",(),0.00050781,0.00013308
+"SNR 20, SIR 8, 1 interferer",64,1000,linear DFE,"(30.0, 0)",0.021935,0.0015665
+"SNR 20, SIR 8, 1 interferer",64,1000,linear DFE,"(30.0, 1)",0.017293,0.0016373
+"SNR 20, SIR 8, 1 interferer",64,1000,linear DFE,"(30.0, 2)",0.017823,0.0018298
+"SNR 20, SIR 8, 1 interferer",64,1000,linear DFE,"(300.0, 0)",0.01472,0.0013314
+"SNR 20, SIR 8, 1 interferer",64,1000,linear DFE,"(300.0, 1)",0.014498,0.0016028
+"SNR 20, SIR 8, 1 interferer",64,1000,linear DFE,"(300.0, 2)",0.016022,0.0018812
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(3.0, 2, 0)",0.02933,0.0019344
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(3.0, 2, 1)",0.020715,0.0017192
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(3.0, 2, 2)",0.019295,0.0016865
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(3.0, 2, 3)",0.0192,0.0017181
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(3.0, 5, 0)",0.032333,0.0020536
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(3.0, 5, 1)",0.01858,0.0016567
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(3.0, 5, 2)",0.016128,0.0015575
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(3.0, 5, 3)",0.015598,0.001556
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(30.0, 2, 0)",0.02069,0.0015134
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(30.0, 2, 1)",0.016457,0.0014362
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(30.0, 2, 2)",0.016012,0.0014277
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(30.0, 2, 3)",0.016332,0.0014631
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(30.0, 5, 0)",0.019293,0.0014573
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(30.0, 5, 1)",0.013025,0.0012758
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(30.0, 5, 2)",0.012285,0.0012612
+"SNR 20, SIR 8, 1 interferer",64,1000,trellis,"(30.0, 5, 3)",0.01229,0.0012777
+"SNR 20, SIR 8, 1 interferer",64,1000,network 12,"(1, 0)",0.011048,0.00093861
+"SNR 20, SIR 8, 1 interferer",64,1000,network 12,"(1, 1)",0.010937,0.00094436
+"SNR 20, SIR 8, 1 interferer",64,1000,network 12,"(1, 2)",0.010903,0.00094494
+"SNR 20, SIR 8, 1 interferer",64,1000,network 12,"(5, 0)",0.009795,0.00084615
+"SNR 20, SIR 8, 1 interferer",64,1000,network 12,"(5, 1)",0.00963,0.00084324
+"SNR 20, SIR 8, 1 interferer",64,1000,network 12,"(5, 2)",0.009595,0.00084306
+"SNR 20, SIR 8, 1 interferer",64,1000,network 32,"(1, 0)",0.0097625,0.00084008
+"SNR 20, SIR 8, 1 interferer",64,1000,network 32,"(1, 1)",0.0097075,0.00084145
+"SNR 20, SIR 8, 1 interferer",64,1000,network 32,"(1, 2)",0.0097075,0.0008435
+"SNR 20, SIR 8, 1 interferer",64,1000,network 32,"(5, 0)",0.0086325,0.00073751
+"SNR 20, SIR 8, 1 interferer",64,1000,network 32,"(5, 1)",0.0085375,0.00072953
+"SNR 20, SIR 8, 1 interferer",64,1000,network 32,"(5, 2)",0.0085225,0.00072803
+"SNR 20, SIR 8, 1 interferer",64,1000,"joint trellis, blind","(3.0, 0)",0.002115,0.00036815
+"SNR 20, SIR 8, 1 interferer",64,1000,"joint trellis, blind","(3.0, 1)",0.00109,0.00024036
+"SNR 20, SIR 8, 1 interferer",64,1000,"joint trellis, blind","(3.0, 2)",0.000995,0.00022198
+"SNR 20, SIR 8, 1 interferer",64,1000,"joint trellis, blind","(3.0, 3)",0.00097,0.00021844
+"SNR 20, SIR 8, 1 interferer",64,1000,"joint trellis, genie",(),0.000415,8.8962e-05
+"SNR 20, SIR 8, 1 interferer",64,4000,linear DFE,"(30.0, 0)",0.02174,0.0015463
+"SNR 20, SIR 8, 1 interferer",64,4000,linear DFE,"(30.0, 1)",0.016113,0.0016062
+"SNR 20, SIR 8, 1 interferer",64,4000,linear DFE,"(30.0, 2)",0.01631,0.0018068
+"SNR 20, SIR 8, 1 interferer",64,4000,linear DFE,"(300.0, 0)",0.014673,0.0013351
+"SNR 20, SIR 8, 1 interferer",64,4000,linear DFE,"(300.0, 1)",0.014047,0.0016907
+"SNR 20, SIR 8, 1 interferer",64,4000,linear DFE,"(300.0, 2)",0.016228,0.0020884
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(3.0, 2, 0)",0.029684,0.0019424
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(3.0, 2, 1)",0.019892,0.0016992
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(3.0, 2, 2)",0.017989,0.0016547
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(3.0, 2, 3)",0.017585,0.0016607
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(3.0, 5, 0)",0.032324,0.0020481
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(3.0, 5, 1)",0.016919,0.0016049
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(3.0, 5, 2)",0.013762,0.0014634
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(3.0, 5, 3)",0.012928,0.0014171
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(30.0, 2, 0)",0.020821,0.0015227
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(30.0, 2, 1)",0.01548,0.0014221
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(30.0, 2, 2)",0.015043,0.001412
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(30.0, 2, 3)",0.015143,0.001421
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(30.0, 5, 0)",0.019319,0.0014637
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(30.0, 5, 1)",0.012085,0.001293
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(30.0, 5, 2)",0.011292,0.0012452
+"SNR 20, SIR 8, 1 interferer",64,4000,trellis,"(30.0, 5, 3)",0.011086,0.0012293
+"SNR 20, SIR 8, 1 interferer",64,4000,network 12,"(1, 0)",0.011178,0.0009276
+"SNR 20, SIR 8, 1 interferer",64,4000,network 12,"(1, 1)",0.010466,0.00091159
+"SNR 20, SIR 8, 1 interferer",64,4000,network 12,"(1, 2)",0.010171,0.00090659
+"SNR 20, SIR 8, 1 interferer",64,4000,network 12,"(5, 0)",0.0098644,0.00083354
+"SNR 20, SIR 8, 1 interferer",64,4000,network 12,"(5, 1)",0.0095606,0.00082777
+"SNR 20, SIR 8, 1 interferer",64,4000,network 12,"(5, 2)",0.0094131,0.00082556
+"SNR 20, SIR 8, 1 interferer",64,4000,network 32,"(1, 0)",0.0097594,0.00082328
+"SNR 20, SIR 8, 1 interferer",64,4000,network 32,"(1, 1)",0.0091969,0.00081665
+"SNR 20, SIR 8, 1 interferer",64,4000,network 32,"(1, 2)",0.0089356,0.00081244
+"SNR 20, SIR 8, 1 interferer",64,4000,network 32,"(5, 0)",0.0086381,0.00073005
+"SNR 20, SIR 8, 1 interferer",64,4000,network 32,"(5, 1)",0.0083194,0.00072392
+"SNR 20, SIR 8, 1 interferer",64,4000,network 32,"(5, 2)",0.0081744,0.00071888
+"SNR 20, SIR 8, 1 interferer",64,4000,"joint trellis, blind","(3.0, 0)",0.0017225,0.00024936
+"SNR 20, SIR 8, 1 interferer",64,4000,"joint trellis, blind","(3.0, 1)",0.0007375,0.00012532
+"SNR 20, SIR 8, 1 interferer",64,4000,"joint trellis, blind","(3.0, 2)",0.000685,0.00012005
+"SNR 20, SIR 8, 1 interferer",64,4000,"joint trellis, blind","(3.0, 3)",0.0006775,0.00011973
+"SNR 20, SIR 8, 1 interferer",64,4000,"joint trellis, genie",(),0.00044,7.896e-05
