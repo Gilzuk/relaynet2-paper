@@ -38,6 +38,8 @@ FIGURES = {  # served name -> source PDF (repository-relative)
     "robot_route": f"{T200}/robot_route.pdf",
 }
 PDFS = {"main.pdf": "paper/ieee/main.pdf", "supplementary.pdf": "paper/ieee/supplementary.pdf"}
+# The letter's own page, built by paper/letter/build_html.py, is copied as it is to docs/letter/.
+LETTER = {"index.html": "paper/letter/letter.html", "letter.pdf": "paper/letter/letter.pdf"}
 DPI = 220
 # Repository and branch that the page's links and clone command point at. The branch
 # must be the one GitHub Pages serves docs/ from.
@@ -170,6 +172,9 @@ def build(check):
             dims[k] = render_figure(ROOT / src, figdir / f"{k}.png")
         for name, src in PDFS.items():
             shutil.copyfile(ROOT / src, pdfdir / name)
+        (OUT / "letter").mkdir(exist_ok=True)
+        for name, src in LETTER.items():
+            shutil.copyfile(ROOT / src, OUT / "letter" / name)
 
     page = (SITE / "template.html").read_text()
     subs = {"title": title, "abstract": abstract, "keywords": keywords, "stream_rows": stream_rows(),
@@ -199,6 +204,9 @@ def build(check):
         for name, src in PDFS.items():
             if sha(pdfdir / name) != sha(ROOT / src):
                 stale.append(f"docs/paper/{name}")
+        for name, src in LETTER.items():
+            if not (OUT / "letter" / name).exists() or sha(OUT / "letter" / name) != sha(ROOT / src):
+                stale.append(f"docs/letter/{name}")
         if stale:
             print("stale: " + ", ".join(stale) + " (run python paper/ieee/site/build_site.py)")
             return 1
