@@ -154,3 +154,12 @@ they are not regenerated here.
 | Supplement | Table S67 | 51 | `paper/ieee/figures/verylong_rows.tex` | `supplementary/dfe_study/strong_relays/m5_very_long/analyse.py` |
 | Supplement | Table S68 | 52 | `paper/ieee/figures/second_rows.tex` | `supplementary/dfe_study/strong_relays/m3_unfamiliar/scripts/second_look.py` |
 | Supplement | Table S69 | 52 | `paper/ieee/figures/fewlong_rows.tex` | `supplementary/dfe_study/long_trellis/assets.py` |
+
+## License
+
+The code and the simulation results are under the [MIT License](LICENSE). Two parts are not covered by it:
+
+- The manuscript (the text, figures and PDFs in `paper/` and `docs/`). All rights stay with the author.
+- The robot-route data, derived from the DICHASUS CA02 recording by F. Euchner and M. Gauger
+  ([DaRUS](https://doi.org/10.18419/DARUS-2507)), which is under CC BY 4.0. See
+  [`FIELD.md`](supplementary/dfe_study/transfer200/FIELD.md).
