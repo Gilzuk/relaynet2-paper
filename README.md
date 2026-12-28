@@ -4,8 +4,8 @@ Gil Zukerman, Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv Univers
 Author manuscript R3 (December 2026), formatted for IEEE Transactions on Machine Learning in
 Communications and Networking (TMLCN) with the IEEEtran journal class.
 
-- **Paper:** [`paper/ieee/main.pdf`](paper/ieee/main.pdf), 8 pages
-- **Supplement:** [`paper/ieee/supplementary.pdf`](paper/ieee/supplementary.pdf), 51 pages
+- **Paper:** [`paper/ieee/main.pdf`](paper/ieee/main.pdf), 9 pages
+- **Supplement:** [`paper/ieee/supplementary.pdf`](paper/ieee/supplementary.pdf), 52 pages
 - **Web page:** [`docs/index.html`](docs/index.html), for GitHub Pages (Settings → Pages → Deploy from a
   branch → `main`, folder `/docs`)
 

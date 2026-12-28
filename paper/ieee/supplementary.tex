@@ -58,6 +58,12 @@
 \input{figures/strong_values.tex}
 \input{figures/unfamiliar_values.tex}
 \input{figures/long_values.tex}
+\input{figures/verylong_values.tex}
+\input{figures/second_values.tex}
+\input{figures/fewlong_values.tex}
+\newcommand{\fewlongrows}{\csname @@input\endcsname figures/fewlong_rows.tex }
+\newcommand{\verylongrows}{\csname @@input\endcsname figures/verylong_rows.tex }
+\newcommand{\secondrows}{\csname @@input\endcsname figures/second_rows.tex }
 \newcommand{\longrows}{\csname @@input\endcsname figures/long_rows.tex }
 \newcommand{\unfamiliarcontrastrows}{\csname @@input\endcsname figures/unfamiliar_contrasts.tex }
 \newcommand{\unfamiliarberrows}{\csname @@input\endcsname figures/unfamiliar_ber.tex }
@@ -72,7 +78,7 @@
 \markboth{Supplement to a manuscript submitted to IEEE Trans.\ Mach.\ Learn.\ Commun.\ Netw.}{Zukerman: Supplementary Material}
 \maketitle
 
-\noindent\textbf{Guide to the results.} For the factory relay controls, NR timing and adaptive policies, see Section~\ref{sec:extended}. For the repeated streaming benchmark and the tuned and sequence-model receivers, see Section~\ref{sec:streaming}. For the comparison with a Volterra DFE, ViterbiNet and relays that decode, see Section~\ref{sec:strong}, and for unfamiliar channels with few pilots Section~\ref{sec:unfamiliar}. For saturated channels with up to 11 taps, see Section~\ref{sec:longmem}. Sections~\ref{full:sec:analysis}--\ref{full:sec:ai} hold the detail that earlier versions of the article contained: the numbers behind the decision threshold, the receivers, all tests on the three-tap channel, the long channels, the cost and the common budget. For the acquisition, coding and service results, see Section~\ref{sec:longonline}. For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and standardized propagation on both hops. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
+\noindent\textbf{Guide to the results.} For the factory relay controls, NR timing and adaptive policies, see Section~\ref{sec:extended}. For the repeated streaming benchmark and the tuned and sequence-model receivers, see Section~\ref{sec:streaming}. For the comparison with a Volterra DFE, ViterbiNet and relays that decode, see Section~\ref{sec:strong}, and for unfamiliar channels with few pilots Section~\ref{sec:unfamiliar}. For saturated channels with up to 31 taps, see Sections~\ref{sec:longmem} and~\ref{sec:verylong}, for the second look on unfamiliar channels Section~\ref{sec:secondlook}, and for a few states on long channels Section~\ref{sec:fewlong}. Sections~\ref{full:sec:analysis}--\ref{full:sec:ai} hold the detail that earlier versions of the article contained: the numbers behind the decision threshold, the receivers, all tests on the three-tap channel, the long channels, the cost and the common budget. For the acquisition, coding and service results, see Section~\ref{sec:longonline}. For the paired DFE comparison, start with Sections~\ref{sec:validation}--\ref{sec:bounds}. For the independent two-hop experiments, see Sections~\ref{sec:cascade-check}--\ref{sec:partial}. Sections~\ref{sec:stress}--\ref{sec:mobile2} cover adaptation, CPU measurements and standardized propagation on both hops. The other sections provide the thesis controls \cite{Zukerman2026Thesis}, detector ablations, saturation and training details \cite{ZukermanDFE2026}. Numbers prefixed with S refer to this supplement. Other numbers refer to the article.
 
 \section{The Memoryless Comparison in Full}\label{sec:s-canonical}
 \subsection{Relay functions}
@@ -1821,12 +1827,12 @@ A separate check with a custom OFDM pilot grid and low-density parity-check (LDP
 
 
 \section{Use of AI tools and protocol commits}\label{full:sec:ai}
-The article was later reorganized and rewritten with Anthropic Claude. Anthropic Claude also generated the code and the text of the tests on longer saturated channels (main Section~\ref{M-sec:longmem}). The following statement describes the other parts of the study.
+The article was later reorganized and rewritten with Anthropic Claude. Anthropic Claude also generated the code and the text of the tests on longer saturated channels, of the second look and of a few states on long channels (the four sections after this one). The following statement describes the other parts of the study.
 
 The author used Anthropic Claude and OpenAI ChatGPT to draft and revise portions of the manuscript and supplement, including the system model, analysis, experimental protocol, organization and discussion. The tools also generated portions of the simulation, statistical analysis and plotting code used for the feedback, saturation, transfer, mobility and common-hop comparisons in Sections~\ref{full:sec:protocol} and~\ref{full:sec:results}. OpenAI ChatGPT also generated portions of the online adaptation, coding and paired resampling code for Sections~\ref{full:sec:standalone} and~\ref{full:sec:cost}, including the implementation benchmarks and asymmetric mobility tests, factory simulations, robot replay and trajectory figure, as well as the scheduling, OFDM, LDPC and selective adaptation studies in Section~\ref{full:sec:budget}, and assisted with the bound derivation and numerical checks in Section~\ref{sec:bounds}. Anthropic Claude generated the code and the text of the comparison with stronger relays in main Section~\ref{M-sec:strong} and Sections~\ref{sec:strong} and~\ref{sec:unfamiliar}. It also generated the code of the streaming trials in Section~\ref{full:sec:streamtrials} and Section~\ref{sec:streaming}. It generated the code and drafted the text of the analysis of the two-unit hidden layer, hidden width, step size and training diversity in Sections~\ref{full:sec:standalone} and~\ref{full:sec:budget} and Sections~\ref{sec:longonline} and~\ref{sec:width}, and of the second passes over doubtful frames in Section~\ref{full:sec:budget} and Section~\ref{sec:second}. The author reviewed, edited and verified all AI-generated text and code and takes full responsibility for the content of this article and its supplement.
 
 
-Where the text says that a protocol preceded its runs, the protocol was committed to the author's version-controlled repository beforehand. The commits are \texttt{c1362e51}, \texttt{68cbff93}, \texttt{c9638037}, \texttt{30ef7c33}, \texttt{8eca7ce4}, \texttt{9c67f485} and \texttt{d0dc6f70} for the detection trials of Section~\ref{full:sec:streamtrials}, \texttt{68256490} and \texttt{75c36831} for main Sections~\ref{M-sec:strong}, \ref{M-sec:coded} and~\ref{M-sec:unfam}, \texttt{0d05076} for main Section~\ref{M-sec:longmem}, and \texttt{e62adf2}, \texttt{06bfcac}, \texttt{98cdfdd} and \texttt{e585f10} for the checks of hidden width, step size, training diversity and output layer, and \texttt{321eae2}, \texttt{2c9ce24} and \texttt{3bbdaf6} for the second passes of Section~\ref{full:sec:budget}. The repository history is available on the same terms.
+Where the text says that a protocol preceded its runs, the protocol was committed to the author's version-controlled repository beforehand. The commits are \texttt{c1362e51}, \texttt{68cbff93}, \texttt{c9638037}, \texttt{30ef7c33}, \texttt{8eca7ce4}, \texttt{9c67f485} and \texttt{d0dc6f70} for the detection trials of Section~\ref{full:sec:streamtrials}, \texttt{68256490} and \texttt{75c36831} for main Sections~\ref{M-sec:strong}, \ref{M-sec:coded} and~\ref{M-sec:unfam}, \texttt{0d05076} and \texttt{0cacdc0} for main Section~\ref{M-sec:longmem}, \texttt{7f29fb2} for the second look of main Section~\ref{M-sec:unfam}, \texttt{9d742e4} for Section~\ref{sec:fewlong}, and \texttt{e62adf2}, \texttt{06bfcac}, \texttt{98cdfdd} and \texttt{e585f10} for the checks of hidden width, step size, training diversity and output layer, and \texttt{321eae2}, \texttt{2c9ce24} and \texttt{3bbdaf6} for the second passes of Section~\ref{full:sec:budget}. The repository history is available on the same terms.
 
 
 
@@ -1852,7 +1858,64 @@ Receiver\hfill taps: & 7 & 9 & 11 & 7 & 9 & 11 & 7 & 9 & 11 & 7 & 9 & 11\\\midru
 
 \paragraph*{Larger networks} Most of the chosen learned DFEs have 24 units, the largest size allowed. After the test we therefore also fitted 48 and 96 units on the same data and scored them on the same blocks at 10~dB. With \lmWideU{} units the learned DFE makes \lmWideGain\% fewer errors than the one in Table~\ref{tab:longmem}, and the trellis with four states still makes \lmWideN\% fewer \lmWideNCI, in all \lmWideWon{} families. This check is exploratory.
 
-\paragraph*{Limits} Each family has one trellis fit. The table has $2^{L-1}$ free entries, and with 11 taps an average training entry already rests on about 160 examples. We did not test channels longer than 11 taps, a channel code or a channel from outside the training family in this setting.
+\paragraph*{Limits} Each family has one trellis fit. The table has $2^{L-1}$ free entries, and with 11 taps an average training entry already rests on about 160 examples. Section~\ref{sec:verylong} removes the table and treats longer channels.
+
+\section{Channels Beyond the Table, and Predistortion}\label{sec:verylong}
+This section supports main Section~\ref{M-sec:longmem}. Protocol commit \texttt{0cacdc0}. Two of the 40 fits had been made by then, and their validation results are listed in it.
+
+\paragraph*{Link} As in Section~\ref{sec:longmem}, with 15, 21 or 31 taps. The first echo is drawn around 0.5 and each next one around 0.72 times (gentle) or 0.87 times (slow) the last, all within 40\% of these values. Four more families have 15 taps and an ideal predistorter. The amplifier then passes the signal unchanged up to its saturation level $A=1.2$ and clips it there.
+
+\paragraph*{Trellis with computed branch values} The mean received value for the last $L$ symbols is modeled as $f(\sum_l w_l s_{k-l})$. The odd curve $f$ has 33 points with straight lines in between. Least squares fits the curve and the weights in turn, eight times. The amplifier law is not used. This is a Wiener model. The state holds the newest symbols, and the older ones come from the survivors. During the frame an NLMS step updates the weights, first on the pilots and then on the decisions. With four states a symbol needs four sums of $L$ signed weights and at most 24 multiplications for detection. The learned DFE needs at least 624. With frozen exact values and all states the program returns the decisions of the table trellis.
+
+\paragraph*{Rivals} The learned DFE is the best of eight options: 24 or 96 units, two training sets, and an update of the output layer or of all layers. The table trellis of Section~\ref{sec:longmem} on the newest 11 symbols ignores older echoes.
+
+\begin{table*}[!t]\centering
+\caption{Saturated channels with up to 31 taps: destination BER with the same receiver at both nodes, averaged over a static channel and two speeds of change (900 blocks per entry; predistorted: 600). Lowest value in bold.}\label{tab:verylong}
+\footnotesize\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrrrrrrrrrr@{}}\toprule
+ & \multicolumn{6}{c}{10 dB per hop, BER in \%} & \multicolumn{6}{c}{15 dB per hop, BER $\times10^{3}$} & \multicolumn{2}{c}{10 dB, predistorted, \%}\\\cmidrule(lr){2-7}\cmidrule(lr){8-13}\cmidrule(l){14-15}
+ & \multicolumn{3}{c}{gentle} & \multicolumn{3}{c}{slow} & \multicolumn{3}{c}{gentle} & \multicolumn{3}{c}{slow} & gentle & slow\\
+Receiver\hfill taps: & 15 & 21 & 31 & 15 & 21 & 31 & 15 & 21 & 31 & 15 & 21 & 31 & 15 & 15\\\midrule
+\verylongrows
+\bottomrule\end{tabular}
+\end{table*}
+
+\paragraph*{Result} Table~\ref{tab:verylong} lists all receivers. In the two comparisons fixed in advance, the trellis makes \vlF\% (four states, \vlFCI) and \vlS\% (16 states, \vlSCI) fewer errors than the learned DFE. We predicted both signs. At 15~dB the values are \vlHiF\% \vlHiFCI{} and \vlHiS\% \vlHiSCI. With 16 states the trellis makes \vlSvsAll\% more errors than with 64. With one state it is a DFE on the computed values and loses at 10~dB to the linear DFE, which also reads later samples. The gain thus comes from the competing histories. With predistortion the four-state trellis makes \vlPreF\% \vlPreFCI{} and the 16-state one \vlPreS\% \vlPreSCI{} fewer errors than the learned DFE.
+
+\section{A Second Look on Unfamiliar Channels}\label{sec:secondlook}
+This section supports main Section~\ref{M-sec:unfam} and continues Section~\ref{sec:unfamiliar}. Protocol commit \texttt{7f29fb2}.
+
+The receiver detects the frame with the trellis of Section~\ref{sec:unfamiliar}. It then estimates all 16 free branch values again from the decisions of the whole frame, with the same prior, and detects the frame with these values. This can be repeated. It is a form of decision-directed iterative estimation, a known principle. One noise factor was chosen on the validation frames. The program reproduces the published error counts of 400 blocks exactly. The test uses 2,000 new blocks per condition.
+
+\begin{table*}[!t]\centering
+\caption{Second look on familiar and unfamiliar channels: destination BER in \%. Classical: fitted amplifier law from the pilots, then 0, 1 or 3 more passes. Network: learned first estimate, then three passes. Known: trellis with the true branch values.}\label{tab:secondlook}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrrrr@{}}\toprule
+ & & \multicolumn{5}{c}{10 dB per hop} & \multicolumn{5}{c}{15 dB per hop}\\\cmidrule(lr){3-7}\cmidrule(l){8-12}
+ & & \multicolumn{3}{c}{Classical, passes} & Network & & \multicolumn{3}{c}{Classical, passes} & Network & \\
+Channel & Pilots & 0 & 1 & 3 & 3 & Known & 0 & 1 & 3 & 3 & Known\\\midrule
+\secondrows
+\bottomrule\end{tabular}
+\end{table*}
+
+On the unfamiliar channels at 10~dB, three passes remove \slGain\% of the errors (97.5\% interval \slGainCI); we had predicted at least 5\%, the bar that the network missed. One pass removes \slOneGain\% \slOneGainCI. The BER is \slLeft\% \slLeftCI{} above that of a known channel, against \slRoom\% without the passes. At 15~dB three passes remove \slHiGain\% \slHiGainCI, and \slHiLeft\% \slHiLeftCI{} remain of \slHiRoom\%. After three passes the network start differs from the classical one by \slNetAfter\% \slNetAfterCI{} at 10~dB and by \slHiNetAfter\% \slHiNetAfterCI{} at 15~dB. The table gives pooled BER per condition; the percentages average the ratios over the conditions (Table~\ref{tab:secondlook}). The passes do not help everywhere: for a linear first estimate with 25 pilots and the other amplifier law at 15~dB they raise the BER (\texttt{second\_summary.csv}).
+
+\section{A Few States Behind the Linear Filter on Long Channels}\label{sec:fewlong}
+This section supports main Section~\ref{M-sec:second}. Protocol commit \texttt{9d742e4}.
+
+A full trellis is impossible when the channel remembers up to 100 symbols. We therefore keep the adaptive filter over the received samples and change only the feedback. The linear DFE feeds back one path of decisions. Here 4 or 16 paths compete, and each feeds back its own symbols. The cost of a path grows by the squared distance between the filter output and the symbol. Such a filter in front of a trellis with few states is a known structure~\cite{DuelHallen1989DDFSE}. With one state the program returns the scores of the linear DFE. The score of a symbol is a quarter of the cost difference between its two values, released one symbol later with four states and three symbols later with 16. The minimum rule, the code, the channels and the frames are those of Section~\ref{sec:second}. The steps were chosen for each receiver on other trials.
+
+\begin{table}[!t]\centering
+\caption{A few states on long channels: wrong frames at the destination in \%, both hops. Halls at 14~dB, 3,000 new trials per speed; Echo64 at 11~dB, 900 trials.}\label{tab:fewlong}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+ & \multicolumn{5}{c}{Halls, Doppler in Hz} & \\\cmidrule(lr){2-6}
+Receiver & 5 & 20 & 40 & 70 & All & Echo64\\\midrule
+\fewlongrows
+\bottomrule\end{tabular}
+\end{table}
+
+In the halls four states lower the share of wrong frames from \flHOne\% to \flHFour\% (\flDFour{} points \flDFourCI) and 16 states to \flHSix\% (\flDSix{} points \flDSixCI). We predicted both signs. Against the second look on the same trials the differences are \flLFour{} \flLFourCI{} and \flLSix{} \flLSixCI{} points. On Echo64 four states change the share by \flEDFour{} \flEDFourCI{} and 16 states by \flEDSix{} \flEDSixCI{} points, and the second look is \flELSix{} \flELSixCI{} points better than 16 states (Table~\ref{tab:fewlong}). The extra work of four states in the halls is 24 signed additions and eight squares per symbol.
 
 \bibliographystyle{IEEEtran}
 \bibliography{refs}

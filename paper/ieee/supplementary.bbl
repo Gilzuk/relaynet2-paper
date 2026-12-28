@@ -122,4 +122,9 @@ G.~Zukerman, ``Is this packet worth the effort? {Learned} stopping across an
   interference-cancelling receiver for cellular {IoT},'' 2026, manuscript in
   preparation.
 
+\bibitem{DuelHallen1989DDFSE}
+A.~Duel-Hallen and C.~Heegard, ``Delayed decision-feedback sequence
+  estimation,'' \emph{IEEE Transactions on Communications}, vol.~37, no.~5, pp.
+  428--436, 1989.
+
 \end{thebibliography}

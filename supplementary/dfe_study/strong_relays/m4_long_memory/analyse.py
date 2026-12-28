@@ -3,7 +3,7 @@ import json; from run import *; import csv
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 B=10000; OUT=R4.parents[3]/'paper'/'ieee'/'figures'; g=np.random.default_rng(74005); rows=[];con=[];E={}
 for snr in (10,15):
-    for f in FAM: q=np.load(R4/'counts'/f'test_{name(f)}_{snr}.npz'); assert list(q['receivers'])==RX and q['errors'].shape==(300,2,len(RX)); E[snr,f]=q['errors'][:,1]/N; rows.append(dict(snr=snr,profile=f[0],taps=f[1],T=f[2],blocks=300)|{k:E[snr,f][:,j].mean() for j,k in enumerate(RX)})
+    for f in FAM: q=np.load(R4/'counts'/f'test_{name(f)}_{snr}.npz'); assert list(q['receivers'])==RX and q['errors'].shape==(300,2,len(RX)); E[snr,f]=q['errors'][:,1]/N; rows.append(dict(snr=snr,profile=f[0],taps=f[1],correlation_time=f[2],blocks=300)|{k:E[snr,f][:,j].mean() for j,k in enumerate(RX)})
 sets={'primary':[f for f in FAM if f[1]>7],'all':FAM}|{f'{p}_L{L}':[f for f in FAM if f[:2]==(p,L)] for p in PROF for L in (7,9,11)}
 for snr in (10,15):
     for s,F in sets.items():

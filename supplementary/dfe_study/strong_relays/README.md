@@ -11,6 +11,7 @@ ViterbiNet with online training, a trellis with a learned table of branch means,
 - `m3_unfamiliar/`: the test on unfamiliar channels with few pilots (Supplementary Section S28), with a README. Copied from
   `experiments/m3_unfamiliar` of the same repository; protocol `75c36831`, results `1fc3268b`.
 - `m4_long_memory/`: channels with up to 11 taps and a trellis with few states (Article Section V-C, Supplementary Section S40).
+- `m5_very_long/`: up to 31 taps, computed branch values, predistortion (Article Section V-C, Supplementary Section S41).
 - `unfamiliar_assets.py`: the same as `paper_assets.py`, for that test.
 - `paper_assets.py`: writes the article's tables, numbers and figure from the committed results. It simulates nothing.
 

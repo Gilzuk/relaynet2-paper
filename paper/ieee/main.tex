@@ -28,6 +28,9 @@
 \input{figures/strong_values.tex}
 \input{figures/unfamiliar_values.tex}
 \input{figures/long_values.tex}
+\input{figures/verylong_values.tex}
+\input{figures/second_values.tex}
+\input{figures/fewlong_values.tex}
 
 \newcommand{\seedrows}{\csname @@input\endcsname figures/seed_rows.tex }
 \newcommand{\transferrows}{\csname @@input\endcsname ../../supplementary/dfe_study/transfer200/transfer_rows.tex }
@@ -58,7 +61,7 @@
 \maketitle
 
 \begin{abstract}
-Cheap wireless sensors often reach their gateway only through a relay, and the relay must read a signal that echoes have smeared and an overdriven amplifier has bent. Neural networks promise to learn such distortion from examples, with no model of the radio. But does a network make the better relay? We put this question to the test where it counts, at the final destination, and give every competitor the same data, the same inputs and the same delay. The answer surprised us. Learning from data pays off, yet the network is seldom the part that matters. On short channels of a known kind, a classical trellis that merely averages its training examples beats every neural receiver we tried, even when it keeps only a handful of candidates. A relay that corrects errors before it forwards gains more than any better equalizer in a relay that does not. On long, changing channels, a small network trained on the fly behaves almost exactly like the linear filter it was meant to replace, and giving doubtful frames a second look improves that filter instead. We also explain why learning helps at all: a saturated amplifier calls for weaker echo cancellation, and a receiver fitted to data finds this by itself. The result is a simple recipe for building a relay, and a fair test that any neural receiver should pass first.
+Cheap wireless sensors often reach their gateway only through a relay, and the relay must read a signal that echoes have smeared and an overdriven amplifier has bent. Neural networks promise to learn such distortion from examples, with no model of the radio. But does a network make the better relay? We put this question to the test where it counts, at the final destination, and give every competitor the same data, the same inputs and the same delay. The answer surprised us. Learning from data pays off, yet the network is seldom the part that matters. On saturated channels of a known kind, a classical trellis fitted to the same examples beats every neural receiver we tried, even when the echoes last long and it keeps only a handful of candidates. A relay that corrects errors before it forwards gains more than any better equalizer in a relay that does not. On long, changing channels, a small network trained on the fly behaves almost exactly like the linear filter it was meant to replace. What improves that filter is classical again: a few competing decision paths, or a second look at doubtful frames. We also explain why learning helps at all: a saturated amplifier calls for weaker echo cancellation, and a receiver fitted to data finds this by itself. The result is a simple recipe for building a relay, and a fair test that any neural receiver should pass first.
 \end{abstract}
 
 \begin{IEEEkeywords}
@@ -95,11 +98,11 @@ This looks like a perfect task for a neural network. A network can learn the dis
 \caption{The link and the choices inside the relay. The numbers refer to the questions of Section~\ref{sec:ask}.}\label{fig:link}
 \end{figure*}
 \subsection{The solution}
-Our answer is to learn from data, but with the simplest structure that can do so. It depends on how long the smearing lasts.
+Our answer is to learn from data, but with the simplest structure that can do so. It depends on whether the relay can prepare for the channel.
 
-\emph{When it lasts a few symbols}, the relay uses a trellis. A trellis compares whole sequences of symbols with what was received and picks the best match. It needs to know what each sequence should look like. Instead of a formula or a network, we give it the average of the training examples. The relay then corrects the remaining errors with the channel code before it forwards the report.
+\emph{When the kind of channel is known in advance}, the relay uses a trellis. A trellis compares whole sequences of symbols with what was received and picks the best match. It needs to know what each sequence should look like. Instead of the formula of the amplifier or a network, we give it the average of the training examples, or a simple curve fitted to them when the echoes last long. The relay then corrects the remaining errors with the channel code before it forwards the report.
 
-\emph{When it lasts many symbols and changes with time}, there are too many sequences to average. The relay then uses a linear filter with feedback, which follows the channel as it changes, together with a decoder. If the decoder has doubts about a frame, the relay processes that frame a second time, now with a good guess of the symbols on both sides.
+\emph{When the echoes last many symbols and change with time}, the relay has to learn while it operates. It then uses a linear filter with feedback, which follows the channel as it changes, together with a decoder. If the decoder has doubts about a frame, the relay processes that frame a second time, now with a good guess of the symbols on both sides.
 
 We did not start from this answer. We started from neural networks and tried them in every role: as equalizer, as channel estimator, as decoder and as controller of the adaptation. They do help in some places. In each place, a classical receiver did as well or better, or nearly as well for less work.
 
@@ -116,8 +119,8 @@ We did not start from this answer. We started from neural networks and tried the
 We propose no new network. Trellises with learned values, DFEs and repeated processing are known tools. New are the following points.
 \begin{enumerate}
 \item \emph{An explanation.} We show in closed form why fitting to data helps behind a saturated amplifier. The receiver must subtract \emph{less} of each echo than the channel suggests, and a simple fit finds the right amount (Section~\ref{sec:analysis}).
-\item \emph{A recipe for short channels.} With equal data and delay, averaging the examples beats learning a network. Correcting errors at the relay matters more than either (Section~\ref{sec:results}).
-\item \emph{A recipe for long channels.} A better soft value and a second look at doubtful frames improve the linear receiver. We also show why small networks trained during operation do not: they end up deciding like the linear filter (Section~\ref{sec:standalone}).
+\item \emph{A recipe for known channels.} With equal data and delay, a trellis fitted to the examples beats learning a network, for up to 31 taps. Correcting errors at the relay matters more than either (Section~\ref{sec:results}).
+\item \emph{A recipe for long channels that change.} A better soft value, a few competing paths and a second look at doubtful frames improve the linear receiver. We also show why small networks trained during operation do not: they end up deciding like the linear filter (Section~\ref{sec:standalone}).
 \item \emph{A fair test.} We judge every receiver at the destination, by its average error rate, by how many blocks are good enough and by its arithmetic. The three can disagree.
 \end{enumerate}
 The work extends the author's thesis \cite{Zukerman2026Thesis}, which compared small learned relays with classical ones but left the DFE unmeasured.
@@ -207,7 +210,7 @@ Both nodes use the linear DFE or \emph{NN2}, a network with two tanh units and t
 \subsection{Tests}\label{sec:protocol}
 Receivers that are compared see the same channels, symbols and noise, so we report paired differences. Unless stated, brackets give 95\% bootstrap intervals. Intervals for the 200 training runs resample runs and blocks. For the comparisons with stronger receivers in Sections~\ref{sec:strong}--\ref{sec:unfam}, the protocol was committed before the test data were generated or scored. The tests on long channels are exploratory unless we say otherwise. Supplementary Section~\ref{S-full:sec:arch} lists what each receiver knows and how it is trained. All channels are simulated except for one measured robot route.
 
-\section{Short Saturated Channels}\label{sec:results}
+\section{Saturated Channels}\label{sec:results}
 \subsection{What a learned decision adds}\label{sec:res-composite}\label{sec:transfer}
 \begin{figure*}[t]\centering
 \includegraphics[width=.78\textwidth]{../../supplementary/dfe_study/transfer200/BER_bounds.pdf}
@@ -237,16 +240,20 @@ Receiver & 5 dB & 10 dB & 15 dB & Numbers\\
 
 Table~\ref{tab:strong} shows the result. Among the receivers that decide symbol by symbol, the learned DFE is best: at 10~dB the Volterra DFE makes \srVN\% more errors (98.33\% interval \srVNCI). Both trellis receivers are better still, in all twelve families and at all three SNRs. The simplest one wins. The averaged trellis makes \srTN\% fewer errors than the learned DFE, and ViterbiNet makes \srWT\% more than the averaged trellis. What the learned DFE lacks is thus not a better nonlinearity but the competing histories that a trellis keeps.
 
-\subsection{A few states are enough}\label{sec:longmem}
-The number of states of a full trellis doubles with every tap. One might therefore expect that the learned DFE wins on longer channels. We tested this with up to 11 taps, on channels whose echoes fade quickly or slowly. The trellis was also allowed to keep only a few states. It then reads the older symbols from the history of each candidate, a known method \cite{EyuboqluQureshi1988RSSE,DuelHallen1989DDFSE}.
+\subsection{Longer channels: a few states are enough}\label{sec:longmem}
+The number of states of a full trellis doubles with every tap. One might therefore expect that the learned DFE wins on longer channels. We tested this in two steps, with up to 11 and with up to 31 taps, on channels whose echoes fade quickly or slowly. The trellis was also allowed to keep only a few states. It then reads the older symbols from the history of each candidate, a known method \cite{EyuboqluQureshi1988RSSE,DuelHallen1989DDFSE}.
 \begin{figure}[!t]\centering
-\includegraphics[width=\columnwidth]{long_memory.pdf}
-\caption{Longer saturated channels at 10~dB per hop: destination BER, averaged over static channels and two speeds of change (300 blocks each). Every trellis uses averaged branch values.}\label{fig:longmem}
+\includegraphics[width=\columnwidth]{longer.pdf}
+\caption{Longer saturated channels at 10~dB per hop: destination BER, averaged over static channels and two speeds of change (300 blocks each). Up to 11 taps the trellis reads its branch values from a table of averages. From 15 taps on it computes them. The two groups use different tap profiles.}\label{fig:longmem}
 \end{figure}
 
 The learned DFE does not win (Fig.~\ref{fig:longmem}). With 9 and 11 taps at 10~dB, a trellis with only four states makes \lmRfN\% fewer errors (97.5\% interval \lmRfNCI), and one with 16 states \lmRsN\% fewer \lmRsNCI. The protocol fixed both comparisons in advance. The few states cost little: with 16 states the trellis makes \lmRsT\% more errors than with all of them. The four-state trellis has the lower BER in all 18 channel families, at 10~dB and at 15~dB. A larger network does not help: with \lmWideU{} units the learned DFE makes only \lmWideGain\% fewer errors than with the 12 or 24 units used here.
 
 It is also cheaper. With four states it needs at most eight multiplications per symbol for detection, the linear DFE about 20 and the learned DFE at least 240. Its price is memory. The table holds one average per combination of symbols, up to 1,024 numbers for 11 taps after symmetry, and the training data must contain every combination (Supplementary Section~\ref{S-sec:longmem}).
+
+With more taps such a table cannot be filled. The trellis then computes its branch values. It adds up the last symbols with one weight each and passes the sum through one curve. The weights and the curve are fitted to the same training data, without the amplifier law. For 31 taps this takes 31 weights and 33 points on the curve. We also gave the learned DFE more room: up to 96 units, and an update of all its layers during the frame. With 15 to 31 taps at 10~dB the trellis with four states makes \vlF\% fewer errors than the learned DFE (97.5\% interval \vlFCI), and the one with 16 states \vlS\% fewer \vlSCI. Again the protocol fixed both comparisons in advance. Both win in all 18 channel families, at 10~dB and at 15~dB (Supplementary Section~\ref{S-sec:verylong}).
+
+Could the transmitter remove the problem by correcting its own amplifier? We repeated the test with ideal predistortion, where the amplifier is linear up to its saturation level and then clips. The four-state trellis still makes \vlPreF\% fewer errors than the learned DFE \vlPreFCI.
 
 \subsection{Decode before forwarding}\label{sec:coded}
 \begin{table}[!t]\centering
@@ -257,15 +264,17 @@ Relay equalizer & Relay action & 4 dB & 5 dB & 6 dB & 7 dB\\\midrule
 \strongcodedrows
 \bottomrule\end{tabular}
 \end{table}
-We now protect each frame with a rate-1/2 convolutional code. The relay either forwards its symbol decisions, or decodes, encodes again and forwards a clean codeword. Table~\ref{tab:strongcoded} shows that this choice matters most. At 5~dB, decoding lowers the failed blocks of the learned DFE from \srFailNH\% to \srFailND\%. A better equalizer then helps further: the averaged trellis reaches \srFailTD\%, and iterating between trellis and decoder \srFailTI\%, close to an error-free relay (\srFailPF\%). The price is delay, because the relay must wait for the whole frame. We did not test a relay that forwards soft values.
+We now protect each frame with a rate-1/2 convolutional code. The relay either forwards its symbol decisions, or decodes, encodes again and forwards a clean codeword. Table~\ref{tab:strongcoded} shows that this choice matters most. At 5~dB, decoding lowers the failed blocks of the learned DFE from \srFailNH\% to \srFailND\%. A better equalizer then helps further: the averaged trellis reaches \srFailTD\%, and iterating between trellis and decoder \srFailTI\%, close to an error-free relay (\srFailPF\%). The price is delay, because the relay must wait for the whole frame. Forwarding soft values instead could add little here, because this relay is already close to an error-free one.
 
 \subsection{When the channel is unfamiliar}\label{sec:unfam}
 So far each receiver was fitted to the channel family it met. We also tested channels from outside that family, with only 10 or 25 pilots: random taps, stronger echoes and saturation, and another amplifier law. Stored averages are then of little use. The trellis instead estimates its branch values from the pilots and updates them with every decision.
 
 We compared classical estimates with a small network trained on many random channels. Before the test we fixed a rule: pursue the network only if there is room for improvement and it removes at least 5\% of the errors. At 10~dB there is room, because the classical trellis makes \ufRoom\% more errors than one that knows the channel (97.5\% interval \ufRoomCI). The network does not use it and makes \ufNet\% more errors than the classical trellis \ufNetCI. The learned DFE makes about five times as many. Its advantage in Table~\ref{tab:strong} thus depends on training for one channel family (Supplementary Section~\ref{S-sec:unfamiliar}).
 
+A second look does use the room. After the first detection the relay has 2,000 decisions, which say more about the channel than 10 pilots. It averages the received values again with these decisions and detects the frame once more. Three such passes remove \slGain\% of the errors on new blocks \slGainCI. The distance to a trellis that knows the channel shrinks from \slRoom\% to \slLeft\% \slLeftCI. Whether the first estimate came from the network or from the classical fit then hardly matters. The price is the delay of one frame and one detection per pass (Supplementary Section~\ref{S-sec:secondlook}).
+
 \section{Long Channels That Change}\label{sec:standalone}
-When the echoes last much longer, no training set can fill a table with an average for every sequence. A trellis of this kind is then out of reach. We use a synthetic channel with 64 paths spread over 100 symbols (Echo64) and the Extended Typical Urban (ETU) profile, both at 10~Msymbol/s with up to 70~Hz Doppler on both hops. The equalizers see 129 samples and 100 past decisions and start with 4096 pilots. A short window fails here: with 11 samples the BER is 0.496.
+We now turn to echoes that last up to 100 symbols and change while the frame is received. The receiver has to learn during operation. We use a synthetic channel with 64 paths spread over 100 symbols (Echo64) and the Extended Typical Urban (ETU) profile, both at 10~Msymbol/s with up to 70~Hz Doppler on both hops. The equalizers see 129 samples and 100 past decisions and start with 4096 pilots. A short window fails here: with 11 samples the BER is 0.496.
 
 \subsection{Can a network replace the equalizer or the decoder?}
 \begin{figure*}[!t]\centering
@@ -303,20 +312,23 @@ We simulated two factory halls with the delay spreads of the 3GPP indoor factory
 We also replayed 200 snapshots of a channel measured along the route of a robot in a factory \cite{CA02}. Both receivers with soft decoding meet the $10^{-3}$ target in 199 of 200 blocks at 14~dB, and both miss it on average. A single deep fade causes over 97\% of the errors. The snapshots come from one route and do not test continuous tracking (Supplementary Section~\ref{S-full:sec:factory}).
 
 \subsection{Improving the linear receiver}\label{sec:second}
-The linear DFE itself can be improved with two changes. Its output is a product of two neighboring symbol scores, which lets one strong score hide a weak one. We use the sign of the product with the smaller of the two magnitudes. After decoding, the relay encodes the frame again and measures how strongly the result contradicts the scores. Only frames with a strong contradiction are equalized again, now with tentative decisions on up to 64 later symbols.
+The linear DFE itself can be improved without a network. Its output is a product of two neighboring symbol scores, which lets one strong score hide a weak one. We use the sign of the product with the smaller of the two magnitudes. After decoding, the relay encodes the frame again and measures how strongly the result contradicts the scores. Only frames with a strong contradiction are equalized again, now with tentative decisions on up to 64 later symbols.
 
 We tested this at both nodes on 12,900 new trials, with a protocol fixed in advance. In the hall at 14~dB the frame error rate falls from 1.71\% to 1.25\% ($-0.45$ points $[-0.50,-0.40]$), and on Echo64 at 11~dB from 1.82\% to 0.80\% ($-1.02$ $[-1.18,-0.86]$). The filter needs 1.4 and 1.9 times the multiplications of a single pass. This grows at low SNR, where more frames are doubtful. A network that combines four full passes reaches 1.21\% and 0.23\%, at 28 and 8 times the multiplications, and most of that gain comes from the passes and not from the network (Supplementary Section~\ref{S-sec:second}).
+
+The idea of a few states also carries over. A full trellis is impossible here, but the feedback of the linear DFE can follow four or 16 competing paths instead of one. On 12,900 further trials, four states lower the wrong frames in the halls from \flHOne\% to \flHFour\% (\flDFour{} points \flDFourCI), and 16 states to \flHSix\%. The extra delay is at most three symbols, and the result beats the second look (\flHLook\%) on the same trials. On Echo64 a few states change little, and the second look remains the better choice (Supplementary Section~\ref{S-sec:fewlong}).
 
 \begin{table*}[!t]\centering
 \caption{Which receiver to start from, among those tested.}\label{tab:choice}
 \footnotesize
 \begin{tabular}{@{}p{.25\textwidth}p{.31\textwidth}p{.38\textwidth}@{}}\toprule
 Situation & Start from & Evidence\\\midrule
-Short saturated channel of a known family & Averaged trellis; the relay decodes & \srTN\% fewer errors than the learned DFE at 10~dB; at 5~dB, decoding cuts failed blocks from 99.5\% to \srFailTD\%\\\addlinespace
+Saturated channel of a known family, few taps & Averaged trellis; the relay decodes & \srTN\% fewer errors than the learned DFE at 10~dB; at 5~dB, decoding cuts failed blocks from 99.5\% to \srFailTD\%\\\addlinespace
+Longer saturated channel, up to 31 taps & Trellis with four to 16 states & \vlF\% to \vlS\% fewer errors than the learned DFE at 10~dB\\\addlinespace
 The same, without delay for decoding & Averaged trellis, forward decisions & 78.8\% failed blocks at 6~dB against 85.2\% for the learned DFE\\\addlinespace
-Unfamiliar short channel, few pilots & Trellis with branch values from the pilots & A learned estimate makes \ufNet\% more errors at 10~dB\\\addlinespace
+Unfamiliar short channel, few pilots & Trellis with branch values from the pilots, then a second look & \slGain\% fewer errors through the second look; a learned first estimate adds nothing after it\\\addlinespace
 Long channel, slow or fast changes & Linear DFE, soft Viterbi decoding & NN2 makes about twice the errors at 12~dB on Echo64\\\addlinespace
-Long channel, spare arithmetic & The same, with second passes over doubtful frames & Frame errors 1.71\% $\to$ 1.25\% in the hall and 1.82\% $\to$ 0.80\% on Echo64\\\bottomrule
+Long channel, spare arithmetic & The same with four to 16 states in the halls; second passes over doubtful frames on Echo64 & Wrong frames \flHOne\% $\to$ \flHSix\% in the halls and 1.82\% $\to$ 0.80\% on Echo64\\\bottomrule
 \end{tabular}
 \end{table*}
 \subsection{Can a network control the adaptation?}\label{sec:control}
@@ -325,13 +337,13 @@ A network can also leave the decision alone and set only the step of the adaptat
 \section{Cost and Choice}\label{sec:cost}\label{sec:budget}
 Table~\ref{tab:choice} collects the answers. The arithmetic supports them. On the reference channel the linear DFE needs 16 real multiplications per symbol and the learned DFE 171, for a saving of 0.24~dB. On long channels NN2 needs 264 operations per symbol and the linear DFE 147, before 16 for decoding. A processor would have to be \stRatio{} times faster to run NN2 within the same deadline. On our processor the complete neural receiver takes 1.57 times as long as the classical one, and even the fastest version is slower than the 100~ns symbol interval (Supplementary Section~\ref{S-sec:deployment}).
 
-We looked for a case in which the learned DFE is the right choice. We expected it on saturated channels that are too long for a full trellis, but a trellis with a few states also wins there (Section~\ref{sec:longmem}). With up to 11 taps we thus found no such case. Beyond that, the table of averages becomes too large to fill, and the question is open.
+We looked for a case in which the learned DFE is the right choice, and found none. On saturated channels with up to 31 taps a trellis with a few states makes fewer errors with less arithmetic, whether the transmitter corrects its amplifier or not. On unfamiliar channels it has nothing useful to recall. On long changing channels its small version learns the linear rule.
 
 \section{Limits}\label{sec:limits}
 \begin{itemize}
 \item All signals are binary and sampled once per symbol. Proposition~\ref{prop:threshold} needs binary symbols and three taps.
-\item Saturation matters here because the ISI arises before the amplifier. We did not test predistortion at a transmitter that knows its own filter.
-\item The trellis with branch values estimated from pilots leaves room when the amplifier law is unknown. Whether another estimator can use it is open.
+\item Saturation matters here because the ISI arises before the amplifier. Predistortion was tested only in its ideal form.
+\item With 10 or 25 pilots and an unknown amplifier law, the second look does not reach a receiver that knows the channel.
 \item On long channels no receiver recovers from abrupt changes or from 300~Hz Doppler at any tested SNR.
 \item The factory halls are simulated, and the measured channel is one route. Time was measured on general-purpose processors, and energy was not measured.
 \item Many secondary tests are exploratory, and their intervals are pointwise.
@@ -339,7 +351,7 @@ We looked for a case in which the learned DFE is the right choice. We expected i
 These results do not show that any of the receivers is fit for closed-loop control.
 
 \section{Conclusion}\label{sec:conclusion}
-We asked whether a neural network makes the better relay. In our tests, learning from data does help, but the structure of the receiver matters more than the network. Behind a saturated amplifier the echoes must be subtracted less strongly, and a simple fit finds this out. On short channels a trellis that merely averages its examples makes fewer errors than all neural receivers we tried, even with only four states, and a relay that decodes gains more than a better equalizer in a relay that does not. On long channels the linear filter remains the better start. A small network trained during operation learns to decide like that filter, and a second look at doubtful frames improves the filter further.
+We asked whether a neural network makes the better relay. In our tests, learning from data does help, but the structure of the receiver matters more than the network. Behind a saturated amplifier the echoes must be subtracted less strongly, and a simple fit finds this out. On saturated channels a trellis fitted to its examples makes fewer errors than all neural receivers we tried, even with only four states and up to 31 taps, and a relay that decodes gains more than a better equalizer in a relay that does not. On long channels the linear filter remains the better start. A small network trained during operation learns to decide like that filter, and a few competing paths or a second look at doubtful frames improve the filter further.
 
 A network should therefore be compared with these simple receivers, at the destination and block by block, before it takes their place. There is one place where small networks did pay off in our work: deciding when a receiver should stop spending effort on a packet that it cannot save \cite{Zukerman2026Letter}.
 

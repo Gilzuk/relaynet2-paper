@@ -1,5 +1,17 @@
 # IEEE article revision history
 
+## 2026-12-28 · R4 · Three open questions tested
+
+[Up to 31 taps](../../supplementary/dfe_study/strong_relays/m5_very_long/README.md) · [Second look](../../supplementary/dfe_study/strong_relays/m3_unfamiliar/README.md) · [Few states, long channels](../../supplementary/dfe_study/long_trellis/README.md)
+
+Each protocol was committed before its test trials. The article has 9 pages and the supplement 52.
+
+- **Saturated channels with 15 to 31 taps** (V-C, S41): the trellis computes its branch values from fitted weights and one curve. With four states it makes 21.5% fewer errors than the learned DFE at 10 dB, with 16 states 29.7%. It wins in all 18 families at 10 and 15 dB, and also with ideal predistortion.
+- **Unfamiliar channels** (V-E, S42): estimating the branch values again from the decisions removes 15.6% of the errors at 10 dB. A learned first estimate adds nothing after it.
+- **Long changing channels** (VI-D, S43): four competing paths lower the wrong frames in the halls from 1.21% to 1.03%, 16 paths to 0.97%. On Echo64 no clear change.
+
+These replace three statements in the limits and in Section VII that called the questions open.
+
 ## 2026-12-28 · R4 · Shorter article, new structure
 
 [Article](main.pdf) · [Supplement](supplementary.pdf) · [New test](../../supplementary/dfe_study/strong_relays/m4_long_memory/README.md)

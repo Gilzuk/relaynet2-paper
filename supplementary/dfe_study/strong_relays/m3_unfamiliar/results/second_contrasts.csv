@@ -1,0 +1,181 @@
+snr,group,receiver,reference,relative,lo,hi,level,status
+10,unfamiliar,rapp_3,rapp_0,-0.156242,-0.163698,-0.148566,0.975,primary
+10,unfamiliar,rapp_3,genie,0.124237,0.11119,0.137917,0.975,primary
+10,unfamiliar,rapp_0,genie,0.332416,0.319233,0.345576,0.95,exploratory
+10,unfamiliar,rapp_1,rapp_0,-0.125747,-0.130624,-0.120838,0.95,exploratory
+10,unfamiliar,lmmse_3,lmmse_0,-0.145116,-0.151282,-0.139104,0.95,exploratory
+10,unfamiliar,lmmse_3,genie,0.141247,0.129032,0.153559,0.95,exploratory
+10,unfamiliar,neural_3,neural_0,-0.167892,-0.173744,-0.161975,0.95,exploratory
+10,unfamiliar,neural_0,rapp_0,0.0239474,0.0157379,0.0321977,0.95,exploratory
+10,unfamiliar,neural_3,rapp_3,0.00980934,8.4657e-05,0.0199221,0.95,exploratory
+10,unfamiliar,lmmse_3,rapp_3,0.0151304,0.00547145,0.0247626,0.95,exploratory
+10,"familiar, 10 pilots",rapp_3,rapp_0,-0.121684,-0.139896,-0.0935375,0.95,exploratory
+10,"familiar, 10 pilots",rapp_3,genie,0.0384812,0.0199318,0.0714723,0.95,exploratory
+10,"familiar, 10 pilots",rapp_0,genie,0.182355,0.17047,0.194661,0.95,exploratory
+10,"familiar, 10 pilots",rapp_1,rapp_0,-0.119118,-0.136593,-0.0918023,0.95,exploratory
+10,"familiar, 10 pilots",lmmse_3,lmmse_0,-0.145598,-0.153914,-0.137538,0.95,exploratory
+10,"familiar, 10 pilots",lmmse_3,genie,0.0232813,0.0189767,0.0277044,0.95,exploratory
+10,"familiar, 10 pilots",neural_3,neural_0,-0.133473,-0.141386,-0.125763,0.95,exploratory
+10,"familiar, 10 pilots",neural_0,rapp_0,-0.00189997,-0.00909453,0.00501117,0.95,exploratory
+10,"familiar, 10 pilots",neural_3,rapp_3,-0.0152969,-0.0441008,0.00014357,0.95,exploratory
+10,"familiar, 10 pilots",lmmse_3,rapp_3,-0.0146367,-0.0435214,0.00104205,0.95,exploratory
+10,"familiar, 25 pilots",rapp_3,rapp_0,-0.0480632,-0.0532198,-0.042841,0.95,exploratory
+10,"familiar, 25 pilots",rapp_3,genie,0.0129955,0.00849975,0.0176141,0.95,exploratory
+10,"familiar, 25 pilots",rapp_0,genie,0.0641415,0.0577328,0.0705842,0.95,exploratory
+10,"familiar, 25 pilots",rapp_1,rapp_0,-0.045835,-0.0507591,-0.0409563,0.95,exploratory
+10,"familiar, 25 pilots",lmmse_3,lmmse_0,-0.0594274,-0.0645006,-0.0543079,0.95,exploratory
+10,"familiar, 25 pilots",lmmse_3,genie,0.0180721,0.0133241,0.0227987,0.95,exploratory
+10,"familiar, 25 pilots",neural_3,neural_0,-0.0486841,-0.0538203,-0.0437334,0.95,exploratory
+10,"familiar, 25 pilots",neural_0,rapp_0,0.00455636,-9.90224e-05,0.00921415,0.95,exploratory
+10,"familiar, 25 pilots",neural_3,rapp_3,0.00390115,0.00157117,0.00621687,0.95,exploratory
+10,"familiar, 25 pilots",lmmse_3,rapp_3,0.00501148,0.0025987,0.00749828,0.95,exploratory
+10,"covered, 10 pilots",rapp_3,rapp_0,-0.132823,-0.143533,-0.122171,0.95,exploratory
+10,"covered, 10 pilots",rapp_3,genie,0.0189787,0.0120654,0.0259194,0.95,exploratory
+10,"covered, 10 pilots",rapp_0,genie,0.175053,0.160107,0.190412,0.95,exploratory
+10,"covered, 10 pilots",rapp_1,rapp_0,-0.130049,-0.140465,-0.11984,0.95,exploratory
+10,"covered, 10 pilots",lmmse_3,lmmse_0,-0.133247,-0.144452,-0.122277,0.95,exploratory
+10,"covered, 10 pilots",lmmse_3,genie,0.0214232,0.0146247,0.0284168,0.95,exploratory
+10,"covered, 10 pilots",neural_3,neural_0,-0.131593,-0.14287,-0.120896,0.95,exploratory
+10,"covered, 10 pilots",neural_0,rapp_0,-0.000751228,-0.00914866,0.00801518,0.95,exploratory
+10,"covered, 10 pilots",neural_3,rapp_3,0.000666378,-0.000665076,0.00202058,0.95,exploratory
+10,"covered, 10 pilots",lmmse_3,rapp_3,0.00239896,0.000606671,0.00417109,0.95,exploratory
+10,"covered, 25 pilots",rapp_3,rapp_0,-0.0367342,-0.043978,-0.0291965,0.95,exploratory
+10,"covered, 25 pilots",rapp_3,genie,0.0179187,0.0111041,0.0248849,0.95,exploratory
+10,"covered, 25 pilots",rapp_0,genie,0.0567371,0.0477988,0.065631,0.95,exploratory
+10,"covered, 25 pilots",rapp_1,rapp_0,-0.0385091,-0.0456857,-0.0312745,0.95,exploratory
+10,"covered, 25 pilots",lmmse_3,lmmse_0,-0.0579512,-0.0651887,-0.0507733,0.95,exploratory
+10,"covered, 25 pilots",lmmse_3,genie,0.0170479,0.00988122,0.0244118,0.95,exploratory
+10,"covered, 25 pilots",neural_3,neural_0,-0.0511732,-0.0585559,-0.0438372,0.95,exploratory
+10,"covered, 25 pilots",neural_0,rapp_0,0.0157523,0.00868091,0.0230957,0.95,exploratory
+10,"covered, 25 pilots",neural_3,rapp_3,0.000526454,-0.00279833,0.00382221,0.95,exploratory
+10,"covered, 25 pilots",lmmse_3,rapp_3,-0.000855488,-0.00420019,0.00243729,0.95,exploratory
+10,"stronger, 10 pilots",rapp_3,rapp_0,-0.0984637,-0.102547,-0.0945362,0.95,exploratory
+10,"stronger, 10 pilots",rapp_3,genie,0.0709884,0.0658554,0.0761462,0.95,exploratory
+10,"stronger, 10 pilots",rapp_0,genie,0.187959,0.18076,0.195303,0.95,exploratory
+10,"stronger, 10 pilots",rapp_1,rapp_0,-0.0708,-0.0742021,-0.0674843,0.95,exploratory
+10,"stronger, 10 pilots",lmmse_3,lmmse_0,-0.116797,-0.120206,-0.113404,0.95,exploratory
+10,"stronger, 10 pilots",lmmse_3,genie,0.0726947,0.0685216,0.0768746,0.95,exploratory
+10,"stronger, 10 pilots",neural_3,neural_0,-0.101795,-0.105158,-0.0984451,0.95,exploratory
+10,"stronger, 10 pilots",neural_0,rapp_0,-0.00530414,-0.0100994,-0.000608246,0.95,exploratory
+10,"stronger, 10 pilots",neural_3,rapp_3,-0.00897915,-0.0129123,-0.00526449,0.95,exploratory
+10,"stronger, 10 pilots",lmmse_3,rapp_3,0.00159318,-0.00247262,0.00543885,0.95,exploratory
+10,"stronger, 25 pilots",rapp_3,rapp_0,-0.0277638,-0.0303733,-0.0251532,0.95,exploratory
+10,"stronger, 25 pilots",rapp_3,genie,0.0336347,0.0313821,0.0359234,0.95,exploratory
+10,"stronger, 25 pilots",rapp_0,genie,0.0631518,0.0599483,0.0664289,0.95,exploratory
+10,"stronger, 25 pilots",rapp_1,rapp_0,-0.0225258,-0.0245527,-0.0204709,0.95,exploratory
+10,"stronger, 25 pilots",lmmse_3,lmmse_0,-0.0603265,-0.062884,-0.0578347,0.95,exploratory
+10,"stronger, 25 pilots",lmmse_3,genie,0.0482992,0.0458013,0.0509111,0.95,exploratory
+10,"stronger, 25 pilots",neural_3,neural_0,-0.0555613,-0.0580171,-0.0531283,0.95,exploratory
+10,"stronger, 25 pilots",neural_0,rapp_0,0.0412478,0.0384155,0.0440424,0.95,exploratory
+10,"stronger, 25 pilots",neural_3,rapp_3,0.0114772,0.00970871,0.013178,0.95,exploratory
+10,"stronger, 25 pilots",lmmse_3,rapp_3,0.0141874,0.0122753,0.0160751,0.95,exploratory
+10,"otherlaw, 10 pilots",rapp_3,rapp_0,-0.310478,-0.336012,-0.285428,0.95,exploratory
+10,"otherlaw, 10 pilots",rapp_3,genie,0.511568,0.427398,0.603102,0.95,exploratory
+10,"otherlaw, 10 pilots",rapp_0,genie,1.1922,1.08687,1.30034,0.95,exploratory
+10,"otherlaw, 10 pilots",rapp_1,rapp_0,-0.226006,-0.246316,-0.205579,0.95,exploratory
+10,"otherlaw, 10 pilots",lmmse_3,lmmse_0,-0.297709,-0.321114,-0.27452,0.95,exploratory
+10,"otherlaw, 10 pilots",lmmse_3,genie,0.53555,0.44736,0.629724,0.95,exploratory
+10,"otherlaw, 10 pilots",neural_3,neural_0,-0.255462,-0.278352,-0.232591,0.95,exploratory
+10,"otherlaw, 10 pilots",neural_0,rapp_0,-0.0895061,-0.12648,-0.0495133,0.95,exploratory
+10,"otherlaw, 10 pilots",neural_3,rapp_3,-0.0168585,-0.0704428,0.0394584,0.95,exploratory
+10,"otherlaw, 10 pilots",lmmse_3,rapp_3,0.0158659,-0.038124,0.0733145,0.95,exploratory
+10,"otherlaw, 25 pilots",rapp_3,rapp_0,-0.285257,-0.303218,-0.267407,0.95,exploratory
+10,"otherlaw, 25 pilots",rapp_3,genie,0.163292,0.143214,0.185428,0.95,exploratory
+10,"otherlaw, 25 pilots",rapp_0,genie,0.627567,0.581801,0.677653,0.95,exploratory
+10,"otherlaw, 25 pilots",rapp_1,rapp_0,-0.24067,-0.253114,-0.228241,0.95,exploratory
+10,"otherlaw, 25 pilots",lmmse_3,lmmse_0,-0.179798,-0.198218,-0.162517,0.95,exploratory
+10,"otherlaw, 25 pilots",lmmse_3,genie,0.2317,0.207924,0.258359,0.95,exploratory
+10,"otherlaw, 25 pilots",neural_3,neural_0,-0.362133,-0.37831,-0.346566,0.95,exploratory
+10,"otherlaw, 25 pilots",neural_0,rapp_0,0.204157,0.18057,0.228393,0.95,exploratory
+10,"otherlaw, 25 pilots",neural_3,rapp_3,0.0746412,0.0579401,0.0966294,0.95,exploratory
+10,"otherlaw, 25 pilots",lmmse_3,rapp_3,0.0588051,0.043709,0.075541,0.95,exploratory
+15,unfamiliar,rapp_3,rapp_0,-0.325032,-0.360862,-0.290409,0.95,exploratory
+15,unfamiliar,rapp_3,genie,0.678212,0.60848,0.749249,0.95,exploratory
+15,unfamiliar,rapp_0,genie,1.48636,1.36375,1.62442,0.95,exploratory
+15,unfamiliar,rapp_1,rapp_0,-0.242049,-0.277098,-0.208141,0.95,exploratory
+15,unfamiliar,lmmse_3,lmmse_0,-0.159315,-0.203711,-0.117872,0.95,exploratory
+15,unfamiliar,lmmse_3,genie,0.623535,0.54997,0.696171,0.95,exploratory
+15,unfamiliar,neural_3,neural_0,-0.199189,-0.233017,-0.166374,0.95,exploratory
+15,unfamiliar,neural_0,rapp_0,-0.154488,-0.193171,-0.115861,0.95,exploratory
+15,unfamiliar,neural_3,rapp_3,0.00315165,-0.0265364,0.0322032,0.95,exploratory
+15,unfamiliar,lmmse_3,rapp_3,-0.0325806,-0.0654421,-0.000379705,0.95,exploratory
+15,"familiar, 10 pilots",rapp_3,rapp_0,-0.410684,-0.567284,-0.255578,0.95,exploratory
+15,"familiar, 10 pilots",rapp_3,genie,0.0261628,-0.0402698,0.1,0.95,exploratory
+15,"familiar, 10 pilots",rapp_0,genie,0.741279,0.375,1.37798,0.95,exploratory
+15,"familiar, 10 pilots",rapp_1,rapp_0,-0.39399,-0.532867,-0.252961,0.95,exploratory
+15,"familiar, 10 pilots",lmmse_3,lmmse_0,-0.445131,-0.539536,-0.347079,0.95,exploratory
+15,"familiar, 10 pilots",lmmse_3,genie,0.0436047,-0.0305556,0.124116,0.95,exploratory
+15,"familiar, 10 pilots",neural_3,neural_0,-0.338798,-0.439864,-0.23793,0.95,exploratory
+15,"familiar, 10 pilots",neural_0,rapp_0,-0.0834725,-0.230029,0.0699049,0.95,exploratory
+15,"familiar, 10 pilots",neural_3,rapp_3,0.0283286,-0.00609756,0.0682415,0.95,exploratory
+15,"familiar, 10 pilots",lmmse_3,rapp_3,0.0169972,-0.01835,0.0550994,0.95,exploratory
+15,"familiar, 25 pilots",rapp_3,rapp_0,-0.162791,-0.233963,-0.088492,0.95,exploratory
+15,"familiar, 25 pilots",rapp_3,genie,0.0640394,-0.00926034,0.146199,0.95,exploratory
+15,"familiar, 25 pilots",rapp_0,genie,0.270936,0.155251,0.402116,0.95,exploratory
+15,"familiar, 25 pilots",rapp_1,rapp_0,-0.162791,-0.233963,-0.088492,0.95,exploratory
+15,"familiar, 25 pilots",lmmse_3,lmmse_0,-0.240132,-0.31046,-0.164835,0.95,exploratory
+15,"familiar, 25 pilots",lmmse_3,genie,0.137931,0.0497512,0.239238,0.95,exploratory
+15,"familiar, 25 pilots",neural_3,neural_0,-0.18662,-0.26087,-0.108612,0.95,exploratory
+15,"familiar, 25 pilots",neural_0,rapp_0,0.100775,0.00377323,0.206011,0.95,exploratory
+15,"familiar, 25 pilots",neural_3,rapp_3,0.0694444,0.015544,0.126989,0.95,exploratory
+15,"familiar, 25 pilots",lmmse_3,rapp_3,0.0694444,0.015544,0.126989,0.95,exploratory
+15,"covered, 10 pilots",rapp_3,rapp_0,-0.385475,-0.531837,-0.235287,0.95,exploratory
+15,"covered, 10 pilots",rapp_3,genie,-0.0265487,-0.126322,0.0789474,0.95,exploratory
+15,"covered, 10 pilots",rapp_0,genie,0.584071,0.276577,1.06453,0.95,exploratory
+15,"covered, 10 pilots",rapp_1,rapp_0,-0.374302,-0.511317,-0.231291,0.95,exploratory
+15,"covered, 10 pilots",lmmse_3,lmmse_0,-0.436548,-0.568969,-0.302326,0.95,exploratory
+15,"covered, 10 pilots",lmmse_3,genie,-0.0176991,-0.118818,0.0909091,0.95,exploratory
+15,"covered, 10 pilots",neural_3,neural_0,-0.323171,-0.434286,-0.213415,0.95,exploratory
+15,"covered, 10 pilots",neural_0,rapp_0,-0.0837989,-0.251085,0.0824261,0.95,exploratory
+15,"covered, 10 pilots",neural_3,rapp_3,0.00909091,-0.0210526,0.0430108,0.95,exploratory
+15,"covered, 10 pilots",lmmse_3,rapp_3,0.00909091,-0.0208333,0.0438596,0.95,exploratory
+15,"covered, 25 pilots",rapp_3,rapp_0,-0.137339,-0.248806,-0.0110482,0.95,exploratory
+15,"covered, 25 pilots",rapp_3,genie,0.122905,-0.01,0.28777,0.95,exploratory
+15,"covered, 25 pilots",rapp_0,genie,0.301676,0.141414,0.496003,0.95,exploratory
+15,"covered, 25 pilots",rapp_1,rapp_0,-0.137339,-0.248806,-0.0110482,0.95,exploratory
+15,"covered, 25 pilots",lmmse_3,lmmse_0,-0.141079,-0.261605,0,0.95,exploratory
+15,"covered, 25 pilots",lmmse_3,genie,0.156425,0.0188657,0.327688,0.95,exploratory
+15,"covered, 25 pilots",neural_3,neural_0,-0.0960699,-0.214291,0.0437158,0.95,exploratory
+15,"covered, 25 pilots",neural_0,rapp_0,-0.0171674,-0.137659,0.118815,0.95,exploratory
+15,"covered, 25 pilots",neural_3,rapp_3,0.0298507,-0.0206212,0.0860215,0.95,exploratory
+15,"covered, 25 pilots",lmmse_3,rapp_3,0.0298507,-0.0206212,0.0860215,0.95,exploratory
+15,"stronger, 10 pilots",rapp_3,rapp_0,-0.253338,-0.273905,-0.232106,0.95,exploratory
+15,"stronger, 10 pilots",rapp_3,genie,0.209757,0.171878,0.252258,0.95,exploratory
+15,"stronger, 10 pilots",rapp_0,genie,0.62022,0.560197,0.682843,0.95,exploratory
+15,"stronger, 10 pilots",rapp_1,rapp_0,-0.157074,-0.171997,-0.141631,0.95,exploratory
+15,"stronger, 10 pilots",lmmse_3,lmmse_0,-0.26204,-0.283624,-0.239485,0.95,exploratory
+15,"stronger, 10 pilots",lmmse_3,genie,0.186984,0.148869,0.228892,0.95,exploratory
+15,"stronger, 10 pilots",neural_3,neural_0,-0.26295,-0.279589,-0.246321,0.95,exploratory
+15,"stronger, 10 pilots",neural_0,rapp_0,-0.060496,-0.0908772,-0.0303091,0.95,exploratory
+15,"stronger, 10 pilots",neural_3,rapp_3,-0.0725904,-0.101539,-0.045427,0.95,exploratory
+15,"stronger, 10 pilots",lmmse_3,rapp_3,-0.0188241,-0.056559,0.0207437,0.95,exploratory
+15,"stronger, 25 pilots",rapp_3,rapp_0,-0.00850602,-0.0163937,-0.000790441,0.95,exploratory
+15,"stronger, 25 pilots",rapp_3,genie,0.115376,0.108084,0.122832,0.95,exploratory
+15,"stronger, 25 pilots",rapp_0,genie,0.124945,0.116783,0.133386,0.95,exploratory
+15,"stronger, 25 pilots",rapp_1,rapp_0,-0.0157893,-0.0231169,-0.00841227,0.95,exploratory
+15,"stronger, 25 pilots",lmmse_3,lmmse_0,-0.0116338,-0.0193811,-0.00390116,0.95,exploratory
+15,"stronger, 25 pilots",lmmse_3,genie,0.16249,0.153945,0.170988,0.95,exploratory
+15,"stronger, 25 pilots",neural_3,neural_0,0.000432268,-0.007074,0.00800201,0.95,exploratory
+15,"stronger, 25 pilots",neural_0,rapp_0,0.0330778,0.0253681,0.0408626,0.95,exploratory
+15,"stronger, 25 pilots",neural_3,rapp_3,0.042391,0.0386907,0.0461369,0.95,exploratory
+15,"stronger, 25 pilots",lmmse_3,rapp_3,0.0422408,0.0384944,0.0459779,0.95,exploratory
+15,"otherlaw, 10 pilots",rapp_3,rapp_0,-0.458586,-0.517084,-0.400564,0.95,exploratory
+15,"otherlaw, 10 pilots",rapp_3,genie,6.26908,5.18644,7.46349,0.95,exploratory
+15,"otherlaw, 10 pilots",rapp_0,genie,12.4261,10.972,13.979,0.95,exploratory
+15,"otherlaw, 10 pilots",rapp_1,rapp_0,-0.250095,-0.288172,-0.212713,0.95,exploratory
+15,"otherlaw, 10 pilots",lmmse_3,lmmse_0,-0.303336,-0.368207,-0.246788,0.95,exploratory
+15,"otherlaw, 10 pilots",lmmse_3,genie,3.82669,2.93032,4.77932,0.95,exploratory
+15,"otherlaw, 10 pilots",neural_3,neural_0,-0.382573,-0.442903,-0.326348,0.95,exploratory
+15,"otherlaw, 10 pilots",neural_0,rapp_0,-0.345288,-0.400216,-0.287028,0.95,exploratory
+15,"otherlaw, 10 pilots",neural_3,rapp_3,-0.253369,-0.348802,-0.156064,0.95,exploratory
+15,"otherlaw, 10 pilots",lmmse_3,rapp_3,-0.335997,-0.443948,-0.216335,0.95,exploratory
+15,"otherlaw, 25 pilots",rapp_3,rapp_0,-0.554984,-0.597381,-0.510086,0.95,exploratory
+15,"otherlaw, 25 pilots",rapp_3,genie,1.08365,0.872311,1.33055,0.95,exploratory
+15,"otherlaw, 25 pilots",rapp_0,genie,3.68218,3.20947,4.20094,0.95,exploratory
+15,"otherlaw, 25 pilots",rapp_1,rapp_0,-0.435377,-0.470195,-0.400283,0.95,exploratory
+15,"otherlaw, 25 pilots",lmmse_3,lmmse_0,0.435538,0.336397,0.547647,0.95,exploratory
+15,"otherlaw, 25 pilots",lmmse_3,genie,1.4206,1.23481,1.64361,0.95,exploratory
+15,"otherlaw, 25 pilots",neural_3,neural_0,-0.0531141,-0.124346,0.0234054,0.95,exploratory
+15,"otherlaw, 25 pilots",neural_0,rapp_0,-0.361494,-0.434271,-0.278529,0.95,exploratory
+15,"otherlaw, 25 pilots",neural_3,rapp_3,0.358585,0.24,0.494217,0.95,exploratory
+15,"otherlaw, 25 pilots",lmmse_3,rapp_3,0.161715,0.066971,0.25523,0.95,exploratory

@@ -47,7 +47,8 @@ REPO = "https://github.com/Gilzuk/relaynet2-paper"
 NUMBER_SOURCES = ["paper/ieee/main.tex", "paper/ieee/supplementary.tex",
                   "paper/ieee/figures/stream_values.tex", "paper/ieee/figures/stream_table.tex",
                   "paper/ieee/figures/strong_values.tex", "paper/ieee/figures/unfamiliar_values.tex",
-                  "paper/ieee/figures/long_values.tex"]
+                  "paper/ieee/figures/long_values.tex", "paper/ieee/figures/verylong_values.tex",
+                  "paper/ieee/figures/second_values.tex", "paper/ieee/figures/fewlong_values.tex"]
 
 
 def sha(path):

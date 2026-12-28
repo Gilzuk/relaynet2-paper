@@ -1,8 +1,8 @@
 # Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
-**Current IEEE manuscript** · [R4, IEEE TMLCN format](main.pdf) · 8 pages · 28 December 2026
+**Current IEEE manuscript** · [R4, IEEE TMLCN format](main.pdf) · 9 pages · 28 December 2026
 
-[Supplement R4](supplementary.pdf) · 51 pages. Run `bash build.sh` in this directory with the supplied bibliographies.
+[Supplement R4](supplementary.pdf) · 52 pages. Run `bash build.sh` in this directory with the supplied bibliographies.
 
 The R1 and R2 snapshots (IEEE Open Journals format) are in relaynet2 at `6986d1b2`, under `paper/ieee/`. See the [experiment history](EXPERIMENTS.md) and [replication guide](REPRODUCE.md). This article is maintained separately from the thesis.
 

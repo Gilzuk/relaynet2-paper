@@ -180,7 +180,7 @@ footer p{max-width:52rem}
   <li><a href="#problem">Problem</a></li>
   <li><a href="#solution">Solution</a></li>
   <li><a href="#new">What is new</a></li>
-  <li><a href="#short">Short channels</a></li>
+  <li><a href="#short">Saturated channels</a></li>
   <li><a href="#long">Long channels</a></li>
   <li><a href="#route">Robot route</a></li>
   <li><a href="#conclusion">Conclusion</a></li>
@@ -214,8 +214,8 @@ footer p{max-width:52rem}
   <div class="prose">
    <p class="eyebrow">The solution</p>
    <h2>Learn from data, with the simplest structure that can</h2>
-   <p><b>When the smearing is short,</b> the relay compares whole sequences of symbols with what it received. This is a trellis. Instead of a formula or a network, it uses the average of the training examples. Then the relay corrects the remaining errors with the channel code before it forwards the report.</p>
-   <p><b>When the smearing is long and changes,</b> the relay uses a linear filter with feedback, which follows the channel, together with a decoder. If the decoder has doubts about a frame, the relay processes that frame a second time.</p>
+   <p><b>When the kind of channel is known in advance,</b> the relay compares whole sequences of symbols with what it received. This is a trellis. Instead of a formula or a network, it uses the average of the training examples, or a simple curve fitted to them when the echoes last long. Then the relay corrects the remaining errors with the channel code before it forwards the report.</p>
+   <p><b>When the echoes are long and change,</b> the relay uses a linear filter with feedback, which follows the channel, together with a decoder. A few competing decision paths make it better. If the decoder has doubts about a frame, the relay processes that frame a second time.</p>
   </div>
  </div>
 </section>
@@ -226,7 +226,7 @@ footer p{max-width:52rem}
    <p class="eyebrow">What is new</p>
    <h2>An explanation, two recipes and a fair test</h2>
    <p>Equalizers, trellises and neural receivers all exist. We found no comparison that puts them inside a relay with the same data, inputs and delay, and judges the result at the destination.</p>
-   <p>The paper explains in closed form why fitting to data helps behind a saturated amplifier: the receiver must subtract less of each echo than the channel suggests. It gives a recipe for short channels and one for long channels. And it tests every receiver by its average error, by how many blocks are good enough and by its arithmetic.</p>
+   <p>The paper explains in closed form why fitting to data helps behind a saturated amplifier: the receiver must subtract less of each echo than the channel suggests. It gives a recipe for channels of a known kind and one for long channels that change. And it tests every receiver by its average error, by how many blocks are good enough and by its arithmetic.</p>
   </div>
  </div>
 </section>
@@ -235,10 +235,10 @@ footer p{max-width:52rem}
  <div class="wrap">
   <div class="prose">
    <p class="eyebrow">Experiments</p>
-   <h2>Short channels with a saturated amplifier</h2>
+   <h2>Channels with a saturated amplifier</h2>
    <p>Learning the decision helps. With the same data and inputs, a small neural equalizer lowers the errors of the relay by 22.9% at 10&nbsp;dB, and those at the destination by 8.4%. The gain fades at high SNR.</p>
    <p>A trellis helps more. The averaged trellis makes 36.0% fewer errors than the neural equalizer, and ViterbiNet, which puts a network inside the trellis, does not improve on it.</p>
-   <p>One might expect the network to win when the smearing gets longer, because the trellis then grows. It does not. With 9 and 11 taps at 10&nbsp;dB, a trellis that keeps only four candidates makes 11.4% fewer errors than the neural equalizer, and needs far less arithmetic. A network four times larger does not change this.</p>
+   <p>One might expect the network to win when the smearing gets longer, because the trellis then grows. It does not. With 9 and 11 taps at 10&nbsp;dB, a trellis that keeps only four candidates makes 11.4% fewer errors than the neural equalizer, and needs far less arithmetic. A network four times larger does not change this. With up to 31 taps the trellis computes its values from a fitted curve, and four candidates still make 21.5% fewer errors.</p>
    <p>Decoding at the relay helps most. At 5&nbsp;dB, a relay that forwards the decisions of the neural equalizer fails 99.8% of blocks. If it decodes first, 21.4% fail, and with the averaged trellis 7.7%. The price is the delay of one frame.</p>
   </div>
   <figure>
@@ -255,7 +255,7 @@ footer p{max-width:52rem}
    <h2>Long channels that change</h2>
    <p>Here the network has to learn while it operates. On a channel with 64 paths, a network with two units meets the target at the same tested SNR as the linear filter, but makes about twice the errors. Its decisions are almost exactly those of a linear rule.</p>
    <p>In a simulated factory hall, the 22-input linear filter is the best of eight receivers at 70&nbsp;Hz. At 5&nbsp;Hz the small network leads by {{st:TunedFive}} percentage points, at {{st:NNcost}} times the operations. Transformer and LSTM networks are worse everywhere, at {{st:SeqLo}} to {{st:SeqHi}} times the operations.</p>
-   <p>A second look at doubtful frames improves the linear filter itself: frame errors fall from 1.71% to 1.25% in the hall and from 1.82% to 0.80% on the 64-path channel.</p>
+   <p>Two classical steps improve the linear filter. In the halls, four competing decision paths lower the wrong frames from 1.21% to 1.03%. A second look at doubtful frames helps on both channels: frame errors fall from 1.71% to 1.25% in the hall and from 1.82% to 0.80% on the 64-path channel.</p>
   </div>
   <figure>
    <div class="frame"><img {{fig:coded}} loading="lazy" alt="Two panels of destination information BER against nominal SNR per hop from 8 to 20 dB at 70 Hz, for a 64-path channel and for ETU. Four chains: DFE with soft Viterbi has the lowest BER, NN2 with soft Viterbi is next, and NN2 with hard Viterbi and NN2 with a parity readout are highest and nearly overlap."></div>
@@ -294,13 +294,13 @@ footer p{max-width:52rem}
   <p class="eyebrow">Conclusion</p>
   <h2>What to build first</h2>
   <div class="callout">
-   <p>On short saturated channels, start from the averaged trellis and a relay that decodes. On long channels, start from the linear filter with soft decoding, and give doubtful frames a second look. Compare any network with these receivers first, at the destination and block by block.</p>
+   <p>On saturated channels of a known kind, start from a trellis fitted to examples and a relay that decodes. On long channels that change, start from the linear filter with soft decoding, let it follow a few competing paths, and give doubtful frames a second look. Compare any network with these receivers first, at the destination and block by block.</p>
   </div>
   <div class="limits">
    <h3>Limits</h3>
    <ul>
     <li>All signals are binary, and all channels are simulated except the robot route.</li>
-    <li>On channels nobody trained for, a trellis that learns from the pilots is best, but it leaves room for improvement.</li>
+    <li>On channels nobody trained for, a trellis that learns from the pilots and then looks at the frame again is best. It does not quite reach a receiver that knows the channel.</li>
     <li>No receiver recovers from abrupt changes of a long channel.</li>
     <li>Many secondary tests are exploratory.</li>
     <li>The results do not show that any of the receivers is fit for closed-loop control.</li>
