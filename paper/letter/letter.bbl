@@ -21,6 +21,10 @@
 \providecommand{\BIBdecl}{\relax}
 \BIBdecl
 
+\bibitem{Ding2025ICI}
+D.~Ding, Y.~Pi, and C.~Chen, ``A first look at inter-cell interference in the
+  wild,'' arXiv:2508.20060, 2025.
+
 \bibitem{Docomo2024R18}
 S.~Yoshioka, M.~Okano, T.~Min, M.~Okamura, and K.~Shima, ``Advanced
   technologies for industry creation and solution co-creation in {3GPP}
@@ -31,10 +35,6 @@ Y.-P.~E. Wang, X.~Lin, A.~Adhikary, A.~Gr{\"o}vlen, Y.~Sui, Y.~Blankenship,
   J.~Bergman, and H.~S. Razaghi, ``A primer on {3GPP} narrowband {Internet of
   Things},'' \emph{IEEE Communications Magazine}, vol.~55, no.~3, pp. 117--123,
   2017.
-
-\bibitem{Ding2025ICI}
-D.~Ding, Y.~Pi, and C.~Chen, ``A first look at inter-cell interference in the
-  wild,'' arXiv:2508.20060, 2025.
 
 \bibitem{Hoeher2005SAIC}
 P.~A. Hoeher, S.~Badri-Hoeher, W.~Xu, and C.~Krakowski, ``Single-antenna
