@@ -989,6 +989,17 @@ REVIEWED_STALE.update({
     for f in ("figures/ber_bounds.png", "figures/coded.png", "figures/robot_route.png",
               "figures/qos_front.png", "figures/stream_snr.png", "paper/main.pdf",
               "paper/supplementary.pdf")})
+REVIEWED_STALE.update({
+    (_M4, out): "2026-12-28: a column header of summary.csv renamed (T to correlation_time). The counts are "
+                "inputs that the script only reads; contrasts.csv came out byte-identical in the rerun."
+    for _M4 in ("supplementary/dfe_study/strong_relays/m4_long_memory/analyse.py",)
+    for out in REGISTRY["Longer saturated channels and trellis with few states"][1]})
+REVIEWED_STALE.update({
+    (_PA, out): "2026-12-28: only the row label changed (Averaged trellis). Rerun on that day: this output "
+                "came out byte-identical, so git recorded no change to it."
+    for _PA in ("supplementary/dfe_study/strong_relays/paper_assets.py",)
+    for out in ("strong_values.tex", "strong_families.tex", "strong_contrasts.tex")
+    for out in ("paper/ieee/figures/" + out,)})
 # Additive change on 2026-12-19, appended to each output's earlier explanation so that none is lost.
 for f in ("tab_review_composite.tex", "tab_review_saturation.tex", "fig_review_relay.pdf"):
     _key = ("supplementary/dfe_study/make_review_assets.py", "supplementary/dfe_study/paper/" + f)
