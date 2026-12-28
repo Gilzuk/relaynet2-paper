@@ -10,11 +10,11 @@
 \title{Is This Packet Worth the Effort? Learned Stopping Across an Interference-Cancelling Receiver\\for Cellular IoT}
 \author{Gil~Zukerman%
 \thanks{G. Zukerman received the M.Sc. degree in electrical engineering from Tel Aviv University, Tel Aviv, Israel, and is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University (e-mail: gil.zukerman@mail.tau.ac.il). The source code and data are available from the author upon request. The test rules were written before each run.}}
-\markboth{Draft for an IEEE Communications Society letter}{Zukerman: Learned Stopping Across an Interference-Cancelling Receiver for Cellular IoT}
+\markboth{Submitted to IEEE Communications Letters}{Zukerman: Learned Stopping Across an Interference-Cancelling Receiver for Cellular IoT}
 \maketitle
 
 \begin{abstract}
-A receiver works hardest on the packets it cannot save. This matters for simple 5G devices (RedCap) with one antenna that hear a second base station on their channel. Decoding both signals together delivers \vRcGainMin{} to \vRcGainMax{} more packets in every hundred, but takes almost twice the computation. Known methods stop the channel decoder early. We decide at every step of the whole receiver whether the next step is worth its clock cycles, and state this as a stopping problem with one price for a lost packet. Tiny neural networks answer it, one for each decision. In 3GPP and measured factory channels they save \vRcSaveMin{} to \vRcSaveMax\% of the cycles and lose at most \vRcLostMax{} percentage points of the packets. This is \vRcPerfMin{} to \vRcPerfMax\% of what a perfect decision could save; the best rules with one number per decision need \vRcOneMin{} to \vRcOneMax\% more cycles. The cells are only roughly aligned, as in networks with time division duplex, and the device finds the second cell and measures its time and frequency offset itself. The same method saves \vSaveMin{} to \vSaveMax\% for NB-IoT. All cycles are counted on a simulated RISC-V processor and include the networks. The transmitter does not change.
+A receiver works hardest on the packets it cannot save. Simple 5G devices (RedCap) can also detect an interfering cell and deliver \vRcGainMin{} to \vRcGainMax{} more packets in every hundred, at almost twice the computation. We decide at every step, not only in the decoder, whether the next one is worth its clock cycles, counted on a simulated RISC-V processor. Tiny neural networks save \vRcSaveMin{} to \vRcSaveMax\% of the cycles (\vSaveMin{} to \vSaveMax\% for NB-IoT) and lose at most \vLostMax{} percentage points of the packets in 3GPP and measured channels. The device measures the offsets between the cells itself.
 \end{abstract}
 \begin{IEEEkeywords}
 Co-channel interference, early stopping, low-complexity receivers, NB-IoT, neural networks, RedCap.
@@ -30,7 +30,7 @@ Stopping early is a known remedy, but the work we know of applies it to the deco
 \subsubsection*{Contribution}
 \begin{itemize}
 \item We treat the whole receiver, with channel estimation, separation of the signals and decoding, as one stopping problem with a single price for a lost packet, and solve it with networks of 16 units.
-\item We show how close this comes to a perfect decision, and compare it with known rules and with a linear rule that has the same inputs.
+\item We show how close this comes to a perfect decision (\vRcPerfMin{} to \vRcPerfMax\% of its saving in RedCap), and compare it with known rules and with a linear rule that has the same inputs.
 \item We test RedCap in the setting of time division duplex (TDD), where 3GPP requires roughly aligned cells, and NB-IoT as a second case. The remaining offsets break joint detection with a smooth channel model. The device measures them on the synchronization signals and corrects them at 1 to 2\% more cycles per attempt.
 \item All costs are clock cycles of a complete integer program.
 \end{itemize}
