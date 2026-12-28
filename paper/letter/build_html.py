@@ -13,7 +13,7 @@ for m in re.finditer(r'\\newcommand\{\\(\w+)\}\{', (H / 'values.tex').read_text(
     macros[m.group(1)] = src[m.end():i - 1]
 tex = re.sub(r'\\(v[A-Z]\w*)(\{\})?', lambda m: macros[m.group(1)], tex)
 TIKZ = '7d650448b2af3b44'
-tikz = re.search(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', tex, re.S).group(0)
+scene, tikz = re.findall(r'\\begin\{tikzpicture\}.*?\\end\{tikzpicture\}', tex, re.S)   # the page shows setup.svg for the scene
 if hashlib.sha256(tikz.encode()).hexdigest()[:16] != TIKZ:
     raise SystemExit('the TikZ diagram changed: update FLOW and TIKZ in build_html.py (new value %s)' % hashlib.sha256(tikz.encode()).hexdigest()[:16])
 keys = re.findall(r'\\bibitem\{(\w+)\}', bbl)
@@ -64,9 +64,16 @@ FLOW = ('<svg class="flow" viewBox="0 0 640 236" role="img" aria-label="Flow of 
 FIGS = re.findall(r'\\label\{fig:(\w+)\}', tex)
 ALT = dict(real='Two charts of the correct packets in percent for RedCap and NB-IoT. Left: against the signal-to-interference ratio. The simple receiver falls to about a third under strong interference; full receiver and network stay together above 70 percent. Right: against the time offset of the other cell. Without the correction the full receiver loses most of its gain by 2 microseconds; with it the curve stays flat up to the cyclic prefix.',
   saved='Three charts of the clock cycles for RedCap and NB-IoT. Left: cycles of each receiver in percent of the full receiver; they fall from the decoder rule over one number and the linear rule to the networks, and a perfect decision needs the fewest. Middle: cycles saved against the signal-to-interference ratio, flat between 54 and 58 percent for RedCap, rising from 37 to 61 percent for NB-IoT. Right: cycles saved against packets lost for RedCap; the networks lie above the linear, one-number and decoder rules.')
+# The web page shows this larger version of the scene in Fig. 1. Its numbers must match values.tex.
+setup = (H / 'setup.svg').read_text().strip()
+v = lambda k: macros['v' + k]
+plain = re.sub(r'<[^>]+>', '', setup)
+for want in (f"{v('RcGainMin')} to {v('RcGainMax')} more", f"{v('RcSaveMin')} to {v('RcSaveMax')}% less"):
+    if want not in plain: raise SystemExit('setup.svg does not match values.tex: ' + want)
+if not float(v('RcLostMax')) <= .1 or not float(v('WasteMin')) > 50: raise SystemExit('setup.svg: check the lost packets and the wasted half')
 def figure(m):
     s = m.group(0); cap = re.search(r'\\caption\{(.*)\}\\label\{fig:(\w+)\}', s, re.S); n = FIGS.index(cap[2]) + 1
-    if n == 1: body = FLOW
+    if n == 1: body = f'<div class="frame wide">{setup}</div>' + FLOW
     else:
         svg = subprocess.run(['pdftocairo', '-svg', str(H / f'fig_{cap[2]}.pdf'), '-'], capture_output=True, text=True, check=True).stdout
         svg = re.sub(r'<\?xml.*?\?>\s*', '', svg); svg = re.sub(r'(<svg[^>]*?) width="[^"]*" height="[^"]*"', r'\1 role="img" aria-label="' + ALT[cap[2]] + r'"', svg, count=1)
@@ -104,14 +111,6 @@ for p in re.split(r'\n\s*\n', body):
     m = re.match(r'\\subsubsection\*\{(.*?)\}\s*', p)
     if m: out.append(f'<h3>{inline(m[1])}</h3>'); p = p[m.end():]
     if p: out.append(f'<p>{inline(p)}</p>')
-# Illustration for the web page only (the printed letter has no room for it). Its numbers must match values.tex.
-setup = (H / 'setup.svg').read_text().strip()
-v = lambda k: macros['v' + k]
-plain = re.sub(r'<[^>]+>', '', setup)
-for want in (f"{v('RcGainMin')} to {v('RcGainMax')} more", f"{v('RcSaveMin')} to {v('RcSaveMax')}% less"):
-    if want not in plain: raise SystemExit('setup.svg does not match values.tex: ' + want)
-if not float(v('RcLostMax')) <= .1 or not float(v('WasteMin')) > 50: raise SystemExit('setup.svg: check the lost packets and the wasted half')
-first = next(i for i, x in enumerate(out) if x.startswith('<p>')); out.insert(first + 1, f'<figure><div class="frame wide">{setup}</div><figcaption><b>The setup.</b> A sensor in a warehouse hears its own base station and a neighbouring one. This illustration is on the web page only. The measured channels of the letter come from a robot route in a factory.</figcaption></figure>')
 title = re.sub(r'\\\\\n?', ' ', re.search(r'\\title\{(.*?)\}\n', tex)[1])
 abstract = inline(re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', tex, re.S)[1]); words = inline(re.search(r'\\begin\{IEEEkeywords\}(.*?)\\end\{IEEEkeywords\}', tex, re.S)[1])
 thanks = inline(re.search(r'\\thanks\{(.*)\}\}', tex)[1]); thanks = re.sub(r'([\w.]+@[\w.]+\w)', r'<a href="mailto:\1">\1</a>', thanks)
@@ -138,7 +137,7 @@ p{margin:0 0 1rem}li{margin:.35rem 0}.cite{text-decoration:none}
 .eq{display:flex;align-items:center;background:var(--panel);border-radius:10px;padding:.7rem 1rem;margin:0 0 1rem;overflow-x:auto}.eq math{flex:1;font-size:1.15rem}
 figure{margin:1.8rem 0}figcaption,.note{color:var(--muted);font-size:.88rem;line-height:1.55;margin-top:.7rem}figcaption b,.cap b{color:var(--ink)}
 .frame{background:#fff;border:1px solid var(--line);border-radius:12px;padding:.8rem}.frame svg{display:block;width:100%;max-width:34rem;height:auto;margin:0 auto}.frame.wide svg{max-width:none;min-width:36rem}.frame.wide{overflow-x:auto}
-.flow{display:block;width:100%;height:auto}.flow .b{fill:var(--panel);stroke:var(--muted)}.flow .l{fill:none;stroke:var(--ink);stroke-width:1.4}.flow marker path{fill:var(--ink)}.flow text{font:15px var(--sans);fill:var(--ink);text-anchor:middle}.flow .q{fill:var(--teal)}.flow .n{font-weight:700;fill:var(--bg)}
+.frame+.flow{margin-top:1.2rem}.flow{display:block;width:100%;height:auto}.flow .b{fill:var(--panel);stroke:var(--muted)}.flow .l{fill:none;stroke:var(--ink);stroke-width:1.4}.flow marker path{fill:var(--ink)}.flow text{font:15px var(--sans);fill:var(--ink);text-anchor:middle}.flow .q{fill:var(--teal)}.flow .n{font-weight:700;fill:var(--bg)}
 .cap{margin:1.8rem 0 .5rem}.scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px}table{border-collapse:collapse;width:100%;min-width:620px;font-size:.86rem;font-variant-numeric:tabular-nums}
 th,td{padding:.5rem .42rem;text-align:right;border-bottom:1px solid var(--line)}thead th{background:var(--panel);color:var(--muted);font-weight:600;font-size:.84rem}thead tr:first-child th[colspan]{text-align:center}tbody th,thead th[rowspan]{text-align:left;font-weight:500}.group th{font-weight:700}tbody tr:last-child>*{border-bottom:0}.net strong{color:var(--teal)}
 .refs{padding-left:2.2rem;font-size:.92rem}.refs li:target{background:var(--soft)}footer{padding-block:2rem 3rem;color:var(--muted);font-size:.88rem}
