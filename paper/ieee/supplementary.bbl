@@ -108,4 +108,18 @@ A.~A.~M. Saleh, ``Frequency-independent and frequency-dependent nonlinear
   models of {TWT} amplifiers,'' \emph{IEEE Transactions on Communications},
   vol.~29, no.~11, pp. 1715--1720, 1981.
 
+\bibitem{FactoryTR}
+{3GPP}, ``Study on channel model for frequencies from 0.5 to 100 {GHz},'' 3rd
+  Generation Partnership Project, TR 38.901, V17.0.0, 2022.
+
+\bibitem{CA02}
+F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
+  {LoS} day 1,'' DaRUS, V1, file dichasus-ca02.tfrecords, 2022, doi:
+  10.18419/DARUS-2507.
+
+\bibitem{Zukerman2026Letter}
+G.~Zukerman, ``Is this packet worth the effort? {Learned} stopping across an
+  interference-cancelling receiver for cellular {IoT},'' 2026, manuscript in
+  preparation.
+
 \end{thebibliography}

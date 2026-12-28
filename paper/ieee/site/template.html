@@ -137,7 +137,7 @@ footer p{max-width:52rem}
   <div>
    <p class="kicker">Two-hop relay communication &middot; Neural receivers</p>
    <h1>{{title}}</h1>
-   <p class="lede">When can a compact neural receiver replace classical equalization or decoding in a nonlinear two-hop link? Only if the link still meets its service requirement &mdash; and for a receiver that adapts online, a low average bit error rate may conceal blocks in which adaptation fails.</p>
+   <p class="lede">Does a neural network make the better relay? Learning from data pays off, but the network is seldom the part that matters.</p>
    <p class="byline">Gil Zukerman</p>
    <p class="affil">Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University</p>
    <p class="status">Manuscript prepared for submission to IEEE TMLCN &middot; December 2026</p>
@@ -177,12 +177,12 @@ footer p{max-width:52rem}
 <nav class="toc" aria-label="Sections">
  <div class="wrap"><ul>
   <li><a href="#abstract">Abstract</a></li>
-  <li><a href="#questions">Questions</a></li>
-  <li><a href="#feedback">Feedback</a></li>
-  <li><a href="#replacement">Decoding</a></li>
+  <li><a href="#problem">Problem</a></li>
+  <li><a href="#solution">Solution</a></li>
+  <li><a href="#new">What is new</a></li>
+  <li><a href="#short">Short channels</a></li>
+  <li><a href="#long">Long channels</a></li>
   <li><a href="#route">Robot route</a></li>
-  <li><a href="#budget">Budget</a></li>
-  <li><a href="#streaming">Streaming</a></li>
   <li><a href="#conclusion">Conclusion</a></li>
   <li><a href="#reproduce">Reproduce</a></li>
   <li><a href="#cite">Cite</a></li>
@@ -198,52 +198,48 @@ footer p{max-width:52rem}
  </div>
 </section>
 
-<section id="questions">
+<section id="problem">
  <div class="wrap">
   <div class="prose">
-   <p class="eyebrow">Overview</p>
-   <h2>Four questions and what the experiments show</h2>
-   <p>A two-hop receiver makes two different decisions. The equalizer estimates transmitted symbols in the presence of delayed reflections; the channel decoder uses redundancy across symbols to recover the information bits. The relay forwards hard decisions, so errors on the second hop limit how much a better first-hop detector can help. The paper therefore measures performance at the destination. For the coded links it reports, for each receiver, the first tested SNR that meets a mean BER target and the first that meets it on at least 90% of blocks.</p>
+   <p class="eyebrow">The problem</p>
+   <h2>A relay must read a damaged signal</h2>
+   <p>A small sensor on a moving machine cannot reach its gateway, so a relay in between receives each report and passes it on. Echoes smear each symbol over the next ones, and a cheap amplifier driven close to its limit weakens the strong parts of the signal. If the relay misreads a symbol, the error travels on.</p>
+   <p>A neural network can learn such distortion from examples. But is it worth it in a relay, and if not, what should the relay use?</p>
   </div>
-  <ol class="questions">
-   <li>
-    <span class="qnum">1</span>
-    <h3>What does learning add to feedback?</h3>
-    <p>On a saturated three-tap channel at 10&nbsp;dB per hop, learned decision feedback lowers relay BER from 0.01400 to 0.01079 relative to least squares. A four-state detector that knows the nominal taps and the amplifier law reaches 0.00685. A trellis fitted to the same data, and a relay that decodes, gain more.</p>
-    <a href="#feedback">Learned feedback &rarr;</a>
-   </li>
-   <li>
-    <span class="qnum">2</span>
-    <h3>What does replacement cost?</h3>
-    <p>On a simulated 64-path channel at 70&nbsp;Hz, a two-unit neural equalizer and a linear DFE, both with soft Viterbi decoding, first meet a mean destination BER of 10<sup>&minus;3</sup> at 12&nbsp;dB per hop. Only 178 of 200 neural blocks meet the target, against 187 of 200 classical blocks. A learned parity readout in place of the decoder moves the crossing to 14&nbsp;dB.</p>
-    <a href="#replacement">Replacing the decoder &rarr;</a>
-   </li>
-   <li>
-    <span class="qnum">3</span>
-    <h3>Can learning lower the cost of adaptation?</h3>
-    <p>In 19 of 35 scenario&ndash;target pairs both controller families meet the mean and block requirements on fresh trials. In all 19 the selected classical controller uses fewer modeled relay operations per correct destination bit; the median neural premium is 4.31%.</p>
-    <a href="#budget">Common budget &rarr;</a>
-   </li>
-   <li>
-    <span class="qnum">4</span>
-    <h3>Do sequence models help a streaming relay?</h3>
-    <p>With every adaptation step tuned, a 22-input linear DFE is the best of eight receivers at 70&nbsp;Hz. Neither a one-layer transformer encoder nor an LSTM block reaches it at any Doppler value, at {{st:SeqLo}} to {{st:SeqHi}} times its operations.</p>
-    <a href="#streaming">Streaming trials &rarr;</a>
-   </li>
-  </ol>
  </div>
 </section>
 
-<section id="feedback">
+<section id="solution">
  <div class="wrap">
   <div class="prose">
-   <p class="eyebrow">Short-memory channel</p>
-   <h2>Learned decision feedback under saturation</h2>
-   <p>The paper derives a conditional decision threshold for a saturating three-tap channel and bounds the loss from using a linear-channel threshold. It then compares least-squares (LS) and neural decision-feedback equalizers with identical training examples, input windows and decision delays.</p>
-   <p>A learned score improves on LS when both have the same observations and feedback. A sequence detector with the amplifier law and nominal taps performs better at the same lookahead. On the longer channels, observation span and pilot acquisition limit performance even with online adaptation.</p>
-   <p>The comparison with stronger relays uses the saturated channel with three, five and seven taps. Without a code, the learned DFE beats a linear and a Volterra DFE fitted to the same data; at 10&nbsp;dB the Volterra DFE makes 11.7% more errors. ViterbiNet makes 29.4% fewer errors than the learned DFE, and a plain trellis that averages its branch values from the training data does best, with fewer multiplications for up to seven taps.</p>
-   <p>With a rate-1/2 code at 5&nbsp;dB, a relay with the learned DFE that forwards symbol decisions fails 99.8% of blocks. When it decodes and re-encodes, 21.4% fail. With the averaged trellis this falls to 7.7%, and with iteration between equalizer and decoder to 0.2%. A relay that decodes must wait for a whole frame.</p>
-   <p>A further test uses channels the receivers were not fitted to and only 10 or 25 pilots. Receivers with stored knowledge fall far behind a trellis that estimates its branch values from the pilots. At 10&nbsp;dB that trellis still makes 33.1% more errors than one that knows the channel, but a neural channel estimate does not use this room: it makes 1.7% more errors than the classical one. The stop rule fixed before the test therefore ended this direction.</p>
+   <p class="eyebrow">The solution</p>
+   <h2>Learn from data, with the simplest structure that can</h2>
+   <p><b>When the smearing is short,</b> the relay compares whole sequences of symbols with what it received. This is a trellis. Instead of a formula or a network, it uses the average of the training examples. Then the relay corrects the remaining errors with the channel code before it forwards the report.</p>
+   <p><b>When the smearing is long and changes,</b> the relay uses a linear filter with feedback, which follows the channel, together with a decoder. If the decoder has doubts about a frame, the relay processes that frame a second time.</p>
+  </div>
+ </div>
+</section>
+
+<section id="new">
+ <div class="wrap">
+  <div class="prose">
+   <p class="eyebrow">What is new</p>
+   <h2>An explanation, two recipes and a fair test</h2>
+   <p>Equalizers, trellises and neural receivers all exist. We found no comparison that puts them inside a relay with the same data, inputs and delay, and judges the result at the destination.</p>
+   <p>The paper explains in closed form why fitting to data helps behind a saturated amplifier: the receiver must subtract less of each echo than the channel suggests. It gives a recipe for short channels and one for long channels. And it tests every receiver by its average error, by how many blocks are good enough and by its arithmetic.</p>
+  </div>
+ </div>
+</section>
+
+<section id="short">
+ <div class="wrap">
+  <div class="prose">
+   <p class="eyebrow">Experiments</p>
+   <h2>Short channels with a saturated amplifier</h2>
+   <p>Learning the decision helps. With the same data and inputs, a small neural equalizer lowers the errors of the relay by 22.9% at 10&nbsp;dB, and those at the destination by 8.4%. The gain fades at high SNR.</p>
+   <p>A trellis helps more. The averaged trellis makes 36.0% fewer errors than the neural equalizer, and ViterbiNet, which puts a network inside the trellis, does not improve on it.</p>
+   <p>One might expect the network to win when the smearing gets longer, because the trellis then grows. It does not. With 9 and 11 taps at 10&nbsp;dB, a trellis that keeps only four candidates makes 11.4% fewer errors than the neural equalizer, and needs far less arithmetic. A network four times larger does not change this.</p>
+   <p>Decoding at the relay helps most. At 5&nbsp;dB, a relay that forwards the decisions of the neural equalizer fails 99.8% of blocks. If it decodes first, 21.4% fail, and with the averaged trellis 7.7%. The price is the delay of one frame.</p>
   </div>
   <figure>
    <div class="frame"><img {{fig:ber_bounds}} loading="lazy" alt="Two panels against nominal SNR per hop from 0 to 20 dB. Left: destination BER of the LS-DFE and the learned DFE, with a genie lower bound and a perfect-relay floor. Right: percentage excess of each receiver over the genie bound, largest at middle SNR and near zero at high SNR; the learned DFE stays below the LS-DFE."></div>
@@ -252,60 +248,19 @@ footer p{max-width:52rem}
  </div>
 </section>
 
-<section id="replacement">
+<section id="long">
  <div class="wrap">
   <div class="prose">
-   <p class="eyebrow">Longer channels, coded links</p>
-   <h2>Replacing the equalizer, then the decoder</h2>
-   <p>Both nodes decode a rate-1/2 convolutional code, and the relay re-encodes its decisions. The linear DFE and the two-unit network (NN2) adapt on pilots and then on their own hard decisions. A separate logistic readout learns 15 weights on code-specific parity products and runs without a parallel equalizer or trellis; it still uses decision feedback, explicit code structure and frame buffering.</p>
-   <p>On the 64-path channel, retaining soft Viterbi decoding with a two-unit equalizer meets the mean 10<sup>&minus;3</sup> target at the same sampled SNR as a linear DFE, but with about twice the errors, and 178 blocks pass against 187. Its symbol decisions are almost always those of a linear rule, so the difference arises in online training. Tuning the adaptation steps lowers the required SNR of every chain by 1&ndash;2&nbsp;dB, and the network still trails. Eliminating the decoding trellis with a code-specific parity readout costs two decibels relative to the linear DFE and soft decoder under either criterion.</p>
+   <p class="eyebrow">Experiments</p>
+   <h2>Long channels that change</h2>
+   <p>Here the network has to learn while it operates. On a channel with 64 paths, a network with two units meets the target at the same tested SNR as the linear filter, but makes about twice the errors. Its decisions are almost exactly those of a linear rule.</p>
+   <p>In a simulated factory hall, the 22-input linear filter is the best of eight receivers at 70&nbsp;Hz. At 5&nbsp;Hz the small network leads by {{st:TunedFive}} percentage points, at {{st:NNcost}} times the operations. Transformer and LSTM networks are worse everywhere, at {{st:SeqLo}} to {{st:SeqHi}} times the operations.</p>
+   <p>A second look at doubtful frames improves the linear filter itself: frame errors fall from 1.71% to 1.25% in the hall and from 1.82% to 0.80% on the 64-path channel.</p>
   </div>
   <figure>
    <div class="frame"><img {{fig:coded}} loading="lazy" alt="Two panels of destination information BER against nominal SNR per hop from 8 to 20 dB at 70 Hz, for a 64-path channel and for ETU. Four chains: DFE with soft Viterbi has the lowest BER, NN2 with soft Viterbi is next, and NN2 with hard Viterbi and NN2 with a parity readout are highest and nearly overlap."></div>
    <figcaption><b>Coded destination BER over 200 independent blocks per point</b> (1.52 million information bits). Soft and hard refer to the input to the channel decoder. The linear DFE with soft Viterbi recorded zero errors at 20&nbsp;dB in (a), omitted on the log scale.</figcaption>
   </figure>
- </div>
-</section>
-
-<section id="route">
- <div class="wrap">
-  <div class="prose">
-   <p class="eyebrow">Measured first hop</p>
-   <h2>One factory robot route</h2>
-   <p>The first hop is replayed from 200 snapshots, equally spaced by chronological rank, of a single 22.4-minute line-of-sight robot trip in the DICHASUS CA02 recording at ARENA2036, Stuttgart (<a href="https://doi.org/10.18419/DARUS-2507">DaRUS</a>). The second hop, payload, noise and amplifier distortion are simulated.</p>
-   <p>At a nominal 14&nbsp;dB per hop, one snapshot, 15.1&nbsp;dB below mean channel power, accounts for over 97% of each short receiver's errors. A block pass rate alone can conceal severe errors during such a fade.</p>
-  </div>
-  <figure>
-   <div class="frame"><img {{fig:robot_route}} loading="lazy" alt="Left: the robot's path in local coordinates, coloured from purple to yellow with time, with the replay snapshots marked and snapshot 32 starred. Right: relative channel power of each snapshot over the trip, with one deep fade of minus 15.1 dB at 4 minutes 9 seconds."></div>
-   <figcaption><b>Robot trajectory at ARENA2036, Stuttgart, from DICHASUS CA02.</b> (a) The line connects 32,234 recorded positions in time order. Dots mark the 200 snapshots used for replay. Colors progress from purple to yellow with elapsed time in both panels. (b) Projected first-hop energy relative to its mean across snapshots. The star marks snapshot 32 (zero-based), the deepest sampled fade, at 249.3&nbsp;s. The simulation uses only the marked samples.</figcaption>
-  </figure>
- </div>
-</section>
-
-<section id="budget">
- <div class="wrap">
-  <div class="prose">
-   <p class="eyebrow">Selective adaptation</p>
-   <h2>What learning adds under a common budget</h2>
-   <p>Both nodes use a 46-input normalized least-mean-square (NLMS) DFE with hard decisions, and a frozen 25-parameter network controls the NLMS step. Under strong first-hop saturation, on 1000 fresh blocks, it lowered relay BER from 0.006044 with a fixed step to 0.005904. A cheaper rule skips updates when the squared decision error is small relative to its running average. Against skipping alone, the balanced neural policy reduced destination BER from 0.005773 to 0.005710, while its relay cost rose from 201.4 to 213.7 operation units per correct destination bit. Both cost less than updating on every symbol (242.8 units).</p>
-   <p>For each scenario and receiver family, the least costly policy was selected that keeps the mean destination BER at most <i>b</i> and has at least a fraction <i>p</i> of blocks at or below <i>b</i>. Both families passed in 19 of 35 scenario&ndash;target pairs. In all 19 the selected neural policy cost more, by 3.52&ndash;5.59% (median 4.31%).</p>
-  </div>
-  <figure>
-   <div class="frame"><img {{fig:qos_front}} loading="lazy" alt="Seven small scatter plots of destination BER times 1000 against relay operation units per correct destination bit, for 5, 20 and 70 Hz, strong saturation, 10 dB, 18 dB and a phase change. Classical and neural policies are marked separately and a line joins the Pareto frontier."></div>
-   <figcaption><b>Eleven relay policies on 600 fresh paired blocks per panel.</b> Smaller values are preferable on each axis. Lines join nondominated sample means, without imposing the block constraint. Each panel varies one condition from 20&nbsp;Hz, 14&nbsp;dB per hop and <i>A</i>&nbsp;=&nbsp;1.2. Strong saturation uses <i>A</i>&nbsp;=&nbsp;0.65. The phase change is 45&deg;. Vertical scales differ.</figcaption>
-  </figure>
- </div>
-</section>
-
-<section id="streaming">
- <div class="wrap">
-  <div class="prose">
-   <p class="eyebrow">Revision 2 addition &middot; exploratory</p>
-   <h2>Streaming trials with counted operations</h2>
-   <p>The streaming benchmark runs a simulated 120&nbsp;&times;&nbsp;60&nbsp;m factory hall at 14&nbsp;dB per hop with maximum Doppler 5, 20 or 70&nbsp;Hz, and sends 4096 pilots and 38 coded frames per block. Every receiver adapts online by the same normalized update, on pilots first and then on its own hard decisions.</p>
-   <p>Ten runs on a second host with the same trials left every decision unchanged. Across runs and Doppler values, NN2 met the FR2 one-slot budget in {{st:RepNNlo}}&ndash;{{st:RepNNhi}}% of blocks and the DFE in {{st:RepDFElo}}&ndash;{{st:RepDFEhi}}%. The deadline counts therefore describe the host as much as the receiver, and the trials set the clock aside. Counted from the two kernels, NN2 needs 264 operations per symbol and the DFE 147, plus 16 per symbol for decoding in both. Every deadline then requires a processor {{st:Ratio}} times faster for NN2, or {{st:RatioLo}}&ndash;{{st:RatioHi}} times for other costs of tanh and division.</p>
-  </div>
-
   <p class="table-title" id="stream-table-title">Correct relay frames (%) on 2000 paired trials at 14&nbsp;dB per hop</p>
   <div class="table-scroll" role="region" aria-labelledby="stream-table-title" tabindex="0">
    <table>
@@ -317,14 +272,19 @@ footer p{max-width:52rem}
    </table>
   </div>
   <p class="legend-note">Each receiver uses its decision-directed step tuned per Doppler value on separate trials. Operations per symbol exclude decoding; the counts for the sequence models are approximate. The highest value per column is highlighted. DFE-22 and NN2-22 read 22 inputs: eight samples and six decisions.</p>
+ </div>
+</section>
 
+<section id="route">
+ <div class="wrap">
   <div class="prose">
-   <p>Only the two-unit networks exceed the 22-input DFE, at 5&nbsp;Hz: NN2 by {{st:TunedFive}} {{st:TunedFiveCI}} percentage points of correct frames at {{st:NNcost}} times the operations, and NN2-22 by {{st:TunedSmallFive}} {{st:TunedSmallFiveCI}}. Their BER differences there are unresolved. At 70&nbsp;Hz the 22-input DFE leads all eight receivers. The sequence models are worse at every Doppler value; the bidirectional LSTM comes closest, {{st:BiSeventy}} points behind at 70&nbsp;Hz. Brackets are paired 95% bootstrap intervals.</p>
-   <p>Fewer inputs help the DFE at 70&nbsp;Hz: with 22 inputs it has {{st:InRep}} {{st:InRepCI}} points more correct frames than with 46. Most of this gain comes from faster adaptation, because the extra decisions raise the input energy that normalizes each update.</p>
+   <p class="eyebrow">Measured channel</p>
+   <h2>One robot route in a factory</h2>
+   <p>We also replayed 200 snapshots of a channel measured along the route of a robot at ARENA2036, Stuttgart (<a href="https://doi.org/10.18419/DARUS-2507">DaRUS</a>). A single deep fade causes over 97% of the errors. The snapshots come from one route and do not test continuous tracking.</p>
   </div>
   <figure>
-   <div class="frame"><img {{fig:stream_snr}} loading="lazy" alt="Three columns for 5, 20 and 70 Hz. Top row: percentage of relay frames with errors against SNR per hop from 0 to 20 dB for DFE-22, the 46-input DFE, NN2-22 and NN2; the curves overlap at 5 and 20 Hz and the DFEs are lower at 70 Hz. Bottom row: NN2 minus DFE-22 in correct frames, which dips well below zero at low SNR in every column, is slightly positive in the middle of the range at 5 and 20 Hz, and stays negative at 70 Hz."></div>
-   <figcaption><b>Tuned streaming receivers from 0 to 20&nbsp;dB per hop.</b> Top: relay frames with at least one bit error. Bottom: NN2 minus DFE-22 in correct relay frames, with pointwise paired 95% intervals. Vertical scales differ in the bottom row. Between 0 and 20&nbsp;dB the tuned NN2 leads DFE-22 only from 9 to 16&nbsp;dB at 5&nbsp;Hz and from 10 to 14&nbsp;dB at 20&nbsp;Hz, by at most {{st:SnrPeak}} points, and its BER is never lower.</figcaption>
+   <div class="frame"><img {{fig:robot_route}} loading="lazy" alt="Left: the robot's path in local coordinates, coloured from purple to yellow with time, with the replay snapshots marked and snapshot 32 starred. Right: relative channel power of each snapshot over the trip, with one deep fade of minus 15.1 dB at 4 minutes 9 seconds."></div>
+   <figcaption><b>Robot trajectory at ARENA2036, Stuttgart, from DICHASUS CA02.</b> (a) The line connects 32,234 recorded positions in time order. Dots mark the 200 snapshots used for replay. Colors progress from purple to yellow with elapsed time in both panels. (b) Projected first-hop energy relative to its mean across snapshots. The star marks snapshot 32 (zero-based), the deepest sampled fade, at 249.3&nbsp;s. The simulation uses only the marked samples.</figcaption>
   </figure>
  </div>
 </section>
@@ -334,17 +294,16 @@ footer p{max-width:52rem}
   <p class="eyebrow">Conclusion</p>
   <h2>What to build first</h2>
   <div class="callout">
-   <p>For periodic industrial telemetry, the linear DFE with soft decoding is the preferred implementation among those tested on this CPU. On short saturated channels, the paper would start from the averaged trellis and a relay that decodes, if one frame of delay is acceptable. The clearest gain from learning is the twelve-unit DFE on the short saturated channel, where a trellis does better still. Adjusting the adaptation step under strong saturation is a possible further role, but the observed reduction in errors over skipping alone costs extra arithmetic. For the service targets studied, the paper would first implement classical update skipping and test any learned correction against that baseline.</p>
+   <p>On short saturated channels, start from the averaged trellis and a relay that decodes. On long channels, start from the linear filter with soft decoding, and give doubtful frames a second look. Compare any network with these receivers first, at the destination and block by block.</p>
   </div>
   <div class="limits">
-   <h3>Scope</h3>
+   <h3>Limits</h3>
    <ul>
-    <li>The simulations do not model a particular factory or its traffic.</li>
-    <li>The coded experiment and the streaming trials are exploratory.</li>
-    <li>On unfamiliar channels with few pilots, a neural channel estimate gave no consistent gain over classical ones. Whether another estimator can use the room that remains when the amplifier law is unknown is open.</li>
-    <li>The robot snapshots describe one route and cannot establish continuous tracking or independent field reliability.</li>
-    <li>The service-target counts share blocks and are descriptive; they cannot establish a service guarantee.</li>
-    <li>The results do not establish suitability for closed-loop control.</li>
+    <li>All signals are binary, and all channels are simulated except the robot route.</li>
+    <li>On channels nobody trained for, a trellis that learns from the pilots is best, but it leaves room for improvement.</li>
+    <li>No receiver recovers from abrupt changes of a long channel.</li>
+    <li>Many secondary tests are exploratory.</li>
+    <li>The results do not show that any of the receivers is fit for closed-loop control.</li>
    </ul>
   </div>
  </div>
@@ -366,7 +325,7 @@ footer p{max-width:52rem}
 <pre id="bibtex"><code>@unpublished{Zukerman2026Compact,
   author = {Gil Zukerman},
   title  = {{{title}}},
-  note   = {Author manuscript, revision 3},
+  note   = {Author manuscript, revision 4},
   year   = {2026},
   url    = {https://gilzuk.github.io/relaynet2-paper/}
 }</code></pre></div>

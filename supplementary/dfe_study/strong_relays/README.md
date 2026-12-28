@@ -1,6 +1,6 @@
 # Stronger relays on the saturated channel
 
-The comparison of Section VI-E and the matching supplementary section: the compact learned DFE against a Volterra DFE,
+The comparison of Section V-B and V-D and the matching supplementary section: the compact learned DFE against a Volterra DFE,
 ViterbiNet with online training, a trellis with a learned table of branch means, and coded relays with soft decoding.
 
 - `m2_strong_relays/`: protocol, code, error counts per block and results, with a README. Copied from
@@ -10,6 +10,7 @@ ViterbiNet with online training, a trellis with a learned table of branch means,
   neural DFE). The rest of that experiment is not used in the article.
 - `m3_unfamiliar/`: the test on unfamiliar channels with few pilots (Supplementary Section S28), with a README. Copied from
   `experiments/m3_unfamiliar` of the same repository; protocol `75c36831`, results `1fc3268b`.
+- `m4_long_memory/`: channels with up to 11 taps and a trellis with few states (Article Section V-C, Supplementary Section S40).
 - `unfamiliar_assets.py`: the same as `paper_assets.py`, for that test.
 - `paper_assets.py`: writes the article's tables, numbers and figure from the committed results. It simulates nothing.
 

@@ -22,3 +22,6 @@ Everything else is exploratory. All families and receivers are reported.
 
 ## Known before this commit
 Two families were fitted (slow and gentle profile with 11 taps, 10 dB). Validation BER of the first hop: slow, T=50: L .0906, V .0805, N .0754, T .0629, R4 .0718, R16 .0650, R64 .0639; gentle, static: L .0240, V .0212, N .0195, T .0151, R4 .0169, R16 .0151, R64 .0151. These two fits are kept.
+
+## Added after the test (exploratory)
+31 of the 36 selected learned DFEs have 24 units, the largest size allowed. `wide.py` therefore fits 48 and 96 units on the 12 primary families at 10 dB and scores them on the same test blocks. The trellises are unchanged. The result is reported whatever it is.

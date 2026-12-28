@@ -615,6 +615,10 @@ REGISTRY = {
         "supplementary/dfe_study/letter_gain/3gpp/real/energy.py", ["supplementary/dfe_study/letter_gain/3gpp/real/energy.csv", "supplementary/dfe_study/letter_gain/3gpp/real/budget.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
     "Letter: work against lost packets for all prices": (
         "supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.py", ["supplementary/dfe_study/letter_gain/3gpp/real/tradeoff.csv"], ["not in the article; paper/letter/letter.tex, supplementary/dfe_study/letter_gain/README.md"]),
+    "Longer saturated channels and trellis with few states": (
+        "supplementary/dfe_study/strong_relays/m4_long_memory/analyse.py", ["supplementary/dfe_study/strong_relays/m4_long_memory/counts/test_%s_L%d_T%d_%d.npz" % (p, L, T, s) for p in ("gentle", "slow") for L in (7, 9, 11) for T in (0, 1000, 50) for s in (10, 15)] + ["supplementary/dfe_study/strong_relays/m4_long_memory/results/summary.csv", "supplementary/dfe_study/strong_relays/m4_long_memory/results/contrasts.csv"], ["Section V-C, Supplementary Section S40"]),
+    "Longer saturated channels, larger networks": (
+        "supplementary/dfe_study/strong_relays/m4_long_memory/wide.py", ["supplementary/dfe_study/strong_relays/m4_long_memory/counts/wide_%s_L%d_T%d_10.npz" % (p, L, T) for p in ("gentle", "slow") for L in (9, 11) for T in (0, 1000, 50)] + ["supplementary/dfe_study/strong_relays/m4_long_memory/results/wide.csv"], ["Section V-C, Supplementary Section S40"]),
     "Width check: Section X receivers against a linear rule": (
         "supplementary/dfe_study/width_check/section_x.py", ["supplementary/dfe_study/width_check/section_x.csv"], ["Supplementary Section S30"]),
     "Width check: wider online networks": (

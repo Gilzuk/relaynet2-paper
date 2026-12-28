@@ -1,8 +1,8 @@
 # Compact Neural Equalization and Decoding in Nonlinear Two-Hop Links
 
-**Current IEEE manuscript** · [R3, IEEE TMLCN format](main.pdf) · 17 pages · 25 December 2026
+**Current IEEE manuscript** · [R4, IEEE TMLCN format](main.pdf) · 8 pages · 28 December 2026
 
-[Supplement R3](supplementary.pdf) · 40 pages. Run `bash build.sh` in this directory with the supplied bibliographies.
+[Supplement R4](supplementary.pdf) · 51 pages. Run `bash build.sh` in this directory with the supplied bibliographies.
 
 The R1 and R2 snapshots (IEEE Open Journals format) are in relaynet2 at `6986d1b2`, under `paper/ieee/`. See the [experiment history](EXPERIMENTS.md) and [replication guide](REPRODUCE.md). This article is maintained separately from the thesis.
 
@@ -18,9 +18,9 @@ Run `python paper/ieee/secondary.py` from the repository root with NumPy, SciPy,
 
 The fixed-effective-SNR figure uses the 200 existing blocks per setting. The paired difference in panel (b) is retrained MLP minus nonlinear DFE, opposite the sign of the last column in the original saturation table. The intervals describe variation across blocks conditional on fitted networks. The follow-up study is separate. Run python supplementary/dfe_study/make_review2_assets.py to regenerate its plots and tables from the archived CSVs and summary. The study comes from 529f4a20. In the merged version integer error totals identify a tie in block 267 at A=0.45. The corrected S2 sign test uses 843 of 999 non-tied blocks. The 20 PyTorch pairs include the initial three seeds. Keep them separate from the 20 NumPy transfer pairs.
 
-## Structure, 18 December 2026
+## Structure, 28 December 2026
 
-The main paper isolates the contribution of learned feedback, then tests the limits of the comparison. Section VIII evaluates acquisition and a separate standalone coded receiver. The supplement includes the secondary studies and detailed online protocol. See [FOCUSED.md](../../supplementary/dfe_study/transfer200/FOCUSED.md) for replication, including the per-SNR results and service targets.
+The article follows one line: the problem, the solution, what exists today, what is new, the background and the idea of the experiments, then the experiments, the choice of a receiver and the limits. Numbers start in the experiment sections. The full detail is in Supplementary Sections S32 to S40. Notes below that name older sections use the R3 numbers; [EXPERIMENTS.md](EXPERIMENTS.md) maps them to the new ones. See [FOCUSED.md](../../supplementary/dfe_study/transfer200/FOCUSED.md) for replication, including the per-SNR results and service targets.
 
 ## Where the numbers come from
 
