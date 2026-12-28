@@ -104,6 +104,14 @@ for p in re.split(r'\n\s*\n', body):
     m = re.match(r'\\subsubsection\*\{(.*?)\}\s*', p)
     if m: out.append(f'<h3>{inline(m[1])}</h3>'); p = p[m.end():]
     if p: out.append(f'<p>{inline(p)}</p>')
+# Illustration for the web page only (the printed letter has no room for it). Its numbers must match values.tex.
+setup = (H / 'setup.svg').read_text().strip()
+v = lambda k: macros['v' + k]
+plain = re.sub(r'<[^>]+>', '', setup)
+for want in (f"{v('RcGainMin')} to {v('RcGainMax')} more", f"{v('RcSaveMin')} to {v('RcSaveMax')}% less"):
+    if want not in plain: raise SystemExit('setup.svg does not match values.tex: ' + want)
+if not float(v('RcLostMax')) <= .1 or not float(v('WasteMin')) > 50: raise SystemExit('setup.svg: check the lost packets and the wasted half')
+first = next(i for i, x in enumerate(out) if x.startswith('<p>')); out.insert(first + 1, f'<figure><div class="frame wide">{setup}</div><figcaption><b>The setup.</b> A sensor in a warehouse hears its own base station and a neighbouring one. This illustration is on the web page only. The measured channels of the letter come from a robot route in a factory.</figcaption></figure>')
 title = re.sub(r'\\\\\n?', ' ', re.search(r'\\title\{(.*?)\}\n', tex)[1])
 abstract = inline(re.search(r'\\begin\{abstract\}(.*?)\\end\{abstract\}', tex, re.S)[1]); words = inline(re.search(r'\\begin\{IEEEkeywords\}(.*?)\\end\{IEEEkeywords\}', tex, re.S)[1])
 thanks = inline(re.search(r'\\thanks\{(.*)\}\}', tex)[1]); thanks = re.sub(r'([\w.]+@[\w.]+\w)', r'<a href="mailto:\1">\1</a>', thanks)
