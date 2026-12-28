@@ -11,3 +11,5 @@ paper/ieee/*.build
 __pycache__/
 *.pyc
 paper/letter/*.build
+paper/letter/letter-overleaf.zip
+paper/letter/letter-assets.zip
