@@ -58,9 +58,14 @@ the source commits in `paper/ieee/README.md`). The paper's *Data and Code Availa
 links this repository, and Supplementary Section S29 also links relaynet2. `provenance_audit.py` is relaynet2's, limited to the experiments present
 here.
 
+Added on 2026-12-21: the two inputs of `paper/ieee/make_figures.py`, so it runs here and rewrites its
+four outputs byte-identically: `supplementary/seminar/` (with `seminar_constellations.json`, from the
+branch above at `1b7a65fb`) and `e6_unknown_channel_results/e6_partial_ported_results.npy` (the
+committed data of thesis Fig. 6.5(a), the same file on relaynet2 `main`).
+
 Not included: the thesis and its experiments, the `relaynet` simulation package, and the defense
-and seminar material. `paper/ieee/make_figures.py` reads the thesis results of relaynet2 and runs only in a
-relaynet2 checkout. `paper/ieee/check_numbers.py` runs here and reads the thesis chapters from a
+material. The five figures copied from the thesis (`canonical_qpsk_rayleigh_ci.png`, `e6_*`) are
+regenerated only in relaynet2. `paper/ieee/check_numbers.py` runs here and reads the thesis chapters from a
 relaynet2 clone named by `THESIS_REPO` (default `../relaynet2`).
 
 ## License
