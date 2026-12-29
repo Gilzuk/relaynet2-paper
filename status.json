@@ -1,0 +1,13 @@
+{
+ "runner": "d7ee0f0e",
+ "time": 1798530485.1986768,
+ "state": "running",
+ "slots": 2,
+ "gpus": 1,
+ "branches": {
+  "claude/colab-hello": "watched, folder colab_hello",
+  "claude/letter-linearity": "watched, folder supplementary/dfe_study"
+ },
+ "jobs": [],
+ "recent": []
+}
