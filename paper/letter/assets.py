@@ -97,17 +97,11 @@ assert etu.fewer < 0 and etu.lo < 0 < etu.hi
 V['PairNbMean'] = f'{100 * pn.fewer.mean():.1f}'
 V['EtuLow'] = f'{100 * etu.lo:.2f}'
 V['EtuHigh'] = f'{100 * etu.hi:.2f}'
-# Exploratory single-seed search. Retain only sets matching all four channels.
-az = pd.read_csv(E / 'all_sets.csv')
-assert not az.duplicated(['receiver', 'places', 'channel']).any()
-assert az.groupby('receiver').places.nunique().to_dict() == dict(rc=30, nb=62)
-eligible = az.groupby(['receiver', 'places']).filter(
-    lambda x: len(x) == 4 and x.covered.eq(True).all())
-assert eligible.groupby('receiver').places.nunique().to_dict() == dict(rc=26, nb=47)
-am = eligible.groupby(['receiver', 'number', 'places']).saved.mean()
-assert am['rc', 3].idxmax() == 135 and am['nb', 4].idxmax() == 2356
-for w, prefix in [('rc', 'Rc'), ('nb', 'Nb')]:
-    V[prefix + 'Eligible'] = str(eligible.loc[eligible.receiver == w, 'places'].nunique())
+# every set of single decisions, three trainings (subset_seeds.py); only sets matched on all channels in all trainings
+for w, prefix, n, best, total, key in (('rc', 'Rc', 3, 135, 30, 'ThreeRc'), ('nb', 'Nb', 4, 2356, 62, 'FourNb')):
+    az = pd.read_csv(E / f'subsets_{w}_seeds.csv'); assert len(az) == 12 * total and not az.duplicated(['places', 'channel', 'seed']).any()
+    ez = az.groupby('places').filter(lambda x: x.covered.all()); V[prefix + 'Eligible'] = str(ez.places.nunique()); am = ez[ez.number == n].groupby(['seed', 'places']).saved.mean()
+    assert all(am[s].idxmax() == best for s in range(3)); V[key] = f"{100 * (1 / (1 - ez[ez.places == best].fewer.mean()) - 1):.0f}"
 ag = lambda w, k: (lambda x: f'{100 * x:.1f}')((1 / (1 - ct(w, k).fewer) - 1).mean()); V['AloneRc'], V['AloneNb'] = ag('rc', 'network together against network alone'), ag('nb', 'network together against network alone'); va = lambda w: ct(w, 'value against network together').fewer.mean(); V['ValueRc'] = f"{100 * va('rc'):.0f}"; assert abs(va('nb')) < .005
 ow = ct('nb', 'linear own cost'); assert (ow.lo > 0).all(); two('Own', ow.fewer); assert (ct('rc', 'linear own cost').fewer > ct('rc', 'linear together').fewer).all()
 fl = fd[fd.faster == 10].groupby('receiver')[['saved', 'saved_linear']].mean(); V['FastRc'], V['FastNb'] = (f'{100 * (1 - (1 - fl.saved[w]) / (1 - fl.saved_linear[w])):.0f}' for w in ('rc', 'nb'))

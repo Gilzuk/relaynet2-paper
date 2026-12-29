@@ -1,4 +1,4 @@
-"""Optional three-seed sensitivity analysis on archived CRC packet traces.
+"""Every set of single decisions with three trainings, on archived CRC packet traces.
 
 Use the same seven tuning prices and cost convention as the single-seed
 search in policy.py. Each training uses its own all-gates delivery target.

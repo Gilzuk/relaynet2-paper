@@ -2,13 +2,15 @@ Dear Editor,
 
 please consider the letter "Is This Packet Worth the Effort? Learned Stopping Across an Interference-Cancelling Receiver for Cellular IoT" for IEEE Communications Letters.
 
-We study where a single-antenna receiver should stop processing a packet under co-channel interference. A common penalty for packet loss links decisions before joint detection and at the decoder. Across four channels per system, the learned policy saves 55–59% of mean processing cycles for RedCap and 46–49% for NB-IoT relative to full processing. The largest observed reductions in delivery probability in the main experiment are 0.15 and 0.38 percentage points, respectively.
+A cheap 5G sensor (RedCap) with one antenna often hears two base stations on the same frequency: its own and a neighbouring one. It can detect both signals together. This delivers 13 to 14 more packets in every hundred but almost doubles the computation, and more than half of all cycles go into packets that are lost anyway, because the receiver learns only at the end that its work was useless. The letter asks when the receiver should give up on a packet.
 
-The main experiments use standardized channel models, measured factory channels and simulated synchronization. We report the ETU timing result that missed its target. An exploratory analysis of decision placement reuses the test packets. With three training seeds, the best pair of decision families comes close to the full policy, especially for NB-IoT. We report only comparisons within the supported delivery range and identify the separate single-seed subset search.
+Earlier work stops the decoder, skips a decoding, or ends the rounds of receivers with several antennas early. Here one common price for a lost packet links the decisions before joint detection and at the decoder. Across four channels per system, small neural networks save 55–59% of mean processing cycles for RedCap and 46–49% for NB-IoT relative to full processing. The largest observed reductions in delivery probability in the main experiment are 0.15 and 0.38 percentage points, respectively.
+
+The main experiments use standardized channel models, measured factory channels and simulated synchronization. We report the ETU timing result that missed its target. An exploratory analysis of decision placement reuses the test packets. With three trainings, the best pair of decision families comes close to the full policy, especially for NB-IoT. We report only comparisons at equal delivery.
 
 Related work by the author: the letter follows the author's M.Sc. thesis [13] and shares measured channels with a longer manuscript on two-hop relay links [14], which is posted at https://gilzuk.github.io/relaynet2-paper/. The problem, the receivers and the results of the letter are not in either of them. The letter has not been published and is not under review elsewhere.
 
-Use of AI: the code, the experiments and the text were developed together with Anthropic Claude under the author's direction. OpenAI ChatGPT assisted with technical review, analysis code, Figure 3 and manuscript revisions. The Acknowledgment gives the details.
+Use of AI: the code, the experiments and the text were developed together with Anthropic Claude under the author's direction and contain AI-generated content. OpenAI ChatGPT helped with technical review, analysis code, Figure 3 and manuscript revisions. The Acknowledgment gives the details.
 
 Sincerely,
 Gil Zukerman
