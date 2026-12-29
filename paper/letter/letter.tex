@@ -152,7 +152,7 @@ Channel & Simple & Full & \textbf{Network} & Simple & Full & Decoder$^\dagger$ &
 
 \begin{figure*}[t]
 \centering\includegraphics{fig_saved.pdf}
-\caption{Clock cycles in the setting of Table~\ref{tab:main}. Left: networks at some places only, in percent of the full receiver at the same share of correct packets, mean and the four channels (dots). Middle: cycles saved by the networks. Right: RedCap, cycles saved against the packets lost, for \vTrPrices{} prices of a lost packet, logarithmic axis; the ring marks the price used in Table~\ref{tab:main}.}\label{fig:saved}
+\caption{Clock cycles in the setting of Table~\ref{tab:main}. Left: networks at some places only, in percent of the full receiver at the same share of correct packets, mean and the four channels (dots); NB-IoT ``In decoder'' never loses as many packets, so its cheapest point is shown. Middle: cycles saved by the networks. Right: RedCap, cycles saved against the packets lost, for \vTrPrices{} prices of a lost packet, logarithmic axis; the ring marks the price used in Table~\ref{tab:main}.}\label{fig:saved}
 \end{figure*}
 
 \subsubsection*{Measured offsets} The device finds the right identity in \vIdMin{} to \vIdMax\% of the packets. For RedCap, the full receiver delivers at most \vRcBehind{} points less than with the true offsets. For NB-IoT on ETU it is \vBehind{} points, more than the one point that we had predicted, as late echoes blur the time measurement. Without the correction (\ref{eq:rot}), joint detection kept only \vKeepMin{} to \vKeepMax\% of its gain in a separate test (Fig.~\ref{fig:real}, right).
