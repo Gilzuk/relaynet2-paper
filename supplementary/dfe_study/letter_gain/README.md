@@ -662,13 +662,13 @@ Same networks as above. The receivers now check the real CRC (`crc.py`) and neve
 | RedCap | TDL-B100 | 66.0 / 79.2 / 79.1 | 55.9 [55.4, 56.4] | 0.12 | 9.1 / 10.7 | 25.2 / 18.1 / 43.5 / 12.7 |
 | RedCap | TDL-C300 | 65.9 / 78.9 / 78.8 | 55.0 [54.5, 55.5] | 0.15 | 8.0 / 10.6 | 24.2 / 18.4 / 42.9 / 12.1 |
 | RedCap | robot1 | 63.0 / 76.8 / 76.7 | 58.8 [58.3, 59.3] | 0.08 | 10.4 / 12.7 | 27.8 / 19.2 / 46.8 / 14.4 |
-| NB-IoT | EPA | 64.5 / 85.4 / 85.1 | 48.2 [47.2, 49.2] | 0.29 | 22.3 / 9.2 | 39.7 / 38.0 / 12.5 / 35.4 |
-| NB-IoT | ETU | 62.7 / 77.7 / 77.5 | 45.7 [44.6, 46.7] | 0.26 | 20.1 / 6.7 | 36.1 / 36.6 / 11.4 / 32.4 |
-| NB-IoT | EVA | 64.5 / 83.8 / 83.5 | 47.8 [46.7, 48.8] | 0.30 | 20.4 / 6.7 | 39.0 / 37.9 / 12.7 / 34.9 |
-| NB-IoT | robot1 | 63.6 / 84.7 / 84.4 | 49.1 [48.1, 50.1] | 0.38 | 19.2 / 7.6 | 40.6 / 38.7 / 12.4 / 36.3 |
+| NB-IoT | EPA | 64.5 / 85.4 / 85.1 | 48.2 [47.2, 49.2] | 0.29 | 22.3 / 9.2 | N/A / 38.0 / 12.5 / 35.4 |
+| NB-IoT | ETU | 62.7 / 77.7 / 77.5 | 45.7 [44.6, 46.7] | 0.26 | 20.1 / 6.7 | N/A / 36.6 / 11.4 / 32.4 |
+| NB-IoT | EVA | 64.5 / 83.8 / 83.5 | 47.8 [46.7, 48.8] | 0.30 | 20.4 / 6.7 | N/A / 37.9 / 12.7 / 34.9 |
+| NB-IoT | robot1 | 63.6 / 84.7 / 84.4 | 49.1 [48.1, 50.1] | 0.38 | 19.2 / 7.6 | N/A / 38.7 / 12.4 / 36.3 |
 
-- **T1 to T4 held on all channels.** Two wrong packets passed the checksum (TDL-B100, 2 of 40,000); they count as lost.
-- In NB-IoT, stopping only inside the decoder never loses as many packets as the networks everywhere, so its cheapest point is compared. The earlier NB-IoT comparison with the decoder rule had the same flaw; wider prices fix it.
+- **T1, T2 and T4 held.** T3 is supported for matched comparisons only. Two wrong packets passed the checksum (TDL-B100, 2 of 40,000); they count as lost.
+- For NB-IoT, the inside-decoder-only neural policy never reached the target delivery rate. N/A marks these four comparisons. The classical decoder rule in Table I reached the target after widening its sweep. The original CSV files retain endpoint values for audit purposes. Exclude rows or comparisons flagged as uncovered when reporting matched results.
 - `decoder_cost.csv`: with a decoder 5, 10 and 20 times faster the networks save 39, 34 and 31% (RedCap) and 41, 41 and 40% (NB-IoT). The simple stage is then much cheaper than the networks.
 - `simple_stop` in `ablation.csv`: the simple stage alone with early stopping needs 2.5 to 2.8 million cycles in RedCap, the networks 4.7 to 4.9.
 - `crc_cost.csv`: the checksum costs 624 (NB-IoT) and 2,324 (RedCap) cycles. `crc_waste.csv`, `crc_sir.csv`, `crc_tradeoff.csv` (`crc_more.py`): lost work, results by SIR and by price on the same packets. `energy.csv` now uses these cycles.
@@ -681,7 +681,7 @@ Fewer cycles of the networks (all places, thresholds together) at the same share
 | compared with | RedCap | NB-IoT |
 |---|---|---|
 | only before decoding | 18.2 [17.3, 19.2] | 37.8 [36.6, 38.7] |
-| only inside the decoder | 25.8 [24.2, 27.8] | 38.8 [36.1, 40.6] |
+| only inside the decoder | 25.8 [24.2, 27.8] | N/A |
 | only before the joint attempts | 44.7 [42.9, 46.8] | 12.3 [11.4, 12.7] |
 | before decoding + inside the decoder | 12.9 [12.1, 14.4] | 34.7 [32.4, 36.3] |
 | before decoding + before the joint attempts | 6.0 [5.2, 7.5] | 5.5 [4.1, 7.7] |
@@ -693,9 +693,9 @@ Fewer cycles of the networks (all places, thresholds together) at the same share
 | linear rule, thresholds from the cost of the next step | 28.4 [23.9, 34.2] | 5.0 [4.4, 5.5] |
 | networks trained on the value of going on | -1.2 [-1.7, -0.5] | -0.1 [-2.0, 3.4] |
 
-- **V1 to V4 held.** V4: training on the value of going on helps by 1.2% in RedCap and not in NB-IoT.
+- V1, V3 and V4 held. The covered V2 comparisons meet the target. The inside-decoder-only NB-IoT comparison is unavailable. On ETU, all decisions save −0.43% relative to inside + joint (95% interval −1.64% to 0.88%). The data do not establish a winner there. training on the value of going on helps by 1.2% in RedCap and not in NB-IoT.
 - In NB-IoT the untuned linear thresholds beat the tuned ones of the main table; the lead of the networks is then 4 to 6%, not 7 to 9%.
-- `all_sets.csv`: all sets of single decisions with the first training. Best with three in RedCap: 1, 3, 5. Best with four in NB-IoT: 2, 3, 5, 6.
+- `all_sets.csv` reports the exploratory search using training seed 0. Of 368 subset–channel rows, 72 are outside the delivery range. Requiring coverage on all four channels leaves 26 of 30 RedCap subsets and 47 of 62 NB-IoT subsets, excluding the empty and full policies. The lowest mean normalized costs among eligible triples in RedCap and quadruples in NB-IoT came from (1, 3, 5) and (2, 3, 5, 6), respectively. This search excludes decision overhead on both sides. The family comparison averages three training seeds and charges the full policy for decision overhead, favoring the restricted alternatives.
 - Neural against linear with faster decoders (`decoder_cost.csv`, 1, 5, 10, 20 times): RedCap 11.5, 13.1, 12.4, 12.0%; NB-IoT 7.6, 3.7, 3.1, 2.4%.
 
 Frozen networks and thresholds in new conditions (`outside.csv`, mean of four channels). **U1 held:** mean loss at most 0.5 points, cycles saved on every channel.
@@ -714,3 +714,9 @@ Frozen networks and thresholds in new conditions (`outside.csv`, mean of four ch
 | SIR -10 to -3 dB | NB-IoT | 25.9 | 34 | 0.45 | 9 |
 
 The NB-IoT links aimed at 1% lost 1.9%. In that condition the linear rule covers only three of the four channels. `tail.csv`: 95th percentile of the cycles per packet in the main test.
+
+### Optional three-seed subset check
+
+The manuscript reports the one-seed subset search separately from the three-seed family analysis. To repeat the individual subset search on all three saved trainings, run `python subset_seeds.py rc FOLDER 'TRACE_DIR/te*_{w}_{c}.npz' OUT` from `3gpp/real` and repeat for `nb`. Adapt the glob to the real-CRC files from `gen_crc.py`. FOLDER must contain the original selector checkpoints and held-out threshold packets. The aggregate CSVs alone cannot reconstruct these inputs.
+
+Each training has its own delivery target. Unmatched costs remain missing. Only subsets matched on all four channels for all three seeds enter the rankings. This optional check writes separate outputs and does not alter the reported results.
