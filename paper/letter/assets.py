@@ -50,7 +50,7 @@ eq = lambda r, k: r.M_network / (1 - r['against_' + k]); P0 = {w: pd.read_csv(E 
 # third part of the protocol: real checksum, places of the decisions, information rule, faster decoders
 import os; E3 = Path(os.environ.get('LETTER_DEV', E)); old = co; co = pd.read_csv(E3 / 'ablation.csv').rename(columns=dict(simple_correct='simple', full_correct='full', network_correct='network', simple_M='M_simple', full_M='M_full', network_M='M_network', perfect_M='M_perfect')); assert len(co) == 8 and (co.n == co.receiver.map(dict(nb=60000, rc=40000))).all()
 RV = ('linear', 'one', 'decoder', 'information', 'lazy'); PL = ('before_decoding', 'inside_decoder', 'before_joint', 'all_but_joint'); fd = pd.read_csv(E3 / 'decoder_cost.csv'); assert co[['covered_' + k for k in RV + PL if k != 'inside_decoder']].all().all() and not co[co.receiver == 'nb'].covered_inside_decoder.any() and co[co.receiver == 'rc'].covered_inside_decoder.all()
-assert (co.saved_lo >= .3).all() and (co.lost_hi <= .005).all() and all((co[f'against_{k}_lo'] > 0).all() for k in RV + PL) and (co.packets_with <= 1e-4 * co.n).all() and (fd[fd.faster == 10].lost <= .005).all()          # T1 to T4: the text says that they held
+assert (co.saved_lo >= .3).all() and (co.lost_hi <= .005).all() and all((co.loc[co['covered_' + k], f'against_{k}_lo'] > 0).all() for k in RV + PL) and (co.packets_with <= 1e-4 * co.n).all() and (fd[fd.faster == 10].lost <= .005).all()
 f10 = fd[fd.faster == 10].groupby('receiver').saved.mean(); assert f10.rc >= .25 and f10.nb >= .35; assert 'LETTER_DEV' in os.environ or co.real_checksum.all(); wa_ = pd.read_csv(E3 / 'crc_waste.csv'); assert len(wa_) == 8
 def row(r, n): return f"{nm[r.channel]} & {f(r.simple)} & {f(r.full)} & \\textbf{{{f(r.network)}}} & {r.M_simple:.{n}f} & {r.M_full:.{n}f} & {eq(r, 'decoder'):.{n}f} & {eq(r, 'one'):.{n}f} & {eq(r, 'information'):.{n}f} & {eq(r, 'linear'):.{n}f} & \\textbf{{{r.M_network:.{n}f}}} & {r.M_perfect:.{n}f} & {f(r.saved)} [{f(r.saved_lo)}, {f(r.saved_hi)}] \\\\"
 A, B_ = (co[co.receiver == w] for w in ('nb', 'rc')); V['Rows'], V['RcRows'] = ('\n'.join(row(r, n) for _, r in x.iterrows()) for x, n in ((A, 2), (B_, 1))); V['N'], V['RcN'] = (str(x.n.iloc[0] // 1000) for x in (A, B_)); assert (B_.M_simple > B_.M_network).all()
@@ -75,11 +75,33 @@ td = pd.read_csv(E3 / 'crc_tradeoff.csv'); td = td[td.receiver == 'rc']; at = la
 ne = td[td.rule == 'network']; assert abs(100 * (1 - ne[ne.price == 400].work.iloc[0]) - 100 * (1 - (B_.M_network / B_.M_full)).mean()) < .2 and all((100 * (1 - r.work) > at(k, r.lost)) for r in ne.itertuples() for k in ('linear', 'one', 'information', 'decoder') if td[td.rule == k].lost.min() <= r.lost <= td[td.rule == k].lost.max())          # the networks lie above every rule
 V['TrPrices'] = {8: 'eight'}[len(ne)]; V['TrNet'], V['TrLin'], V['TrInf'], V['TrDec'] = (f'{at(k, 2e-4):.0f}' for k in ('network', 'linear', 'information', 'decoder'))
 # fourth part: every set of places, thresholds alone or together, other conditions
-cd = pd.read_csv(E / 'coordination.csv').set_index(['receiver', 'policy', 'channel']); ct = lambda w, k: cd.loc[(w, k)]; assert all(abs(ct(w, 'places ' + a).saved - x.set_index('channel')['saved_' + b]).max() < .004 for w, x in (('rc', B_), ('nb', A)) for a, b in (('before', 'before_decoding'), ('joint', 'before_joint')))          # agrees with the third part
-BARS = (('In decoder', 'inside'), ('Before decoding', 'before'), ('Before joint', 'joint'), ('Both at decoder', 'before+inside'), ('Before dec., joint', 'before+joint'), ('In decoder, joint', 'inside+joint')); rel = {w: {n: 100 * (1 - ct(w, 'places ' + k).saved) for n, k in BARS} | {'Everywhere': 100 * (1 - x.saved), 'Perfect': 100 * x.M_perfect / x.M_full} for w, x in (('rc', B_), ('nb', A))}          # cycles in percent of the full receiver
-V['RelRcNetwork'], V['RelNbNetwork'] = (f"{rel[w]['Everywhere'].mean():.0f}" for w in ('rc', 'nb')); V['OneRc'], V['OneNb'] = (f"{min(rel[w][n].mean() for n, k in BARS if '+' not in k):.0f}" for w in ('rc', 'nb')); V['PairRc'], V['PairNb'] = f"{rel['rc']['Before dec., joint'].mean():.0f}", f"{rel['nb']['In decoder, joint'].mean():.0f}"
-pa, pn = ct('rc', 'places before+joint'), ct('nb', 'places inside+joint'); assert (pa.lo > 0).all(); two('PairRc', pa.fewer); V['PairNbTop'] = f'{100 * (1 / (1 - pn.fewer) - 1).max():.0f}'
-az = pd.read_csv(E / 'all_sets.csv'); V['SetsRc'], V['SetsNb'] = '32', '64'; assert az.groupby('receiver').places.nunique().to_dict() == dict(rc=30, nb=62); am = az.groupby(['receiver', 'number', 'places']).saved.mean(); assert am['rc', 3].idxmax() == 135 and am['nb', 4].idxmax() == 2356; am = az.groupby(['receiver', 'places']).fewer.mean(); V['FewTop'] = f"{100 * max(1 / (1 - x) - 1 for x in (am['rc', 135], am['nb', 2356])):.0f}"          # the empty and the full set are the full receiver and the networks
+cd = pd.read_csv(E / 'coordination.csv').set_index(['receiver', 'policy', 'channel']).sort_index(); ct = lambda w, k: cd.loc[(w, k)]; assert all(abs(ct(w, 'places ' + a).saved - x.set_index('channel')['saved_' + b]).max() < .004 for w, x in (('rc', B_), ('nb', A)) for a, b in (('before', 'before_decoding'), ('joint', 'before_joint')))          # agrees with the third part
+BARS = (('In decoder', 'inside'), ('Before decoding', 'before'), ('Before joint', 'joint'), ('Both at decoder', 'before+inside'), ('Before dec., joint', 'before+joint'), ('In decoder, joint', 'inside+joint'))
+def matched_cycles(w, k):
+    rows = ct(w, 'places ' + k)
+    assert len(rows) == 4 and rows.index.is_unique
+    if not rows.covered.eq(True).all():
+        # No endpoint substitution or averaging a partial set of channels.
+        assert (w, k) == ('nb', 'inside') and rows.covered.eq(False).all()
+        return None
+    return 100 * (1 - rows.saved)
+
+rel = {w: {n: matched_cycles(w, k) for n, k in BARS} |
+       {'Everywhere': 100 * (1 - x.saved), 'Perfect': 100 * x.M_perfect / x.M_full}
+       for w, x in (('rc', B_), ('nb', A))}
+V['RelRcNetwork'], V['RelNbNetwork'] = (f"{rel[w]['Everywhere'].mean():.0f}" for w in ('rc', 'nb')); V['OneRc'], V['OneNb'] = (f"{min(rel[w][n].mean() for n, k in BARS if '+' not in k and rel[w][n] is not None):.0f}" for w in ('rc', 'nb')); V['PairRc'], V['PairNb'] = f"{rel['rc']['Before dec., joint'].mean():.0f}", f"{rel['nb']['In decoder, joint'].mean():.0f}"
+pa, pn = ct('rc', 'places before+joint'), ct('nb', 'places inside+joint'); assert (pa.lo > 0).all(); two('PairRc', pa.fewer)
+assert pa.covered.eq(True).all() and pn.covered.eq(True).all()
+etu = pn.loc['ETU']
+assert etu.fewer < 0 and etu.lo < 0 < etu.hi
+V['PairNbMean'] = f'{100 * pn.fewer.mean():.1f}'
+V['EtuLow'] = f'{100 * etu.lo:.2f}'
+V['EtuHigh'] = f'{100 * etu.hi:.2f}'
+# every set of single decisions, three trainings (subset_seeds.py); only sets matched on all channels in all trainings
+for w, prefix, n, best, total, key in (('rc', 'Rc', 3, 135, 30, 'ThreeRc'), ('nb', 'Nb', 4, 2356, 62, 'FourNb')):
+    az = pd.read_csv(E / f'subsets_{w}_seeds.csv'); assert len(az) == 12 * total and not az.duplicated(['places', 'channel', 'seed']).any()
+    ez = az.groupby('places').filter(lambda x: x.covered.all()); V[prefix + 'Eligible'] = str(ez.places.nunique()); am = ez[ez.number == n].groupby(['seed', 'places']).saved.mean()
+    assert all(am[s].idxmax() == best for s in range(3)); V[key] = f"{100 * (1 / (1 - ez[ez.places == best].fewer.mean()) - 1):.0f}"
 ag = lambda w, k: (lambda x: f'{100 * x:.1f}')((1 / (1 - ct(w, k).fewer) - 1).mean()); V['AloneRc'], V['AloneNb'] = ag('rc', 'network together against network alone'), ag('nb', 'network together against network alone'); va = lambda w: ct(w, 'value against network together').fewer.mean(); V['ValueRc'] = f"{100 * va('rc'):.0f}"; assert abs(va('nb')) < .005
 ow = ct('nb', 'linear own cost'); assert (ow.lo > 0).all(); two('Own', ow.fewer); assert (ct('rc', 'linear own cost').fewer > ct('rc', 'linear together').fewer).all()
 fl = fd[fd.faster == 10].groupby('receiver')[['saved', 'saved_linear']].mean(); V['FastRc'], V['FastNb'] = (f'{100 * (1 - (1 - fl.saved[w]) / (1 - fl.saved_linear[w])):.0f}' for w in ('rc', 'nb'))
@@ -107,7 +129,14 @@ def saved(out, size, k=1, **o):
     """left: networks at some places only, cycles in percent of the full receiver at the same share of correct packets, bar = mean, dots = the four channels; middle: saving against SIR; right: RedCap, saving against the packets lost, one point per price of a lost packet"""
     fg, ax = plt.subplots(1, 3, figsize=size, width_ratios=(1.25, .9, 1.45)); a = ax[0]; K = tuple(rel['rc'])
     for w, c, dy in (('rc', C, -.2), ('nb', N, .2)):
-        for i, n in enumerate(K): v = rel[w][n]; a.barh(i + dy, v.mean(), .34, color=c); a.plot(v, [i + dy] * 4, '.', ms=2.2 * k, color='#222222', mew=0); a.text(v.max() + 2.5, i + dy, f'{v.mean():.0f}', va='center', fontsize=5.8 * k, color='#333333')
+        for i, n in enumerate(K):
+            v = rel[w][n]
+            if v is None:
+                a.text(2, i + dy, 'N/A', va='center', color='#444444', fontsize=6 * k)
+                continue
+            a.barh(i + dy, v.mean(), .34, color=c)
+            a.plot(v, [i + dy] * 4, '.', ms=2.2 * k, color='#222222', mew=0)
+            a.text(v.max() + 2.5, i + dy, f'{v.mean():.0f}', va='center', fontsize=5.8 * k, color='#333333')
     a.set_yticks(range(len(K)), K, fontsize=7 * k); a.invert_yaxis(); a.set_xlim(0, 108); a.set_xticks(range(0, 101, 20)); a.set_xlabel('Clock cycles (full receiver = 100)', fontsize=8 * k); a.legend(handles=[plt.Rectangle((0, 0), 1, 1, color=c, label=l) for c, l in ((C, 'RedCap'), (N, 'NB-IoT'))], loc='lower right', frameon=False, fontsize=6.8 * k, handlelength=1.1, borderaxespad=.2)
     for w, c, m, l in (('rc', C, 'o', 'RedCap'), ('nb', N, 's', 'NB-IoT')): g = sb.loc[w]; ax[1].plot(g.index + 1, 100 * g.saved, color=c, marker=m, ms=2.8 * k, lw=1.3 * k, label=l)
     for r, c, m, ls, l in (('network', C, 'o', '-', 'Network'), ('linear', '#222222', 's', '--', 'Linear'), ('information', '#555555', '^', ':', 'Information'), ('decoder', '#888888', 'D', '-.', 'Decoder')): g = td[td.rule == r].drop_duplicates('lost').sort_values('lost'); ax[2].plot(100 * g.lost, 100 * (1 - g.work), color=c, marker=m, ls=ls, ms=2.8 * k, lw=1.2 * k, label=l)
