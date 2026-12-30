@@ -12,7 +12,7 @@ Rules marked * come from search results of the journal's page "Policies and Guid
 - [ ] Check every statement in `cover_letter.txt`, above all "not under review elsewhere".
 - [ ] Choose "Regular" review*, not "Double Anonymous": the letter names the author's thesis and a public manuscript, and a posted preprint rules out the anonymous track*.
 - [ ] Choose the EDICS code* and have an ORCID ready.
-- [ ] Have the PDF of the thesis [10] ready, in case the editor asks for it.
+- [ ] Have the PDF of the thesis [15] ready, in case the editor asks for it.
 - [ ] Upload `letter.pdf` in the journal's Manuscript Central site.
 
 Done: two-column IEEEtran, 4 pages (free of charge*; the maximum is 5, and the fifth costs US$220*), abstract of at most 100 words (75 to 100 asked*), all fonts embedded, AI disclosure in the Acknowledgment.
