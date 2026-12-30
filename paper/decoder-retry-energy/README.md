@@ -39,7 +39,7 @@ pdflatex -halt-on-error main.tex
 pdflatex -halt-on-error main.tex
 ```
 
-For the plots alone, run `python3 figures.py` with the committed CSVs. For the manuscript alone, extract the Overleaf archive and compile main.tex twice with pdfLaTeX. The manuscript tables use fixed values from the reported run.
+For the plots alone, run `python3 figures.py` with the committed CSVs. This produces both paper figures and the portrait views `Mixed_Energy.png`, `Channel_Savings.png` and `Repeat_Decisions.png`. Fixed pilot refers to the prior threshold in this experiment. It does not represent the single-copy joint detector. For the manuscript alone, extract the Overleaf archive and compile main.tex twice with pdfLaTeX. The manuscript tables use fixed values from the reported run.
 
 ### How to audit the run
 

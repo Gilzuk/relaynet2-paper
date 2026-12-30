@@ -129,13 +129,13 @@ The per-copy budget includes 0.319 mJ for monitoring, 0.100 mJ for feedback and 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{comparison.pdf}
-\caption{Modeled energy saved versus immediate decoding. Pilot, Log and Neural use both gates. Bars show pointwise paired 95\% delta-method intervals for the ratio of means. The horizontal scales differ.}
+\caption{Mixed profile. Fixed denotes Prior. Other rules use both gates. Savings are relative to immediate decoding. Bars show pointwise paired 95\% delta-method intervals for the ratio of means. The horizontal scales differ.}
 \label{fig:compare}
 \end{figure}
 \subsection{Work avoided and repeats induced}
 Fig.~\ref{fig:compare} compares policies at nominal cost. On mixed LDPC packets, Neural deferred 6,923 first decodes but induced only 63 extra copies. In 6,860 cases the baseline would also have requested a repeat. The two gates together saved 11.62\% of device energy and lost four of 20,000 originals that the baseline delivered. First-only and last-only neural rules saved 8.57\% and 2.91\%, respectively. Adding these percentages would ignore the new second-round packets and shared overhead. Prior saved 4.08\%, while retuning the first pilot threshold alone raised this to 7.66\%. Much of the gain over Prior therefore comes from calibration and the second decision.
 
-On mixed TBCC packets, Neural reduced decoder energy by 45.86\% but device energy by only 0.43\%. The decoder is a small part of the device budget. On the high-noise profile, large computational savings coexist with poor absolute performance. The LDPC baseline delivered 28.970\% and Neural delivered 28.915\%. The gross loss constraint limits further losses even when baseline delivery is poor.
+On mixed TBCC packets, Neural reduced decoder energy by 45.86\% but device energy by only 0.43\%. Decoding consumes only 1.55\% of baseline energy here. On mixed LDPC packets, it consumes 23.42\%, so a 50.87\% cut in decoder energy has a larger effect. On the high-noise profile, large computational savings coexist with poor absolute performance. The LDPC baseline delivered 28.970\% and Neural delivered 28.915\%. The gross loss constraint limits further losses even when baseline delivery is poor.
 
 \begin{table}[t]
 \centering
@@ -163,7 +163,7 @@ Table~\ref{tab:cert} separates evidence for energy savings from evidence for the
 \begin{figure}[t]
 \centering
 \includegraphics[width=\columnwidth]{envelope.pdf}
-\caption{Worst-profile lower bounds over the first four profiles of Table~\ref{tab:profiles}. Solid segments maximize (\ref{eq:choose}) among eligible rules. Dashed segments extend individual rules. Crossings concern bounds under assumed costs.}
+\caption{Largest worst-profile lower bound on savings per original over the first four profiles of Table~\ref{tab:profiles}. Dashed lines mark changes in the rule maximizing (\ref{eq:choose}). Fixed denotes Prior. Each panel has its own scales.}
 \label{fig:envelope}
 \end{figure}
 Suppose instead that the link population is known to lie in the first four profiles. Fig.~\ref{fig:envelope} shows the sensitivity to $c$. For LDPC the two neural gates give the largest minimum lower bound at nominal cost, $146.47~\mu$J per original. The prior fixed gate takes over at 23.85 mJ and the last-only Log gate at 40.14 mJ. These large hypothetical prices illustrate the slope effect in (\ref{eq:gain}). The last-only rule avoids repeat risk entirely.

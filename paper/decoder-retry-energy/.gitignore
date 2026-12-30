@@ -5,6 +5,7 @@ __pycache__/
 *.aux
 *.out
 main.pdf
-Receiver_Energy.png
-Retry_Cost.png
+Mixed_Energy.png
+Repeat_Decisions.png
+Channel_Savings.png
 models/*_threshold.json

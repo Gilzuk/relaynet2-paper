@@ -1,114 +1,178 @@
-"""Generate the letter figures and a stand-alone visual comparison."""
+"""Reproduce manuscript figures and portrait views from the frozen results."""
 import matplotlib
-matplotlib.use('Agg')
+matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-import numpy as np,pandas as pd
+import numpy as np
+import pandas as pd
+from matplotlib.patches import Rectangle
 from envelope import lines
-plt.rcParams.update({'font.size':8,'font.family':'DejaVu Sans','pdf.fonttype':42,'axes.spines.top':False,'axes.spines.right':False,'axes.spines.left':False,'axes.spines.bottom':False,'axes.axisbelow':True,'xtick.major.size':0,'ytick.major.size':0})
-ink='#122F46';teal='#007068';blue='#30579B';orange='#B04C16';slate='#52697F';grid='#D9E1E5'
-q=pd.read_csv('results/results.csv').set_index(['receiver','profile','policy'])
-def get(k,case,p,col='saving_pct'):return q.loc[(k,case,p),col]
-rc=['mixed','noise','interference','persistent','reliable']
-label=['Mixed','High noise','Interference','Persistent','Reliable']
-funcs=[('prior','Prior',slate,'o'),('pilot_both','Pilot',orange,'^'),('log_both','Log',blue,'s'),('mlp_both','Neural',teal,'D')]
-fig,ax=plt.subplots(1,2,figsize=(3.5,2.13),sharey=True)
-fig.subplots_adjust(left=.223,right=.99,top=.755,bottom=.23,wspace=.18)
-for i,(k,a) in enumerate(zip(['rc','nb'],ax)):
-    a.grid(axis='x',color=grid,lw=.5)
-    a.axvline(0,color='#707880',lw=.55)
-    for j,(name,l,col,mark) in enumerate(funcs):
-        x=[get(k,c,name) for c in rc]
-        a.errorbar(x,np.arange(5)+(j-1.5)*.176,xerr=[get(k,c,name,'half95') for c in rc],fmt=mark,color=col,ms=2.8,mew=.45,lw=.6,label=l)
-    a.set(xlim=((-2.5,24) if i==0 else (-.3,1.28)),ylim=(4.52,-.52))
-    a.set_xticks([0,10,20] if i==0 else [0,.5,1])
-    a.set_yticks(range(5),label)
-    a.set_title(['LDPC','TBCC'][i],pad=3,fontsize=8,weight='bold')
-    a.tick_params(labelsize=7.2,pad=2)
-fig.legend(*ax[0].get_legend_handles_labels(),loc='upper center',ncol=4,handletextpad=.15,columnspacing=.8,frameon=False,fontsize=7.2,handlelength=1.1)
-fig.text(.58,.026,'Device energy saved (%)',ha='center',fontsize=8)
-fig.savefig('comparison.pdf')
-plt.close(fig)
-fig,axs=plt.subplots(2,1,figsize=(3.48,2.85))
-fig.subplots_adjust(left=.16,right=.96,top=.965,bottom=.165,hspace=.32)
-for i,(k,a) in enumerate(zip(['rc','nb'],axs)):
-    r=lines(k);x=np.linspace(0,52 if i==0 else 2,1501)
-    ys={j:1000*np.min(z[:,0,None]+x*z[:,1,None],axis=0) for j,z in r.items()}
-    a.grid(axis='y',color=grid,lw=.5)
-    a.set_xlim(0,x[-1]);a.set_ylim(0,164 if i==0 else 4.9)
-    a.tick_params(pad=2,labelsize=7.2)
-    if i==0:
-        pick=[('mlp_both',teal),('prior',slate),('log_last',blue)]
-        a.set_yticks([0,50,100,150]);a.set_xticks([0,10,20,30,40,50])
-        a.text(15,109,'Neural, both',color=teal,fontsize=7)
-        a.text(31,56,'Prior',color=slate,fontsize=7)
-        a.text(34,7,'Log, last only',color=blue,fontsize=7)
-    else:
-        pick=[('pilot_both',orange),('pilot_last',blue)]
-        a.set_yticks([0,2,4]);a.set_xticks([0,.5,1,1.5,2])
-        a.text(.54,3.25,'Pilot, both',color=orange,fontsize=7)
-        a.text(1.15,1.78,'Pilot, last only',color=blue,fontsize=7)
-    for j,col in pick:
-        a.plot(x,ys[j],lw=.85,color=col,ls='--')
-        a.plot(x,np.where(ys[j]>=np.max(list(ys.values()),axis=0)-1e-9,ys[j],np.nan),lw=2,color=col)
-    a.text(.98,.88,['LDPC','TBCC'][i],transform=a.transAxes,weight='bold',va='top',ha='right',color=ink)
-fig.text(.015,.57,'Lower bound (µJ / original)',rotation=90,va='center')
-fig.text(.55,.014,'Cost of one extra copy (mJ)',ha='center')
-fig.savefig('envelope.pdf');plt.close(fig)
-# Horizontal bars and direct labels for a phone-sized reading view.
-fig=plt.figure(figsize=(9.3,7.2),facecolor='white')
-def title(x,y,s,size=12,c=ink,**kwargs):fig.text(x,y,s,fontsize=size,color=c,**kwargs)
-title(.04,.946,'When does delaying a decode save energy?',20,weight='bold')
-title(.04,.898,'Modeled device energy saved vs. immediate decoding  •  20,000 packets per case',12,slate)
-for j,(name,l,col) in enumerate([('prior','Previous pilot rule',slate),('pilot_both','Tuned pilot rule',orange),('mlp_both','Neural rule',teal)]):
-    title([.04,.377,.688][j],.835,'■  '+l,12,col,weight='bold')
-for i,k in enumerate(['rc','nb']):
-    left=.208+i*.406
-    a=fig.add_axes([left,.143,.354,.596])
-    title(left,.77,['RedCap-like LDPC','NB-IoT-like TBCC'][i],13,weight='bold')
-    xs=24 if not i else 1.26
-    a.set(xlim=(-.20*xs,1.35*xs),ylim=(4.55,-.55))
-    a.axvline(0,color='#7E8994',lw=.85)
-    a.grid(axis='x',color=grid,lw=.7)
-    a.set_xticks([0,10,20] if not i else [0,.5,1])
-    a.tick_params(axis='x',labelsize=10,colors=slate)
-    a.set_yticks([])
-    for t,case in enumerate(rc):
-        if i==0:a.text(-.22*xs,t,label[t],ha='right',va='center',fontsize=11,color=ink,weight='bold')
-        if t<4:a.axhline(t+.50,color='#EFF2F5',lw=1)
-        for j,(p,col) in enumerate([('prior',slate),('pilot_both',orange),('mlp_both',teal)]):
-            y=t+(j-1)*.244; v=get(k,case,p)
-            a.barh(y,v,height=.19,color=col)
-            val=f'{v:.2f}%' if abs(v)>=.005 else '≈0%'
-            a.text(max(v,0)+.027*xs,y,val,va='center',ha='left',color=col,fontsize=10.2,weight='bold' if j==2 else 'normal')
-title(.04,.054,'Each panel has its own scale. Negative savings mean the receiver used more energy.',11,slate)
-fig.savefig('Receiver_Energy.png',dpi=190)
-plt.close(fig)
-fig,axs=plt.subplots(1,2,figsize=(9.3,4.8))
-fig.subplots_adjust(left=.091,right=.967,bottom=.276,top=.679,wspace=.22)
-title(.036,.91,'When is another copy too expensive?',20,weight='bold')
-title(.036,.84,'Lower bound on device energy saved per original packet (µJ)',12,slate)
-for i,(k,a) in enumerate(zip(['rc','nb'],axs)):
-    r=lines(k);x=np.linspace(0,52 if not i else 2.05,1800)
-    ys={name:1000*np.min(z[:,0,None]+x*z[:,1,None],axis=0) for name,z in r.items()}
-    a.grid(axis='y',color=grid)
-    a.set_xlim(0,x[-1]);a.set_ylim(0,166 if not i else 5)
-    a.tick_params(labelsize=10,colors=slate)
-    a.set_title(['LDPC','TBCC'][i],size=13,weight='bold',color=ink)
-    if not i:
-        pick=[('mlp_both',teal),('prior',slate),('log_last',blue)]
-        a.text(10,134,'Neural, both stages',color=teal,fontsize=10)
-        a.text(33,57,'Previous rule',color=slate,fontsize=10)
-        a.text(25,7,'Log, final only',color=blue,fontsize=10)
-        a.set_yticks([0,50,100,150])
-    else:
-        pick=[('pilot_both',orange),('pilot_last',blue)]
-        a.text(.54,3.7,'Pilot, both stages',color=orange,fontsize=10)
-        a.text(1,1.86,'Pilot, final only',color=blue,fontsize=10)
-        a.set_xticks([0,.5,1,1.5,2])
-    for j,col in pick:
-        a.plot(x,ys[j],color=col,lw=1.2,ls='--')
-        a.plot(x,np.where(ys[j]>=np.max(list(ys.values()),axis=0)-1e-9,ys[j],np.nan),lw=3,color=col)
-    a.set_xlabel('Extra copy cost (mJ)',fontsize=11,color=ink)
-title(.036,.094,'Solid segments show the largest lower bound across the four difficult profiles.',11,slate)
-title(.036,.041,'The reliable profile is separate. Immediate decoding used less energy there.',11,slate)
-fig.savefig('Retry_Cost.png',dpi=180)
+
+plt.rcParams.update({"font.family":"DejaVu Sans", "pdf.fonttype":42,
+                     "font.size":8, "axes.spines.top":False,
+                     "axes.spines.right":False, "axes.spines.left":False,
+                     "axes.spines.bottom":False, "xtick.major.size":0,
+                     "ytick.major.size":0, "axes.axisbelow":True})
+ink, grey, teal, blue = "#122E43","#465E71","#006B60","#255597"
+red, pale, rule = "#A2371B","#ECF6F4","#CEDBE2"
+df=pd.read_csv("results/results.csv").set_index(["receiver","profile","policy"])
+sw=pd.read_csv("results/envelope.csv")
+names={"rc":"RedCap-like LDPC","nb":"NB-IoT-like TBCC"}
+methods=["prior","pilot_both","log_both","mlp_both"]
+colors=[grey,blue,"#83512C",teal]
+def num(v):
+    return (f"{v:.3f}" if 0<abs(v)<.005 else f"{v:.2f}").replace("-","−")
+def get(k,p,c="mixed",field="saving_pct"):
+    return df.loc[(k,c,p),field]
+def switches(k):
+    return sw.loc[sw.receiver==k,"from_mJ"].to_numpy()[1:]
+
+# Fig. 1. Direct labels keep the two codes separate and retain uncertainty.
+def comparison():
+    f=plt.figure(figsize=(3.5,2.32))
+    for i,k in enumerate(names):
+        top=.935-i*.5
+        f.text(.005,top,names[k],color=ink,weight="bold",fontsize=8.5)
+        f.text(.995,top,"Energy saved",color=grey,ha="right")
+        a=f.add_axes([.26,top-.322,.54,.30])
+        a.set(ylim=(3.45,-.45),xlim=((-0.5,12.5) if i==0 else (-.15,.51)))
+        a.set_xticks([0,4,8,12] if i==0 else [-.1,0,.2,.4])
+        a.set_yticks(range(4),["Fixed","Pilot","Log","Neural"])
+        a.axvline(0,color=grey,lw=.7)
+        a.grid(axis="x",color=rule,lw=.5)
+        a.tick_params(colors=ink,pad=2,labelsize=8)
+        for j,p in enumerate(methods):
+            x=get(k,p)
+            a.errorbar(x,j,xerr=get(k,p,field="half95"),color=colors[j],
+                       fmt="o",markersize=3.5,lw=1.2,capsize=2,mew=1)
+            a.text(1.36,j,num(x)+"%",ha="right",va="center",
+                   transform=a.get_yaxis_transform(),color=ink,
+                   weight="bold" if j==3 else "normal")
+    f.savefig("comparison.pdf")
+    plt.close(f)
+
+# Fig. 2. Only the maximizing bound is drawn. Each tick marks a switch.
+def envelope():
+    f=plt.figure(figsize=(3.5,2.77))
+    for i,k in enumerate(names):
+        a=f.add_axes([.138,.606-.44*i,.842,.27])
+        r=lines(k)
+        edges=[0,*switches(k),56 if i==0 else 2]
+        tags=["Neural\nboth","Fixed\nfirst","Log\nlast"] if i==0 else ["Pilot, both","Pilot, last"]
+        a.set(xlim=(0,edges[-1]),ylim=(0,161 if i==0 else 4.9))
+        a.set_yticks([0,75,150] if i==0 else [0,2,4])
+        a.grid(axis="y",color=rule,lw=.5)
+        a.set_xticks(edges,["0",*[num(z) for z in edges[1:-1]],str(edges[-1])])
+        a.tick_params(labelsize=8,colors=ink,pad=2)
+        a.text(-.15,1.22,"LDPC" if k=="rc" else "TBCC",transform=a.transAxes,
+               color=ink,weight="bold",va="center",fontsize=8.2)
+        for j,(lo,hi) in enumerate(zip(edges,edges[1:])):
+            mid=(lo+hi)/2
+            x=np.linspace(lo,hi,700)
+            vals=np.array([np.min(z[:,0,None]+x*z[:,1,None],axis=0) for z in r.values()])
+            a.axvspan(lo,hi,color=[pale,"#EFF2FA","#F8F3EA"][j],zorder=-3)
+            a.plot(x,1000*vals.max(axis=0),lw=1.9,color=ink)
+            a.text(mid,1.22,tags[j],ha="center",va="center",color=ink,
+                   fontsize=8,linespacing=1.03,transform=a.get_xaxis_transform())
+            if j:
+                a.axvline(lo,color=grey,lw=.75,ls="--")
+        a.margins(x=0)
+    f.text(.006,.73,"µJ",color=ink,rotation=90,va="center",fontsize=8)
+    f.text(.006,.29,"µJ",color=ink,rotation=90,va="center",fontsize=8)
+    f.text(.55,.01,"Cost per extra copy (mJ)",ha="center",color=ink,fontsize=8.5)
+    f.savefig("envelope.pdf")
+    plt.close(f)
+
+# Portrait figures use a common 0–12 percent reference for both radio types.
+def page():
+    f=plt.figure(figsize=(6,7.1))
+    a=f.add_axes([0,0,1,1],xlim=(0,600),ylim=(710,0))
+    a.set_axis_off()
+    def label(x,y,t,size=15,c=ink,b=False,align="left"):
+        a.text(x,y,t,color=c,fontsize=size,weight="bold" if b else "normal",
+               ha=align,va="center")
+    def box(x,y,w,h,c):
+        a.add_patch(Rectangle((x,y),w,h,facecolor=c,lw=0))
+    return f,label,box
+
+def energy():
+    f,t,rect=page()
+    t(26,31,"TWO-ROUND HARQ    /    MIXED CHANNEL",12,teal,True)
+    t(26,80,"Receiver energy saved",24,ink,True)
+    t(26,124,"Compared with decoding immediately",15,grey)
+    for i,k in enumerate(names):
+        y=180+i*215
+        t(26,y,names[k],17,ink,True)
+        for j,p in enumerate(["prior","pilot_both","mlp_both"]):
+            yy=y+50+50*j
+            x=get(k,p)
+            col=red if x<0 else [grey,blue,teal][j]
+            t(26,yy,["Fixed pilot","Tuned pilot","Neural"][j],14.5,ink,j==2)
+            rect(211,yy-11,248,22,"#EBEFF1")
+            width=x*248/12
+            rect(211,yy-11,width,22,col)
+            t(574,yy,num(x)+"%",15,col,True,"right")
+        rect(210,y+32,1,136,grey)
+    rect(24,592,552,1.5,rule)
+    t(26,623,"Both groups use the same scale.",14,ink,True)
+    t(26,656,"Negative means more energy used.",13.5,grey)
+    t(26,686,"Modeled over 20,000 packets per receiver.",13.5,grey)
+    f.savefig("Mixed_Energy.png",dpi=220)
+    plt.close(f)
+
+def costs():
+    f,t,rect=page()
+    t(26,31,"TWO-ROUND HARQ    /    FOUR ADVERSE PROFILES",11.5,teal,True)
+    t(26,80,"When should you skip?",23,ink,True)
+    t(26,121,"The choice depends on the cost of a repeat.",14,grey)
+    for i,k in enumerate(names):
+        y=[175,414][i]
+        t(26,y,names[k],16.5,ink,True)
+        t(574,y,f"Model  {get(k,'prior',field='repeat_mJ'):.2f} mJ",13,teal,True,"right")
+        x=switches(k)
+        prices=[f"Below {x[0]:.2f}"]
+        if i==0: prices.append(f"{x[0]:.2f}–{x[1]:.2f}")
+        prices.append(f"Above {x[-1]:.2f}")
+        choices=(["Neural at both stages","Fixed at first only","Log at last only"]
+                 if i==0 else ["Pilot at both stages","Pilot at last only"])
+        t(26,y+40,"REPEAT COST (mJ)",11.5,grey,True)
+        t(260,y+40,"PREFERRED RULE",11.5,grey,True)
+        for j,price in enumerate(prices):
+            yy=y+81+j*47
+            if j==0: rect(18,yy-22,564,44,pale)
+            t(26,yy,price,14,ink)
+            t(260,yy,choices[j],14,teal if j==0 else ink,j==0)
+    rect(24,582,552,1.5,rule)
+    t(26,609,"Each rule maximizes the worst-case lower",13.5,grey)
+    t(26,638,"bound on savings. Thresholds are rounded.",13.5,grey)
+    t(26,675,"With all five profiles, decode immediately.",13.4,ink,True)
+    f.savefig("Repeat_Decisions.png",dpi=220)
+    plt.close(f)
+
+def profiles():
+    f,t,rect=page()
+    t(24,30,"MODELED RECEIVER ENERGY    /    ALL PROFILES",11.5,teal,True)
+    t(24,75,"Savings by channel",23,ink,True)
+    t(24,112,"Relative to immediate decoding, in percent",14,grey)
+    for i,k in enumerate(names):
+        y=164+259*i
+        t(24,y,names[k],16,ink,True)
+        for j,name in enumerate(["Fixed","Pilot","Log","Neural"]):
+            t(278+99*j,y+36,name,13,grey,True,"right")
+        for h,(case,name) in enumerate(zip(["mixed","noise","interference","persistent","reliable"],
+                                           ["Mixed","High noise","Interference","Persistent","Reliable"])):
+            yy=y+72+34*h
+            if h%2==0:rect(16,yy-16,568,32,"#F0F4F6")
+            t(24,yy,name,13.5)
+            for j,p in enumerate(methods):
+                x=get(k,p,case)
+                t(278+99*j,yy,num(x),13.5,red if x<0 else ink,j==3,"right")
+    t(24,684,"Negative values mean higher energy use.",13.5,grey)
+    f.savefig("Channel_Savings.png",dpi=220)
+    plt.close(f)
+
+if __name__=="__main__":
+    comparison()
+    envelope()
+    energy()
+    costs()
+    profiles()
