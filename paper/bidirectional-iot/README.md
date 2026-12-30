@@ -6,6 +6,10 @@ Two parallel research drafts share simulated link outcomes. The earlier skipping
 - [Cell scheduling and coordination](network/Site_Coordination.pdf) · [Overleaf files](network/Site_Coordination_Overleaf.zip) · [Site means](network/results/fresh_means.csv) · [Matched comparisons](network/results/fresh_contrast.csv)
 - [Replication archive](Bidirectional_Replication.zip) includes source, frozen packet outcomes for site replay, summary tables and figure generators. The repository provides the compiled papers separately. Each Overleaf archive is self-contained with a standard IEEEtran installation.
 
+## Revised network paper
+
+[HARQ retry calibration](network/retry-calibration/) adds a combining audit, bounds under selective processing deadlines, adaptive feedback controls and fresh link simulations. Use the revision for the network claim. Updating first-round ACKs alone achieved similar on-time delivery to updating both stages. The original full-availability comparison below addresses a different baseline.
+
 ## What changed
 
 Each downlink command receives a genuine decode. After failure the device can attempt joint detection on buffered observations if the processing deadline permits. Only a passing CRC produces an ACK. The network schedules retries. The terminal transmits feedback and a status response. In the site study the uplink instead carries its own queued traffic under a shared resource budget. Do not add savings across these experiments.
