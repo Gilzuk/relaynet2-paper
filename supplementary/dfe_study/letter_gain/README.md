@@ -720,3 +720,32 @@ The NB-IoT links aimed at 1% lost 1.9%. In that condition the linear rule covers
 The letter reports this search. Of all sets, 26 of 30 (RedCap) and 47 of 62 (NB-IoT) match on all channels in all trainings, the same counts as with one training. The best sets do not change with the training: with three decisions in RedCap 1, 3, 5 (3.5% fewer cycles for all decisions), with four in NB-IoT 2, 3, 5, 6 (2.4%). Costs of deciding are left out on both sides. Results: `subsets_rc_seeds.csv`, `subsets_nb_seeds.csv` (all rows) and `subsets_*_matched.csv` (ranking). To repeat it, run `python subset_seeds.py rc FOLDER 'TRACE_DIR/te*_{w}_{c}.npz' OUT` from `3gpp/real` and repeat for `nb`. Adapt the glob to the real-CRC files from `gen_crc.py`. FOLDER must contain the original selector checkpoints and held-out threshold packets. The aggregate CSVs alone cannot reconstruct these inputs.
 
 Each training has its own delivery target. Unmatched costs remain missing. Only subsets matched on all four channels for all three seeds enter the rankings.
+
+## Try again on the same samples, or wait for the resend? (`3gpp/real/resend.py`, `resend_test.py`, `resend.csv`; fifth part of `3gpp/real/PROTOCOL.md`)
+Both standards send a failed packet again. So a second, stronger attempt on the samples at hand competes with a resend. This test repeats the two older ones ("RedCap with one HARQ retransmission", "NB-IoT with one HARQ retransmission") with the receiver of the letter: other cell not aligned, offsets measured by the device, real checksum. It also gives the waiting receiver its own networks; in the older tests it skipped nothing, which made it look expensive. Predictions committed before any test packet was made.
+
+Mean of four channels; 20,000 RedCap packets and 30,000 NB-IoT blocks per channel. Static: the second copy sees the same channels; new: channels drawn again.
+
+| receiver | resends per 100 packets | delivered after both, % (static / new) | million cycles, both copies (static / new) | energy, uJ, estimated (static / new) |
+|---|---|---|---|---|
+| RedCap: simple stage only | 35.0 | 77.7 / 85.6 | 11.5 / 10.3 | 838 / 795 |
+| RedCap: wait, nothing skipped | 35.0 | 87.9 / 93.1 | 17.5 / 14.0 | 1036 / 919 |
+| RedCap: wait, networks | 35.0 | 87.8 / 93.0 | 8.0 / 7.4 | 720 / 701 |
+| RedCap: try at once, nothing skipped | 21.8 | 87.8 / 93.0 | 18.3 / 16.0 | 1018 / 942 |
+| RedCap: try at once, linear rule | 21.9 | 87.7 / 93.0 | 8.4 / 8.2 | 691 / 682 |
+| **RedCap: try at once, networks** | 21.9 | 87.8 / 93.0 | 7.8 / 7.6 | 669 / 663 |
+| NB-IoT: simple stage only | 36.3 | 73.6 / 85.2 | 0.40 / 0.37 | 316 / 315 |
+| NB-IoT: wait, nothing skipped | 36.3 | 89.3 / 95.7 | 1.53 / 0.92 | 354 / 334 |
+| NB-IoT: wait, networks | 36.4 | 89.1 / 95.6 | 0.96 / 0.66 | 335 / 325 |
+| NB-IoT: try at once, nothing skipped | 17.2 | 89.7 / 96.1 | 2.28 / 1.87 | 336 / 323 |
+| NB-IoT: try at once, linear rule | 17.5 | 89.4 / 96.0 | 1.25 / 1.10 | 303 / 298 |
+| **NB-IoT: try at once, networks** | 17.5 | 89.4 / 96.0 | 1.10 / 0.99 | 297 / 294 |
+
+- **W1 failed on one channel.** The networks ask for 13.2 (RedCap) and 18.9 (NB-IoT) fewer resends per 100 packets than the waiting receiver with networks. On ETU it is 15.3, but the interval ends at 14.9, below the promised 15. On all other channels W1 held.
+- **W2 held:** at most 0.5 points fewer packets after both copies than the waiting and the full receiver, on every channel (upper ends 0.31 and 0.50).
+- **W3 held:** over both copies the networks save 52 to 57% (RedCap) and 47 to 52% (NB-IoT) of the cycles of the full receiver.
+- **W4 held, against us:** compared with a waiting receiver that also stops early, trying at once saves no computing: RedCap -3 to +3% cycles, NB-IoT 14 to 49% more. What it saves is resends: air time, delay and reception. Without stopping it would cost 2.2 to 2.8 times the cycles of waiting.
+- **W5 held:** on the better link, where the full receiver first fails on 10.9% (RedCap) and 10.3% (NB-IoT), 16.9 and 22.1 fewer resends per 100 packets.
+- The energy counts one reception per copy with the figures of `energy.py`. It is an estimate, neither simulated nor measured, and leaves out the feedback that the device sends.
+- Limits: one resend, at the same SNR and SIR; the price in the training does not contain the resend; the time until the reply is not modelled.
+- A fault of the older RedCap test was found: without a limit of the common scale, a much stronger second copy rounded the first one to zero. At the SNR of the tests it mattered little: of 1,200 trial packets one more was delivered with the limit, and 5 of 2,400 decodings no longer passed the checksum with wrong bits. The older tables are left as they are.

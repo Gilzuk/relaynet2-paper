@@ -48,10 +48,18 @@ A.~Gunturu, A.~Agrawal, A.~K.~R. Chavva, and S.~Pedamalli, ``Machine learning
 E.~Calvanese~Strinati, ``Lazy decoding for block fading channels,'' in
   \emph{Proc. IEEE VTC Spring}, 2009, pp. 1--5.
 
+\bibitem{Landis2024MI}
+S.~Landis, A.~Touboul, and T.~J. Richardson, ``Mutual information based channel
+  decoder power savings,'' U.S. Patent 12\,184\,410, 2024.
+
 \bibitem{Strodthoff2019EHARQ}
 N.~Strodthoff, B.~G{\"o}ktepe, T.~Schierl, C.~Hellge, and W.~Samek, ``Enhanced
   machine learning techniques for early {HARQ} feedback prediction in {5G},''
   \emph{IEEE J. Sel. Areas Commun.}, vol.~37, no.~11, pp. 2573--2587, 2019.
+
+\bibitem{Kalyanasundaram2014Two}
+S.~Kalyanasundaram, S.~Nagaraj, and R.~M. Ramakrishna, ``Error prediction for
+  two-stage receivers,'' U.S. Patent 8\,855\,253, 2014.
 
 \bibitem{Lai2011JAER}
 I.-W. Lai, G.~Ascheid, H.~Meyr, and T.-D. Chiueh, ``Efficient channel-adaptive
@@ -66,8 +74,7 @@ S.~Chaudhari, H.~Kwon, and K.-B. Song, ``Reliable and low-complexity {MIMO}
 \bibitem{Joung2011IDD}
 H.-S. Joung, K.-J. Choi, K.-J. Kim, and K.-S. Kim, ``Low complexity iterative
   detection and decoding using an adaptive early termination scheme in {MIMO}
-  system,'' \emph{J. Korea Inf. Commun. Soc.}, vol.~36, no.~8C, pp. 522--528,
-  2011.
+  system,'' \emph{J. KICS}, vol.~36, no.~8C, pp. 522--528, 2011.
 
 \bibitem{Sun2005Select}
 K.-T. Sun and J.~Choi, ``Selective detection in an iterative soft-interference
@@ -76,7 +83,7 @@ K.-T. Sun and J.~Choi, ``Selective detection in an iterative soft-interference
 \bibitem{Wiesmayr2022DUIDD}
 R.~Wiesmayr, C.~Dick, J.~Hoydis, and C.~Studer, ``{DUIDD}: Deep-unfolded
   interleaved detection and decoding for {MIMO} wireless systems,'' in
-  \emph{Proc. Asilomar Conf. Signals, Syst., Comput.}, 2022, pp. 181--188.
+  \emph{Proc. Asilomar Conf.}, 2022, pp. 181--188.
 
 \bibitem{Zukerman2026Thesis}
 G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
@@ -87,22 +94,14 @@ G.~Zukerman, ``Deep learning architectures for two-hop relay communication: A
 ------, ``Compact neural equalization and decoding in nonlinear two-hop
   links,'' 2026, manuscript, https://gilzuk.github.io/relaynet2-paper/.
 
-\bibitem{TS212}
-{3GPP}, ``{NR} / {E-UTRA}; multiplexing and channel coding,'' TS 38.212 and TS
-  36.212.
+\bibitem{TS3GPP}
+{3GPP}, ``{NR} and {E-UTRA} specifications,'' TS 38.101-4, 38.211, 38.212,
+  36.101 ({Annex~B}), 36.211, 36.212.
 
 \bibitem{Shao2003Tail}
 R.~Y. Shao, S.~Lin, and M.~P.~C. Fossorier, ``Two decoding algorithms for
   tailbiting codes,'' \emph{IEEE Trans. Commun.}, vol.~51, no.~10, pp.
   1658--1665, 2003.
-
-\bibitem{TS211}
-{3GPP}, ``{NR} / {E-UTRA}; physical channels and modulation,'' TS 38.211 and TS
-  36.211.
-
-\bibitem{TS101}
-------, ``{NR} / {E-UTRA}; {UE} radio transmission and reception,'' TS 38.101-4
-  and TS 36.101, {Annex~B}.
 
 \bibitem{CA02}
 F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
@@ -110,9 +109,8 @@ F.~Euchner and M.~Gauger, ``{CSI} dataset dichasus-ca0x: Industrial environment
   10.18419/DARUS-2507.
 
 \bibitem{cv32e40p}
-{OpenHW Group}, ``{CV32E40P}: 4-stage in-order {RISC-V} core, hardware
-  description,'' \url{https://github.com/openhwgroup/cv32e40p}, commit b353438,
-  2026.
+{OpenHW Group}, ``{CV32E40P} {RISC-V} core,''
+  \url{https://github.com/openhwgroup/cv32e40p}, commit b353438, 2026.
 
 \bibitem{Rossi2022Vega}
 D.~Rossi, F.~Conti, M.~Eggiman \emph{et~al.}, ``{Vega}: A ten-core {SoC} for

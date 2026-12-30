@@ -8,7 +8,7 @@ Earlier work stops the decoder, skips a decoding, or ends the rounds of receiver
 
 The main experiments use standardized channel models, measured factory channels and simulated synchronization. We report the ETU timing result that missed its target. An exploratory analysis of decision placement reuses the test packets. With three trainings, the best pair of decision families comes close to the full policy, especially for NB-IoT. We report only comparisons at equal delivery.
 
-Related work by the author: the letter follows the author's M.Sc. thesis [13] and shares measured channels with a longer manuscript on two-hop relay links [14], which is posted at https://gilzuk.github.io/relaynet2-paper/. The problem, the receivers and the results of the letter are not in either of them. The letter has not been published and is not under review elsewhere.
+Related work by the author: the letter follows the author's M.Sc. thesis [15] and shares measured channels with a longer manuscript on two-hop relay links [16], which is posted at https://gilzuk.github.io/relaynet2-paper/. The problem, the receivers and the results of the letter are not in either of them. The letter has not been published and is not under review elsewhere.
 
 Use of AI: the code, the experiments and the text were developed together with Anthropic Claude under the author's direction and contain AI-generated content. OpenAI ChatGPT helped with technical review, analysis code, Figure 3 and manuscript revisions. The Acknowledgment gives the details.
 
