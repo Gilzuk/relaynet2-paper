@@ -49,6 +49,10 @@ def main():
                 else:assert abs(binom.cdf(z,N,u/100)-delta)<1e-9
     boundaries=pd.read_csv('results/envelope.csv')
     for k in kinds:
+        # All five profiles at nominal cost. No admissible rule has positive worst-case evidence.
+        for _,g in df[df.receiver==k].groupby("policy"):
+            assert len(g)==5
+            assert g.gross_upper_pct.max()>.5 or g.extra_upper_pct.max()>1 or g.saving_lower_mJ.min()<=0
         r=lines(k)
         z=boundaries[boundaries.receiver==k]
         for x in np.linspace(0,100,10001):

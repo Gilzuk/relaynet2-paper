@@ -1,0 +1,197 @@
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When Does Skipping a Decode Save Energy in Two-Round HARQ?},pdfauthor={Gil Zukerman}}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\ind}{\mathbf{1}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\title{When Does Skipping a Decode Save Energy\\in Two-Round HARQ?}
+\author{Gil~Zukerman\thanks{G. Zukerman, Tel Aviv University, Tel Aviv, Israel (e-mail: gil.zukerman@mail.tau.ac.il). Research draft, December 2026.}}
+\markboth{Research draft, December 2026}{Zukerman: When Does Skipping a Decode Save Energy?}
+\maketitle
+\begin{abstract}
+A receiver that skips decoding may request a repeat it could have avoided. We derive a paired energy identity for two-round Chase combining and use simultaneous confidence bounds to select a receiver policy over a continuum of repeat costs. The test limits lost deliveries and additional transmissions separately. In 200,000 simulated packets, a neural policy gives the largest worst-profile lower bound for a low-density parity-check code at the modeled cost. A pilot threshold wins for a convolutional code. Including a reliable profile eliminates any certified uniform improvement over immediate decoding.
+\end{abstract}
+\begin{IEEEkeywords}
+Chase combining, decoder activation, energy consumption, hybrid automatic repeat request, statistical risk control.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{n} inexpensive decoder can make a very accurate predictor a poor investment. Consider a terminal that keeps the soft observations from a weak packet and asks for another copy without decoding the first. If the first decode would have failed its cyclic redundancy check (CRC), the terminal has saved work at no extra radio cost. If it would have passed, the terminal now pays for an extra reception and may have to decode the combined observations. A predictor's accuracy alone does not distinguish these costs.
+
+Combining repeated coded observations is classical~\cite{chase}. Lazy decoding predicts failure before activating a decoder~\cite{lazy}. Delaying activation until additional evidence arrives was also proposed in~\cite{defer}. Learned early feedback predicts decoding outcomes to accelerate hybrid automatic repeat request (HARQ)~\cite{early}. Zhang \emph{et al.} optimize coding rates with transmission and decoding energy~\cite{zhang}. Co\c{s}kun \emph{et al.} use reliability information to predict how much incremental redundancy to request~\cite{coskun}. These precedents motivate a narrower question. Given a fixed repeat format and a set of trained or hand-designed activation rules, over what range of radio costs does a rule demonstrably save receiver energy without exceeding separate delivery and repeat budgets?
+
+We consider one repeat of the same codeword. No scheduler command to cancel a future transmission is needed. We separate the cost of deferring the first decode from the cost of declining the last decode. A packetwise identity exposes a single event that incurs an extra copy. We use that event to construct a simultaneous lower bound on energy savings for every nonnegative repeat cost, including costs chosen after evaluation. We then select a rule for any mixture of specified channel profiles. This is a receiver-specific application of finite-sample risk control~\cite{ltt}. We make no claim of priority for decoder gating, learned HARQ feedback, or the underlying concentration inequalities.
+
+\section{Two-round model}
+\subsection{Available actions}
+A scheduled device receives a packet and stores its soft values. The baseline runs the decoder immediately. A CRC pass ends the transaction with an acknowledgment (ACK). Otherwise a negative acknowledgment (NACK) requests one copy of the same coded bits. The receiver adds the two soft vectors, decodes once more and reports the result. Feedback is reliable and a requested repeat is guaranteed. The deadline is two transmission opportunities.
+
+The candidate first chooses $F\in\{0,1\}$ from copy one alone. If $F=1$, it sends a NACK without decoding and keeps the soft vector. Otherwise it follows the baseline through the first CRC. After receiving a repeat, the receiver computes a second indicator $S$. If $S=1$, it reports final failure without running the decoder. Otherwise it decodes the sum. Set $S=0$ when no repeat arrives. The sender never interprets silence as success. The terminal always listens to a scheduled copy. This is a link abstraction with explicit negative feedback on a skipped decode.
+
+For each original packet, generate both potential copies, even if the second is unused. Let $A$ indicate that the first decode would pass its CRC. Let $Y_1,Y_2$ indicate correct information and CRC bits after decoding the first vector and the sum, respectively. Thus $Y_1\le A$. We allow undetected errors and make no assumption that $Y_2\ge Y_1$. The repeat indicators of the baseline and candidate obey
+\begin{equation}
+ R_0=1-A,\qquad R=1-(1-F)A,\qquad X=R-R_0=FA.
+ \label{eq:extra}
+\end{equation}
+All decisions use observed features. The simulation uses sent bits only to construct training labels and score outcomes. The delivery indicators are
+\begin{align}
+ Y_0&=Y_1+(1-A)Y_2,\\
+ Y&=(1-F)Y_1+R(1-S)Y_2.
+\end{align}
+Both sums have disjoint terms. Define $L=Y_0(1-Y)$. Its expectation controls the gross fraction of originals the baseline would deliver and the candidate loses. It cannot be offset by rescuing other packets. The loss of first-round deliveries is $FY_1\le X$, so a bound on extra copies also controls this deadline metric.
+
+\subsection{Energy accounting}
+Let $D_1,D_2\in[0,M]$ be decoder energies for the first and combined observations. Let $c_0$ be common first-copy energy, $c\ge0$ the incremental cost of a repeat excluding its decoder, and $h$ the candidate's fixed decision overhead per observed copy. All quantities use the same energy unit. On the paired outcomes,
+\begin{align}
+ E_0&=c_0+D_1+(1-A)(c+D_2),\\
+ E&=c_0+(1-F)D_1+R[c+(1-S)D_2]+h(1+R).
+\end{align}
+\textit{Proposition 1.} For any causal gates under this model,
+\begin{align}
+ E_0-E&=B-cX,\label{eq:gain}\\
+ B&=FD_1+(1-A)SD_2-X(1-S)D_2-h(1+R).\nonumber
+\end{align}
+\textit{Proof.} Substitute $R=1-A+X$ in the difference. A repeat that both rules request contributes $SD_2$. An additional repeat consumes $c$ and, unless skipped, $D_2$. The remaining terms are the avoided first decode and the charged decision overhead. \hfill$\square$
+
+Consequently, for $\EE X>0$, positive expected savings require and suffice that $c<\EE B/\EE X$. When $\EE X=0$, only the sign of $\EE B$ matters. The slope vanishes identically for final-only gating. Treating every deferred packet as an extra transmission would replace $\EE[FA]$ by the generally much larger $\EE F$. Counting only avoided decoder work would instead omit the incremental charge entirely.
+
+\section{Selecting a rule across repeat costs}
+Consider $K$ fixed policy, code and profile combinations evaluated on $n$ independent paired originals per combination. Packet outcomes can be shared across policies, and the two copies of a packet may be dependent. Freeze all policies before this evaluation. For a family error probability $\alpha$, take $\delta=\alpha/(3K)$. Write $U_L,U_X$ for upper one-sided Clopper--Pearson bounds~\cite{cp} at error probability $\delta$ for $\EE L,\EE X$. For $k<n$ observed events the upper bound is the $1-\delta$ quantile of $\mathrm{Beta}(k+1,n-k)$, and for $k=n$ it is one. Use $U_X=0$ when first deferral is disabled by construction. Observing zero events alone does not justify this substitution.
+
+Since $-M-2h\le B\le 2M-h$, the range width is at most $W=3M+h$. Let $\bar B$ and $s_B^2$ be the sample mean and unbiased variance. Put $t=\ln(2/\delta)$ and
+\begin{equation}
+ b=\bar B-\sqrt{2s_B^2t/n}-\frac{7Wt}{3(n-1)}.
+ \label{eq:lower}
+\end{equation}
+\textit{Proposition 2.} With probability at least $1-\alpha$ over evaluation packets, simultaneously for all $K$ combinations and all $c\ge0$,
+\begin{equation}
+ \EE L\le U_L,\quad \EE X\le U_X,\quad
+ \EE(E_0-E)\ge b-cU_X.
+ \label{eq:cert}
+\end{equation}
+\textit{Proof.} Apply the empirical Bernstein inequality of Maurer and Pontil~\cite[Th.~4]{mp} to the reflected and rescaled variable $(2M-h-B)/W$. This gives $\EE B\ge b$ except with probability at most $\delta$. A union bound over this and the two binomial bounds for every combination gives simultaneous coverage. On this event, (\ref{eq:gain}) and nonnegative $c$ give the result without a grid of cost tests. \hfill$\square$
+
+For a code and a set of profiles $\G$, retain rules $\pi$ meeting $U_L\le\epsilon$ and $U_X\le\eta$ on every member. Include immediate decoding with zero differences. Choose a rule maximizing
+\begin{equation}
+ H_\pi(c)=\min_{g\in\G}\{b_{\pi g}-cU_{X,\pi g}\}.
+ \label{eq:choose}
+\end{equation}
+Any mixture of the specified profiles has mean saving at least $H_\pi(c)$, by linearity of expectation. This selection remains covered by (\ref{eq:cert}) because its event holds for every candidate. The guarantee is for one common policy across the mixture. It neither assumes that the device observes the profile nor extends to arbitrary new channels. Each minimum is piecewise affine. Intersecting the component lines and checking the intervals between intersections finds every change in the maximizing rule. A switch in this bound need not locate the switch in true mean energy.
+
+\section{Experiment}
+\subsection{Signals and codes}
+For copy $i$ in each flat group, the received symbol is
+\begin{equation}
+ y_i=a_i s+10^{-\mathrm{SIR}/20}d_i u_i+10^{-\mathrm{SNR}/20}w_i .
+\end{equation}
+The desired and interfering gains $a_i,d_i$ and noise $w_i$ have unit-variance circular Gaussian marginals. Gains are independent across links and groups, constant within a group, and have correlation $\rho$ across copies. Noise samples are independent. Data symbols $s,u_i$ are unit-energy QPSK. The copies repeat $s$. We average unit pilots to estimate $a_i$ and estimate residual variance $v_i$ by their unbiased sample variance, floored at $10^{-6}$. The receiver treats interference as noise. It uses real and imaginary components of $\hat a_i^*y_i/v_i$ in coded-bit order. Combining adds the two soft vectors before quantization. A fixed permutation distributes coded bits across groups.
+
+The RedCap-like case has six independent groups of 12 pilots and 144 data symbols. Its low-density parity-check (LDPC) code uses base graph 2, lifting 72, 528 data bits, CRC-16 and 1,728 transmitted bits. The NB-IoT-like case has one group of eight pilots and 160 data symbols. Its rate-matched tail-biting convolutional code (TBCC) has 120 data bits, CRC-24A and 320 transmitted bits. We use integer kernels from~\cite{code}. The input scale sets mean absolute reliability to 12 before truncation and saturation at 31. Layered normalized min-sum uses at most 20 iterations. The Viterbi decoder uses one pass if the best path closes, and three otherwise. Table~\ref{tab:profiles} defines simplified profiles for link simulation.
+
+\begin{table}[t]
+\centering
+\caption{Independent uniform SNR and SIR draws in dB before fading. Both copies share these values.}\label{tab:profiles}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Profile & LDPC SNR & TBCC SNR & SIR\\\midrule
+Mixed & $[-6,16]$ & $[-5,20]$ & $[-3,15]$\\
+High noise & $[-8,0]$ & $[-8,0]$ & $[5,15]$\\
+Interference & $[5,18]$ & $[5,18]$ & $[-8,0]$\\
+Persistent & $[-6,16]$ & $[-5,20]$ & $[-3,15]$\\
+Reliable & $[12,24]$ & $[12,24]$ & $[15,25]$\\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{.97\columnwidth}\footnotesize
+Persistent repeats the interfering symbols with $\rho=0.99$. Elsewhere $u_i$ is redrawn and $\rho$ is uniform on $\{0,0.65,0.95\}$.
+\end{minipage}
+\end{table}
+
+\subsection{Rules and test separation}
+For group $j$, let $\gamma_j=|\hat a|^2/v$. On a repeat use the sum of the two estimated ratios. \emph{Pilot} thresholds the group mean. \emph{Log} thresholds the mean of $\ln(1+\gamma_j)$ as a proxy for spectral efficiency. For one group the orderings coincide. \emph{Linear} and \emph{Neural} predict success by logistic regression and one hidden layer of 16 tanh units, respectively. Each stage has a separate predictor. Eleven inputs describe pilot quality and the empirical distribution of soft magnitudes. The second predictor also uses first-copy quality, second-copy log quality and the fraction of agreeing signs. Only a passing CRC triggers an ACK.
+
+For each family we compare first-only, last-only and both gates. A low score skips the corresponding decode. A thirteenth rule, \emph{Prior}, adapts our earlier noise-only deferral rule to estimated signal-to-interference-plus-noise ratio with first thresholds of $-3$ and $-2$ dB for LDPC and TBCC, respectively. It always decodes a combined packet. The tuned rules can differ from Prior in both thresholds and available actions.
+
+The classifiers use 24,000 mixed originals per code with an internal validation split for neural early stopping. We reuse weights from an exploratory study. All its packets are excluded from the present test. We tune thresholds by grid search on separate development samples of 12,000 originals per code in each of the first four profiles and 8,000 in the last. We minimize equally weighted mean energy subject to empirical gross loss at most 0.2\% and extra copies at most 0.5\% in each profile. We score 20,000 fresh originals per code and profile, sharing potential copies across rules. The study plan and cutoffs were committed before scoring~\cite{study}. We set $\epsilon=0.005$, $\eta=0.01$, $\alpha=0.05$ and $K=130$. The mixture analysis in (\ref{eq:choose}) is a subsequent use of these simultaneous bounds.
+
+\subsection{Energy scale}
+We assume $30$ million processor cycles per mJ. Processor-model counts from~\cite{code} give an LDPC cost of $70{,}307+554{,}794I$ cycles for $I$ iterations. TBCC costs approximately $141{,}458$ cycles plus $274{,}247$ for the two extra passes when needed. These include CRC costs. We budget $h$ at 1,000, 3,000, 35,000 or 40,000 cycles per observed copy for Pilot (also Prior), Log, Linear or Neural. We charge even a single-gate policy for each observed copy.
+
+The per-copy budget includes 0.319 mJ for monitoring, 0.100 mJ for feedback and 0.336 or 0.222 mJ for reception~\cite{code}. Front-end processing costs 426,820 or 13,892 cycles. A repeat adds 2,000 combining cycles. Thus nominal $c$ is 0.769 or 0.642 mJ, respectively. These are illustrative device costs. We exclude base-station energy, storage leakage, connection setup and idle background. The sweep varies the price of an extra copy at fixed decoder costs, gates and packet distribution.
+
+\section{Results}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{comparison.pdf}
+\caption{Modeled energy saved versus immediate decoding. Pilot, Log and Neural use both gates. Bars show pointwise paired 95\% delta-method intervals for the ratio of means. The horizontal scales differ.}
+\label{fig:compare}
+\end{figure}
+\subsection{Work avoided and repeats induced}
+Fig.~\ref{fig:compare} compares policies at nominal cost. On mixed LDPC packets, Neural deferred 6,923 first decodes but induced only 63 extra copies. In 6,860 cases the baseline would also have requested a repeat. The two gates together saved 11.62\% of device energy and lost four of 20,000 originals that the baseline delivered. First-only and last-only neural rules saved 8.57\% and 2.91\%, respectively. Adding these percentages would ignore the new second-round packets and shared overhead. Prior saved 4.08\%, while retuning the first pilot threshold alone raised this to 7.66\%. Much of the gain over Prior therefore comes from calibration and the second decision.
+
+On mixed TBCC packets, Neural reduced decoder energy by 45.86\% but device energy by only 0.43\%. The decoder is a small part of the device budget. On the high-noise profile, large computational savings coexist with poor absolute performance. The LDPC baseline delivered 28.970\% and Neural delivered 28.915\%. The gross loss constraint limits further losses even when baseline delivery is poor.
+
+\begin{table}[t]
+\centering
+\caption{Neural gates at both decisions. The simultaneous risk bounds are in percent. The last column is the lower bound on nominal savings in $\mu$J per original.}\label{tab:cert}
+\footnotesize
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Code & Profile & Saved (\%) & $100U_L$ & $100U_X$ & Bound\\\midrule
+LDPC & Mixed & 11.62 & 0.087 & 0.487 & 157.26\\
+ & High noise & 22.66 & 0.145 & 0.437 & 479.38\\
+ & Interference & 14.89 & 0.317 & 0.614 & 259.76\\
+ & Persistent & 10.71 & 0.068 & 0.462 & 146.47\\
+ & Reliable & $-0.15$ & 0.045 & 0.045 & $-3.03$\\\midrule
+TBCC & Mixed & 0.43 & 0.237 & 0.231 & 3.17\\
+ & High noise & 1.18 & 0.311 & 0.258 & 13.67\\
+ & Interference & 0.73 & 0.237 & 0.145 & 7.34\\
+ & Persistent & 0.32 & 0.129 & 0.251 & 2.00\\
+ & Reliable & $-0.19$ & 0.045 & 0.096 & $-1.85$\\
+\bottomrule
+\end{tabular}
+\end{table}
+\subsection{Which decision survives expensive repeats?}
+Table~\ref{tab:cert} separates evidence for energy savings from evidence for the two service constraints. The neural rules satisfy both service bounds even in the reliable profile. There, the LDPC gate defers only three of 20,000 originals. Overhead exceeds the saved work. No candidate has a positive lower bound on every profile. If the mixture is completely unknown over all five, the conservative choice in (\ref{eq:choose}) is immediate decoding.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{envelope.pdf}
+\caption{Worst-profile lower bounds over the first four profiles of Table~\ref{tab:profiles}. Solid segments maximize (\ref{eq:choose}) among eligible rules. Dashed segments extend individual rules. Crossings concern bounds under assumed costs.}
+\label{fig:envelope}
+\end{figure}
+Suppose instead that the link population is known to lie in the first four profiles. Fig.~\ref{fig:envelope} shows the sensitivity to $c$. For LDPC the two neural gates give the largest minimum lower bound at nominal cost, $146.47~\mu$J per original. The prior fixed gate takes over at 23.85 mJ and the last-only Log gate at 40.14 mJ. These large hypothetical prices illustrate the slope effect in (\ref{eq:gain}). The last-only rule avoids repeat risk entirely.
+
+For TBCC the two Pilot gates give a nominal worst-profile bound of $2.72~\mu$J, above the neural bound of $2.00~\mu$J. Increasing $c$ past 1.10 mJ favors the last-only Pilot rule, with a bound of $1.43~\mu$J. A receiver designer can apply this switch without predicting the channel profile of each packet. The choice optimizes a lower bound over a finite menu. It does not prove that a selected policy has higher expected savings than every alternative.
+
+\subsection{Sensitivity and scope}
+Holding the policies fixed and dividing decoder energy by ten reduces the mixed LDPC neural saving from 11.62\% to 1.13\%. The corresponding TBCC saving becomes a 0.21\% penalty. Multiplying only the assumed controller overhead by five instead gives 11.08\% savings for LDPC and a 0.39\% penalty for TBCC. These sensitivities are descriptive. Equation~(\ref{eq:cert}) covers different repeat prices at fixed decoder and decision costs.
+
+This experiment omits the joint interference detector used in our single-copy stopping study~\cite{code}. Its cycle reductions cannot be added to the device savings here. Our bounds condition on the fitted models, independent packet draws and the energy model. Feedback errors, inter-packet channel memory or changes in scheduling could alter (\ref{eq:extra}) or invalidate the sampling assumptions. Hardware measurements of decoder, memory and control costs are needed to locate a physical device on Fig.~\ref{fig:envelope}.
+
+\section{Conclusion}
+The energy cost of deferral depends on the fraction of skipped attempts that would have passed the CRC. Declining the last decode cannot induce another copy. Measuring both effects on paired packets allows a receiver designer to choose where to skip under explicit loss and repeat limits. For a fast decoder or an expensive repeat, retaining the first attempt can be preferable.
+
+\section*{Acknowledgment}
+OpenAI ChatGPT was used to develop the simulation and analysis code, generate figures and draft this manuscript, including its mathematical exposition.
+
+\begin{thebibliography}{11}
+\bibitem{chase} D. Chase, ``Code combining---A maximum-likelihood decoding approach for combining an arbitrary number of noisy packets,'' \emph{IEEE Trans. Commun.}, vol. 33, no. 5, pp. 385--393, 1985.
+\bibitem{lazy} E. Calvanese Strinati, ``Lazy decoding for block fading channels,'' in \emph{Proc. Aust. Commun. Theory Workshop}, 2007, pp. 155--160.
+\bibitem{defer} ``Decoding,'' International Patent Publication WO 2018/157927 A1, 2018.
+\bibitem{early} N. Strodthoff, B. G\"oktepe, T. Schierl, C. Hellge, and W. Samek, ``Enhanced machine learning techniques for early HARQ feedback prediction in 5G,'' \emph{IEEE J. Sel. Areas Commun.}, vol. 37, no. 11, pp. 2573--2587, 2019.
+\bibitem{zhang} B. Zhang, L. B. Milstein, and P. Cosman, ``Energy optimization for hybrid ARQ with turbo coding: Rate adaptation and allocation,'' \emph{IEEE Trans. Veh. Technol.}, vol. 69, no. 10, 2020, doi: 10.1109/TVT.2020.3009681.
+\bibitem{coskun} M. C. Co\c{s}kun, A. Elkelesh, A. Mandal, and H. Esfahanizadeh, ``Enhanced feedback mechanisms for resource-efficient incremental redundancy,'' arXiv:2607.14247, 2026.
+\bibitem{ltt} A. N. Angelopoulos, S. Bates, E. J. Candès, M. I. Jordan, and L. Lei, ``Learn then test: Calibrating predictive algorithms to achieve risk control,'' arXiv:2110.01052, 2022.
+\bibitem{cp} C. J. Clopper and E. S. Pearson, ``The use of confidence or fiducial limits illustrated in the case of the binomial,'' \emph{Biometrika}, vol. 26, no. 4, pp. 404--413, 1934.
+\bibitem{mp} A. Maurer and M. Pontil, ``Empirical Bernstein bounds and sample variance penalization,'' in \emph{Proc. COLT}, 2009, arXiv:0907.3740.
+\bibitem{code} G. Zukerman, ``Is this packet worth the effort? Learned stopping across an interference-cancelling receiver for cellular IoT,'' manuscript and receiver code, 2026, revision \texttt{761186a}. [Online]. Available: \url{https://gilzuk.github.io/relaynet2-paper/letter/}
+\bibitem{study} G. Zukerman, ``Decoder retry energy study,'' 2026. Plan \texttt{d3daacf}, frozen policies \texttt{d88109f}. [Online]. Available: \url{https://github.com/Gilzuk/relaynet2-paper/tree/study/decoder-retry-energy/paper/decoder-retry-energy}
+\end{thebibliography}
+\end{document}

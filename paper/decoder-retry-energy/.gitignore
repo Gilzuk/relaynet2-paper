@@ -1,0 +1,10 @@
+packets/
+__pycache__/
+.venv/
+*.log
+*.aux
+*.out
+main.pdf
+Receiver_Energy.png
+Retry_Cost.png
+models/*_threshold.json
