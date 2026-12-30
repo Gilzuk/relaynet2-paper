@@ -1,0 +1,6 @@
+receiver,from_mJ,winner,start_lower_uJ
+rc,0,mlp_both,150.0195852
+rc,23.85448568,prior,39.77222916
+rc,40.14081529,log_last,30.42101073
+nb,0,pilot_both,4.497955611
+nb,1.103306815,pilot_last,1.429552143
