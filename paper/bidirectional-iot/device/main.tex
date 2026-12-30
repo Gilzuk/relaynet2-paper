@@ -1,0 +1,116 @@
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newcommand{\E}{\mathbb{E}}
+\begin{document}
+\title{Can Extra Receiver Work Avoid Retransmissions\\in Bidirectional Cellular IoT?}
+\author{Gil~Zukerman\thanks{G. Zukerman, Tel Aviv University, Tel Aviv, Israel. Research draft, December 2026.}}
+\markboth{Research draft \quad / \quad December 2026}{G. Zukerman}
+\maketitle
+\begin{abstract}
+A terminal receiving a command must also transmit feedback and an application response. After a failed decode it can try a more costly detector on stored samples before feedback is due. We price this attempt using the expected cost of a correctly avoided retransmission. In 200,000 simulated commands, selective joint detection avoids 4.965 and 7.420 repeats per 100 mixed-channel commands with LDPC and convolutional receivers, respectively. Energy savings depend strongly on interference, processing cost and available feedback time. Under dominant thermal noise, extra work offers little benefit.
+\end{abstract}
+\begin{IEEEkeywords}
+Cellular IoT, hybrid ARQ, interference cancellation, receiver energy.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{n} industrial terminal receives a command and transmits a status report. A neighbouring cell interferes with the command. After the ordinary decoder fails, a more expensive detector could recover the command from stored samples, saving a second reception and the associated feedback. How much computation is worthwhile before the feedback deadline?
+
+Single-antenna interference cancellation~\cite{hoeher}, adaptive detector selection~\cite{lai} and prediction for early hybrid automatic repeat request (HARQ) feedback~\cite{early} are established techniques. Our earlier study~\cite{prev} priced processor cycles and losses for a single reception. Here we ask which first failures merit extra work when the terminal bears the cost of a network-scheduled repeat. We distinguish correctly avoided repeats from false acknowledgments and account for the energy of transmitting a response.
+
+\section{Terminal and network}
+We model unicast downlink with enabled feedback. A terminal attempts decoding on every received transport block. The network controls further allocations~\cite{nr,lte,ran}. In NB-IoT, one feedback occasion can cover a bundle of repetitions. Each model reception represents one such feedback opportunity. We abstract its internal repetition structure.
+
+Both policies run the ordinary decoder. A cyclic redundancy check (CRC) pass triggers an ACK. After failure, the candidate may run joint detection and decode the same samples again. It sends an ACK on a pass and a NACK if decoding still fails. When the network schedules a repeat, the receiver combines the ordinary soft observations from both copies and decodes. It always sends the prescribed feedback. Only one repeat is available. Each accepted command triggers one application status transmission. We assume reliable feedback, available status grants and an ideal status link.
+
+Local processing is permitted only if its worst-case runtime fits the remaining feedback interval. The simulations assume sufficient time. Actual hardware may have to disable this option. There is no intentional NACK, feedback suppression or assumed right to obtain another copy. This is a link model with explicit protocol boundaries. It does not establish standards conformance.
+
+\section{Valuing an avoided repeat}
+Let $F$ indicate an ordinary first failure, $U\le F$ the decision to try joint detection, $A$ a potential CRC pass on this attempt, and $G\le A$ a correct pass. Let $Z$ indicate whether the network would schedule another copy following failure. For a shared potential grant and observations, the repeat counts satisfy
+\begin{equation}
+ R_0=FZ,\qquad R=(F-UA)Z,\qquad R_0-R=UAZ.
+\end{equation}
+Thus this receiver can never add a repeat for the same command under a fixed grant opportunity. This result does not cover traffic reallocation in a shared cell. An undetected error can also reduce repeats, hence the separate count $UGZ$.
+
+Let $C$ include monitoring, reception, combining and decoding of a repeat, $f$ be one feedback transmission cost, $J$ the joint attempt cost and $h$ the cost of scoring a failure. Before the application response, subtracting the two paths gives
+\begin{equation}
+ B_0-B=UAZ(C+f)-UJ-Fh.
+\end{equation}
+First reception, first decoding and first feedback cancel. Assign an additional value $\lambda$ in mJ to freeing a repeat. Credit only correct recovery. For a failure with features $x$, let the potential grant have probability $q$ independent of the recovery and cost variables given $x$. Once scoring is paid for, take the extra action if
+\begin{equation}
+ q\{\E[GC\mid x]+(f+\lambda)\Pr(G=1\mid x)\}>\E[J\mid x].
+ \label{eq:decision}
+\end{equation}
+This follows by comparing the conditional mean reward of acting, $GZ(C+f+\lambda)-J$, with zero. The product $GC$ preserves the association between recoverability and the cost of a repeat. This is a one-step objective. It does not optimize final delivery or a ratio of means.
+
+Let $V$ indicate sending a response, $Y$ a response to a correct command, and $s$ the cost of transmitting one report. Our device metric is
+\begin{equation}
+ {\cal E}=\frac{\E[B]+s\E[V]}{\E[Y]}.
+\end{equation}
+If every accepted command is correct then $V=Y$ and $s$ adds a common constant. It reduces percentage savings without changing the difference in mJ. We count the actual accepted and correct messages separately. Response retries, connection setup and base-station energy are outside the metric.
+\section{Experiment}
+\subsection{Signals and detectors}
+In a flat group the received symbol is $y=ha+gb+w$ for unit QPSK data $a,b$. Independent circular Gaussian gains and noise have variances $1,10^{-\mathrm{SIR}/10},10^{-\mathrm{SNR}/10}$. Each copy repeats $a$. The ordinary detector estimates $h$ from the mean of unit pilots and weights its matched-filter output by inverse pilot residual variance. Combining adds soft vectors before integer quantization. The decoder scales mean absolute reliability to 12, truncates and clips at 31.
+
+The RedCap-like case has six groups of 12 pilots and 144 data symbols. The base graph 2 low-density parity-check (LDPC) code uses lifting 72, 528 data bits, CRC-16 and 1,728 transmitted bits. Layered normalized min-sum stops on convergence or after 20 iterations. All policies also check the candidate after four iterations when reached. The NB-IoT-like case uses one group of eight pilots and 160 data symbols, a tail-biting convolutional code (TBCC), 120 data bits, CRC-24A and 320 rate-matched bits. Viterbi processing uses one pass if the best path closes and three otherwise.
+
+The optional detector estimates interfering phase modulo $\pi/2$ from the negative fourth moment of pilot residuals. It initializes interference power by subtracting estimated thermal noise from residual variance, floored at 4\% of that variance. A uniform calibration error within $\pm3$ dB perturbs the noise estimate. Three updates assign nearest QPSK pairs and refit the two complex gains by least squares with fourfold pilot weight. Final soft values use max-log distance differences across 16 pairs. A repeat always combines ordinary soft values, so a failed attempt cannot contaminate the stored data.
+
+\subsection{Profiles and predictors}
+Independent SNR and SIR draws are uniform in dB and shared across copies. Mixed SNR is $[-6,16]$ for LDPC and $[-5,20]$ for TBCC, with SIR $[-3,15]$. Persistent uses these ranges with repeated interfering data and gain correlation 0.99. Elsewhere the interferer redraws symbols and correlation is uniform on $\{0,0.65,0.95\}$. SNR/SIR intervals are $[-8,0]/[5,15]$ for noise, $[5,18]/[-8,0]$ for interference and $[12,24]/[15,25]$ for reliable links.
+
+Training uses first failures among 6,000 commands per profile per code. We reserve another 2,000 for site calibration and test on 20,000 disjoint commands per cell. The three expectations in (\ref{eq:decision}) use standardized ridge regression or separate ensembles of 60 boosted trees with up to 12 leaves. Fifteen features capture pilot quality, soft magnitudes, first decoder progress and noise calibration. No second-copy input enters the decision. The priced variant uses $\lambda=0.5$ mJ. Otherwise $\lambda=0$.
+
+\subsection{Illustrative costs}
+Monitoring costs 0.319 mJ and reception 0.336 or 0.222 mJ per occasion. We assume $f=0.1$ mJ, $s=1$ mJ and $q=1$ unless varied. Project cycle estimates~\cite{prev} use 30 million cycles/mJ. Front-end costs are 0.427 and 0.014 million cycles. LDPC costs 70,307 plus 554,794 cycles per iteration and 2,324 for an additional CRC beyond four iterations. TBCC costs 141,458 cycles plus 274,247 for two further passes. Combining adds 2,000 cycles. Scoring costs 35,000 or 40,000 cycles per failure for linear or tree policies. Joint detector costs of 6.379 or 1.043 million cycles are proxies from a different implementation. The attempt also pays for decoding.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{retries.pdf}
+\caption{Repeats per 100 mixed-profile commands. Standard uses ordinary decoding alone. Always attempts recovery on every ordinary first failure. The same scale applies to both receivers.}
+\end{figure}
+\section{Results}
+\begin{table}[t]
+\caption{Selective trees at zero airtime price. Avoided repeats per 100 commands, correct delivery and energy savings per valid report relative to ordinary decoding.}
+\centering\small
+\begin{tabular}{@{}llrrr@{}}\toprule
+Code&Profile&Avoided&Delivery (\%)&Saving (\%)\\\midrule
+LDPC&Mixed&4.965&77.840&1.53\\
+&Noise&0.000&29.000&$-0.05$\\
+&Interference&54.635&89.100&29.95\\
+&Persistent&4.430&70.920&4.49\\
+&Reliable&0.385&99.990&0.10\\\midrule
+TBCC&Mixed&7.420&70.565&5.29\\
+&Noise&0.110&19.790&$-0.08$\\
+&Interference&38.635&70.740&37.55\\
+&Persistent&7.455&62.625&9.05\\
+&Reliable&0.225&99.685&0.07\\\bottomrule
+\end{tabular}
+\end{table}
+On mixed LDPC packets, trees invoke joint detection on 6.635\% of commands, avoiding 993 of 8,921 repeats. Delivery rises from 77.035\% to 77.840\%. Energy per valid response falls by $0.0442\pm0.00495$ mJ. On mixed TBCC packets, trees avoid 1,484 of 10,293 repeats. Delivery rises from 67.040\% to 70.565\% and energy falls by $0.1308\pm0.00815$ mJ. Intervals are pointwise 95\% paired delta-method estimates conditional on the predictors.
+
+The first-round gains exceed final delivery gains because a repeat would have rescued many commands. On mixed LDPC, always attempting recovery avoids 5.705 repeats per 100 but increases energy per valid response by 7.96\%. Linear prediction saves 1.56\%, marginally above trees, with fewer recoveries. On mixed TBCC the linear rule avoids slightly more repeats. The more complex predictor has no consistent advantage.
+
+The largest gains occur under strong interference. With dominant noise, the cost of scoring can exceed any recovery benefit. Nominal trees have zero observed false local acceptances in each test cell. Unconditional recovery has one on noisy LDPC. Zero events in 20,000 independent trials still permits an upper one-sided 95\% binomial limit near 0.015\%.
+
+At $q=0.5$ we average both scheduling outcomes analytically and reevaluate (\ref{eq:decision}). Avoided repeats per 100 mixed commands fall to 1.595 and 3.608. Raising $f$ from 0.02 to 1 mJ at $q=1$ increases them from 4.855 to 5.300 for LDPC and from 7.375 to 7.575 for TBCC. Doubling the joint attempt cost including decoding leaves savings of 0.70\% and 4.86\% at nominal feedback cost.
+
+\subsection{Deadline feasibility}
+The incremental worst-case budget under the stated operation counts is approximately 17.59 million cycles for LDPC and 1.50 million for TBCC. This includes one tree decision, joint detection and a maximum-length decode after the ordinary path. Even at a hypothetical one billion effective cycles per second, these increments would require about 17.6 and 1.5 ms, respectively. A one-millisecond residual budget would disallow both under a worst-case check. The simulation therefore represents a sufficiently fast implementation or a relaxed timing budget. When there is no slack, a precomputed feasibility check must bypass scoring and recovery. In that case the terminal reproduces the baseline and saves no repeats.
+
+\section{Conclusion}
+A failed decode can justify further work on the same samples when interference can be separated. The tradeoff is between fewer retransmissions and more local computation. The key feasibility measurements are worst-case processing time before feedback and the cost of retaining samples. The companion site study examines how grant allocation changes after local recovery.
+\section*{Acknowledgment}
+OpenAI ChatGPT assisted with the simulation code, data analysis, figures and manuscript, including the equations.
+\begin{thebibliography}{7}
+\bibitem{hoeher} P. A. Hoeher \emph{et al.}, “Single-antenna co-channel interference cancellation for TDMA cellular radio systems,” \emph{IEEE Wireless Commun.}, vol. 12, no. 2, pp. 30--37, 2005.
+\bibitem{lai} I.-W. Lai \emph{et al.}, “Efficient channel-adaptive MIMO detection using just-acceptable error rate,” \emph{IEEE Trans. Wireless Commun.}, vol. 10, no. 1, pp. 73--83, 2011.
+\bibitem{early} N. Strodthoff \emph{et al.}, “Enhanced machine learning techniques for early HARQ feedback prediction in 5G,” \emph{IEEE J. Sel. Areas Commun.}, vol. 37, no. 11, pp. 2573--2587, 2019.
+\bibitem{prev} G. Zukerman, “Is this packet worth the effort? Learned stopping across an interference-cancelling receiver for cellular IoT,” manuscript and cost tables, 2026. \url{https://gilzuk.github.io/relaynet2-paper/letter/}
+\bibitem{nr} 3GPP TS 38.321, NR MAC protocol specification, Sec. 5.3.2.2, Rel. 18.
+\bibitem{lte} 3GPP TS 36.321, E-UTRA MAC protocol specification, Sec. 5.3.2, Rel. 17.
+\bibitem{ran} 3GPP TS 38.300, NR and NG-RAN overall description, Sec. 10, Rel. 17.
+\end{thebibliography}
+\end{document}

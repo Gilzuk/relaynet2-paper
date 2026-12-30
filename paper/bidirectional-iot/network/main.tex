@@ -1,0 +1,130 @@
+\documentclass[journal,10pt]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1em}
+\newcommand{\E}{\mathbb{E}}
+\begin{document}
+\title{When Should a Busy Cell Account for\\Local Packet Recovery?}
+\author{Gil~Zukerman\thanks{G. Zukerman, Tel Aviv University, Tel Aviv, Israel. Research draft, December 2026.}}
+\markboth{Research draft \quad / \quad December 2026}{G. Zukerman}
+\maketitle
+\begin{abstract}
+A terminal can sometimes recover an interfered downlink packet before feedback is due. A scheduler calibrated to ordinary decoding may then misprice the airtime required by that terminal. We compare scheduling with and without updated recovery statistics while holding receiver behavior fixed. In a simulated 32-device cell under heavy traffic, calibration improves on-time delivery by 3.10 percentage points for an LDPC link model and 1.33 points for a convolutional model. Uplink delivery falls in both cases. A stronger uplink weight mitigates this imbalance at a delay cost.
+\end{abstract}
+\begin{IEEEkeywords}
+Bidirectional scheduling, deadlines, HARQ, link adaptation.
+\end{IEEEkeywords}
+
+\section{Question}
+\IEEEPARstart{A}{t} a busy site, the base station must choose between a pending downlink packet and granting a terminal an uplink transmission. A receiver that can separate a dominant interferer after an ordinary decoding failure changes the probability of releasing that resource after one attempt. A scheduler trained on ordinary receiver behavior may undervalue this opportunity.
+
+Opportunistic scheduling with deadlines, proportional fairness and delayed channel information are established topics~\cite{survey,delayed}. The network schedules the resources~\cite{ran}. Our narrower question concerns the incremental value of calibrating the scheduler to the terminal's actual recovery rule. We compare identical active receivers and identical priorities with two different probability tables. This separates calibration from the gains of changing either endpoint alone. A static price expresses the cost of scarce airtime to the receiver. Neither endpoint sees a future decoding outcome.
+
+\section{From local recovery to site service}
+Each terminal has separate first-in, first-out uplink and downlink queues. At most one block is served per scheduling epoch across the entire site. Each head packet has up to two opportunities before a deadline of $D=20$ epochs, including its arrival epoch. A failed first attempt stays at the head until a retry or expiration. After a failed second attempt it leaves the queue. The scheduler can reassign an unused opportunity to any eligible queue. No packet can obtain two grants in one epoch.
+
+The companion link study~\cite{device} supplies ordinary and locally recovered outcomes. Every packet gets an ordinary decoding attempt. On a failed downlink decode, the device may spend additional processing energy to jointly detect two QPSK signals from the buffered samples. It acknowledges only a CRC pass. The baseline soft observations are retained for combining. There is no intentional negative feedback. We assume this operation fits before feedback. Uplink traffic uses the ordinary path. The device transmits data on an uplink grant. The same coding abstraction is used in both directions. These are two independent traffic streams, without an automatic one-to-one reply constraint.
+
+\subsection{What is coordinated?}
+The network supplies an offline repeat price $\lambda$ in mJ-equivalent units. The receiver estimates whether the probability-weighted value of a correct local recovery, including avoided repeat cost and $\lambda$, exceeds processing cost. The priced setting is $\lambda=0.5$ mJ. Its link rule values a potential repeat at full availability. Realized scheduling is queue-dependent, so this price is a heuristic. There is no per-packet bidding or additional control message.
+
+The scheduler uses tables of first ACK probability $a$ and probability $b$ of both a first NACK and correct combined decoding. The two primary arms use exactly the same priced receiver and an uplink weight of 1.15. The \emph{unaware} arm uses ordinary decoder tables for both directions. The \emph{coordinated} arm uses the priced receiver's table on downlink. Both use ordinary uplink tables. This is offline coordination. An operator that already estimates the correct conditional probabilities from operational history may obtain the same information without explicit device signaling.
+
+\subsection{Priority calculation}
+Let $t$ be packet age in epochs starting at one. When two opportunities are possible, isolated service of a new packet uses $1+(1-a)$ grants on average. Counting each first ACK as a success for the scheduler's estimate, the expected reward is $a+b$. The score uses
+\begin{equation}
+ r=\begin{cases}
+ (a+b)/(2-a), & \text{new and }t<D,\\
+ a, & \text{new and }t=D,\\
+ b_0/(1-a_0), & \text{retry}.
+ \end{cases}
+\end{equation}
+Here $(a_0,b_0)$ are the probabilities estimated at the original grant. Conditional retry success follows by division by the first failure probability. The implementation protects a zero denominator. Actual delivery requires correct information bits, including for a CRC pass. With $w=1$ on downlink the work-conserving scheduler serves the largest
+\begin{equation}
+ I=w(1+2t/D)r.
+\end{equation}
+This is a priority heuristic. Isolated service time ignores competition that can prevent a second grant.
+
+For equal age and weights, a new downlink displaces a competing queue with rate $u$ if $a(1+u)+b>2u$. Thus improving first success can change which direction is served even if fewer packets subsequently succeed on a repeat. Updated rates can increase total delivery while reducing the other direction's share. We measure this effect explicitly.
+
+\section{Paired simulation}
+\subsection{Traffic and channel state}
+The cell contains 32 terminals and 64 queues. Arrivals are independent Bernoulli with probability $L/64$ per queue in each of 3,500 epochs. $L$ takes values 0.45, 0.75 and 0.95 new packets per epoch. We then drain for 20 epochs, enforcing every deadline. These loads exclude repeat work. The two higher loads can overload the server.
+
+Each queue has a five-state Markov context. The order is mixed, high noise, interference, persistent interference and reliable. At initialization, and with probability 0.2 in each subsequent epoch, draw independently from
+\begin{align*}
+ \pi_\mathrm{regular}&=(.35,.05,.15,.10,.35),\\
+ \pi_\mathrm{edge}&=(.15,.25,.35,.20,.05).
+\end{align*}
+Otherwise retain the previous state. Half the terminals use each distribution. Given a state $s$ observed $\ell$ epochs ago, probabilities are averaged with weights
+\begin{equation}
+ 0.8^\ell\mathbf 1_{\{j=s\}}+(1-0.8^\ell)\pi_j
+\end{equation}
+for current state $j$. We use $\ell=1,5$ and the stationary distribution before any observation. This assumes known transition law and delayed profile labels for all queues. Real measurements and reporting costs could reduce the benefit.
+
+\subsection{Link replay and comparisons}
+For each code and profile we estimate rates from 2,000 held-out commands. A packet draws a uniform row index from 20,000 separate link trials. The profile at first service selects the table. We use the same index across policies and the stored combined outcome on a repeat. This preserves within-packet dependence and gives no new channel draw for delaying a retry. It cannot capture wait-dependent decorrelation. Link rows are sampled with replacement.
+
+Each cell uses 40 matched site traces with common arrivals, states, row indices and random tie breakers. The exploratory cohort revealed an uplink deficit. We subsequently introduced the uplink weight 1.15 and tested the priced rule on fresh traces. The final weight check uses another 40 seeds at heavy load. All cohorts reuse the link tables. Confidence intervals describe simulation variability conditional on those tables.
+
+Alternatives include earliest deadline first (EDF), cyclic service, greedy immediate success, proportional fair (PF) and a modified largest weighted delay first (M-LWDF) variant. PF divides immediate success probability by a queue's smoothed delivery rate plus 0.001. Rates start at 0.01, decay by 0.99 and gain 0.01 per success. M-LWDF also multiplies by age. The latter three alternatives know their receiver's rates. The unpriced recovery and scheduling ablations retain the same traffic budget.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{coordination.pdf}
+\caption{Coordination effect on delivery relative to the same receiver and weights with ordinary tables. Within each group the top pair is LDPC and the bottom pair TBCC. Filled circles denote one epoch of delay and open squares five. Intervals use paired $t$ statistics with Bonferroni adjustment over 12 delivery contrasts.}
+\end{figure}
+\begin{table}[t]
+\caption{Heavy traffic with a one-epoch observation delay. Percent delivered by deadline overall, on downlink and on uplink. Last column counts repeats per 100 arrivals.}
+\centering\footnotesize
+\begin{tabular}{@{}llrrrr@{}}\toprule
+Code&Rule&All&DL&UL&Repeats\\\midrule
+LDPC&EDF&50.15&50.41&49.90&23.16\\
+&Device only&56.24&60.67&51.81&21.45\\
+&Scheduling only&67.55&67.71&67.39&19.33\\
+&PF&65.45&70.10&60.80&20.01\\
+&M-LWDF&66.90&71.87&61.93&20.08\\
+&Greedy&69.74&77.39&62.09&13.74\\
+&Unaware&70.18&69.76&70.60&18.16\\
+&Coordinated&73.28&78.68&67.88&13.80\\\midrule
+TBCC&EDF&42.78&42.83&42.72&23.97\\
+&Device only&48.13&52.56&43.70&22.71\\
+&Scheduling only&61.51&61.65&61.36&18.03\\
+&PF&56.93&60.91&52.94&20.17\\
+&M-LWDF&58.60&62.81&54.40&20.18\\
+&Greedy&62.05&68.22&55.87&13.75\\
+&Unaware&64.31&65.91&62.70&17.38\\
+&Coordinated&65.64&69.98&61.29&13.70\\\bottomrule
+\end{tabular}
+\end{table}
+
+\section{How much does coordination add?}
+Table I separates the incremental effect of using the correct receiver table from the larger effect of replacing EDF. Device only adds unpriced recovery to EDF. Scheduling only uses the age and service score with ordinary decoding and equal direction weights. PF, M-LWDF and greedy include unpriced recovery. The final two rows per code isolate calibration. They have the same local rule, feedback, deadlines and direction weights.
+
+At $L=0.95$ and $\ell=1$, calibration increases LDPC delivery by $3.10\pm0.31$ percentage points and TBCC delivery by $1.33\pm0.26$ points. Adjusted intervals use the 12 code, load and lag combinations. At lag five the increases are 2.81 and 1.16 points. The advantage shrinks at lower loads. For TBCC at $L=0.75$ with five-epoch lag, the estimate is $-0.12\pm0.33$ points. These results do not support a gain at every load.
+
+The match between local recovery and grant allocation matters more than adding a static price alone. With the same uplink weight and calibrated tables, replacing zero price with 0.5 mJ changes heavy-load one-epoch delivery from 73.07 to 73.28\% for LDPC and 65.59 to 65.64\% for TBCC. All configurations, including controls absent from Table I, are in the companion results.
+
+\subsection{Can a scheduler hide failed packets?}
+A scheduler can reduce repeat counts simply by leaving packets in queues until they expire. We count all arrivals, separately record expiration and calculate repeats per 100 correct deliveries. In the primary comparison this latter measure falls from 25.87 to 18.83 for LDPC and from 27.03 to 20.87 for TBCC. Expiration falls by 0.55 points for LDPC but rises by 1.22 points for TBCC. Greedy scheduling uses slightly fewer repeats per arrival than coordinated LDPC and has lower mean delay among successes. Coordination delivers more packets by their deadlines.
+
+Delivery among edge devices rises by 6.82 and 3.71 points respectively. Jain's index of per-device delivered counts increases from 0.937 to 0.959 and from 0.916 to 0.934. The M-LWDF variant attains higher fairness in both cases. Aggregate fairness also masks a shift in direction. Uplink delivery falls by 2.71 points for LDPC and 1.40 points for TBCC. This is the cost of directing more service to recoverable downlinks.
+
+\subsection{Protecting uplink service}
+In a separate sensitivity cohort we increase the calibrated rule's uplink weight from 1.15 to 1.50. With a one-epoch lag at heavy load, LDPC uplink delivery rises from 68.11\% to 71.00\%, while overall delivery falls from 73.30\% to 72.63\%. Mean delay among deliveries increases from 8.97 to 9.66 epochs. TBCC uplink delivery rises from 61.60\% to 63.30\%, overall delivery falls from 65.72\% to 65.41\%, and mean delay increases from 7.85 to 8.48 epochs.
+
+The revised weight roughly restores the original unaware policy's uplink performance. It provides no service guarantee. Applying 1.50 to the unaware control as well yields higher uplink delivery than the calibrated rule at that weight. Operators with a hard uplink obligation would need an explicit constraint.
+
+\section{Scope and conclusion}
+The result is conditional on synthetic congestion and empirical packet replay. One epoch is a normalized opportunity. The two code families are evaluated separately. Their percentages do not compare physical spectral efficiency. The model excludes simultaneous resource blocks, control-resource cost, signaling delays, half-duplex turnaround and inter-cell scheduling feedback. The assumed delayed state labels are more informative than ordinary ACK history. The local computation must finish on time. The experiment does not demonstrate standards compliance, closed-loop price optimization or real-site performance.
+
+Receiver-specific calibration improves heavy-load delivery in these tests and reduces repeats per successful packet. Its cost is an allocation shift toward the downlink. A practical trial should compare calibration against a scheduler learning rates directly from observed HARQ outcomes while enforcing minimum service in each direction.
+\section*{Acknowledgment}
+OpenAI ChatGPT assisted with the simulation code, data analysis, figures and manuscript, including the equations.
+\begin{thebibliography}{4}
+\bibitem{survey} M. E. Haque \emph{et al.}, “A survey of scheduling in 5G URLLC and outlook for emerging 6G systems,” \emph{IEEE Access}, 2023, doi: 10.1109/ACCESS.2023.3264592.
+\bibitem{delayed} D. J. Muttath, M. Santhoshkumar, and K. Premkumar, “Timely-throughput optimal scheduling with delayed CSIT for Chase combining HARQ,” \emph{IEEE Trans. Veh. Technol.}, 2022, doi: 10.1109/TVT.2022.3193176.
+\bibitem{ran} 3GPP TS 38.300, NR and NG-RAN overall description, Sec. 10, Rel. 17.
+\bibitem{device} G. Zukerman, “Can extra receiver work avoid retransmissions in bidirectional cellular IoT?” Companion research draft and link simulator, Dec. 2026.
+\end{thebibliography}
+\end{document}
