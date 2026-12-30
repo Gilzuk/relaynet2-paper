@@ -62,3 +62,21 @@ A failure is reported as such.
 - **V2:** any single family needs at least 10% more cycles than deciding everywhere, on every channel.
 - **V3:** choosing the thresholds of the networks alone, at the same price, costs at most 3% more cycles than choosing them together (mean per receiver).
 - **V4:** networks trained on the value of going on need 0 to 4% fewer cycles than ours in RedCap and make no difference in NB-IoT (within 2%), mean per receiver.
+
+# Fifth part: try again on the same samples, or wait for the resend?
+Written on 2026-12-30 after exploration on the threshold packets of this part (seeds 1.71e9, 1.73e9) and on trial packets (1.690e9 to 1.6916e9), and before any test packet (seeds 1.75e9 and up) was made.
+
+**Why.** In both standards a packet that fails is sent again. Then a second, stronger attempt on the samples at hand competes with a resend. The older tests (`../redcap/harq.py`, `../chip/harq.py`) had aligned cells and compared with the sent bits, and their waiting receiver skipped nothing, which made it look expensive.
+
+**Packets (`resend.py`).** First copy: as in the third part. One resend, combined with the first copy: RedCap redundancy version 2, NB-IoT the same coded bits. Same SNR, SIR and offsets, new noise and new data of the other cell; the channels stay (*static*) or are drawn again (*new*). A wrong packet that passes the checksum is lost and not sent again. If the receiver made no joint attempt on the first copy and makes one on the second, it first makes up for the one on the stored samples and pays for it.
+**One change of the older code.** Without a limit of the common scale, a much stronger second copy rounded the RedCap first copy to zero; on a clean link up to 1% of such packets failed. Limit 32, chosen on trial packets.
+**Receivers.** *simple* (never detects jointly), *wait* (simple stage on the first copy, everything on the second, nothing skipped), *wait_network* (the same with networks: decisions before and inside the decoder on the first copy, thresholds tuned for this receiver; all decisions on the second), *full* (joint detection on both copies, nothing skipped), *linear* and *network* (the selectors of the letter, unchanged, on the first copy). Selectors for the second copy were trained on 120,000 RedCap packets and 240,000 NB-IoT blocks, on those that the first copy did not deliver, with assumed errors of the offsets as in the first part. Same prices as in the letter; the price of a resend is not in them.
+
+**Test:** 20,000 RedCap packets and 30,000 NB-IoT blocks per channel in the setting of the main test; 10,000 and 15,000 on a better link (SNR 11.5 and 16 dB). Every channel, static and new, 95% intervals over packets and trainings, unless a mean is named:
+- **W1:** the network asks for at least 10 (RedCap) and 15 (NB-IoT) fewer resends per 100 packets than wait_network (lower end).
+- **W2:** after both copies the network delivers at most 0.5 points less than wait_network and than the full receiver (upper ends).
+- **W3:** against the full receiver, both copies counted, the network saves at least 40% (RedCap) and 30% (NB-IoT) of the cycles (lower end) and asks for at most 0.5 more resends per 100 packets (upper end).
+- **W4, against us:** the network does not save computing compared with wait_network. Mean of the four channels: within 10% in RedCap, 10 to 60% more cycles in NB-IoT.
+- **W5:** on the better link W1 and W2 hold for the mean of the four channels.
+Descriptive: the linear rule; energy per packet, estimated with the figures of `energy.py`, where every copy costs one reception.
+A failure is reported as such.
