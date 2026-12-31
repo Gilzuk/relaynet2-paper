@@ -12,10 +12,10 @@
 Inputs (SHA-256 prefix):
   c84e0db0fb6998ec  paper/ieee/figures/stream_table.tex
   980c87ebfa148a9c  paper/ieee/figures/stream_values.tex
-  e4fba75ee0fc14c1  paper/ieee/main.pdf
-  a5ef87c13fb8fab6  paper/ieee/main.tex
-  f7d7790086eca929  paper/ieee/site/template.html
-  1b72dabfd88b4755  paper/ieee/supplementary.pdf
+  46476bce3946d4d6  paper/ieee/main.pdf
+  3256860cbd33ecda  paper/ieee/main.tex
+  2514c1fb8e8f7788  paper/ieee/site/template.html
+  4d39635d1d02ff5b  paper/ieee/supplementary.pdf
   c5ef2c3fc7f42d06  supplementary/dfe_study/transfer200/BER_bounds.pdf
   4e929cbf97dfec5f  supplementary/dfe_study/transfer200/coded.pdf
   9f7b044fc791d506  supplementary/dfe_study/transfer200/robot_route.pdf
@@ -151,7 +151,7 @@ footer p{max-width:52rem}
    <p class="status">Manuscript prepared for submission to IEEE TMLCN &middot; December 2026</p>
    <ul class="actions">
     <li><a class="primary" href="paper/main.pdf">Paper <small>PDF, 9 pages</small></a></li>
-    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 52 pages</small></a></li>
+    <li><a href="paper/supplementary.pdf">Supplement <small>PDF, 54 pages</small></a></li>
     <li><a href="letter/">Related letter</a></li>
     <li><a href="#cite">Cite</a></li>
    </ul>
@@ -202,7 +202,7 @@ footer p{max-width:52rem}
 <section id="abstract">
  <div class="wrap prose">
   <h2>Abstract</h2>
-  <p class="abstract">Cheap wireless sensors often reach their gateway only through a relay, and the relay must read a signal that echoes have smeared and an overdriven amplifier has bent. Neural networks promise to learn such distortion from examples, with no model of the radio. But does a network make the better relay? We put this question to the test where it counts, at the final destination, and give every competitor the same data, the same inputs and the same delay. The answer surprised us. Learning from data pays off, yet the network is seldom the part that matters. On saturated channels of a known kind, a classical trellis fitted to the same examples beats every neural receiver we tried, even when the echoes last long and it keeps only a handful of candidates. A relay that corrects errors before it forwards gains more than any better equalizer in a relay that does not. On long, changing channels, a small network trained on the fly behaves almost exactly like the linear filter it was meant to replace. What improves that filter is classical again: a few competing decision paths, or a second look at doubtful frames. We also explain why learning helps at all: a saturated amplifier calls for weaker echo cancellation, and a receiver fitted to data finds this by itself. The result is a simple recipe for building a relay, and a fair test that any neural receiver should pass first.</p>
+  <p class="abstract">Cheap wireless sensors often reach their gateway only through a relay, and the relay must read a signal that echoes have smeared and an overdriven amplifier has bent. Neural networks promise to learn such distortion from examples. But does a network make the better relay? We put this question to the test where it counts, at the final destination, and give every competitor the same data, the same inputs and the same delay. The answer surprised us. Learning from data pays off, yet the network is seldom the part that matters. On saturated channels of a known kind, a classical trellis fitted to the same examples beats every neural receiver we tried, even when the echoes last long and it keeps only a handful of candidates. On short channels it can even teach itself, without a single known symbol. A relay that corrects errors before it forwards gains more than any better equalizer in a relay that does not. On long, changing channels, a small network trained on the fly behaves almost exactly like the linear filter it was meant to replace. What improves that filter is classical again: a few competing decision paths, or a second look at doubtful frames. We also explain why learning helps at all: a saturated amplifier calls for weaker echo cancellation, and a receiver fitted to data finds this by itself. The result is a simple recipe for building a relay, and a fair test that any neural receiver should pass first.</p>
   <p class="keywords"><b>Index terms:</b> Adaptive equalization, convolutional decoding, decision feedback, neural receivers, nonlinear relaying, quality of service.</p>
  </div>
 </section>
@@ -248,6 +248,7 @@ footer p{max-width:52rem}
    <p>Learning the decision helps. With the same data and inputs, a small neural equalizer lowers the errors of the relay by 22.9% at 10&nbsp;dB, and those at the destination by 8.4%. The gain fades at high SNR.</p>
    <p>A trellis helps more. The averaged trellis makes 36.0% fewer errors than the neural equalizer, and ViterbiNet, which puts a network inside the trellis, does not improve on it.</p>
    <p>One might expect the network to win when the smearing gets longer, because the trellis then grows. It does not. With 9 and 11 taps at 10&nbsp;dB, a trellis that keeps only four candidates makes 11.4% fewer errors than the neural equalizer, and needs far less arithmetic. A network four times larger does not change this. With up to 31 taps the trellis computes its values from a fitted curve, and four candidates still make 21.5% fewer errors.</p>
+   <p>On the short channel the trellis can even teach itself from the received signal, without a single known symbol. It guesses the symbols, averages the signal according to the guesses, and repeats. At 10&nbsp;dB this makes 18.0% fewer errors at the destination than the neural equalizer, and 10% to 93% fewer on nine changed channels. The price is the delay of one frame, more arithmetic, and a start that must not be far off.</p>
    <p>Decoding at the relay helps most. At 5&nbsp;dB, a relay that forwards the decisions of the neural equalizer fails 99.8% of blocks. If it decodes first, 21.4% fail, and with the averaged trellis 7.7%. The price is the delay of one frame.</p>
   </div>
   <figure>
@@ -317,6 +318,7 @@ footer p{max-width:52rem}
    <ul>
     <li>All signals are binary, and all channels are simulated except the robot route.</li>
     <li>On channels nobody trained for, a trellis that learns from the pilots and then looks at the frame again is best. It does not quite reach a receiver that knows the channel.</li>
+    <li>The trellis that teaches itself was tested on short channels only. It needs a rough idea of the channel or many starts.</li>
     <li>No receiver recovers from abrupt changes of a long channel.</li>
     <li>Many secondary tests are exploratory.</li>
     <li>The results do not show that any of the receivers is fit for closed-loop control.</li>

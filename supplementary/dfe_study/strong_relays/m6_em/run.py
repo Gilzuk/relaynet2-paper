@@ -83,7 +83,9 @@ if __name__=='__main__' and sys.argv[1]=='test':
     snr,case,part,parts=int(sys.argv[2]),sys.argv[3],int(sys.argv[4]),int(sys.argv[5]); B=200; lo,hi=B*part//parts,B*(part+1)//parts; t=time.time(); a=two_hops(snr,lo,hi) if case=='two' else test(snr,case,lo,hi); np.savez_compressed(R6/'counts'/f'part_{case}_{snr}_{part}.npz',errors=a,lo=lo); print(case,snr,part,f'{time.time()-t:.0f} s',flush=True)
 if __name__=='__main__' and sys.argv[1]=='join':
     for snr,case in COND+[(10,'two')]:
-        P=sorted((R6/'counts').glob(f'part_{case}_{snr}_[0-9]*.npz'),key=lambda p:int(np.load(p)['lo'])); a=np.concatenate([np.load(p)['errors'] for p in P]); assert len(a)==200; np.savez_compressed(R6/'counts'/f'test_{case}_{snr}.npz',errors=a,receivers=TWO if case=='two' else RX,bits=19790,first_seed=BASE); [p.unlink() for p in P]
+        P=sorted((R6/'counts').glob(f'part_{case}_{snr}_[0-9]*.npz'),key=lambda p:int(np.load(p)['lo']))
+        if not P and (R6/'counts'/f'test_{case}_{snr}.npz').exists(): continue   # joined before
+        a=np.concatenate([np.load(p)['errors'] for p in P]); assert len(a)==200; np.savez_compressed(R6/'counts'/f'test_{case}_{snr}.npz',errors=a,receivers=TWO if case=='two' else RX,bits=19790,first_seed=BASE); [p.unlink() for p in P]
 if __name__=='__main__' and sys.argv[1]=='check':
     import csv
     r=[q for q in csv.DictReader(open(DS/'transfer'/'counts.csv')) if q['block']=='3']

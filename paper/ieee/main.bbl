@@ -106,6 +106,17 @@ Z.~Ding, R.~A. Kennedy, B.~D.~O. Anderson, and C.~R. Johnson, ``Ill-convergence
   of {Godard} blind equalizers in data communication systems,'' \emph{IEEE
   Transactions on Communications}, vol.~39, no.~9, pp. 1313--1327, 1991.
 
+\bibitem{BaumPetrieSoulesWeiss1970}
+L.~E. Baum, T.~Petrie, G.~Soules, and N.~Weiss, ``A maximization technique
+  occurring in the statistical analysis of probabilistic functions of {Markov}
+  chains,'' \emph{The Annals of Mathematical Statistics}, vol.~41, no.~1, pp.
+  164--171, 1970.
+
+\bibitem{KalehVallet1994}
+G.~K. Kaleh and R.~Vallet, ``Joint parameter estimation and symbol detection
+  for linear or nonlinear unknown channels,'' \emph{IEEE Transactions on
+  Communications}, vol.~42, no.~7, pp. 2406--2413, 1994.
+
 \bibitem{Gollamudi1998SMNLMS}
 S.~Gollamudi, S.~Nagaraj, S.~Kapoor, and Y.-F. Huang, ``Set-membership
   filtering and a set-membership normalized {LMS} algorithm with an adaptive
@@ -186,6 +197,12 @@ H.~He, S.~Jin, C.-K. Wen, F.~Gao, G.~Y. Li, and Z.~Xu, ``Model-driven deep
 N.~Shlezinger, J.~Whang, Y.~C. Eldar, and A.~G. Dimakis, ``Model-based deep
   learning,'' \emph{Proceedings of the IEEE}, vol. 111, no.~5, pp. 465--499,
   2023.
+
+\bibitem{CaciularuBurshtein2020}
+A.~Caciularu and D.~Burshtein, ``Unsupervised linear and nonlinear channel
+  equalization and decoding using variational autoencoders,'' \emph{IEEE
+  Transactions on Cognitive Communications and Networking}, vol.~6, no.~3, pp.
+  1003--1018, 2020.
 
 \bibitem{Nachmani2016LearnDecode}
 E.~Nachmani, Y.~Be'ery, and D.~Burshtein, ``Learning to decode linear codes

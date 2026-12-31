@@ -1,5 +1,15 @@
 # IEEE article revision history
 
+## 2026-12-31 · R4 · A trellis that learns without known symbols
+
+[Article](main.pdf) · [Supplement](supplementary.pdf) · [Data](../../supplementary/dfe_study/strong_relays/m6_em/README.md)
+
+The protocol was committed before the test (`6ad9e5e`). The article keeps 9 pages and the supplement has 54.
+
+- **EM on the received signal** (V-F, Fig. 4, S44): at 10 dB a trellis that estimates its branch values by expectation-maximization makes 18.0% fewer errors at the destination than the learned DFE, 8.0% fewer than a trellis that knows the amplifier law, and 10% to 93% fewer than the learned DFE on nine changed channels. All four predictions hold. The method is known (Kaleh and Vallet 1994), the comparison is new.
+- **Corrected statement** (S5): the learned relay was called the best pilot-free detector. That holds only against the two weak blind receivers of Study T. EM beats it.
+- **Corrected baseline**: the CMA update of Study T has a wrong sign in its imaginary part. The effect is small (4.95% instead of 4.92% at the relay at 10 dB).
+
 ## 2026-12-28 · R4 · Three open questions tested
 
 [Up to 31 taps](../../supplementary/dfe_study/strong_relays/m5_very_long/README.md) · [Second look](../../supplementary/dfe_study/strong_relays/m3_unfamiliar/README.md) · [Few states, long channels](../../supplementary/dfe_study/long_trellis/README.md)

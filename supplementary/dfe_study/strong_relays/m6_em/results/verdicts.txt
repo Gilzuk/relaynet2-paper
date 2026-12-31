@@ -1,0 +1,4 @@
+primary 1: reference 10 dB, em against learned: -18.0% [-20.5, -15.7] -> HOLDS
+primary 2: nine changed channels, em against learned: -43.1% [-43.8, -42.3] -> HOLDS
+primary 3: reference 10 dB, em against nominal: -8.0% [-9.4, -6.8] -> HOLDS
+primary 4: reference 10 dB, frames of 200, em_200 against learned: -16.8% [-19.4, -14.5] -> HOLDS

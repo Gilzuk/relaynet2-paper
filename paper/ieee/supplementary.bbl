@@ -127,4 +127,15 @@ A.~Duel-Hallen and C.~Heegard, ``Delayed decision-feedback sequence
   estimation,'' \emph{IEEE Transactions on Communications}, vol.~37, no.~5, pp.
   428--436, 1989.
 
+\bibitem{BaumPetrieSoulesWeiss1970}
+L.~E. Baum, T.~Petrie, G.~Soules, and N.~Weiss, ``A maximization technique
+  occurring in the statistical analysis of probabilistic functions of {Markov}
+  chains,'' \emph{The Annals of Mathematical Statistics}, vol.~41, no.~1, pp.
+  164--171, 1970.
+
+\bibitem{KalehVallet1994}
+G.~K. Kaleh and R.~Vallet, ``Joint parameter estimation and symbol detection
+  for linear or nonlinear unknown channels,'' \emph{IEEE Transactions on
+  Communications}, vol.~42, no.~7, pp. 2406--2413, 1994.
+
 \end{thebibliography}

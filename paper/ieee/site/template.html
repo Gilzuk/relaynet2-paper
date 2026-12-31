@@ -240,6 +240,7 @@ footer p{max-width:52rem}
    <p>Learning the decision helps. With the same data and inputs, a small neural equalizer lowers the errors of the relay by 22.9% at 10&nbsp;dB, and those at the destination by 8.4%. The gain fades at high SNR.</p>
    <p>A trellis helps more. The averaged trellis makes 36.0% fewer errors than the neural equalizer, and ViterbiNet, which puts a network inside the trellis, does not improve on it.</p>
    <p>One might expect the network to win when the smearing gets longer, because the trellis then grows. It does not. With 9 and 11 taps at 10&nbsp;dB, a trellis that keeps only four candidates makes 11.4% fewer errors than the neural equalizer, and needs far less arithmetic. A network four times larger does not change this. With up to 31 taps the trellis computes its values from a fitted curve, and four candidates still make 21.5% fewer errors.</p>
+   <p>On the short channel the trellis can even teach itself from the received signal, without a single known symbol. It guesses the symbols, averages the signal according to the guesses, and repeats. At 10&nbsp;dB this makes 18.0% fewer errors at the destination than the neural equalizer, and 10% to 93% fewer on nine changed channels. The price is the delay of one frame, more arithmetic, and a start that must not be far off.</p>
    <p>Decoding at the relay helps most. At 5&nbsp;dB, a relay that forwards the decisions of the neural equalizer fails 99.8% of blocks. If it decodes first, 21.4% fail, and with the averaged trellis 7.7%. The price is the delay of one frame.</p>
   </div>
   <figure>
@@ -302,6 +303,7 @@ footer p{max-width:52rem}
    <ul>
     <li>All signals are binary, and all channels are simulated except the robot route.</li>
     <li>On channels nobody trained for, a trellis that learns from the pilots and then looks at the frame again is best. It does not quite reach a receiver that knows the channel.</li>
+    <li>The trellis that teaches itself was tested on short channels only. It needs a rough idea of the channel or many starts.</li>
     <li>No receiver recovers from abrupt changes of a long channel.</li>
     <li>Many secondary tests are exploratory.</li>
     <li>The results do not show that any of the receivers is fit for closed-loop control.</li>
