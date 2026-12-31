@@ -1,0 +1,2 @@
+# compiles the three detectors on a machine with AVX-512
+cd "$(dirname "$0")"; g++ -O3 -march=native -ffast-math -fopenmp-simd -shared -fPIC em.cpp -o em.so -lmvec -lm && g++ -O3 -march=native -ffast-math -fopenmp-simd -DLANES=1 -shared -fPIC em.cpp -o em1.so -lmvec -lm && g++ -O3 -fPIC -shared ../../transfer/score.cpp -o score.so && g++ -O3 -fPIC -shared ../../transfer200/nonlinear_viterbi.cpp -o trellis.so
