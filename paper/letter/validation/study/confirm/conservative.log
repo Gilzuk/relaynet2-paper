@@ -1,0 +1,8 @@
+                   meets   loss_pp
+receiver arm                      
+nb       early         5  0.200556
+         informed      5  0.175000
+         masked        5  0.190000
+rc       early         5  0.025556
+         informed      4  0.091667
+         masked        5  0.049444

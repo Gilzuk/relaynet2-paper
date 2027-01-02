@@ -1,0 +1,9 @@
+rc TDL-A30 different entries 0 / 5280
+rc TDL-C300 different entries 0 / 5280
+rc TDL-B100 different entries 0 / 5280
+rc robot1 different entries 0 / 5280
+nb EPA different entries 0 / 4380
+nb ETU different entries 0 / 4380
+nb EVA different entries 0 / 4380
+nb robot1 different entries 0 / 4380
+Receiver success flags match across the two integrators

@@ -1,0 +1,252 @@
+\documentclass[journal]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,graphicx,booktabs,cite,url}
+\usepackage{tikz}\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\input{values.tex}
+\hypersetup{pdftitle={Is This Packet Worth the Effort? Learned Stopping Across an Interference-Cancelling Receiver for Cellular IoT},pdfauthor={Gil Zukerman}}
+\setlength{\emergencystretch}{1.5em}
+\begin{document}
+\title{Is This Packet Worth the Effort? Learned Stopping Across an Interference-Cancelling Receiver\\for Cellular IoT}
+\author{Gil~Zukerman%
+\thanks{G. Zukerman is with the Iby and Aladar Fleischman Faculty of Engineering, Tel Aviv University, Tel Aviv, Israel (e-mail: gil.zukerman@mail.tau.ac.il). Original receiver code at \url{https://github.com/Gilzuk/relaynet2-paper}. }}
+\markboth{IEEE Communications Letters}{Zukerman: Learned Stopping Across an Interference-Cancelling Receiver for Cellular IoT}
+\maketitle
+
+\begin{abstract}
+Should a receiver start decoding to decide whether to finish? We compare decisions before and during decoding in single-antenna receivers that can also skip joint detection. On 48\,000 fresh simulated packets at matched delivery, waiting four LDPC iterations increased mean RedCap cycles by 4.93\%, whereas waiting one trellis pass reduced mean NB-IoT cycles by 6.96\%. Hiding decoder readings at the same checkpoint shows that RedCap benefits more from the readings, yet their cost exceeds the savings. In a separate check, conservative fixed settings saved 41.4\% and 34.0\%, respectively, versus full processing across four channels per receiver.
+\end{abstract}
+\begin{IEEEkeywords}
+Co-channel interference, early stopping, low-complexity receivers, NB-IoT, neural networks, RedCap.
+\end{IEEEkeywords}
+
+\section{Introduction}
+\IEEEPARstart{A}{n} industrial sensor receives a command while a neighboring base station transmits on the same frequency (Fig.~\ref{fig:idea}). In one campus deployment, every measured 4G and 5G device had at least one interfering cell \cite{Ding2025ICI}. A single-antenna device lacks the spatial observations that an antenna array can use to suppress the interferer. We consider two such receivers, one for 5G Reduced Capability (RedCap) and one for narrowband Internet of Things (NB-IoT) \cite{Wang2017NBIoT}.
+
+Even with one antenna, the device can estimate both channels and detect the two signals jointly \cite{Hoeher2005SAIC}. In our tests this recovers many packets, yet \vWasteMin{} to \vWasteMax\% of full receiver cycles are spent on packets ultimately lost.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=.99mm,y=1mm,font=\scriptsize,>=Stealth]
+\definecolor{own}{HTML}{1F66C1}\definecolor{nb}{HTML}{C9501C}\definecolor{shelf}{HTML}{55636D}
+\draw[gray] (0,0) -- (88,0);
+\draw[shelf,fill=black!4] (24,0) -- (24,12.5) -- (44,17.5) -- (64,12.5) -- (64,0) -- cycle;
+\foreach \x in {27,51}{\draw[shelf] (\x,0) -- +(0,6.5) (\x+10,0) -- +(0,6.5) (\x,3.2) -- +(10,0);
+  \foreach \d/\h in {1/0,4.2/0,2.2/3.2,5.8/3.2} \draw[shelf,fill=brown!45] (\x+\d,\h) rectangle +(2.2,2);}
+\foreach \x/\c in {8/own,80/nb}{\draw[\c,semithick] (\x-2.2,0) -- (\x,10) -- (\x+2.2,0) (\x-1.4,3.6) -- (\x+1.4,3.6) (\x-.8,6.6) -- (\x+.8,6.6) (\x-2.2,0) -- (\x+1.4,3.6);
+  \draw[\c,very thick] (\x,10) -- +(0,3) (\x-1.1,10.6) -- +(0,2) (\x+1.1,10.6) -- +(0,2);}
+\draw[shelf] (44,0) -- (44,4.4); \draw[fill=black!75] (42,4.4) rectangle (46,7.6); \draw (44,7.6) -- (44,10.4); \fill (44,10.6) circle (.5);
+\draw[->,own,thick] (10.4,12) -- node[above,pos=.68,inner sep=1pt]{packet} (43,10.7);
+\draw[->,nb,thick,dashed] (77.6,12) -- node[above,pos=.68,inner sep=1pt]{interference} (45,10.7);
+\draw[->,nb,dashed] (78,10) -- (71.5,4.4); \draw[fill=black!75] (69.6,.3) rectangle (71.6,3.9);
+\node[below,inner sep=1.5pt] at (8,0) {own base station}; \node[below,inner sep=1.5pt] at (44,0) {sensor in a warehouse}; \node[below,inner sep=1.5pt,anchor=north east] at (88,0) {neighboring base station};
+\end{tikzpicture}
+
+\vspace{1.5mm}
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,b/.style={draw,rounded corners=1.5pt,align=center,minimum height=8mm,inner sep=3pt,minimum width=22mm},q/.style={circle,draw,solid,fill=black!8,inner sep=1.2pt,font=\scriptsize}]
+\node[b] (s) {Simple stage};
+\node[b,right=14mm of s] (d1) {Decoder,\\first part};
+\node[b,right=8mm of d1] (d2) {Decoder, rest,\\and checksum};
+\node[b,below=9mm of s] (j) {Joint attempt};
+\node[b,below=9mm of d1] (e1) {Decoder,\\first part};
+\node[b,below=9mm of d2] (e2) {Decoder, rest,\\and checksum};
+\draw[->] (s) -- node[q]{1} (d1);
+\draw[->] (d1) -- node[q]{2} (d2);
+\draw[->] (j) -- node[q]{4} (e1);
+\draw[->] (e1) -- node[q]{5} (e2);
+\draw[->] (d2.south) -- ++(0,-3.2mm) -| node[q,pos=.25]{3} (j.north);
+\draw[->,dashed] (e2.south) -- ++(0,-4mm) -| node[q,pos=.25]{6} (j.south);
+\end{tikzpicture}
+\caption{Two cells share a frequency (top). The receiver (bottom) delivers on a CRC pass. Decisions 1 and 4 can skip a decoding, while 2 and 5 can end it after four LDPC iterations in RedCap or one trellis pass in NB-IoT. Decision 3 controls entry to joint detection. Only NB-IoT can start another joint attempt at decision 6.}\label{fig:idea}
+\end{figure}
+
+\emph{Is it worth starting a decoder to find out whether to finish it?} A decision made before decoding saves the most work on a hopeless packet. Waiting reveals whether parity checks are improving or a trellis path is emerging. Those observations cost cycles even on packets that the receiver then discards.
+
+Prior work stops iterative decoding \cite{Kienle2005Stop,Gunturu2021Stop}, predicts failure before decoding \cite{Strinati2009Lazy}, or anticipates retransmission \cite{Strodthoff2019EHARQ}. Frenzel \emph{et al.} \cite{Frenzel2018EGU} use internal LDPC states to assess when giving up can justify the cost of retransmission. Other receivers select detectors \cite{Lai2011JAER,Chaudhari2020Select} or adapt the interaction of detection and decoding \cite{Joung2011IDD,Sun2005Select,Wiesmayr2022DUIDD}.
+
+Here a skipped decode can leave a second chance \emph{on the same received samples}. The receiver can still separate the two signals and try decoding. Skipping joint detection as well forfeits that chance. These local decisions require no new signaling or deliberate negative acknowledgment.
+
+\subsubsection*{Contribution} We compare decision locations under a common loss penalty and test the resulting placement hypothesis on fresh packets. A control that hides decoder readings separates the benefit of those readings from the cost of delaying the decision. We then ask whether calibration data predict the cheaper location as decoder cost changes. The author's earlier relay studies \cite{Zukerman2026Thesis,Zukerman2026TwoHop} address a different link. Only the measured channel data are reused.
+
+\section{Link and Receiver}
+\subsubsection*{Signal} Both downlinks use OFDM with 15~kHz subcarrier spacing. In symbol $l$ and on subcarrier $k$ the device receives
+\begin{equation}
+y_{l,k}=h_k s_{l,k}+10^{-\mathrm{SIR}/20}g_k r_{l,k} b_{l,k}+w_{l,k} ,\label{eq:link}
+\end{equation}
+where $s$ is the desired symbol, $b$ the unknown neighboring symbol, $h$ and $g$ the respective channel responses and $w$ complex Gaussian noise. SIR is the ratio of signal to interference in dB. The other cell arrives $\tau$ later and its carrier frequency is off by $\nu$. In the phase-only approximation, a delay within the cyclic prefix and a small carrier offset give the factor
+\begin{equation}
+r_{l,k}=e^{\,j2\pi(\nu t_l-k\Delta f\tau)} ,\label{eq:rot}
+\end{equation}
+where $t_l$ is the start of symbol $l$ and $\Delta f$ is 15~kHz. Equation~(\ref{eq:rot}) describes the receiver model. The simulator sums echoes with their actual delays and includes leakage across symbols and subcarriers.
+
+\subsubsection*{Packets} A RedCap packet covers 72 subcarriers and carries 528 data bits with the LDPC code of 5G. An NB-IoT block fills 1~ms and 12 subcarriers and carries 120 data bits with a tail-biting convolutional code \cite{TS212}. Both links use QPSK for data.
+
+\subsubsection*{Receiver} The \emph{simple} stage estimates $h$ from the known symbols and treats the other cell as noise. If the checksum (CRC) of 16 bits in RedCap or 24 bits in NB-IoT fails, a \emph{joint attempt} follows. It describes each channel over 12 subcarriers by level, slope and curvature, improves four starting points by expectation maximization over the 16 possible symbol pairs on a part of the packet, refines the best one on the whole packet, and decodes. RedCap allows one attempt, NB-IoT four with new random starts. The LDPC decoder makes up to 20 rounds and ends when all parity checks hold. The NB-IoT decoder goes three times around the block and ends after the first round if the best path closes on itself, a known rule \cite{Shao2003Tail} that we give to every receiver here.
+
+\subsubsection*{Offsets} A 1~\textmu s delay rotates the interferer by about $60^\circ$ across 12 tones. We estimate $r_{l,k}$ for joint detection from aligned synchronization bursts (SS/PBCH or NSSS \cite{TS211}). The device subtracts its own cell, searches over neighboring identities and correlates over a delay and frequency grid across 16 bursts in 0.32~s.
+
+\section{When to Stop}
+At decision $k$ (Fig.~\ref{fig:idea}) the receiver knows a few numbers $\mathbf{x}_k$ and can go on or skip the step. Let $C$ be the cycles spent on a packet and $L$ be 1 if a packet is lost and 0 otherwise. We look for the decisions with the lowest
+\begin{equation}
+J=\mathrm{E}[C]+\lambda\,\mathrm{E}[L] ,\label{eq:cost}
+\end{equation}
+where $\lambda$ is the price of a lost packet in clock cycles. For a sufficient state $\mathbf{x}_k$, the minimum expected remaining cost satisfies
+\begin{equation}
+V_k(\mathbf{x}_k)=\min\bigl\{c_k+\mathrm{E}[V_{\mathrm{go}}\,|\,\mathbf{x}_k],\ \mathrm{E}[V_{\mathrm{skip}}\,|\,\mathbf{x}_k]\bigr\} .\label{eq:bell}
+\end{equation}
+Here $c_k$ is the conditional mean cost of the current step. Terminal cost is zero for correct delivery and $\lambda$ for loss, including an undetected error. With later decisions fixed, let $\Delta P_k$ and $\Delta C_k$ be the differences in correct delivery probability and expected remaining cycles between continuing and skipping, conditional on $\mathbf{x}_k$. The latter includes the current step. Subtracting the two branch costs in (\ref{eq:bell}) gives
+\begin{equation}
+\text{continue if}\quad \lambda\Delta P_k>\Delta C_k .\label{eq:increment}
+\end{equation}
+At the last opportunity this reduces to $p(\mathbf{x}_k)>c_k/\lambda$. We use $\lambda=400$ million cycles in RedCap and 60 million in NB-IoT. For example, a RedCap joint attempt with a full decode costs about 18 million cycles, giving a break-even success probability of \vChance\% if skipping ends reception.
+
+\subsubsection*{Why the decision point matters} Consider a simple decode followed on failure by one fixed fallback. Let $A$ and $B$ denote success of the simple decode and the fallback on the same packet. Suppose both have fixed costs $c_s,c_f$, the fallback is unchanged by the first attempt, and error detection is perfect. Trying the simple decode first delivers on $A\cup B$. Going directly to the fallback delivers on $B$. Thus, conditional on the observations,
+\begin{equation}
+\Delta P=P(A\cap B^c),\qquad \Delta C=c_s-P(A)c_f .
+\label{eq:two}
+\end{equation}
+A success common to both paths saves fallback cycles but adds no delivery. Only a success unique to the first path adds delivery. This example requires no independence assumption. In the actual receiver, iteration counts vary and later attempts can also be skipped.
+
+The receiver cannot observe both outcomes on a live packet. We use a short feature vector as a proxy for state and learn a score for each decision. We continue when
+\begin{equation}
+\mathbf{v}_k^{\mathsf T}\tanh(\mathbf{W}_k\mathbf{x}_k+\mathbf{b}_k)+d_k\ge t_k .\label{eq:net}
+\end{equation}
+We tune the thresholds $t_k$ jointly on stored packets. We search empirical score quantiles one threshold at a time to reduce (\ref{eq:cost}). This search accounts for later work through the observed total cost. It offers no guarantee of global optimality.
+
+\subsubsection*{Network} Each neural score uses 16 hidden units. We standardize the inputs, train with Adam for 10\,000 updates (batch size 1\,024) and quantize weights to 16 bits. Cross-entropy training predicts success of the current decoding or, at decisions 3 and 6, success of any remaining joint attempt. These are proxy targets. For example, the first score learns about $P(A)$, whereas the delivery term in (\ref{eq:two}) depends on $P(A\cap B^c)$. Inputs include power estimates, pilot and symbol residuals, soft reliabilities and, inside the decoder, path scores or failed parity checks. Each network uses 6 to 13 inputs. All networks together have \vRcParams{} parameters for RedCap and \vParams{} for NB-IoT.
+
+\begin{table*}[t]
+\caption{Correct delivery and mean cycles per received packet with estimated offsets. Savings are relative to Full}\label{tab:main}
+\centering\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lcccccccccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{Correct packets (\%)} & \multicolumn{8}{c}{Clock cycles (millions)} & \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-12}
+Channel & Simple & Full & \textbf{Network} & Simple & Full & Decoder$^\dagger$ & One number$^\dagger$ & Information$^\dagger$ & Linear$^\dagger$ & \textbf{Network} & Perfect & Saved (\%)\\
+\midrule
+\multicolumn{13}{@{}l}{\emph{RedCap}}\\
+\vRcRows
+\midrule
+\multicolumn{13}{@{}l}{\emph{NB-IoT}}\\
+\vRows
+\bottomrule
+\end{tabular}
+
+\vspace{2pt}\raggedright\footnotesize $^\dagger$At the same share of correct packets as the network. $^\ddagger$Channel model not used in training. Brackets give pointwise 95\% bootstrap intervals.
+\end{table*}
+
+\subsubsection*{Training data} We run every step offline to label alternative outcomes on 135\,000 RedCap and 300\,000 NB-IoT packets. We substitute random offset errors for the measurement procedure during training. We tune thresholds on another 45\,000 and 60\,000 packets, respectively. The test receivers use estimated offsets. No transmitted bits enter a live decision.
+
+\subsubsection*{What we compare} \emph{Full} starts with simple decoding. If the CRC fails, it tries joint detection and decoding until the CRC passes or attempts run out. All receivers retain the decoder's normal stopping tests.
+
+At each decision the \emph{linear} rule thresholds a learned weighted sum of the same inputs as the network. The \emph{one-number} rule keeps only the input and sign that maximize the area under the receiver operating characteristic on training packets for that decision.
+
+The \emph{decoder} rule can stop only within decoding, using the number of failed parity checks in RedCap or the normalized best path score in NB-IoT. The \emph{information} rule uses the same tests there. Elsewhere it thresholds an estimate of QPSK mutual information \cite{Strinati2009Lazy}. It treats interference as noise before simple decoding and uses both power estimates for joint detection. The \emph{perfect} benchmark knows all outcomes, pays initial costs and takes the cheapest successful path if one exists.
+
+\subsubsection*{Matching delivery} Dropping more packets can save cycles. We therefore compare the four rules marked $\dagger$ in Table~\ref{tab:main} at the network's fraction of correct packets. For each rule we form the lower convex hull of mean cycles versus delivery over threshold settings, including \emph{Full}. Interpolating between adjacent points gives the least mean cost at the target. For example, a target midway between two delivery rates corresponds to choosing either setting with probability $1/2$ per packet. We exclude targets outside the attainable range. Matching uses the test curves separately for each channel. It gives the competing rule the benefit of choosing a mixture after seeing aggregate results. The network uses the thresholds fixed before testing.
+
+\subsubsection*{Cycle accounting} In the main experiment we count feature extraction and scoring for the complete neural and linear policies. For RedCap, a feature computation costs 20\,000 cycles and a score costs 1\,180 cycles for the network or 60 for the linear rule. The five neural scores and two feature computations together cost at most \vRcJudge{} cycles, versus \vRcJoint{} million for joint detection alone. Other rules and restricted neural policies receive free decisions, favoring those alternatives. All policies pay for the NB-IoT path closure test. Costs are per received packet with pretrained models and exclude offline fitting.
+
+\section{Main Experiment}
+\begin{figure*}[t]
+\centering\includegraphics{fig_saved.pdf}
+\caption{Left panel shows mean cycles relative to full processing at matched delivery (dots denote channels). N/A marks an unattainable target. Stopping only inside the NB-IoT decoder always delivers more packets than the target. Center shows savings versus SIR. Right shows the RedCap trade-off for \vTrPrices{} loss penalties. The ring marks Table~\ref{tab:main}.}\label{fig:saved}
+\end{figure*}
+
+\subsubsection*{Setting} We use TDL-A30, TDL-B100 and TDL-C300 for RedCap and EPA, EVA and ETU for NB-IoT \cite{TS101} and separate training and test halves of a measured factory route \cite{CA02}. We draw SNR uniformly over 0--20~dB for RedCap and 5--25~dB for NB-IoT, and SIR over $-3$ to 15~dB. The other cell is up to 4~\textmu s and 400~Hz off. The local oscillator error is at most 30~Hz and the noise estimate can err by 3~dB. We test 40\,000 RedCap and 60\,000 NB-IoT packets per channel with three training seeds. Two incorrect decodings passed the CRC, both in TDL-B. Counting either packet as lost for every rule changes delivery by at most 0.005 percentage points (pp).
+
+We score packets with integer receiver code and estimate cycles from the same kernels simulated on a 32-bit RISC-V core \cite{cv32e40p}. In \vChipN{} complete runs all decisions agreed and mean costs differed by at most \vChipDiff\%.
+
+\begin{table}[t]
+\centering
+\caption{Delivery loss relative to Full and cycle savings relative to the strongest tested linear rule at matched delivery}\label{tab:paired}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Channel & Loss (pp) & Saving (\%) & Margin ($10^3$)\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{RedCap}}\\
+TDL-A & 0.097 [0.065, 0.130] & 11.8 [7.7, 14.7] & 637 \\
+TDL-B & 0.116 [0.080, 0.150] & 10.7 [8.4, 14.4] & 568 \\
+TDL-C & 0.148 [0.112, 0.188] & 10.6 [9.3, 13.3] & 585 \\
+Factory & 0.084 [0.061, 0.117] & 12.7 [10.3, 16.0] & 689 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{NB-IoT}}\\
+EPA & 0.292 [0.244, 0.342] & 4.8 [3.7, 7.3] & 37 \\
+ETU & 0.258 [0.212, 0.307] & 5.5 [4.1, 7.2] & 57 \\
+EVA & 0.301 [0.253, 0.353] & 5.4 [4.0, 8.0] & 44 \\
+Factory & 0.379 [0.332, 0.426] & 4.4 [3.0, 6.0] & 34 \\
+\bottomrule
+\end{tabular}
+\par\smallskip\raggedright
+Loss is in percentage points (pp). Brackets give pointwise 95\% intervals. Margin is the difference in mean cycles per packet after decision costs. The linear rule uses joint tuning in RedCap and direct cost thresholds in NB-IoT.
+\end{table}
+
+\subsubsection*{Uncertainty} We resample packets jointly across policies within each channel and resample the three fitted network seeds. Each of 400 bootstrap draws recomputes the target and matched costs, using the nearest endpoint for a resampled target outside a curve. Tables~\ref{tab:main} and~\ref{tab:paired} give pointwise percentile intervals conditional on the fitted models and selected comparisons.
+
+\subsubsection*{Savings} Joint detection raises delivery over simple decoding by \vRcGainMin{}--\vRcGainMax{}~pp in RedCap and \vGainMin{}--\vGainMax{}~pp in NB-IoT. The full neural policy saves \vRcSaveMin{}--\vRcSaveMax\% and \vSaveMin{}--\vSaveMax\% of Full's cycles, respectively. Its largest observed delivery losses are \vRcLostMax{} and \vLostMax{}~pp. The saving falls to \vOpSaveRcC\% and \vOpSaveNbC\% on reliable links where Full loses only \vOpLostRcC\% and \vOpLostNbC\% of packets.
+
+\subsubsection*{Which decisions matter?} We group decisions in Fig.~\ref{fig:idea} by location. Decisions 1 and 4 precede decoding, 2 and 5 interrupt it, and 3 and 6 precede joint attempts. The best single group costs \vOneRc\% of Full in RedCap and \vOneNb\% in NB-IoT (Fig.~\ref{fig:saved}). Testing entry to joint detection together with a test before decoding in RedCap or within decoding in NB-IoT reduces these shares to \vPairRc\% and \vPairNb\%. All decisions together cost \vRelRcNetwork\% and \vRelNbNetwork\%. We examined all nonempty proper subsets of individual decisions. Of these, \vRcEligible{} of 30 and \vNbEligible{} of 62 attained the target for every channel and seed. This exploratory comparison reuses the main test packets.
+
+Tuning each threshold separately at the same loss price raises cost by only \vAloneRc\% and \vAloneNb\%. Training instead on the sign of $\lambda\Delta P_k-\Delta C_k$, weighted by its magnitude and computed backwards, saves another \vValueRc\% in RedCap and gives no gain to the nearest percent in NB-IoT.
+
+\subsubsection*{Score choice} At matched delivery the networks use \vRcNetInfoMin{}--\vRcNetInfoMax\% and \vNetInfoMin{}--\vNetInfoMax\% fewer cycles than the information rule. Table~\ref{tab:main} uses jointly tuned linear thresholds. We also tuned them separately and tried $c_k/\lambda$ directly, charging the full iteration allowance in RedCap. Joint tuning won in RedCap. Direct thresholds won in NB-IoT, narrowing the neural advantage to \vOwnMin{}--\vOwnMax\% (Table~\ref{tab:paired}). On the NB-IoT factory route, an extra 34\,000 neural cycles per packet would erase that advantage. With a tenfold cheaper decoder and retuned thresholds, savings over Full remain \vRcFast\% and \vNbFast\%.
+
+\section{Does Waiting Pay?}\label{sec:validation}
+\subsubsection*{Three policies} Policy $E$ decides early (1, 4). Policy $I$ waits for four LDPC iterations or one trellis pass (2, 5). Both retain decisions before joint attempts. A third policy $M$ waits to the same checkpoint as $I$. We refit only its checkpoint scores with failed-check histories or trellis diagnostics set to zero during fitting and testing. It still observes that the decoder has not finished. All three pay for features and scores when used.
+
+Let $C_E,C_M,C_I$ denote costs at the same delivery rate on one channel. Per 100 early-policy cycles, define
+\begin{equation}
+ W=100\frac{C_M-C_E}{C_E},\qquad
+ G=100\frac{C_M-C_I}{C_E} .\label{eq:masked}
+\end{equation}
+Waiting saves $G-W$ cycles. $W$ includes changes in later work and can be negative. $G$ measures the benefit of decoder readings for these fitted policies at a common checkpoint.
+
+\begin{table}[t]
+\centering
+\caption{Fresh packets at matched delivery. Positive net savings favor waiting. Values per 100 early-policy cycles are rounded independently.}\label{tab:wait}
+\footnotesize
+\begin{tabular}{@{}lrrrc@{}}
+\toprule
+Receiver & Wait $W$ & Gain $G$ & Net $G-W$ & 97.5\% interval\\
+\midrule
+RedCap & 16.62 & 11.70 & $-4.93$ & $[-8.78,-0.63]$\\
+NB-IoT & 0.79 & 7.75 & $+6.96$ & $[+3.49,+9.76]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsubsection*{Fresh test} We fixed the two directional predictions and analysis before generating 6\,000 new packets for each of the eight rows of Table~\ref{tab:main}. This separate study uses 18\,000 training and 9\,000 calibration packets per receiver with three fitted seeds. We froze the weights and 19 threshold sets per policy and seed, using nominal costs and logarithmically spaced loss prices from 0.008 to 40 times the main price. The test receiver estimates offsets from the synchronization bursts. For each policy we interpolate on its test curve including Full to match Full's delivery minus 0.15~pp for RedCap or 0.38~pp for NB-IoT. We average across seeds before matching and weight the four channels equally.
+
+In 1\,999 paired bootstrap draws we resample packets within each channel and use the same resampled seeds across channels. We recompute the matched costs in every draw. Two 97.5\% percentile intervals give a Bonferroni adjustment for the two net contrasts (Table~\ref{tab:wait}). All four RedCap channels favor deciding early and all four NB-IoT channels favor waiting. RedCap gains more from the readings, yet waiting costs more than the readings save. Each seed gives the same direction for the four-channel mean in both receivers. At nominal cost one RedCap iteration costs 554\,794 cycles. One NB-IoT trellis pass costs 131\,545 cycles. The net comparison includes the work avoided by finishing early.
+
+\subsubsection*{Changing decoder cost} Let $x$ scale LDPC setup and iterations or trellis passes. Path closure costs remain fixed. For each location $s\in\{E,I\}$ and calibration channel, consider all mixtures $m$ of frozen settings attaining the target. Write $F_m$ for other cycles, including decisions, and $D_m$ for nominal decoder cycles. The least cost is
+\begin{equation}
+ C_s(x)=\min_m (F_m+xD_m).\label{eq:envelope}
+\end{equation}
+An optimum uses at most two settings since normalization and delivery impose two linear equalities on the weights. Thus we need only mix pairs bracketing the target and include exact matches. We select the location with lower mean cost across the three calibration profiles. Two such piecewise linear curves need not cross just once. Over $0.075\leq x\leq7.5$, calibration favors waiting below $0.210$ for RedCap and above $0.128$ for NB-IoT.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\columnwidth]{fig_wait.pdf}
+\caption{Net savings $G-W$ at matched delivery. Positive values favor waiting. Solid curves average four channels per receiver. Dashed curves show one additional profile per receiver with doubled echo delays. The vertical line marks nominal decoder cost.}\label{fig:wait}
+\end{figure}
+
+We doubled the echo delays of TDL-B and EVA, keeping their powers, and generated 4\,000 additional packets per profile. At $x=1$, waiting cost only 0.21\% extra in the modified RedCap profile (Fig.~\ref{fig:wait}). Across the eight other tested multipliers per profile, (\ref{eq:envelope}) selected the cheaper location in 13 of 16 cases. Always deciding early for RedCap and waiting for NB-IoT scored 11 of 16. Mean excess over the cheaper matched cost was 0.41\% versus 2.09\%. Extrapolating just the mixtures optimal at $x=1$ scored 12 of 16 with 0.89\% excess. The proposed rule still chose the wrong RedCap location at $x=0.35$ and $0.75$ with doubled delays. The remaining error was on modified EVA at $x=0.075$. These comparisons reuse packets across multipliers.
+
+\subsubsection*{Fixed settings} Matching uses test outcomes to set mixture weights. For a deployment check we instead froze one mixture per receiver on pooled calibration data, using $E$ for RedCap and $I$ for NB-IoT. It met the empirical loss budget in only one of ten cases including both delay tests. In a separate exploratory check we selected the cheapest single setting satisfying the budget on each of four earlier synchronization profiles (2\,000 packets each). Selected before inspecting the fresh outcomes, these settings met the budget in all ten cases. On the four original profiles, mean losses were 0.019 and 0.138~pp and savings over Full averaged 41.4\% and 34.0\%, respectively. On the two modified profiles the savings were 36.9\% and 30.7\%. Observed compliance does not guarantee delivery on another channel. This check uses restricted policies with separate training from Table~\ref{tab:main}.
+
+\section{Limits and Conclusion}
+The cells must be roughly aligned. Frequency division duplex does not ensure this. The receiver identifies the interferer in \vIdMin{}--\vIdMax\% of main-test packets. Relative to known offsets, Full loses up to \vRcBehind{}~pp in RedCap and \vBehind{}~pp on ETU, where late echoes impair delay estimation. Without alignment joint detection gains only \vAsyncMin{}--\vAsyncMax{}~pp. We assume one dominant interferer and constant channels during synchronization and reception. We test one packet size per standard. The codes, detection costs and number of attempts differ, so the placement effect cannot be assigned to the code alone.
+
+Cycle estimates omit offset measurement, gain control, random number generation, CRC (at most \vCrc{} cycles) and offline fitting. The simulated core misses the roughly 1~ms RedCap deadline. We have no physical measurements of timing or energy. A faster implementation can change the preferred stopping point (Fig.~\ref{fig:wait}).
+
+With a joint detection fallback, the most informative checkpoint need not be the cheapest. On fresh packets at equal delivery, the cost of waiting outweighed the value of decoder readings in RedCap. A single trellis pass paid for itself in NB-IoT. Fixed thresholds require separate validation against the delivery budget.
+
+\section*{Acknowledgment}
+\noindent\textit{AI disclosure.} The author used Anthropic Claude and OpenAI ChatGPT for code, experiments, analysis, figures and drafting throughout the letter. ChatGPT also assisted with the validation study in Section~\ref{sec:validation}. The author is responsible for the content.
+
+\bibliographystyle{IEEEtran}
+\bibliography{letter}
+\end{document}
+

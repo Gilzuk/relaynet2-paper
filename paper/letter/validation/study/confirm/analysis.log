@@ -1,0 +1,32 @@
+rc TDL-A30 [18.073 10.399 -7.674]
+rc TDL-C300 [16.231  9.967 -6.264]
+rc TDL-B100 [15.715 13.088 -2.628]
+rc robot1 [16.477 13.327 -3.15 ]
+rc Bdouble [15.02  14.805 -0.215]
+nb EPA [0.483 8.171 7.688]
+nb ETU [-3.217  5.151  8.368]
+nb EVA [ 2.24  10.734  8.494]
+nb robot1 [3.656 6.96  3.303]
+nb EVAdouble [1.48  7.04  5.561]
+                   meets   loss_pp
+receiver arm                      
+nb       early         0  0.694106
+         informed      0  0.667997
+         masked        0  0.680895
+rc       early         1  0.196250
+         informed      4  0.131389
+         masked        1  0.187560
+receiver          metric  estimate   low95  high95  low97p5  high97p5
+      rc      delay_cost   16.6241 14.8244 18.2521  14.5372   18.4766
+      rc readout_benefit   11.6952  8.5952 14.8841   8.1324   15.3563
+      rc     net_benefit   -4.9289 -8.3283 -1.2226  -8.7797   -0.6292
+      nb      delay_cost    0.7907 -1.2918  3.8287  -1.7428    4.0408
+      nb readout_benefit    7.7540  4.1407 11.0357   3.8418   11.6003
+      nb     net_benefit    6.9633  3.8066  9.1829   3.4851    9.7558
+   group method  cases  hits  mean_excess  max_excess
+original   rule     64    59       0.2814      5.1467
+original  fixed     64    49       0.8800      8.2960
+original legacy     64    55       0.4651      5.3239
+  stress   rule     16    13       0.4110      5.1834
+  stress  fixed     16    11       2.0892     10.6130
+  stress legacy     16    12       0.8910      7.6806
